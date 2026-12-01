@@ -1,0 +1,57 @@
+\section{The two-field action}
+\label{app:two-field-action}
+Let $\Omega=\prod_{i=0}^{d}(a_i,b_i)$ be a spacetime box. Coordinate zero is time. Write $\partial_i$ for actual coordinate derivatives, $R,S\in C^2$ for real fields, and $V\in C^0$ for the potential. The amplitude action is
+\[
+ \mathcal A[R,S]=\int_{\overline\Omega}
+ \left[R^2\left(\partial_tS+\frac{|\nabla S|^2}{2m}+V\right)
+       +4\kappa|\nabla R|^2\right]dx.
+\]
+All gradients in this formula are spatial. The time derivative enters only in the phase term. On a patch where $R\ne0$, the substitution $\rho=R^2$ gives
+$|\nabla\rho|^2/\rho=4|\nabla R|^2$.
+
+For independent $C^1$ amplitude and phase variations $\eta,\chi$ vanishing on the boundary hyperplanes, the action is a polynomial in the variation parameter. Its derivative therefore follows by integrating the finite polynomial expansion. No exchange of an uncontrolled limit and an integral is needed. The two derivatives before integration by parts are
+\begin{align*}
+ D_R\mathcal A[\eta]
+ &=\int_{\overline\Omega}2R\eta
+   \left(\partial_tS+\frac{|\nabla S|^2}{2m}+V\right)
+   +8\kappa\nabla R\cdot\nabla\eta\,dx,\\
+ D_S\mathcal A[\chi]
+ &=\int_{\overline\Omega}R^2\partial_t\chi
+   +\frac{R^2}{m}\nabla S\cdot\nabla\chi\,dx.
+\end{align*}
+The box divergence theorem, with the stated vanishing boundary values, gives
+\begin{align*}
+ D_R\mathcal A[\eta]
+ &=2\int_{\overline\Omega}\eta
+   \left[R\left(\partial_tS+\frac{|\nabla S|^2}{2m}+V\right)
+             -4\kappa\Delta R\right]dx,\\
+ D_S\mathcal A[\chi]
+ &=-\int_{\overline\Omega}\chi
+   \left[\partial_t(R^2)+\frac1m\nabla\cdot(R^2\nabla S)\right]dx.
+\end{align*}
+The residuals are continuous. If both actual derivatives vanish for every admissible variation, they vanish for every smooth compactly supported test function in $\Omega$. The fundamental lemma first gives almost-everywhere vanishing and continuity then gives the pointwise equations
+\[
+ R\left(\partial_tS+\frac{|\nabla S|^2}{2m}+V\right)-4\kappa\Delta R=0,
+ \qquad
+ \partial_t(R^2)+\frac1m\nabla\cdot(R^2\nabla S)=0.
+\]
+Thus the continuity equation is derived from phase stationarity, while amplitude stationarity gives the modified Hamilton--Jacobi equation.
+
+Take $m\ne0$, $\hbar\ne0$, $\kappa=\hbar^2/(8m)$, and restrict the polar equation to points where $R\ne0$. Construct
+$\psi=R\exp(iS/\hbar)$. The actual first and second coordinate derivatives of this function yield
+\[
+ i\hbar\partial_t\psi+\frac{\hbar^2}{2m}\Delta\psi-V\psi
+ =e^{iS/\hbar}\left[-F_R+\frac{i\hbar}{2R}F_S\right],
+\]
+where $F_R$ and $F_S$ are the two residuals displayed above. Their vanishing therefore gives the Schr\"odinger equation. This direction uses a constructed local polar field. It does not assume that every complex field admits a global nonvanishing amplitude and phase.
+
+The Lean statements use real Fr\'echet partial derivatives for the action and coordinate restrictions for the complex wave equation. The coordinate bridge identifies these actual derivatives. The first variations, smooth-test step, and wave equation are recorded in
+{\small\begin{flushleft}
+\path{twoFieldAction_eq_integral}\\
+\path{densityPhaseAction_amplitude}\\
+\path{twoFieldAction_amplitude_variation}\\
+\path{twoFieldAction_phase_variation}\\
+\path{twoFieldAction_stationary_equations}\\
+\path{amplitude_phase_residuals_schrodinger}\\
+\path{twoFieldAction_stationary_schrodinger}.
+\end{flushleft}}

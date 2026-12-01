@@ -1,0 +1,39 @@
+{
+  "reviewer": "continuum_full",
+  "timestamp_utc": "2026-12-01T18:43:26.469409+00:00",
+  "supersedes_pending_notes_in": "continuum-scope-ledger-review.json",
+  "closures": [
+    {
+      "claim": "Original uniform mixed-encoding entropy",
+      "status": "COMPILED_AND_INDEPENDENTLY_REVIEWED",
+      "source": "TongWorld/MixedMemoryEntropy.lean",
+      "sha256": "56601b7abc6cb247926c450fc3f22ec6166fa01699e3a2e6e22bbf98bc1ce878",
+      "review": "continuum-review-mixed-memory-entropy.json",
+      "conclusion": "The original uniform average has entropy at least n bits under exact bit retrieval. Parent confirmed the intended n-bit example is independent fair bits and will state this in the main text. Worst-case dimension bound remains distribution-free."
+    },
+    {
+      "claim": "M02: WKB characteristic-ray/action bridge",
+      "status": "COMPILED_AND_INDEPENDENTLY_REVIEWED",
+      "source": "TongWorld/EikonalRays.lean",
+      "sha256": "99684ee4cc7f1ea76ca474966fbed2842c2db1ed0579efdf9af562040bbbdf78",
+      "compilation": "eikonal-rays-compiled.json",
+      "review": "eikonal-rays-independent-quantum-review.json",
+      "conclusion": "Actual pointwise small WKB residual on an open nonzero-amplitude patch yields the eikonal equation. The actual negative raised-gradient characteristic has zero acceleration, metric speed c, and phase difference equal to the actual free-particle action integral."
+    },
+    {
+      "claim": "M01: Actual continuum Green operator inverse",
+      "status": "COMPILED_AND_INDEPENDENTLY_REVIEWED",
+      "source": "TongWorld/ContinuumResolvent.lean",
+      "sha256": "1c37520f870e20d01ddb4bea99c1a27759abdeb76939b3f03359b1b4b7dc05d3",
+      "review": "continuum-review-continuum-resolvent.json",
+      "conclusion": "Actual normalized heat integral -> joint spacetime integrability -> reciprocal elliptic Fourier multiplier -> both G*(A f)=f and A(G*f)=f for every Schwartz f with actual Frechet second derivatives. Final normal module build passed at the exact reviewed source hash.",
+      "final_compiler_metadata": "/Users/stone/output/tongworld-full-lean-20261201/compiler-logs/20261201T184651.394481Z-43159.json"
+    }
+  ],
+  "remaining": [],
+  "coverage_documents": {
+    "docs/FORMALIZATION.md": "04c453b5f7cf1093257ceb05979c1ef660a85373836e8aa0857db659b8f8910a",
+    "paper/PROOF_SKELETON.md": "cb7a78f6734df8fc7e09c05e671bff04552ab65dc971da7579179a57f2cc6b3c"
+  },
+  "updated_at_utc": "2026-12-01T18:49:11.516408+00:00"
+}

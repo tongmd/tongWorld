@@ -1,0 +1,70 @@
+% Standalone input fragment. Source proof checks are tracked separately.
+\subsection{Green integral asymptotics}
+For $z>0$ and $\nu\in\mathbb R$, define
+\[
+ K_\nu(z)=\int_0^\infty e^{-z\cosh t}\cosh(\nu t)\,dt.
+\]
+For $t\geq0$, the power series gives $\cosh t\geq1+t^2/2$.
+Also $\cosh(\nu t)\leq e^{|\nu|t}$ and
+\[
+ |\nu|t\leq \frac{zt^2}{4}+\frac{\nu^2}{z}.
+\]
+The integrand is therefore bounded by
+$e^{-z+\nu^2/z}e^{-zt^2/4}$, proving actual integrability.
+For $z\geq1$, integrating this Gaussian gives
+\[
+ K_\nu(z)\leq e^{\nu^2}\sqrt\pi\,z^{-1/2}e^{-z}.
+\]
+For the lower bound, $0\leq t\leq z^{-1/2}\leq1$ implies
+$\cosh t\leq1+t^2$ and $zt^2\leq1$. The bound $\cosh(\nu t)\geq1$ then gives
+\[
+ K_\nu(z)\geq\int_0^{z^{-1/2}}e^{-z-1}\,dt
+ =e^{-1}z^{-1/2}e^{-z}.
+\]
+Consequently the actual integral satisfies
+\[
+ -\log K_\nu(z)=z+\tfrac12\log z+O(1),
+\]
+with, for example, the explicit absolute remainder bound
+$1+\nu^2+\tfrac12|\log\pi|$ for $z\geq1$.
+This establishes the logarithmic prefactor without asserting the stronger
+asymptotic-equivalence constant $\sqrt{\pi/2}$.
+
+For $a,b>0$, put $c=\sqrt{a/b}$ and $z=2\sqrt{ab}$. The actual
+change of variables $s=ce^t$, with Jacobian $ce^t$, gives
+\begin{align*}
+ H_\nu(a,b)&=\int_0^\infty s^{\nu-1}e^{-a/s-bs}\,ds\\
+ &=c^\nu\int_{-\infty}^{\infty}e^{-z\cosh t}e^{\nu t}\,dt
+ =2c^\nu K_\nu(z).
+\end{align*}
+The full-line integrand is integrable by the same Gaussian domination.
+Reflection $t\mapsto-t$ replaces $e^{\nu t}$ by $e^{-\nu t}$. Averaging
+produces $\cosh(\nu t)$ and proves the last equality. Thus the representation
+includes the convergence needed for the splitting, not only formal
+substitution of expressions.
+
+For $D,\lambda,r>0$ and spatial dimension $d$, the killed heat Green function is
+\[
+ G_d(r)=\int_0^\infty(4\pi Ds)^{-d/2}
+       e^{-r^2/(4Ds)-\lambda s}\,ds
+ =(4\pi D)^{-d/2}H_{1-d/2}\left(\frac{r^2}{4D},\lambda\right).
+\]
+Its Bessel argument is $mr$, where $m=\sqrt{\lambda/D}$, and its remaining
+power is a constant times $r^{1-d/2}$. The preceding bounds therefore prove
+\[
+ -\log G_d(r)=mr+\frac{d-1}{2}\log r+O(1)\qquad(r\longrightarrow\infty).
+\]
+The conditions $D>0$ and $\lambda>0$ are essential here. The massless case
+has different long-distance behavior. These conclusions concern the stated
+continuum heat integral. They do not replace an anisotropic lattice Green
+function by an isotropic continuum kernel without a scaling limit.
+
+The checked definitions and statements follow.
+{\small\begin{flushleft}
+\path{TongWorld.modified_bessel_two_sided}\\
+\path{TongWorld.modified_bessel_logarithmic_bound}\\
+\path{TongWorld.heat_resolvent_integral_bessel}\\
+\path{TongWorld.killed_heat_green_integrable}\\
+\path{TongWorld.killed_heat_green_logarithmic_bound}\\
+\path{TongWorld.killed_heat_green_logarithmic_bigO}
+\end{flushleft}}

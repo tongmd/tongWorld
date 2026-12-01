@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02",
+  "reviewer": "continuum agent",
+  "decision": "PASS for exact statements; preserve protocol probability and Lorentz-surjectivity scope boundaries",
+  "sources": {
+    "NonrelativisticEnergy": "fe91a925c8749a584f8b68d5672482172440d5170616421e95743deca47fc98f",
+    "RandomAccessProtocol": "5478cc4a027f4cd8099b50f14a85239ac4e32973b9d47913b24efd61bca961aa",
+    "SpinorAction": "fc4370e66832de694d09b515e74a1370466544979e6925dd4814aa9c765c2afc"
+  }
+}

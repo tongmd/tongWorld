@@ -27,16 +27,16 @@
 \tikzset{nodebox/.style={draw=ink!65,fill=ink!4,rounded corners=2pt,align=center,inner sep=7pt,font=\small,minimum height=12mm},hypbox/.style={nodebox,draw=amber,fill=amber!7},resbox/.style={nodebox,draw=teal,fill=teal!7},arr/.style={-{Stealth[length=2mm]},thick,draw=slate},hyp/.style={arr,dashed,draw=amber}}
 \title{\vspace{-1.1em}\bfseries TongWorld:\\[2pt] A Computational and Anthropic Framework\\for Emergent Physics}
 \author{Tong Zhang}
-\date{December 1, 2026\\[3pt]\small Working paper / theoretical proposal}
+\date{December 2, 2026\\[3pt]\small Working paper / theoretical proposal}
 \begin{document}
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-What if the primordial universe contains no physical time, but only a sufficiently rich space of configurations and relations? TongWorld proposes that an observer is itself a pattern in this space, and that the representation of time becomes prevalent because it provides an extraordinary competitive advantage in prediction, intervention, and coordination. The framework combines computational crystallization (statistical amplification of compatible or replicating structures), anthropic conditioning, and an explicit computational-economy hypothesis. We derive an exact covariance criterion for when observer selection changes the distribution of world structures, together with finite-size concentration bounds and resource fluctuation-response identities. A constructive shared-clock theorem recovers a common scale from calibrated responses. An exact causal-diamond count identifies the regime in which discrete volume approximates a Lorentzian interval, including its nonuniform behavior near the null boundary. Complementary derivations connect positive transfer operators, quantum predictive compression, information causality, and induced gravitational dynamics. A Lean companion verifies the finite models and their quantitative consequences. Throughout, we distinguish deductions within specified models from conjectures about the actual universe. Counterexamples establish that observer existence and an unspecified resource minimum alone do not identify quantum mechanics, spacetime dimension, or general relativity. The resulting framework is a unified inverse problem rather than a claimed theory of everything: determine whether resource-efficient, observer-supporting static structures concentrate in a universality class with the effective laws of our world.
+What if the primordial universe contains no physical time, but only a sufficiently rich space of configurations and relations? TongWorld proposes that an observer is itself a pattern in this space, and that the representation of time becomes prevalent because it provides an extraordinary competitive advantage in prediction, intervention, and coordination. The framework combines computational crystallization (statistical amplification of compatible or replicating structures), anthropic conditioning, and an explicit computational-economy hypothesis. We derive an exact covariance criterion for when observer selection changes the distribution of world structures, together with finite-size concentration bounds and resource fluctuation-response identities. A constructive shared-clock theorem recovers a common scale from calibrated responses. An exact causal-diamond count identifies the regime in which discrete volume approximates a Lorentzian interval, including its nonuniform behavior near the null boundary. Complementary derivations connect positive transfer operators, quantum predictive compression, information causality, and induced gravitational dynamics. A Lean companion checks the finite and continuous mathematical constructions, including probability integrals, operator domains, and field variations. Throughout, we distinguish deductions within specified models from conjectures about the actual universe. Counterexamples establish that observer existence and an unspecified resource minimum alone do not identify quantum mechanics, spacetime dimension, or general relativity. The resulting framework is a unified inverse problem rather than a claimed theory of everything: determine whether resource-efficient, observer-supporting static structures concentrate in a universality class with the effective laws of our world.
 \end{abstract}
 \noindent\textbf{Keywords:} timeless universe; observer patterns; computational crystallization; anthropic selection; relational time; causal sets; quantum reconstruction; computational economy.
 
-\section{Introduction: a world without a clock}
+\section{Introduction}
 Imagine a world builder with no desire to simulate more than is necessary. A conventional simulation updates an externally supplied clock, allocates a spatial grid, stores every object, and repeatedly applies physical laws. Yet this architecture might simply be one way to realize a set of internally consistent experiences. If a world can be specified through recursive constraints, shared substructures and compact laws, there may be no reason to require an external clock at all. The entire relation structure could be given at once. A program in this sense is a description of consistency, not necessarily a process unfolding in a higher-level time.
 
 The central conjecture of TongWorld is more specific than the assertion that time is unreal. An observer is a special pattern: it contains records, a predictive representation, a mechanism for action, and structural conditions for its own persistence. Among possible observer patterns, the ability to exploit a regular direction of relations may give a decisive advantage. The observer that only recognizes a configuration has less useful information than one that can infer which configurations are accessible, which are compatible with an intervention, and how they are related quantitatively. A temporal coordinate is potentially a remarkably compact representation of these relations. The prevalence of observers using such a coordinate, rather than the existence of an external clock, is the primary explanatory target.
@@ -60,8 +60,8 @@ The dashed link marks the hypothesis that observer selection favors the structur
 
 The paper is organized around an inverse problem. Instead of beginning with a known Hamiltonian or spacetime metric, we specify static structures and a selection measure, then ask which effective descriptions are typical. Sections 2--4 establish the ensemble and the observer-selection mechanism. Sections 5--7 address the emergence of clocks, causal order and relativistic geometry. Sections 8--10 explore quantum and gravitational reconstruction. The final sections state obstructions and an empirical program. Existing results from computational mechanics, causal-set theory, quantum foundations and statistical physics are used as conditional modules, not claimed as novel derivations of established results.
 
-\section{Primitive configurations and the economy of realization}
-\subsection{A timeless relational substrate}
+\section{Relational foundations}
+\subsection{Timeless configurations}
 \begin{definition}[World description]
 A finite world is a tuple $W=(V,\mathcal A,\mathcal R,\mu)$, where $V$ is a set of variables, $\mathcal A$ assigns their value spaces, $\mathcal R$ is a family of relations or constraints, and $\mu$ is a probability measure on admissible assignments. A pattern is a substructure together with its internal relations. A candidate primordial ensemble is a set $\Wcal_N$ of such descriptions at size $N$, with base measure $\mu_{0,N}$.
 \end{definition}
@@ -88,7 +88,7 @@ A base measure and a complexity prior must not count the same code multiplicity 
 
 The intuition of a lazy world builder is therefore best formulated as a hypothesis about the measure on possible realizations, not as a claim that the physical action equals the number of computation steps. Different native instruction sets and resource weights can favor different worlds. The question is whether the macroscopic effective theory can be robust to these choices.
 
-\subsection{First-person realization and shared consistency}
+\subsection{Realization and consistency}
 Let $h$ be a record accessible to an observer, $a$ an admissible intervention, and $y$ a possible result. The relevant interface is a kernel $P(y\mid h,\mathrm{do}(a))$. A first-person simulator need only preserve this interface if it is to be indistinguishable to that observer at the chosen resolution. Two microstates $x,x'$ are observationally equivalent when all permitted experiments give identical probabilities:
 \begin{equation}
  x\sim x'\iff P(y\mid x,\mathrm{do}(a))=P(y\mid x',\mathrm{do}(a))\quad\forall a,y.
@@ -99,8 +99,8 @@ The experiments here may be complete finite protocols, not just single measureme
 \end{equation}
 This is a basic minimal sufficient-state argument related to computational mechanics \cite{shalizi2001}. It does not prove optimality over arbitrary stochastic or quantum realizations. Furthermore, if many observers share a world, their joint predictions must be compatible. Preserving each marginal experience separately is insufficient to preserve later comparison of records, correlated experiments, and interventional consistency. TongWorld therefore requires a joint interface, not an independent private dream for every observer.
 
-\section{Computational crystallization and infinite worlds}
-\subsection{Recurrence, copies, and static multiplicity}
+\section{Computational crystallization}
+\subsection{Recurrence and multiplicity}
 An infinite collection need not be homogeneous. If worlds are independent samples of $N$ fair bits, every configuration occurs infinitely often almost surely, but its limiting fraction is $2^{-N}$. With infinite independent sequences the probability of two exactly equal samples is zero. Thus infinity alone cannot select a dominant world. A measure and a notion of equivalence are essential.
 
 A dynamic analogue of crystallization is branching: if types $A$ and $B$ have $b_A$ and $b_B$ descendants per replication layer, then their counts at depth $n$ scale as $b_A^n$ and $b_B^n$. For $b_B>b_A>0$, the normalized fraction of type $B$ tends to one. Here $n$ can be read as the depth of a static tree, not the passage of physical time. A static analogue counts compatible extensions. Suppose type $i$ has $g_i$ admissible choices at each of $N$ independent sites. Then $Z_i(N)=g_i^N$ and $Z_i/Z_j=(g_i/g_j)^N$. Repetition alone does not imply high multiplicity: a constraint forcing all sites to be identical may instead reduce the number of admissible microstates. The selection claim depends on the actual count, including compatibility, copying cost and base measure.
@@ -114,7 +114,7 @@ Let $i=1,\ldots,k$ index finitely many world types. Suppose their observer-compa
 \begin{proof} Divide numerator and denominator by $Z_{i_*}$. Each other ratio tends to zero exponentially, up to subexponential factors. Finiteness makes the sum vanish. \end{proof}
 The proposition allows a static meaning of computational crystallization: a class of structures can dominate by its extension entropy even when there is no process of reproduction in external time. If there are multiple equal maxima, exponentially many competing types, or no finite-size limiting measure, this simple statement is insufficient. A continuous type space needs a large-deviation or Laplace argument and regularity assumptions.
 
-\subsection{Universality rather than identical worlds}
+\subsection{Universality}
 Let $L(W)$ denote the effective laws inferred from $W$ at a specified coarse-graining scale. Two very different microstructures may share $L$. Let $\mathscr R$ be a coarse-graining map; a proposed explanation of the universality of physics would be
 \begin{equation}
  \lim_{k\to\infty}\lim_{N\to\infty}
@@ -123,8 +123,8 @@ Let $L(W)$ denote the effective laws inferred from $W$ at a specified coarse-gra
 \end{equation}
 for each suitable $\epsilon>0$ and a specified order of limits. Here $B_\epsilon$ is a neighborhood in a space of effective theories, not a set of identical microstates. The renormalization scale is not physical time. Critical phenomena demonstrate how diverse microscopic models may share a long-distance description \cite{wilson1975}; they do not establish Eq.~\eqref{eq:universality} for possible universes. This is the central global conjecture of TongWorld.
 
-\section{Observer patterns and anthropic selection}
-\subsection{The observer as an embedded computational structure}
+\section{Observer selection}
+\subsection{Embedded observers}
 \begin{definition}[Operational observer]
 An observer pattern $O$ comprises records $R$, an internal model $\theta$, an admissible action interface $A$, and constraints $B$ for structural integrity and agreement of its records with the rest of the world. A family of observer types is indexed by $\theta$. Its compatibility event is denoted $\Ocal_N(\theta)$.
 \end{definition}
@@ -165,7 +165,7 @@ For example, a predictive representation with $p_1=0.9$ competes with one having
 
 The argument is related to information-theoretic work on population growth \cite{rivoire2011}, but does not assume a population evolving in fundamental time. Two qualifications are essential. First, it is not proved that the best representation is a temporal coordinate. Second, conditioning on observer existence and weighting worlds by the number of observer instances are different prescriptions. If a sampling measure counts observer instances, the likelihood may instead be a nonnegative count or density $n_O(W)$. Its normalization, reference class, and regularization must be specified. A weak anthropic constraint $\mathbf 1_{\{O\ \mathrm{exists}\}}$ alone does not favor a world merely because it has more copies.
 
-\subsection{A unified variational functional}
+\subsection{Variational selection}
 For a fixed finite ensemble and likelihood $L_O(W)=P(\Ocal\mid W)$, define
 \begin{equation}
  \Fcal_N(W)=E_U(W)-\log\mu_{0,N}(W)-\log L_O(W),\qquad
@@ -179,7 +179,7 @@ Zero-weight worlds have infinite $\Fcal_N$. With a distribution $Q$ on the admis
 \end{align}
 Hence $Q=P_N(\cdot\mid\Ocal)$ is the unique minimizer as a probability distribution. Minimizing $\Fcal_N$ over individual worlds instead gives a mode, which may differ from a typical world in a large ensemble. This distinction matters: a low-cost exceptional configuration can be outweighed by an exponentially large family of moderately costly configurations. Neither the functional nor its minimization is the Lorentzian action principle of mechanics.
 
-\subsection{From representation selection to world selection}
+\subsection{World selection}
 Selection of representations becomes a statement about physical structure through a joint ensemble. Let $\mu(W)$ be the baseline world distribution and $\nu(\theta\mid W)$ a conditional representation prior. Define
 \begin{equation}
  Z_O(W)=\sum_\theta\nu(\theta\mid W)e^{-\beta C(W,\theta)}L(W,\theta),
@@ -204,7 +204,7 @@ Thus worlds with a common temporal structure gain probability precisely when the
 \end{equation}
 where $\Delta$ is the score gap, $A$ bounds competitor prior odds, and $B$ bounds the log-weight remainders. The bound specifies how much evidence is needed to amplify a given structural advantage.
 
-\subsection{Resource penalties and statistical response}
+\subsection{Resource response}
 The selection measure also predicts how a resource penalty changes the selected ensemble. On a finite admissible support, let $p_\beta(i)=\pi_i e^{-\beta E_i}/Z(\beta)$, with fixed $\pi_i>0$ and real scores $E_i$. Direct differentiation gives
 \begin{equation}
  \frac{d}{d\beta}\log Z=-\E_\beta E,\qquad
@@ -218,8 +218,8 @@ Thus stronger resource penalties lower the mean cost, and variability controls t
 \end{equation}
 Appendix~\ref{app:statistical-structure} derives these relations, proves global monotonicity and convexity, and states the reference-measure condition needed for an entropy response law.
 
-\section{The emergence of measurable time}
-\subsection{Predictive direction, order, and logical depth}
+\section{Measurable time}
+\subsection{Order and logical depth}
 We distinguish four objects: the logical order of dependencies, the orientation of records, the metric duration assigned to a path, and the phenomenology of temporal experience. A representation useful for prediction may explain the statistical prevalence of the first three, conditional on structure, but does not itself derive the last one.
 
 Suppose an admissible dependency network is a directed acyclic graph $G=(V,E)$. For unit-cost operations with unlimited parallelism define
@@ -243,7 +243,7 @@ Predictive memory can also be asymmetric. Consider the static joint table
 \end{equation}
 The two conditional distributions of $B$ given $A$ are distinct; the three conditional distributions of $A$ given $B$ are distinct. A deterministic sufficient-state encoder therefore requires $H(A)=1$ bit in one direction and $H(B)=H(1/4,3/8,3/8)\simeq1.5613$ bits in the other. This identifies a resource asymmetry in prediction. Nevertheless $H(A)+H(B\mid A)=H(B)+H(A\mid B)$, so total Shannon information cannot select an orientation. A nontrivial arrow requires a resource asymmetry, boundary constraint or symmetry-breaking mechanism beyond the joint entropy.
 
-\subsection{A common scale from repeated relational factors}
+\subsection{Repeated-factor calibration}
 Let $X_i\in\{-1,+1\}$ be a symmetric Markov chain on a static line of factors, with conditional mean $\E[X_{i+1}\mid X_i]=r_iX_i$, where $0<r_i<1$. Iterated conditioning gives
 \begin{equation}
  R(0,n)=\E[X_0X_n]=\prod_{i=0}^{n-1}r_i,\qquad
@@ -259,7 +259,7 @@ Under independence and finite variance $\sigma_a^2$, the root mean square fracti
 
 The logarithm is singled out for positive scalar multiplicative factors: a continuous map $f$ satisfying $f(rs)=f(r)+f(s)$ on $(0,1]$ is $f(r)=-k\log r$. The sign $k>0$ assigns positive lengths to attenuation. Both spatial and temporal distances can have additive representatives, so this functional equation alone does not distinguish time from space.
 
-\subsection{One-dimensional time as a low-rank latent coordinate}
+\subsection{Shared clock reconstruction}
 For $m$ classes of processes and $n$ relation intervals, form a matrix $M$ of calibrated or log-transformed responses. A shared clock would satisfy
 \begin{equation}
  M_{aj}=\lambda_a\tau_j,\qquad M=\boldsymbol\lambda\boldsymbol\tau^\top.
@@ -277,9 +277,16 @@ The model has $m+n-1$ free parameters, rather than $mn$, because one global resc
  \label{eq:rank}
 \end{equation}
 \begin{proposition}[Rank threshold]
-Let $s_1\geq\cdots\geq s_k\geq0$ be the singular values of $M$. Away from equality $s_i^2=\eta$, the minimizing rank in Eq.~\eqref{eq:rank} is the number of singular values with $s_i^2>\eta$. In particular the optimum has rank one when $s_1^2>\eta>s_2^2$.
+Let $\eta\ge0$ and let $s_1\geq\cdots\geq s_k\geq0$ be the singular values of $M$. Away from equality $s_i^2=\eta$, the rank of every minimizer in Eq.~\eqref{eq:rank} is the number of singular values with $s_i^2>\eta$. In particular every optimum has rank one when $s_1^2>\eta>s_2^2$.
 \end{proposition}
-\begin{proof} For a rank budget $r$, the truncated singular-value decomposition minimizes squared error at $\sum_{i>r}s_i^2$ by the Eckart--Young theorem \cite{eckart1936}. The difference in objective when increasing the rank from $r-1$ to $r$ is $\eta-s_r^2$. \end{proof}
+\begin{proof} Projection onto the kernel of an arbitrary candidate $B$ gives
+$\|M-B\|_F^2+\eta\rank B\ge\sum_i\min(s_i^2,\eta)$.
+Retaining the modes with $s_i^2>\eta$ attains this bound. Without ties,
+equality fixes the kernel dimension and hence the rank of every minimizer.
+Appendix~\ref{app:entropy-rank-selection} proves the projection bound and
+equality conditions in full. This gives a direct form of the low-rank
+approximation argument associated with Eckart--Young \cite{eckart1936}.
+\end{proof}
 The linear rank penalty is a simplified cost model; an actual parameter-count penalty would depend on $m,n,r$ and precision. A dominant mode can be a shared environmental condition rather than time. Its use as a temporal coordinate further requires directionality, additive local durations, successful interventions and cross-observer calibration. The interesting prediction is that observer conditioning can increase the concentration of singular values in a causal, predictive response matrix relative to non-observer structures.
 
 \begin{figure}[htbp]
@@ -307,7 +314,7 @@ The linear rank penalty is a simplified cost model; an actual parameter-count pe
 \label{fig:rank}
 \end{figure}
 
-\subsection{Why a uniform scale and why precise clocks?}
+\subsection{Clock uniformity and precision}
 Suppose a continuous reparameterization $t'=f(t)$ preserves homogeneous interval increments, i.e., $f(t+h)-f(t)=g(h)$ for all admissible $t,h$. Then $g(h+k)=g(h)+g(k)$, and continuity implies $f(t)=at+b$. With $a>0$, only scale and origin remain arbitrary. This conditional uniqueness explains why a coordinate in which a rule is reusable across intervals can be preferable to nonlinear coordinates with position-dependent rates. In a nonstationary environment an affine clock need not be the most economical representation; stationarity is a physical property to be explained, not a mathematical necessity of observerhood.
 
 For a simple clock accuracy model, $m$ independent detectors each count $n$ repeated factors with detection probability $q$. If $K_a\sim\mathrm{Binomial}(n,q)$, $\widehat n=(mq)^{-1}\sum_aK_a$ is unbiased and
@@ -316,13 +323,13 @@ For a simple clock accuracy model, $m$ independent detectors each count $n$ repe
 \end{equation}
 Repetition and independent calibration improve the precision of the scale. If success in Eq.~\eqref{eq:bayes} depends on correct timing, this provides a mechanism by which precise clocks can increase compatibility. The resources required to implement the clocks must also enter Eq.~\eqref{eq:score}. Quantum clock models can show an accuracy advantage under specific information-storage constraints \cite{woods2022}; this motivates but does not prove a quantum selection mechanism.
 
-\subsection{Records and the arrow of experience}
+\subsection{Records and temporal direction}
 A reversible copy operation $(X,M)\mapsto(X,M\oplus X)$ acting on an initially blank memory $M=0$ changes the mutual information between $X$ and $M$ from zero to one bit for a fair $X$. No joint information is destroyed. The orientation of the record arises from the boundary condition, not the reversible operation. A randomly independent $n$-bit memory matches a prescribed independent $n$-bit history with probability $2^{-n}$. Thus structured, jointly consistent records can greatly constrain admissible worlds. The condition is not by itself proof that the records describe a genuine history; false-record configurations may also satisfy local conditions. The thermodynamic and psychological arrows require an account of low-entropy resources and reliable, independently cross-checkable records \cite{mlodinow2014}.
 
 If an involution $\Theta$ reverses all candidate orientations, and the prior, cost, and observer likelihood are invariant under $\Theta$, then $P(W\mid\Ocal)=P(\Theta W\mid\Ocal)$. The ensemble has no selected global orientation. It may nevertheless contain oriented observers in symmetry-related regions. Selection of one universal arrow requires a non-symmetric boundary or a specification of spontaneous symmetry breaking. The subjective feeling of passage remains a separate explanatory question.
 
-\section{Causal geometry, the measurable interval, and invariant speed}
-\subsection{Local dependencies without an external time}
+\section{Causal geometry}
+\subsection{Local dependency order}
 Consider a static directed network of nodes $(n,j)\in\mathbb Z^2$ with edges from $(n,j)$ to $(n+1,j+\delta)$ for $\delta\in\{-1,0,1\}$. The coordinates initially label only dependencies. If each edge permits a possible information influence, the transitive closure yields
 \begin{equation}
  (n_1,j_1)\preceq(n_2,j_2)\quad\Longleftrightarrow\quad
@@ -362,15 +369,19 @@ The proof counts pairs $(u,v)$ of equal parity in a rectangle. Its leading term 
 \label{fig:causal}
 \end{figure}
 
-\subsection{A conditional reconstruction of Lorentz transformations}
+\subsection{Lorentz reconstruction}
 \begin{theorem}[Order and volume in $1+1$ dimensions]\label{thm:lorentz}
-On a continuum with coordinates $(u,v)\in\R^2$, coordinatewise causal order, and constant volume density $du\,dv$, every differentiable order automorphism with differentiable inverse that preserves volume and does not exchange the two null directions is, up to translations,
+On a continuum with coordinates $(u,v)\in\R^2$, coordinatewise causal order, and constant volume density $du\,dv$, every order automorphism that preserves Lebesgue volume and does not exchange the two null directions is, up to translations,
 \begin{equation}
  u'=au,\qquad v'=a^{-1}v,\qquad a>0.
 \end{equation}
 \end{theorem}
 \begin{proof}
-The null order intervals are precisely the nontrivial intervals that are chains: two points with both coordinate differences strictly positive instead bound a rectangle containing incomparable elements. An order automorphism maps these null chains to null chains. Preserving their two families gives $u'=f(u)$, $v'=g(v)$ with increasing functions. Volume preservation implies $f'(u)g'(v)=1$ for all $(u,v)$. Each derivative must be a positive constant, and they are reciprocal. Integrating proves the result.
+The nontrivial order intervals that are chains lie on one null line. If both coordinate differences are positive, the interval contains incomparable points. An order automorphism therefore maps complete null lines to complete null lines. Intersecting lines force one global choice of the two families. Preserving the families gives $u'=f(u)$ and $v'=g(v)$ with increasing bijections. For every $u_1<u_2$ and $v_1<v_2$, actual rectangle measure preservation gives
+\[
+ [f(u_2)-f(u_1)][g(v_2)-g(v_1)]=(u_2-u_1)(v_2-v_1).
+\]
+Fixing either interval shows that the other map has constant positive slope. The slopes are reciprocal. Appendix~\ref{app:clock-geometry} constructs the family classification and proves this measure argument without differentiability assumptions.
 \end{proof}
 Take $a=e^{-\eta}$, $t=\tau_0 n$, $x=\ell_0j$, and $c=\ell_0/\tau_0$. In these units the transformations are
 \begin{equation}
@@ -383,7 +394,7 @@ The invariant interval and velocity transformation are
 \end{equation}
 Substituting $u_{\mathrm{vel}}=\pm c$ gives $u_{\mathrm{vel}}'=\pm c$. Hence the invariant speed is the slope of the common causal boundary, not an extra premise about light. A lattice selects preferred directions and does not have this full continuous boost symmetry at finite spacing; the theorem concerns its chosen continuum order and volume. Establishing a Lorentz-invariant continuum limit of the actual dynamics is a separate requirement.
 
-\subsection{Higher-dimensional intervals and the speed of light}
+\subsection{Volume and characteristic speed}
 In $D=d+1$ dimensional Minkowski spacetime, write the proper interval length as $s=c\tau$. In the rest frame of a timelike interval, the spatial radius of its diamond is $\min(t',s-t')$ with $0\leq t'\leq s$ measured in length units. If $v_d=\pi^{d/2}/\Gamma(1+d/2)$ is the unit $d$-ball volume, then
 \begin{equation}
  V_D(s)=2v_d\int_0^{s/2} r^d\,dr=\frac{v_d}{D2^{D-1}}s^D.
@@ -397,14 +408,14 @@ The local propagation speed of a physical field also requires a common geometry 
 \end{equation}
 In vacuum, varying $A_\nu$ gives $\partial_\mu F^{\mu\nu}=0$. In Lorenz gauge, $\Box A^\nu=0$, where $\Box=c^{-2}\partial_t^2-\nabla^2$. The dispersion relation $\omega^2=c^2|\mathbf k|^2$ implies that vacuum electromagnetic disturbances propagate at $c$ in this idealized theory. Material media or modified dispersion need not have the same wave-packet velocity. The value $299792458\,\mathrm{m/s}$ follows from SI units; the physical content is the existence and shared invariance of a finite causal speed.
 
-\subsection{Why different fields might share a speed}
+\subsection{Shared limiting speed}
 Consider a coarse-grained quadratic theory with kinetic coefficients $a_i,b_i>0$ for each field, so its characteristic speed is $c_i^2=b_i/a_i$. Common spatial rotation symmetry does not force all ratios to coincide. As a toy renormalization model take
 \begin{equation}
  \frac{dc_i}{d\ell}=\sum_j w_{ij}(c_j-c_i),\quad w_{ij}=w_{ji}\geq0.
 \end{equation}
 Here $\ell$ is a scale parameter and the weighted coupling graph is connected. The mean $\bar c$ is conserved and $c-\bar c\mathbf1$ decays exponentially, as follows from the positive nonzero spectrum of its graph Laplacian. This is a demonstrable consensus mechanism, not the beta function of a derived field theory. Anber and Donoghue give actual interacting-field examples of velocity convergence, often logarithmically slow \cite{anber2011}. Observer selection might favor the shared geometry because it permits reusable predictions and cross-process calibration, but the magnitude of that advantage and its basin of attraction remain unknown. The theory must also exclude or constrain anisotropic scaling, multiple persistent causal cones, and preferred frames.
 
-\section{Proper time, action, and the local geometry of clocks}
+\section{Proper time}
 For a timelike trajectory $\gamma$ in a Lorentzian metric of signature $(+---)$, define
 \begin{equation}
  \tau[\gamma]=\frac1c\int_\gamma\sqrt{g_{\mu\nu}\,dx^\mu dx^\nu}.
@@ -417,11 +428,11 @@ A second illustration is the Jacobi construction of classical relational dynamic
 \begin{equation}
  \mathcal A[q,e]=\int d\lambda\left(\frac{h_{ij}q'^iq'^j}{2e}+e(E-V)\right).
 \end{equation}
-For a nonzero tangent, varying $e$ gives $e=\sqrt{h_{ij}q'^iq'^j/[2(E-V)]}$. Thus the action reduces to $\int\sqrt{2(E-V)h_{ij}dq^idq^j}$, and the emergent mechanical clock is $dt=e\,d\lambda$. This reproduces the fixed-energy mechanical trajectory when the mass metric and potential have been specified. It exemplifies the desired inversion from stationary path relations to an internal time, without establishing those particular relations from the anthropic measure.
+For a nonzero tangent, varying $e$ gives $e=\sqrt{h_{ij}q'^iq'^j/[2(E-V)]}$. Thus the action reduces to $\int\sqrt{2(E-V)h_{ij}dq^idq^j}$, and the emergent mechanical clock is $dt=e\,d\lambda$. A unit-speed geodesic of this Jacobi metric becomes a fixed-energy mechanical trajectory under this clock, as derived in Appendix~\ref{app:jacobi-mechanical-clock}. It exemplifies the desired inversion from stationary path relations to an internal time, without establishing those particular relations from the anthropic measure.
 
 
-\section{Quantum structure from static statistics}
-\subsection{A graph Gaussian and random-path sum}
+\section{Quantum reconstruction}
+\subsection{Graph Gaussian models}
 For a finite undirected graph with Laplacian $L_G$, maximize differential entropy subject to constraints on $\E[\sum_i\phi_i^2]$ and $\E[\sum_{(i,j)}(\phi_i-\phi_j)^2]$. Whenever the constraint multipliers produce a positive precision matrix $A=\alpha I+\beta L_G$, the maximum-entropy Gaussian is
 \begin{equation}
  P(\phi\mid G)\propto e^{-\frac12\phi^\top A\phi},\qquad C=A^{-1}.
@@ -444,14 +455,14 @@ The leading cost is $r\sqrt{\lambda/D}$. A local version with arbitrary path lab
 \[\int \left(\frac{\|q'\|^2}{4De}+\lambda(q)e\right)d\sigma.\]
 Eliminating $e$ gives $\int\sqrt{\lambda(q)/D}\,d\ell$ with $d\ell=\|q'\|d\sigma$. This is a Jacobi-like Euclidean length functional, not the real-time action. The exact kernel integral gives a Euclidean Klein--Gordon resolvent proportional to $(-\Delta+\lambda/D)^{-1}$.
 
-\subsection{Reflection positivity and a Hilbert space}
+\subsection{Reflection positivity}
 A common boundary $B$ separating two reflected regions $X_-,X_+$ provides a useful sufficient condition. Assume the two regions are independent conditional on $B$, with identical conditional laws after reflection. For any complex function $f$ of the positive region,
 \begin{equation}
  \langle f,f\rangle_{\mathrm{OS}}=\E[\overline{f(X_-)}f(X_+)]=\E_B\left|\E[f(X_+)\mid B]\right|^2\geq0.
 \end{equation}
 The resulting sesquilinear form yields a Hilbert space after quotienting its null space and completing. This is a finite model of reflection positivity, the key ingredient of Osterwalder--Schrader reconstruction \cite{os1973,os1975}. General reconstruction requires additional Euclidean invariance, regularity, and consistency assumptions. Reflection-positive conditioning is preserved if the likelihood has the form $w(X_+)\overline{w(X_-)}$ with a nonnegative real weight on configurations and nonzero normalization; the same form evaluated on $wf$ proves positivity. Arbitrary anthropic conditioning need not preserve it. For example, two independent fair signs conditioned to be opposite have negative reflected correlation when $f$ is the sign itself.
 
-\subsection{Positive transfer operators and unitary evolution}
+\subsection{Transfer operators and evolution}
 Assume a homogeneous layered model with layer spacing $a>0$ and a positive, injective, self-adjoint transfer operator $T$, normalized to have operator norm one. An example for a suitable confining potential is
 \begin{equation}
  T\propto e^{-aV/2}e^{a\Delta/2}e^{-aV/2}.
@@ -460,7 +471,6 @@ Functional calculus defines a nonnegative self-adjoint generator $H=-a^{-1}\log 
 \begin{equation}
  i\frac{d}{dt}\psi(t)=H\psi(t)
 \end{equation}
-onumber
 in units $\hbar=1$ for states in the generator domain. A general two-state example is $T=\tfrac12\bigl(\begin{smallmatrix}1+r&1-r\\1-r&1+r\end{smallmatrix}\bigr)$ with $r=e^{-a\omega}$. Then $H=\frac\omega2(I-\sigma_x)$. The ordinary Markov kernel has a decaying correlation $e^{-\omega t}$, whereas the unitary extension gives $P(0\mid0,t)=\cos^2(\omega t/2)$ with the Born rule. The existence of both extensions illustrates that a static kernel alone does not establish which evolution describes the observer's experiments.
 
 \begin{figure}[htbp]
@@ -485,20 +495,20 @@ Reflection positivity follows mode by mode from the square $|\int_0^\infty f(\xi
 \end{equation}
 Removing the rest-energy phase and taking $|\mathbf p|\ll mc$ gives the free Schr\"odinger equation. The Gaussian covariance, Euclidean symmetry, selection of a reflection direction, and operational interpretation of the reconstructed group are substantive premises. A merely classical static hidden-variable model with local measurement independence cannot reproduce Bell-violating quantum statistics \cite{bell1964}.
 
-\subsection{Relational quantum time and statistical time}
+\subsection{Relational and thermal time}
 A complementary construction already within quantum theory is a stationary joint state $|\Psi\rangle$ satisfying $(H_C+H_S)|\Psi\rangle=0$. Use ideal clock states $|t\rangle_C=e^{-iH_Ct/\hbar}|0\rangle_C$ and define $|\psi(t)\rangle_S={}_C\langle t|\Psi\rangle$. Differentiating gives $i\hbar\partial_t|\psi(t)\rangle_S=H_S|\psi(t)\rangle_S$. Physical realizations require a suitable clock spectrum and treatment of finite precision; the ideal formula is Page--Wootters relational time \cite{page1983,kuypers2025}. It shows that external time can be absent even when conditional quantum evolution is present. It does not derive the Hilbert space from observerhood.
 
 The thermal-time hypothesis similarly associates a modular flow with an algebra and faithful state \cite{connes1994}. In the finite Gibbs case $\rho=e^{-\beta H}/Z$, the generator $K=-\log\rho=\beta H+\log Z$ gives, in a chosen orientation, $e^{-isK}\sim e^{-i\beta sH}$. Comparison with $e^{-iH\tau/\hbar}$ gives $d\tau=\hbar\beta\,ds$. In a stationary equilibrium spacetime the Tolman temperature law is $T\sqrt{g_{00}}=\mathrm{const}$ for static observers. Thus the statistical flow and local clock rate can be related, provided the Gibbs state and appropriate geometric equilibrium already exist. This is not an independent derivation of gravitational redshift.
 
-\subsection{A variational route to wave mechanics}
+\subsection{Variational wave mechanics}
 An alternative conditional bridge begins with a nonrelativistic classical ensemble having density $\rho$ and phase field $S$. The functional
 \begin{equation}
  \mathcal A=\int dt\,d^dx\left[\rho\left(\partial_tS+\frac{|\nabla S|^2}{2m}+V\right)+\kappa\frac{|\nabla\rho|^2}{\rho}\right]
 \end{equation}
-with suitable boundary conditions yields the continuity equation from variation of $S$. Variation of $\rho$ gives the Hamilton--Jacobi equation with correction $-4\kappa\Delta\sqrt\rho/\sqrt\rho$. Setting $\hbar_*^2=8m\kappa$ and $\psi=\sqrt\rho\,e^{iS/\hbar_*}$ gives a Schr\"odinger equation locally on regions of positive density. This reproduces the Fisher-information route \cite{hall2002}. Global circulation and phase conditions, the measurement interpretation, and the value of $\hbar_*$ are not derived. On a smooth nonzero-amplitude patch of a relativistic wave equation, the WKB ansatz $\phi=Ae^{iS/\hbar}$ yields $g^{\mu\nu}\partial_\mu S\partial_\nu S=m^2c^2$ at leading order, and hence the usual massive free-particle action along timelike rays. Again the physical action is recovered from assumed wave dynamics rather than identified with a raw computation count.
+with suitable boundary conditions can be written in the amplitude coordinate $\rho=R^2$. Independent variations of $R$ and $S$ yield the continuity equation and the Hamilton--Jacobi equation with correction $-4\kappa\Delta\sqrt\rho/\sqrt\rho$. For $m>0$ and $\kappa>0$, setting $\hbar_*^2=8m\kappa$ and $\psi=\sqrt\rho\,e^{iS/\hbar_*}$ gives a Schr\"odinger equation locally on regions of positive density. This reproduces the Fisher-information route \cite{hall2002}. Global circulation and phase conditions, the measurement interpretation, and the value of $\hbar_*$ are not derived. On a smooth nonzero-amplitude patch of a relativistic wave equation, the WKB ansatz $\phi=Ae^{iS/\hbar}$ yields $g^{\mu\nu}\partial_\mu S\partial_\nu S=m^2c^2$ at leading order, and hence the usual massive free-particle action along timelike rays. Again the physical action is recovered from assumed wave dynamics rather than identified with a raw computation count.
 
-\section{Quantum economy and the dimension of spacetime}
-\subsection{Predictive compression with nonorthogonal states}
+\section{Quantum information and dimension}
+\subsection{Quantum predictive compression}
 Consider a stationary binary symmetric Markov process with transition matrix $P=\bigl(\begin{smallmatrix}p&1-p\\1-p&p\end{smallmatrix}\bigr)$, $0<p<1$. At $p\ne1/2$ its two deterministic sufficient predictive states are distinct and equally probable, requiring one bit of state entropy. If quantum states and their measurement rule are allowed, encode the prediction states as
 \begin{align}
  |\sigma_0\rangle&=\sqrt p|0\rangle+\sqrt{1-p}|1\rangle,\\
@@ -527,14 +537,14 @@ Maximal overlap minimizes the entropy of an equally weighted mixture of two pure
 \caption{The entropy saving of a nonorthogonal quantum predictive encoding. Exactly at $p=1/2$ the deterministic classical predictive states merge. This conditional advantage is not an advantage in every possible resource measure.}
 \label{fig:quantumcompression}
 \end{figure}
-For $p\ne1/2$ and $N$ independent copies, these entropy costs are additive. If the quantum architecture has an extra fixed setup cost $K_0$ and other costs are equal, the total weighted advantage becomes positive when $\beta_M N(1-C_q)>K_0$. This illustrates how crystallization can amplify a small structural efficiency. Conversely, storing $n$ independent classical bits for exact retrieval requires $n$ classical bits or at least $2^n$ orthogonal quantum states; no analogous entropy saving is possible. Economy does not favor quantum representations for every task.
+For $p\ne1/2$ and $N$ independent copies, these entropy costs are additive. If the quantum architecture has an extra fixed setup cost $K_0$ and other costs are equal, the total weighted advantage becomes positive when $\beta_M N(1-C_q)>K_0$. This illustrates how crystallization can amplify a small structural efficiency. Conversely, storing $n$ independent fair classical bits for exact retrieval requires $n$ classical bits or at least $2^n$ orthogonal quantum states; no analogous entropy saving is possible. Economy does not favor quantum representations for every task.
 
-\subsection{Minimal operational degrees of freedom}
+\subsection{Operational degrees of freedom}
 Operationally, a state may be represented by a finite vector of probabilities sufficient for all measurements. Randomized preparations imply a convex state space and affine measurement probabilities, or linear effects in homogeneous coordinates. In Hardy's five-axiom reconstruction \cite{hardy2001}, the maximum number of perfectly distinguishable states $N$ and the number of unnormalized state parameters $K$ obey compositional multiplicativity. The subspace and simplicity axioms, together with the other conditions in that reconstruction, lead to $K=N^r$ for a positive integer $r$. Without continuous reversible pure-state transformations, the minimal solution is classical, $K=N$; imposing that continuity axiom yields the complex quantum solution $K=N^2$. Local tomography means that joint states can be determined from joint statistics of local measurements. It is stronger than mere observer communication.
 
 This result suggests a sharp research question: can continuous reversible pure-state connectivity and local tomography follow from independently motivated observer and resource constraints? The current framework cannot establish either. Minimizing the number of parameters is also not equivalent to minimizing operations or memory. Alternative reconstructions, for example from purification \cite{chiribella2011}, identify additional operational assumptions rather than removing all assumptions. Once projective quantum measurements are assumed, Gleason's theorem \cite{gleason1957} gives $p(P)=\tr(\rho P)$ for noncontextual additive probabilities on projectors in Hilbert dimension at least three, and thus the Born rule for pure states. A single qubit requires further assumptions or a more general measurement framework.
 
-\subsection{A quantitative information constraint}
+\subsection{Information causality}
 The no-signalling condition alone allows hypothetical correlations stronger than quantum correlations. For a binary-input, binary-output box, define $P(A\oplus B=xy)=(1+E)/2$ with uniform local marginals. At $E=1$ it is a PR box. Alice has two independent fair bits $a_0,a_1$, sends $x=a_0\oplus a_1$ into her side, and communicates one classical bit $m=a_0\oplus A$. Bob chooses $y$ and returns $m\oplus B$. His success probability is $(1+E)/2$; at $E=1$ he recovers either requested bit with certainty.
 
 The information-causality principle \cite{pawlowski2009} imposes $\sum_i I(a_i;\hat a_i)\leq m$ for $m$ communicated classical bits, under its stipulated independent-input and shared-resource assumptions. Recursively composing independent isotropic boxes over $k$ levels gives $2^k$ input bits, one communicated bit, and success $(1+E^k)/2$. Therefore
@@ -544,7 +554,7 @@ The information-causality principle \cite{pawlowski2009} imposes $\sum_i I(a_i;\
 \end{align}
 Consequently $(2E^2)^k\leq2\ln2$ for every $k$, and $|E|\leq1/\sqrt2$. In this family the CHSH parameter is $4E$, recovering the Tsirelson upper bound $2\sqrt2$. Classical, quantum and PR correlations reach success rates $3/4$, $(1+1/\sqrt2)/2$, and $1$ respectively in the two-bit task. Quantum theory attains the information-causality boundary in this example, but information causality does not uniquely select all quantum correlations, and a preference for maximal allowed correlations is another hypothesis.
 
-\subsection{The qubit cone and Lorentzian geometry}\label{sec:cone}
+\subsection{Hermitian causal geometry}\label{sec:cone}
 The space of $2\times2$ complex Hermitian matrices has a striking structural correspondence with $3+1$ Minkowski geometry. For $X=x^0I+x^i\sigma_i$,
 \begin{equation}
  \det X=(x^0)^2-\sum_{i=1}^3(x^i)^2,\qquad X\succeq0\iff x^0\geq|\mathbf x|.
@@ -592,7 +602,7 @@ An independent dimension-selection argument is possible under different premises
 \end{equation}
 Stable orbits require $d<4$. Together these hypotheses give $d=3$. Neither transience nor these particular bound orbits has been proved necessary for observerhood, and the force law assumes a geometric regime already. This is a conditional selection example rather than a universal prediction.
 
-\section{From variable relational geometry to effective gravity}
+\section{Effective gravity}
 Suppose the local causal cone varies over a smooth effective manifold. A coframe $e^a{}_{\mu}(x)$ identifies local displacements with the standard cone and defines $g_{\mu\nu}=\eta_{ab}e^a{}_{\mu}e^b{}_{\nu}$. Allowing different local coframes permits curvature; it does not specify its dynamics.
 
 A possible microscopic origin of a curvature action is the dependence of Gaussian field multiplicity on geometry. In Euclidean signature, take a smooth compact four-dimensional Riemannian manifold without boundary, with a massive scalar operator $A_g=-\Delta_g+\mu^2$. Assign the unnormalized joint weight $P_0(g)e^{-\frac12\langle\phi,A_g\phi\rangle}$. Integration over $\phi$ produces
@@ -625,7 +635,7 @@ Its metric variation (with a consistent stress-tensor and curvature convention) 
 \end{equation}
 The four-dimensional Lovelock uniqueness result explains why the Einstein tensor plus a cosmological term is selected among appropriate local, symmetric, divergence-free metric tensors with second-order equations \cite{lovelock1971}. The metric-only premise, smooth manifold limit and truncation of additional operators are nontrivial restrictions. Higher derivatives, extra degrees of freedom and nonlocal terms remain possible. Equation~\eqref{eq:gravityprior} changes a posterior on possible geometries; it does not establish a causal force exerted by observers on spacetime. The measured Newton constant, cosmological constant, and matter content have not been predicted.
 
-\section{Limits of the reconstruction: an identifiability theorem}
+\section{Identifiability}
 The previous sections assemble conditional bridges, not a deductive chain starting only from the existence of observers. It is possible to make the obstruction precise.
 
 \begin{theorem}[Anthropic non-identifiability]\label{thm:no-go}
@@ -634,14 +644,14 @@ Let a finite candidate class contain worlds $W_i$ with $L_i=P(\Ocal\mid W_i)>0$ 
 \begin{proof} Choose $\mu_{0,i}=Z^{-1}q_i e^{E_i}/L_i$. In the observer posterior, the unnormalized weight $\mu_{0,i}e^{-E_i}L_i$ is proportional to $q_i$. Normalization gives the required distribution. \end{proof}
 For infinite classes, the analogous construction requires integrability. The finite counterexample already establishes that no unique physical laws follow from unspecified base measure, observer likelihood and cost. Two further obstructions are particularly relevant.
 
-\paragraph{Machine dependence.} A universal prefix machine $U_*$ can be defined by $U_*(0)=W_*$ and $U_*(1p)=U(p)$ on valid programs $p$ of an existing prefix machine. A chosen finitely describable world then has a one-bit description under a universal machine. The invariance theorem for Kolmogorov complexity bounds differences between fixed machines by constants, but those constants can matter for choosing a single law. Treating a complex instruction as primitive similarly alters operation count unless the cost of the instruction set itself is charged. The apparent distinction between analog native operations and digital virtualization motivates a more principled resource model, rather than resolving this dependence by fiat.
+\paragraph{Machine dependence.} A universal prefix machine $U_*$ can be defined by $U_*(0)=W_*$ and $U_*(1p)=U(p)$ on valid programs $p$ of an existing prefix machine. A chosen finitely describable world then has a one-bit description under a universal machine. Appendix~\ref{app:computational-countermodels} constructs the partial recursive interpreter and its compiler explicitly. The invariance theorem for Kolmogorov complexity bounds differences between fixed machines by constants, but those constants can matter for choosing a single law. Treating a complex instruction as primitive similarly alters operation count unless the cost of the instruction set itself is charged. The apparent distinction between analog native operations and digital virtualization motivates a more principled resource model, rather than resolving this dependence by fiat.
 
 \paragraph{Observer existence is insufficient.} A finite classical directed Boolean constraint network can realize memory, prediction, communication and arbitrary finite computational protocols. Reversible cellular automata can perform universal computation without a continuum of pure states or $3+1$ geometry. This is a counterexample for the operational definition of observer used here, not a claim to demonstrate subjective consciousness in an automaton. Moreover, any finite experiment tree with finite-precision conditional probabilities can be implemented by a classical sampling table, using global information if necessary. Such a simulator is not necessarily local or efficient, so it does not conflict with Bell's theorem. Observational equivalence does not uniquely identify the underlying machine. Even quantum theory with local reversible dynamics need not be Lorentzian: a tight-binding Hamiltonian $H=J(2I-S-S^\dagger)$ gives $E(k)=2J[1-\cos(ka)]\sim Ja^2k^2$, unlike the linear massless relativistic dispersion.
 
 Consequently a complete derivation of the actual universe cannot follow from the three premises ``high-dimensional patterns, observer existence, computational economy'' without specifying more structure. This negative conclusion is a useful result: it identifies what a successful theory must make independently precise, and avoids replacing the intended derivation with hidden physical axioms.
 
-\section{A research program: emergence without a hidden clock}
-\subsection{A computational test of observer-selected time}
+\section{Research program}
+\subsection{Testing temporal selection}
 TongWorld becomes testable as a model of representation selection before it becomes a theory of fundamental physics. Construct ensembles of finite random constraint networks, with a variety of local factors and graph geometries. Assign variable identities randomly so that a coordinate or layer label is not visible to the learner. Sample both networks with planted temporal-like structures (positive controls) and genuinely unordered, recurrent, or multi-coordinate structures (negative controls and alternative hypotheses). Introduce directed intervention semantics only as an explicit structural choice, and report results separately for directed and undirected ensembles. Use bounded memory and inference budgets to compare observer encodings.
 
 For a task with explicitly specified structural compatibility conditions, an encoding $z_\theta$ is evaluated by its compatibility probability $p_\theta$, memory and computation cost, and held-out predictive and interventional performance. Compare no shared coordinate, a learned scalar coordinate, a vector of coordinates, and a model given the planted ordering as an upper-bound control. Use matched parameter and operation budgets. A high singular-value concentration by itself is not sufficient: common static causes and spatial distances can be low-rank. An emergent temporal candidate must also pass tests of order consistency, interval additivity, independent-clock agreement, and intervention direction.
@@ -667,7 +677,7 @@ Resource efficiency & Gates, memory, depth, precision & Report separately before
 
 The key null hypothesis is that scalar temporal representations are no more prevalent in observer-compatible networks than in comparable non-observer networks after controlling for model class, resource budget, and planted structure. A positive result would require a reliable selection advantage beyond general compression, not merely recovery of a time coordinate already encoded in the generator. A negative result would constrain the proposed observer-selection mechanism in that ensemble. It would not falsify every possible timeless ontology.
 
-\subsection{From a toy ensemble to a physical universality claim}
+\subsection{Testing universality}
 The next stage is to compare ensembles by their effective response operators. On a graph, the return kernel $P(s)=|V|^{-1}\tr(e^{-sL_G})$ defines a scale-dependent spectral dimension $d_s(s)=-2\,d\log P(s)/d\log s$. A regime $P(s)\propto s^{-D/2}$ indicates effective spectral dimension $D$; it does not establish a Lorentzian manifold. One should separately measure causal-order structure, reflection positivity of candidate transfer kernels, common limiting velocities, and approximate geometric locality. A test of Eq.~\eqref{eq:universality} requires demonstrating robustness across base ensembles, resource definitions and regulator choices, rather than tuning a single generator until it reproduces the desired laws.
 
 \begin{table}[htbp]
@@ -703,35 +713,53 @@ The main hypothesis is thus not that all other worlds are impossible. It is that
 \input{derivations/observer-selection}
 \input{derivations/quantum-variational}
 \input{derivations/statistical-structure}
+\input{derivations/entropy-rank-selection}
 \input{derivations/information-bounds}
 \input{derivations/hermitian-cone}
-\section{Clock reconstruction and finite causal geometry}\label{app:clock-geometry}
+\section{Clock and causal reconstruction}\label{app:clock-geometry}
 \input{derivations/time-geometry}
-\section{Calibration, spectral structure, and finite physical models}\label{app:physical-consequences}
+\input{derivations/analytic-clocks-geometry}
+\input{derivations/general-diamond-volume}
+\section{Finite physical models}\label{app:physical-consequences}
 \input{derivations/physical-consequences}
+\input{derivations/jacobi-mechanical-clock}
+\input{derivations/continuous-fields-metric}
+\input{derivations/two-field-action}
 \input{derivations/continuum-reconstructions}
+\input{derivations/operator-quantum}
+\input{derivations/unbounded-quantum}
+\input{derivations/two-state-entropy}
+\input{derivations/exact-memory}
+\input{derivations/computational-countermodels}
 
-\section{Formal proof companion in Lean 4}\label{app:lean}
-The companion library is pinned to Lean and mathlib v4.19.0. It certifies finite selection, clock reconstruction, lattice geometry, resource sensitivity, and quantum-information consequences under the explicit hypotheses of each declaration. The accompanying source inventory maps every public theorem to its file and axiom audit. The larger continuum derivations use the analytic inputs named in Appendix~\ref{app:continuum}; they are not represented as global axioms in the library.
+\clearpage
+\section{Formal proof companion}\label{app:lean}
+The companion library is pinned to Lean and mathlib v4.19.0. Its declarations
+cover probability laws and integrals, finite and continuous clocks, causal
+geometry, spectral operators with explicit domains, and differential field
+actions. Each theorem states its quantifiers, regularity, positivity and
+boundary conditions. The source inventory and manuscript ledger link those
+statements to the calculations developed here.
 
-\begin{table}[htbp]
+\begin{table}[!ht]
 \centering\small
 \caption{Formalized mathematical components. The complete declaration inventory and manuscript claim ledger are in \texttt{docs/FORMALIZATION.md} and \texttt{paper/PROOF\_\allowbreak SKELETON.md}.}
 \label{tab:lean}
 \begin{tabularx}{\linewidth}{@{}p{.24\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Component & Kernel-checked coverage \\\midrule
-Selection & Full finite $o(N)$ concentration; explicit finite-size bounds; joint observer marginalization; covariance criterion; prior non-identifiability.\\
-Variational structure & KL nonnegativity and equality; unique Gibbs minimizer; log-partition derivatives and convexity; fluctuation response and Chernoff bounds.\\
-Clock structure & Constructed finite-DAG longest paths; rank-one reconstruction and uniqueness; continuous affine clocks; closed-loop calibration; actual detector expectation, variance and error probabilities.\\
-Geometry & Exact dependency reachability and diamond count; interior error bounds; conditional volume rigidity; finite-path proper-duration inequality in arbitrary Euclidean dimension.\\
-Finite physical models & Spectral threshold with every tie case; graph precision and inverse positivity; scalar improper resolvent; global lapse minimizer and heat-kernel saddle.\\
-Quantum structure & Binary entropy to CHSH bound; full complex Hermitian positive cone; complex reflection positivity and normalized conditioning; exact failure under opposite-sign conditioning; positive transfer semigroup and unitary group; actual binary density spectrum and entropy saving.\\
+Selection and information & Finite concentration with sublinear remainders; continuous posterior normalization and covariance; entropy under observation; exact inverse-weight realizability.\\
+Variational structure & Unique finite and continuous Gibbs optima; response identities; actual Gaussian normalizers, source moments and covariance; global matrix rank-penalty optimization.\\
+Clocks and causal geometry & Constructed graph clocks and calibration; full ergodic product-clock limit; order/volume rigidity; actual diamond measure and Poisson moments; continuous proper-time bounds; curved geodesics and the constructed Jacobi mechanical clock.\\
+Spectral dynamics & Positive-form Hilbert completion; spectral multiplication representation; maximal self-adjoint logarithmic generator without a spectral gap; actual strong evolution derivative; relational and thermal identities.\\
+Fields and asymptotics & Gaussian resolvent and Green integral; quantified long-distance remainder; actual amplitude/phase, Maxwell and scalar action stationarity; mode dispersion, WKB and explicit nonrelativistic remainders.\\
+Quantum information & Predictive unitary and every finite word probability; two-pure-state entropy optimum and tensor powers; exact mixed-state retrieval bound; actual random-access channel and Bell-state correlations.\\
+Geometry and effective action & Lattice return laws and radial stability; actual nonlinear metric and curvature variations; admissible compact tensor tests; Einstein--Hilbert stationarity with matter; regulated heat remainders.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. \texttt{make paper} compiles the manuscript. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
+From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. Source hashes before and after the run must agree. A second audit enumerates the imported kernel environment, including private and generated theorems and unused proof-valued definitions, and rejects every axiom outside the standard logical foundations. \texttt{make paper} compiles the manuscript. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
 
 The open physical obligations are the selection of a temporal structure from an unplanted ensemble, a common Lorentzian continuum limit, the operational interpretation of reconstructed quantum structure, the event-cone identification, and dominance of a gravitational effective action. They enter the research program as explicit hypotheses or conjectures. Mathematical deductions from those premises and evidence for the premises remain separate obligations.
 

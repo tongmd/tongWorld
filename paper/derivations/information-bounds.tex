@@ -1,5 +1,49 @@
-\section{The binary entropy bound in information causality}
+\section{Information causality}
 \label{app:information-bounds}
+\subsection{Recursive random-access decoding}
+Represent a box by its inputs $x,y$, outputs $A,B$, and error
+$e=A\oplus B\oplus xy$. The actual isotropic distribution is
+\[
+ P_E(A,B\mid x,y)=\frac{1+E(-1)^{A\oplus B\oplus xy}}4,
+ \qquad |E|\leq1.
+\]
+Both marginals are $1/2$, and summing its successful outcomes gives
+$P(e=0)=(1+E)/2$. For two bits, Alice sends $m=a_0\oplus A$ and
+uses $x=a_0\oplus a_1$. Bob returns $m\oplus B$.
+Direct Boolean algebra gives $m\oplus B=a_y\oplus e$.
+For a complete depth-$k$ tree, recursively encode the two child messages in
+each internal box. Bob descends the path determined by his requested index.
+Induction on the actual tree shows
+\[
+ \widehat a_y=a_y\oplus e_1\oplus\cdots\oplus e_k.
+\]
+This identity holds for every bit assignment and every box outcome.
+Under independent resources the path errors have the normalized product law
+\[
+ P_E(e_1,\ldots,e_k)=\prod_{j=1}^k\frac{1+E(-1)^{e_j}}2.
+\]
+Summing this finite law gives
+$\mathbb E[(-1)^{e_1+\cdots+e_k}]=E^k$, and hence
+$P(\widehat a_y=a_y)=(1+E^k)/2$.
+The companion samples one independent error at every internal node, sums the
+actual decoder-success event over this full space, and marginalizes the unused
+boxes. Its result is the same path formula above. Independence is the stated
+resource model.
+
+For an independent fair requested bit $X$, the actual pushforward through
+$Y=X\oplus e_1\oplus\cdots\oplus e_k$ is
+\[
+ P(X=x,Y=y)=
+ \begin{cases}q_k/2&x=y,\\(1-q_k)/2&x\ne y,\end{cases}
+ \qquad q_k=(1+E^k)/2.
+\]
+Both marginals are uniform. The joint entropy is $\log2+h(q_k)$, so
+$I(X;Y)=\log2-h(q_k)$. This computation includes deterministic endpoints.
+The Lean modules \texttt{RandomAccessSampling.lean} and
+\texttt{BinaryChannelEntropy.lean} connect the recursive decoding law to this
+actual joint entropy and mutual information.
+
+\subsection{Entropy and correlation}
 Write $h(p)=-p\log p-(1-p)\log(1-p)$ in nats, with the continuous endpoint
 convention $0\log0=0$, and define
 \[
@@ -19,7 +63,7 @@ therefore yields
  \qquad 2(p-1/2)^2\leq\log2-h(p).
 \]
 Put $p=(1+z)/2$, where $-1\leq z\leq1$. Division by the strictly positive
-$\log2$ proves the exact inequality used in the main text:
+$\log2$ gives the inequality
 \[
  1-h_2\left(\frac{1+z}{2}\right)
  \geq\frac{z^2}{2\log2},\qquad h_2=h/\log2.
@@ -28,8 +72,8 @@ This proof covers $z=\pm1$ by continuity rather than differentiating entropy
 at a deterministic distribution. The Lean development checks the derivatives,
 closed-interval concavity, midpoint argument, and conversion to bits.
 
-To separate the mathematical implication from the operational premise, assume
-$|E|\leq1$ and the recursive information-causality entropy budget
+Apply information causality to the $2^k$ independent fair input bits and the
+one transmitted classical bit. Using the joint laws just computed gives
 \[
  2^k\left[1-h_2\left(\frac{1+E^k}{2}\right)\right]\leq1
  \quad\text{for every integer }k\geq0.
@@ -42,7 +86,10 @@ Since $|E^k|\leq1$, the proved entropy inequality gives
 A real base greater than one has unbounded nonnegative integer powers, so
 $2E^2\leq1$ and $(4E)^2\leq8$. The complete implication from the displayed
 entropy budget to the squared CHSH bound is kernel checked by
-\texttt{information\_\allowbreak causality\_\allowbreak from\_\allowbreak binary\_\allowbreak entropy}. The recursive box
-protocol, its independent-resource assumptions, and information causality
-itself remain operational premises. This deduction neither proves those
+\texttt{information\_\allowbreak causality\_\allowbreak from\_\allowbreak binary\_\allowbreak entropy}. The recursive protocol and its product-noise success probability are proved
+above. Information causality is the stipulated operational principle, applied
+to independent input bits and independent resources. This deduction neither proves those
 premises from observerhood nor uniquely reconstructs the quantum correlation set.
+
+\subsection{Attainable correlations}
+\input{derivations/chsh-realization}

@@ -1,0 +1,82 @@
+{
+  "agent": "/root/tongworld_quantum_math",
+  "scope": "Final tensor, CHSH and numeric quantum additions",
+  "sources": {
+    "TongWorld/TensorEntropy.lean": "ce7efb7c3cef2052aa9941d07c00f64200dc114c834c196c3918a0e586aa39fe",
+    "TongWorld/TensorPowers.lean": "bd68f11f9a721ed17d34a16f4772f47dd22fce621a33f736f4612fb2530bc0e7",
+    "TongWorld/CHSHRealization.lean": "dc4fa5f1a060f86b48efff7fc225de5a1b5e64af74933dea5690799e407c3b1f",
+    "TongWorld/PredictiveEntropyNumerics.lean": "cafe0ea4cb9d6d62ab7f66809c95d04d99b9dde5be6d9679ec2f1d24854adf67"
+  },
+  "successful_metadata": [
+    "/Users/stone/output/tongworld-full-lean-20261201/compiler-logs/20261201T181649.923789Z-27148.json",
+    "/Users/stone/output/tongworld-full-lean-20261201/compiler-logs/20261201T182259.465146Z-29679.json"
+  ],
+  "theorems": {
+    "TensorEntropy": [
+      "kronecker_spectral_representation",
+      "kronecker_real_spectrum",
+      "hermitian_trace_real_eq_sum_eigenvalues",
+      "matrixEntropy_kronecker_weighted",
+      "matrixEntropy_kronecker"
+    ],
+    "TensorPowers": [
+      "posSemidef_kronecker",
+      "matrixTensorPower_positive",
+      "matrixTensorPower_trace",
+      "matrixEntropy_tensorPower"
+    ],
+    "CHSHRealization": [
+      "alice_effect_positive",
+      "bob_effect_positive",
+      "bell_normalized",
+      "bell_correlator",
+      "jointBorn_eq_boxLaw",
+      "jointBorn_nonnegative",
+      "jointBorn_normalized",
+      "jointBorn_marginals",
+      "quantum_success",
+      "chsh_attainment",
+      "classical_local_realization",
+      "classical_success"
+    ],
+    "PredictiveEntropyNumerics": [
+      "predictive_entropy_three_fifths_interval"
+    ]
+  },
+  "tex": {
+    "paper/derivations/chsh-realization.tex": "8d0d49d82743fbae02151b7e523aa58b4151898424b7813562c2a50f0bf27099",
+    "paper/derivations/information-bounds.tex": "58d5f8b3708b853e13c93e6e8ff341f18b28f5f01aa0081fc729976fe4c58ac5",
+    "paper/derivations/two-state-entropy.tex": "3230ad9834bbc182166e553e685a93c5b04a4c8c66a72f60ccc2ce74317b79c8"
+  },
+  "notes": [
+    "Actual finite complex matrix objects and CFC entropy, including zero eigenvalues and zero tensor copies.",
+    "CHSH is explicit quantum and classical attainment; the previously proved IC family upper bound remains distinct.",
+    "Numeric interval derives from exact rational Taylor remainder inequalities, not unverified floating evaluation.",
+    "Fresh independent review of tensor/CHSH supplied by continuum agent; numeric review completed by time-geometry agent."
+  ],
+  "independent_review_artifacts": [
+    "paper/.aris/traces/proof-checker/20261202/continuum-review-chsh-tensor.json",
+    "paper/.aris/traces/proof-checker/20261202/time-geometry-predictive-numerics-review.json",
+    "paper/.aris/traces/proof-checker/20261202/continuum-review-mixed-memory-entropy.json"
+  ],
+  "additional_external_proof": {
+    "source": "/Users/stone/output/tongworld-full-lean-20261201/MixedMemoryEntropy.lean",
+    "sha256": "56601b7abc6cb247926c450fc3f22ec6166fa01699e3a2e6e22bbf98bc1ce878",
+    "compiler_metadata": "/Users/stone/output/tongworld-full-lean-20261201/compiler-logs/20261201T183243.765506Z-37117.json",
+    "status": "PASS exit0; integration controlled by root after prior source freeze",
+    "theorems": [
+      "positive_spectral_component_zero",
+      "positive_spectral_component_exact",
+      "distinct_exact_vectors_orthogonal",
+      "exact_density_cross_mul_zero",
+      "density_sub_square_posSemidef",
+      "exact_density_sum_bound",
+      "uniformMixedEncoding_positive",
+      "uniformMixedEncoding_trace",
+      "exact_mixed_memory_entropy_bound",
+      "exact_mixed_memory_entropy_bits"
+    ],
+    "scope": "Actual uniform average of the original arbitrary finite PSD trace-one encodings under bit-dependent zero-error POVMs. Entropy lower bound n bits, including zero eigenvalues and n=0.",
+    "independent_review": "PASS full frozen-source semantic review by continuum_full; artifact continuum-review-mixed-memory-entropy.json"
+  }
+}

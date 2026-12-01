@@ -1,0 +1,218 @@
+\section{Quantum operator reconstruction}
+\label{app:operator-quantum}
+
+\paragraph{Hilbert space construction.}
+Let \(q\) be a Hermitian sesquilinear form on a complex vector space \(V\),
+with \(q(x,x)\geq0\). Cauchy--Schwarz for this form gives the seminorm
+\(\|x\|_q=\sqrt{q(x,x)}\). Take its separation quotient and then its metric
+completion \(\mathcal H\). Addition, scalar multiplication and the form
+extend continuously. The resulting map \(J:V\to\mathcal H\) is linear,
+has dense image, and satisfies
+\[
+ \langle Jx,Jy\rangle=q(x,y),\qquad
+ Jx=Jy\ \Longleftrightarrow\ q(x-y,x-y)=0.
+\]
+Thus the null quotient and its Hilbert completion are constructed for an
+arbitrary positive form in arbitrary dimension.
+The declarations are \texttt{formHilbertMap\_\allowbreak inner},
+\texttt{formHilbertMap\_\allowbreak null\_\allowbreak iff},
+\texttt{formHilbertMap\_\allowbreak dense}, and \texttt{formHilbertMap\_\allowbreak eq\_\allowbreak iff}.
+This constructs the Hilbert space used by reflection positivity.
+An OS reconstruction also needs the translation operators, their
+descent and continuity, and the Euclidean consistency axioms. These are
+additional operator and field obligations.
+
+\paragraph{The bounded transfer reconstruction.}
+Let \(T\) be a positive invertible element of a complex unital \(C^*\)-algebra,
+with \(\|T\|\leq1\), and let \(a>0\). Positivity gives
+\(\sigma_{\mathbb R}(T)\subset[0,\infty)\), invertibility excludes zero, and
+the spectral norm bound gives \(\sigma_{\mathbb R}(T)\subset(0,1]\).
+Continuous functional calculus therefore defines the self-adjoint bounded
+operator
+\[
+ H=-a^{-1}\log T\geq0.
+\]
+The scalar identity \(\exp(\log x)=x\) on this actual spectrum gives
+\(\exp(-aH)=T\). Commutativity of scalar multiples of \(H\) and the
+Banach-algebra exponential product rule give
+\[
+ T^n=\exp(-naH),\qquad
+ \exp(-(s+t)H)=\exp(-sH)\exp(-tH).
+\]
+The exponential of a self-adjoint element is positive. For real \(t\),
+\(-itH\) is skew-adjoint, so \(U(t)=\exp(-itH)\) is unitary and
+\(U(s+t)=U(s)U(t)\). The power-series derivative holds in operator norm.
+\[
+ U'(t)=-iHU(t).
+\]
+Evaluation on a Hilbert-space vector is a continuous linear operation.
+Consequently \(\psi(t)=U(t)\psi_0\) satisfies \(i\psi'(t)=H\psi(t)\) and
+\(\|\psi(t)\|=\|\psi_0\|\).
+In finite dimension, injectivity of \(T\) implies surjectivity. Its inverse
+linear map is continuous. Thus injectivity supplies the invertibility used
+above.
+The general injective case, including zero in the spectrum and an unbounded
+logarithm, is proved by the spectral-measure and maximal-domain construction
+in Section~\ref{app:unbounded-quantum}.
+The Lean declarations are
+\texttt{finite\_\allowbreak transfer\_\allowbreak reconstruction},
+\texttt{positiveEvolution\_\allowbreak semigroup},
+\texttt{unitaryEvolution\_\allowbreak unitary}, and
+\texttt{unitaryState\_\allowbreak schrodinger}.
+
+For a nonzero finite-dimensional self-adjoint \(H\), the imaginary axis is
+also necessary for preservation of every vector norm. The finite spectral
+theorem produces an eigenpair \(Hv=\mu v\) with \(\mu\ne0,v\ne0\).
+if every eigenvalue vanished, the eigenbasis would force \(H=0\).
+Evaluation of the convergent operator exponential series gives
+\(\exp(-zH)v=e^{-z\mu}v\).
+Thus norm preservation implies
+\(e^{-\mu\operatorname{Re}z}=1\), hence
+\(\operatorname{Re}z=0\). The converse follows from unitarity.
+This is \texttt{finite\_\allowbreak exponential\_\allowbreak norm\_\allowbreak preserving\_\allowbreak iff}. The nonzero
+condition is essential, since \(H=0\) preserves norms for every \(z\).
+
+\paragraph{The Gibbs modular identity.}
+For self-adjoint bounded \(H\), real \(\beta\), and \(Z>0\), put
+\(\rho=Z^{-1}\exp(-\beta H)\). The exponential is positive and invertible.
+Functional calculus gives
+\[
+ \log(rA)=\log r\,I+\log A \quad
+ (r>0,\ A>0\text{ invertible}),\qquad
+ \log(\exp B)=B \quad(B=B^\dagger).
+\]
+Applying these identities yields the exact normalization term
+\[
+ -\log\rho=\beta H+\log Z\,I.
+\]
+The equilibrium redshift implication below combines this identity with
+explicit equality of Gibbs states and a static Hamiltonian redshift.
+In finite dimension the normalization is derived from the actual trace.
+For an orthonormal energy eigenbasis \(He_j=E_je_j\), the proved exponential
+action gives
+\[
+ Z=\operatorname{tr}e^{-\beta H}=\sum_j e^{-\beta E_j}>0.
+\]
+The normalized \(\rho\) has trace one and is positive and invertible.
+The scalar term in its modular generator commutes with \(H\), so
+\[
+ e^{-is(-\log\rho)}
+   =e^{-is\log Z}\,e^{-i\beta sH}.
+\]
+The first factor is a scalar phase. It cancels in conjugation of every
+observable. These statements are
+\texttt{finiteGibbsPartition\_\allowbreak trace},
+\texttt{finiteGibbs\_\allowbreak trace\_\allowbreak one},
+\texttt{finiteGibbs\_\allowbreak positive\_\allowbreak invertible},
+\texttt{finiteGibbs\_\allowbreak modular\_\allowbreak identity}, and
+\texttt{finiteGibbs\_\allowbreak modular\_\allowbreak flow}.
+
+\paragraph{Relational differentiation.}
+In finite clock and system bases, write a joint vector as a complex matrix
+\(\Psi_{is}\), with clock and system Hamiltonians \(H_C,H_S\). Its stationary
+constraint is precisely
+\[
+ H_C\Psi+\Psi H_S^{\mathsf T}=0.
+\]
+For a clock vector \(c(t)\), define
+\(\psi_s(t)=\sum_i\overline{c_i(t)}\Psi_{is}\). Self-adjointness of \(H_C\)
+allows its action to pass through the clock inner product.
+\[
+ \sum_i\overline{(H_Cc)_i}\Psi_{is}
+   =\sum_i\overline{c_i}(H_C\Psi)_{is}
+   =-(H_S\psi)_s .
+\]
+For the actual exponential clock
+\(c(t)=\exp(-itH_C/\hbar)c_0\), the operator derivative above gives
+\(c'(t)=-iH_Cc(t)/\hbar\). Conjugation reverses the sign of \(i\).
+finite summation and the stationary constraint then give
+\[
+ \psi'(t)=-\frac{i}{\hbar}H_S\psi(t),\qquad
+ i\hbar\psi'(t)=H_S\psi(t)\quad(\hbar\neq0).
+\]
+A globally orthogonal time basis requires additional clock structure.
+The differentiation step also holds without a finite-dimensional clock.
+Represent the joint amplitude contraction by a bounded conjugate-linear map
+\(Q:\mathcal H_C\to\mathcal H_S\), and assume the actual stationary
+relation \(QH_C+H_SQ=0\). Regard \(Q\) as a bounded real-linear map.
+The chain rule and conjugate-linearity give
+\[
+ (Qc)'=Q\!\left(-iH_Cc/\hbar\right)
+       =iQ(H_Cc)/\hbar=-iH_S(Qc)/\hbar .
+\]
+For bounded \(H_C\), its exponential supplies the clock trajectory and
+derivative, completing this chain in arbitrary Hilbert dimension.
+\texttt{ContinuousRelationalTime.lean} formalizes this derivative and the
+constructed exponential clock.
+The Hamiltonian linear maps in the differentiation statement act on their
+whole declared carriers. The explicit partial-domain version and strong
+unbounded evolution are proved in Section~\ref{app:unbounded-quantum}.
+
+\paragraph{Gram equality without independence.}
+For finite families \(v_i\in E,w_i\in F\) with identical complex Gram
+matrices, define their synthesis maps
+\[
+ Vc=\sum_i c_i v_i,\qquad Wc=\sum_i c_i w_i.
+\]
+Expansion of the inner product gives
+\(\langle Vc,Vd\rangle=\langle Wc,Wd\rangle\) for every \(c,d\).
+Hence \(\ker V\subseteq\ker W\). The map \(W\) descends to the quotient by
+\(\ker V\), which is canonically linearly isomorphic to \(\operatorname{ran}V\).
+This constructs an isometry \(L:\operatorname{ran}V\to F\) with
+\(Lv_i=w_i\), including dependent families. In a common finite-dimensional
+ambient space, extend it across the orthogonal complements. The resulting
+ambient linear isometry is injective and therefore surjective, giving an
+actual unitary transformation.
+
+For the binary predictive model set \(r=\sqrt p,s=\sqrt{1-p}\), so
+\(r^2+s^2=1\). In the coordinate order
+\((0,0),(0,1),(1,0),(1,1)\), the two ancilla inputs and outputs are
+\[
+ v_0=(r,0,s,0),\quad v_1=(s,0,r,0),\qquad
+ w_0=(r^2,s^2,rs,sr),\quad w_1=(sr,rs,s^2,r^2).
+\]
+Both Gram matrices have diagonal entries one and off-diagonal entry \(2rs\).
+The constructed unitary takes \(v_i\) to \(w_i\).
+Projecting onto output \(j\) leaves the unnormalized memory vector
+\(\sqrt{P(j\mid i)}\,\sigma_j\). Its squared norm is \(P(j\mid i)\).
+The construction includes \(p=1/2\), where the two inputs coincide.
+
+\paragraph{The common-measurement overlap bound.}
+Let \(E_j\) be actual positive semidefinite complex matrices satisfying
+\(\sum_jE_j=I\). Their matrix Gram factorizations \(E_j=B_j^\dagger B_j\)
+give
+\[
+ |\langle u,E_jv\rangle|
+ =|\langle B_ju,B_jv\rangle|
+ \leq\sqrt{\langle u,E_ju\rangle\langle v,E_jv\rangle}.
+\]
+Summing and using the triangle inequality proves
+\[
+ |\langle u,v\rangle|
+ \leq\sum_j\sqrt{P_u(j)P_v(j)},\qquad
+ P_u(j)=\langle u,E_ju\rangle .
+\]
+For a unit vector, positivity and the identity resolution prove that these
+quadratic forms are nonnegative and sum to one. The argument therefore uses
+the actual measurement probabilities.
+
+\paragraph{Equilibrium temperature redshift.}
+For a self-adjoint Hamiltonian $H$ that is not a real scalar multiple of the
+identity, equality of two faithful Gibbs operators with positive normalizers
+implies equality of their inverse temperatures. Indeed, applying the already
+proved logarithmic identity gives
+\[
+ (\beta-\gamma)H=(\log W-\log Z)I.
+\]
+If $\beta\ne\gamma$, division would make $H$ scalar, a contradiction.
+The non-scalar spectrum is essential for temperature identification.
+Now assume the static Hamiltonian relation $H_{\rm global}=\chi H_{\rm local}$,
+$\chi>0$, and equality of the local and global Gibbs states. The scaling identity
+$\rho_{\beta,Z}(\chi H)=\rho_{\beta\chi,Z}(H)$ yields
+$\beta_{\rm local}=\chi\beta_{\rm global}$ and hence
+$T_{\rm local}\chi=T_{\rm global}$ for positive inverse temperature.
+These are kernel-checked as \texttt{gibbs\_\allowbreak temperature\_\allowbreak identifiable},
+\texttt{equilibrium\_\allowbreak inverse\_\allowbreak temperature\_\allowbreak redshift}, and
+\texttt{equilibrium\_\allowbreak temperature\_\allowbreak redshift} in
+\texttt{ThermalEquilibrium.lean}. The geometric identification of $\chi$ with
+a static lapse and the equilibrium premise remain stated physical assumptions.

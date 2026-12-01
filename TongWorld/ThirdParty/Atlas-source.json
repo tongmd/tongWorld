@@ -1,0 +1,25 @@
+{
+  "original_file": "MathlibExt/Dynamics/Ergodic/Birkhoff.lean",
+  "original_sha256": "20a939a70578ca91a268991ea4ba5310ca4c7110f605819305bdc5818d87e5c3",
+  "license": "Apache-2.0",
+  "status": "Adapted modules individually compile on Lean/mathlib 4.19.0; final integrated audit recorded separately.",
+  "repository": "https://github.com/Deicyde/atlas-lean",
+  "revision": "035e1808ca0c8983682b74153a02628d616d77ce",
+  "original_url": "https://github.com/Deicyde/atlas-lean/blob/035e1808ca0c8983682b74153a02628d616d77ce/MathlibExt/Dynamics/Ergodic/Birkhoff.lean",
+  "original_toolchain": "Lean 4.35.0",
+  "license_note": "Entire original LICENSE retained, including its prefatory notice; port is for mathematical theorem checking.",
+  "adaptations": [
+    {
+      "original_file": "MathlibExt/Dynamics/Ergodic/Birkhoff.lean",
+      "original_sha256": "20a939a70578ca91a268991ea4ba5310ca4c7110f605819305bdc5818d87e5c3",
+      "adapted_file": "TongWorld/BirkhoffErgodic.lean",
+      "changes": "Pinned Lean/mathlib API port, isolated namespace, complete real ergodic probability-space proof."
+    },
+    {
+      "original_file": "MathlibExt/Analysis/InnerProductSpace/BoundedSelfAdjointSpectral.lean",
+      "original_sha256": "03fc16b76133e87b42fef4684afacefb159b9f74de1633ea2439af3005ce1746",
+      "adapted_file": "TongWorld/BoundedSpectralMeasure.lean",
+      "changes": "Pinned Lean/mathlib API port, isolated namespace, DenseIsometryExtension compatibility proof, actual real spectral coordinate."
+    }
+  ]
+}

@@ -1,176 +1,53 @@
-\section{Analytic steps in the continuum reconstructions}
+\section{Continuum asymptotics}
 \label{app:continuum}
-This appendix supplies the analytic calculations behind the continuum models.
-Finite algebra and finite-model results are linked to the Lean companion where
-available. Gaussian integration, spectral calculus, differential geometry, and
-the stated reconstruction theorems provide the analytic inputs to this appendix;
-the complete continuum argument is a manuscript derivation, not a Lean theorem.
+The continuous Gaussian integrals and field variations are derived in
+Appendix~\ref{app:continuous-fields-metric}. We now connect those constructions
+to the long-distance propagator, the nonrelativistic limit, and the
+geometric effective action.
 
-\subsection{Gaussian multiplicity and maximum entropy}
-Let $A$ be a real symmetric positive-definite $n\times n$ matrix. Write its
-orthogonal diagonalization as
+\subsection{Heat semigroup factorization}
+For every finite matrix $L$, scalar multiplication by the identity commutes
+with $L$. The convergent matrix exponential therefore gives
 \[
- A=Q\operatorname{diag}(\lambda_1,\ldots,\lambda_n)Q^\top,\qquad \lambda_i>0.
+ e^{-s(\alpha I+\beta L)}=e^{-s\alpha}e^{-s\beta L}.
 \]
-The change of coordinates preserves Lebesgue measure. Applying the one-dimensional Gaussian
-integral to each coordinate gives
-\begin{equation}
- Z(A)=\int_{\mathbb R^n}e^{-\phi^\top A\phi/2}\,d\phi
- =(2\pi)^{n/2}\prod_i\lambda_i^{-1/2}
- =(2\pi)^{n/2}(\det A)^{-1/2}.
- \label{eq:finite-gaussian-determinant}
-\end{equation}
-Each diagonal coordinate has mean zero and variance $1/\lambda_i$, so the
-covariance is $A^{-1}$. More generally a source $J$ gives, by completing the square,
+For a graph Laplacian, $\alpha>0$ and $\beta\geq0$ make the precision matrix
+positive definite. Integrating the identity entry by entry gives the actual
+killed-diffusion resolvent
 \[
- Z(A,J)=Z(A)\exp\!\left(\tfrac12J^\top A^{-1}J\right).
+ (\alpha I+\beta L)^{-1}_{ij}
+ =\int_0^\infty e^{-s\alpha}(e^{-s\beta L})_{ij}\,ds.
 \]
-This identity derives the connected two-point function by two source derivatives.
+Integrability follows from the positive eigenvalues of the precision matrix.
+The formal companion proves the factorization and its composition with the
+improper-integral theorem.
 
-Let $g_A=Z(A)^{-1}e^{-\phi^\top A\phi/2}$, and let $q$ be a density with finite
-entropy and the same quadratic constraints as $g_A$. The constraints imply
-$\E_q[\phi^\top A\phi]=\E_{g_A}[\phi^\top A\phi]$ whenever $A$ is their fixed
-linear combination. Expanding the relative entropy yields
-\[
- D(q\Vert g_A)
- =-h(q)+\tfrac12\E_q[\phi^\top A\phi]+\log Z(A)
- =h(g_A)-h(q)\ge0.
-\]
-Equality holds precisely for $q=g_A$ almost everywhere. Thus the Gaussian is the
-unique maximum-entropy density for these feasible constraints. For
-$A=\alpha I+\beta L_G$, with a nonnegative weighted undirected graph Laplacian,
-$\alpha>0$ and $\beta\ge0$ imply positive definiteness because
-\[
- x^\top Ax=\alpha\|x\|^2+
- \frac\beta2\sum_{ij}w_{ij}(x_i-x_j)^2>0\quad(x\ne0).
-\]
-This also identifies the singular limit: at $\alpha=0$ a connected graph has
-a constant zero mode, so an unrestricted Lebesgue Gaussian is not normalizable.
-One must fix that mode, quotient it out, or retain a positive mass.
+\input{derivations/green-integral-asymptotics}
 
-\subsection{Resolvents and the long-distance saddle}
-The same diagonalization gives
-\[
- \int_0^\infty e^{-sA}\,ds
- =Q\operatorname{diag}\!\left(\int_0^\infty e^{-s\lambda_i}ds\right)Q^\top
- =A^{-1}.
-\]
-No exchange of an infinite spectral sum is needed in finite dimension.
-Since $\alpha I$ commutes with $L_G$,
-$e^{-sA}=e^{-\alpha s}e^{-\beta sL_G}$. An infinite-volume or continuum version
-requires the corresponding spectral convergence and domain assumptions.
-
-For the continuum diffusion kernel, write $a=r^2/(4D)>0$, $b=\lambda>0$ and
-$h=d/2\ge0$. Ignoring an additive constant, the negative log integrand is
-$I(s)=a/s+bs+h\log s$ on $s>0$. Its derivative has numerator
-$bs^2+hs-a$, a strictly increasing function on $s>0$ with one positive root.
-Therefore
-\[
- s_* =\frac{\sqrt{h^2+4ab}-h}{2b}
- =\frac{\sqrt{d^2+4\lambda r^2/D}-d}{4\lambda}
-\]
-is the unique global minimizer. The derivative is negative below $s_*$ and
-positive above it. Expanding the square root at large $r$ gives
-\[
- s_* =\frac{r}{2\sqrt{D\lambda}}-\frac{d}{4\lambda}+O(r^{-1}),
- \qquad I(s_*)=r\sqrt{\lambda/D}+\frac d2\log r+O(1).
-\]
-These describe the location and value of the integrand saddle. The integrated
-kernel has a different logarithmic prefactor. Indeed its exact expression is
-\[
- G_\lambda(r)=\frac{2}{(4\pi D)^{d/2}}
- \left(\frac{r^2}{4D\lambda}\right)^{(1-d/2)/2}
- K_{1-d/2}\!\left(r\sqrt{\lambda/D}\right),
-\]
-where $K_\nu$ is the modified Bessel function \cite{dlmf}. The asymptotic
-$K_\nu(z)\sim\sqrt{\pi/(2z)}e^{-z}$ gives
-\[
- -\log G_\lambda(r)=r\sqrt{\lambda/D}+\frac{d-1}{2}\log r+O(1).
-\]
-Both routes have the same leading length cost. The Bessel representation and its
-asymptotic are imported analytic identities; the finite saddle calculation is
-separate from them.
-
-For a variable positive lapse $e$, the local minimization follows from an exact
-square, for $a\ge0$, $b>0$:
-\begin{equation}
- \frac ae+be-2\sqrt{ab}
- =\left(\sqrt{a/e}-\sqrt{be}\right)^2\ge0.
- \label{eq:lapse-square}
-\end{equation}
-If $a>0$, equality occurs exactly at $e=\sqrt{a/b}$. Taking
-$a=\|q'\|^2/(4D)$ and $b=\lambda(q)$ gives the Euclidean length integrand
-$\sqrt{\lambda(q)/D}\,\|q'\|$. Taking
-$a=h_{ij}q'^iq'^j/2$ and $b=E-V$ gives the Jacobi integrand
-$\sqrt{2(E-V)h_{ij}q'^iq'^j}$. If $a=0$, the infimum is zero as $e\downarrow0$;
-it is not attained by a positive lapse. This boundary case explains the nonzero
-tangent requirement in the stationary elimination formula.
-
-\subsection{Cone normalization and proper duration}
-For a positive-definite $2\times2$ Hermitian matrix $X$, its positive square root
-and inverse exist. Define
-$A=(\det X)^{1/4}X^{-1/2}$. The determinant is
-$(\det X)^{1/2}(\det X)^{-1/2}=1$, and direct multiplication gives
-\[
- AXA^\dagger=\sqrt{\det X}\,I.
-\]
-Hence any positive, degree-one homogeneous function invariant under
-$SL(2,\mathbb C)$ congruences satisfies
-$f(X)=f(I)\sqrt{\det X}$. Homogeneity and group invariance are both needed;
-invariance alone allows arbitrary functions of the determinant. Extension to the
-positive semidefinite boundary additionally uses continuity.
-
-For $A>0$ and $B\succeq0$, let $\lambda_1,\lambda_2\ge0$ be the eigenvalues of
-$A^{-1/2}BA^{-1/2}$. Then
-\[
- \det(A+B)=\det A(1+\lambda_1)(1+\lambda_2),\qquad
- \det B=\det A\lambda_1\lambda_2.
-\]
-The identity
-\[
- (1+\lambda_1)(1+\lambda_2)
- -(1+\sqrt{\lambda_1\lambda_2})^2
- =(\sqrt{\lambda_1}-\sqrt{\lambda_2})^2\ge0
-\]
-proves the reverse triangle inequality after taking nonnegative square roots.
-Replacing singular $A$ by $A+\epsilon I$ and letting $\epsilon\downarrow0$
-extends it to the full cone. For $A>0$, equality holds exactly when $B$ is a
-nonnegative multiple of $A$. Thus proportional future-timelike displacements
-maximize total proper duration at fixed sum. The companion proves the
-corresponding finite-path inequality for any real normed spatial space; its
-Euclidean specialization is the Minkowski result. A passage from polygonal to
-continuous trajectories uses convergence of the length functional under the
-chosen regularity and timelike assumptions.
-
-\subsection{Field equations and their characteristic cone}
-On flat spacetime, compactly supported variations of the Maxwell action give
-\begin{align*}
- \delta S_A
- &=-\frac12\int F^{\mu\nu}\delta F_{\mu\nu}\,d^4x
- =-\int F^{\mu\nu}\partial_\mu\delta A_\nu\,d^4x\\
- &=\int(\partial_\mu F^{\mu\nu})\delta A_\nu\,d^4x.
-\end{align*}
-Antisymmetry gives the second equality and integration by parts gives the third.
-Stationarity for all variations implies $\partial_\mu F^{\mu\nu}=0$.
-Substitution of $F_{\mu\nu}$ yields
-$\Box A^\nu-\partial^\nu(\partial_\mu A^\mu)=0$; in Lorenz gauge this becomes
-$\Box A^\nu=0$. A plane wave with phase $\mathbf k\cdot\mathbf x-\omega t$
-therefore obeys $\omega^2=c^2\|\mathbf k\|^2$. The characteristic cone is fixed
-by the principal differential operator, under the assumed common metric.
-
-For the massive scalar equation
-$(\Box+m^2c^2/\hbar^2)\phi=0$ in signature $(+---)$, substitute
-$\phi=Ae^{iS/\hbar}$. The coefficient of $\hbar^{-2}$ is
-$A(m^2c^2-g^{\mu\nu}\partial_\mu S\partial_\nu S)$.
-On a smooth WKB patch with $A\ne0$, matching the leading semiclassical
-coefficient gives the Hamilton--Jacobi equation. For a positive-energy flat
-mode, $E=\sqrt{m^2c^4+c^2p^2}$, and subtraction of its rest energy gives the exact
+\subsection{Nonrelativistic expansion}
+For a positive-energy flat mode, $E=\sqrt{m^2c^4+c^2p^2}$, and subtraction of its rest energy gives the exact
 identity
 \[
  E-mc^2=\frac{p^2/m}{\sqrt{1+p^2/(m^2c^2)}+1}
  =\frac{p^2}{2m}-\frac{p^4}{8m^3c^2}+O(p^6).
 \]
 The last expansion holds for $p/(mc)\to0$ with fixed positive $m,c$.
+It follows from a global remainder bound. Put $u=p^2/(m^2c^2)\geq0$ and
+$s=\sqrt{1+u}\geq1$. The exact identity
+\[
+ s-1-\frac u2+\frac{u^2}{8}
+ =\frac{(s-1)^3(s+3)}8
+ =u^3\frac{s+3}{8(s+1)^3}
+\]
+and $(s+1)^3-2(s+3)=(s-1)(s^2+4s+5)\geq0$ imply
+\[
+ 0\leq E-mc^2-\frac{p^2}{2m}+\frac{p^4}{8m^3c^2}
+ \leq\frac{p^6}{16m^5c^4}.
+\]
+Thus the approximation has an explicit error bound at every real momentum.
+\texttt{relativisticEnergy\_\allowbreak sixth\_\allowbreak order\_\allowbreak bound}
+and \texttt{relativisticEnergy\_\allowbreak expansion} check both this bound
+and the stated asymptotic limit.
 Factoring $e^{-imc^2t/\hbar}$ from the field gives
 \[
  i\hbar\partial_t\psi=-\frac{\hbar^2}{2m}\nabla^2\psi
@@ -180,54 +57,12 @@ Dropping the second-time-derivative term is the low-energy approximation,
 which yields the Schr\"odinger equation. It is not an identity for arbitrary
 Klein--Gordon solutions.
 
-\subsection{The orbit stability condition}
-For $d>2$, $m,k,r>0$, the central-force effective potential has derivatives
-\begin{align*}
- V_{\mathrm{eff}}'(r)&=-\frac{L^2}{mr^3}
-   +\frac{k(d-2)}{r^{d-1}},\\
- V_{\mathrm{eff}}''(r)&=\frac{3L^2}{mr^4}
-   -\frac{k(d-2)(d-1)}{r^d}.
-\end{align*}
-At a circular orbit $r_0$, the first derivative gives
-$L^2/m=k(d-2)r_0^{4-d}$. Substituting into the second gives
-$V_{\mathrm{eff}}''(r_0)=k(d-2)(4-d)/r_0^d$. It is positive for $2<d<4$ and
-negative for $d>4$. At $d=4$ the stationary condition cancels the entire
-$r^{-2}$ potential, so the orbit is marginal rather than a strict radial
-minimum. Combining strict radial stability with the separately imported lattice
-random-walk transience criterion yields the integer $d=3$. The assumptions about
-which forms of stability observers require remain physical assumptions.
-
-\subsection{Induced curvature terms and metric variation}
-The finite determinant formula \eqref{eq:finite-gaussian-determinant} explains
-the origin of $\Gamma=\frac12\log\det A$. In a compact continuum manifold,
-the spectrum is infinite and this determinant needs regularization. For a
-minimally coupled scalar, assume the small-$s$ heat-trace expansion
-\[
- \operatorname{Tr}e^{s\Delta_g}
- \sim\frac1{(4\pi s)^2}\int\sqrt g\,
- \left(1+\frac{sR}{6}+O(s^2)\right)d^4x.
-\]
-Fix a small upper scale $s_0$ and split the proper-time integral into
-$[\epsilon,s_0]$ and $[s_0,\infty)$. Substituting this local expansion only in
-the first interval gives
-\begin{align*}
- \Gamma_{\rm UV}[g]
- ={}&-\frac1{32\pi^2}\left(\int_\epsilon^{s_0}
-              e^{-\mu^2s}s^{-3}ds\right)\int\sqrt g\,d^4x\\
- &-\frac1{192\pi^2}\left(\int_\epsilon^{s_0}
-              e^{-\mu^2s}s^{-2}ds\right)\int\sqrt g\,R\,d^4x
-   +\text{higher-curvature terms}.
-\end{align*}
-This proves the local ultraviolet coefficients without treating an asymptotic
-heat expansion as uniformly valid over the full integral. In a chosen local
-proper-time subtraction convention the coefficient integrals may be continued
-to infinity; the remaining finite functional then changes accordingly. The
-leading curvature divergence is proportional to $1/\epsilon$. Matching its
-coefficient to $-1/(16\pi G)$ yields the stated
-$\Delta(G^{-1})=(12\pi)^{-1}\int e^{-\mu^2s}s^{-2}ds$ with the same integration
-range and subtraction convention. A bare geometric measure or other fields can
-change the total coefficient; neither its finite value nor the cosmological
-term is fixed by this calculation.
+\subsection{Metric stationarity}
+The regulated heat calculation in Appendix~\ref{app:continuous-fields-metric}
+keeps the remainder of the small-proper-time expansion. Its curvature
+coefficient has the same integration range as the regulator. A bare geometric
+measure and additional fields contribute further terms. The effective
+couplings depend on that combined action.
 
 For completeness, choose the curvature convention in which variation of the
 Lorentzian Einstein--Hilbert term with respect to $g^{\mu\nu}$ gives
@@ -238,8 +73,8 @@ Lorentzian Einstein--Hilbert term with respect to $g^{\mu\nu}$ gives
 \]
 This follows from
 $\delta\sqrt{-g}=-\tfrac12\sqrt{-g}g_{\mu\nu}\delta g^{\mu\nu}$ and
-$\delta R=R_{\mu\nu}\delta g^{\mu\nu}+g^{\mu\nu}\delta R_{\mu\nu}$;
-the contracted Palatini identity makes the last contribution a divergence.
+$\delta R=R_{\mu\nu}\delta g^{\mu\nu}+g^{\mu\nu}\delta R_{\mu\nu}$.
+The contracted Palatini identity makes the last contribution a divergence.
 Use compactly supported variations, or add the appropriate boundary action and
 boundary conditions. Define the stress tensor by
 \[

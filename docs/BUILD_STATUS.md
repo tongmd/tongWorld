@@ -1,26 +1,33 @@
 # Build status
 
-Expanded version verified on December 1, 2026 with Lean/mathlib **v4.19.0**, the committed dependency lockfile, and the [exact proof-source hashes](verification/proof-source-hashes.json).
+Verified on December 2, 2026 with the pinned Lean/mathlib **v4.19.0** toolchain and dependency lockfile. The full run checks **824 public declarations in 137 modules**. The independent kernel scan additionally covers **2013 theorem declarations**, including private helpers and generated theorems, within **2492 safe project declarations**.
 
 | Check | Result |
 |---|---|
-| Complete `lake build` | PASS on a CPU Linux verification host |
-| `scripts/check-lean.sh` | PASS: inventory, root imports, placeholder scan, full build and axiom audit |
-| Public theorem coverage | 170 unique declarations in 14 modules; exact source/audit equality verified |
-| Transitive axiom dependencies | Only `propext`, `Classical.choice`, `Quot.sound`; no `sorryAx` |
-| Local versus compiled sources | SHA-256 equality for all 14 modules, root imports and Audit.lean |
-| Manuscript | 46 A4 pages; local `latexmk` PASS; no overfull boxes or unresolved references |
-| Layout inspection | Rendered main-text additions, proof appendices and coverage table inspected |
-| Automated public verification | [Lean and LaTeX workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml), run for each pushed commit |
+| Complete `scripts/check-lean.sh` | PASS: source inventory, every module, root import, public audit and kernel audit |
+| Proof-input consistency | PASS: 147 before/after SHA-256 values agree |
+| Transitive axioms | Only `propext`, `Classical.choice`, `Quot.sound`; no proof placeholders or unapproved axioms |
+| Dependency integrity | PASS: all nine actual checkouts match their pinned revisions and are clean; actual Lean version matches the toolchain |
+| Public audit coverage | Exact equality with the 824-declaration source inventory |
+| Manuscript | 77 A4 pages; `latexmk` PASS; no overfull boxes or unresolved references |
+| Layout | Rendered information, Jacobi, field, Einstein, entropy and coverage pages inspected |
+| Public reproduction | [Lean and LaTeX workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml) repeats the checks on pushed revisions |
 
-The [170-declaration axiom report](verification/axioms-expanded-20261201.txt) is copied byte for byte from the successful full build. SHA-256: `af15a87c5bc26f595c944e2514e11f57ec0750c9ab39cbdff5967d73de872810`.
+The local run reuses compiled dependencies whose Lean traces match the exact sources. Previously completed secondary builds were copied only after source, toolchain, lockfile and compiled-artifact hashes agreed. The full normal Lake build and both audits then ran on the combined library. The public Linux workflow is configured to independently compile the committed sources. Its run status is reported by GitHub for each revision.
 
-The [earlier 43-declaration report](verification/axioms-5cf5ce5.txt) remains available as historical evidence; it does not certify the expanded source. The expansion closes arbitrary-sublinear concentration, full finite Gibbs minimization, finite-DAG construction, exact lattice counting, actual probability/complex-matrix models, and several former scalar-only gaps. See [coverage](FORMALIZATION.md).
+## Retained evidence
 
-## Resolved build issues
+- [Machine-readable verification summary](verification/verification-summary.json).
+- [Exact proof inputs](verification/proof-source-hashes.json).
+- [Actual dependency revisions and toolchain](verification/dependency-integrity.json).
+- [Complete build output](verification/full-build-20261202.log).
+- [Every public theorem's axiom dependencies](verification/axioms-continuous-20261202.txt).
+- [Independent kernel-environment audit](verification/kernel-audit-20261202.txt).
+- [Paper build output](verification/paper-build-20261202.log).
+- [Hash-specific source reviews](../paper/.aris/traces/proof-checker/20261202/).
 
-The earlier public workflow failures concerned the missing lockfile and two simplification mismatches; both were repaired before this expansion. During the expansion, the integration check found a missing remote inventory directory, Python 3.6 incompatibility in the inventory guard, and macOS archive metadata sidecars. The guard now uses explicit UTF-8 and Python 3.6-compatible syntax, and recognizes sidecars as metadata. The first full LaTeX integration exposed a form-feed escape in a Fisher equation; it was replaced with the intended `\frac`. Failed attempts were preserved during development; all final checks were rerun against the corrected sources.
+The earlier 43- and 170-declaration reports remain historical evidence for their own source revisions. The current reports and hashes certify this expansion. The build emits ordinary Lean linter warnings for some unused variables and redundant tactics; no compilation or proof-check error remains.
 
 ## Interpretation
 
-A successful kernel check proves exactly the declaration under its explicit hypotheses. The proof ledger separately records manuscript-only analytic derivations, imported mathematical results and open physical bridges.
+A kernel check establishes the actual theorem under its stated hypotheses. [Formalization coverage](FORMALIZATION.md) and the [40-item ledger](../paper/PROOF_SKELETON.md) distinguish checked mathematical chains, named external background results and open physical hypotheses. The theorem counts include intermediate lemmas and are not counts of scientific contributions.

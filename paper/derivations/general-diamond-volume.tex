@@ -1,0 +1,61 @@
+\subsection{General causal diamond volume}
+Let $V=\mathbb R\times\mathbb R^d$ with the product Lebesgue measure,
+$q(t,x)=t^2-\|x\|^2$, and future cone $\|x\|\leq t$.
+For a spatial unit vector $e$, write $a=\langle e,x\rangle$ and
+$x=x_\perp+ae$. If $\gamma>0$ and $\gamma^2-\beta^2=1$, define
+\[
+ B_{\gamma,\beta,e}(t,x)=
+ \bigl(\gamma t-\beta a,\,
+ x+((\gamma-1)a-\beta t)e\bigr).
+\]
+The actual linear coordinate map $(t,x)\mapsto((t,a),x_\perp)$ is invertible,
+and conjugates $B$ to
+\[
+ \begin{pmatrix}\gamma&-\beta\\-\beta&\gamma\end{pmatrix}
+ \oplus I_{e^\perp}.
+\]
+Thus its determinant is exactly one, so the linear change-of-variables theorem
+proves preservation of Lebesgue measure. Direct expansion proves $q(Bp)=q(p)$.
+Moreover $\gamma>|\beta|$ and
+$|\langle e,x\rangle|\leq\|x\|$, so a future-causal $p$ has
+$(Bp)^0\geq(\gamma-|\beta|)t\geq0$. Quadratic-form preservation then gives
+$\|(Bp)^{\rm spatial}\|\leq(Bp)^0$. The inverse changes $\beta$ to $-\beta$,
+so preservation of the future cone holds in both directions.
+
+For a future-timelike displacement $v=(T,X)$, put
+$\tau=\sqrt{T^2-\|X\|^2}$. If $X\ne0$, choose
+\[
+ e=X/\|X\|,\qquad\gamma=T/\tau,\qquad\beta=\|X\|/\tau.
+\]
+These quantities satisfy the preceding hypotheses and $Bv=(\tau,0)$.
+For $X=0$, use the identity. Since $B$ is linear and preserves the cone in
+both directions, it sends the actual diamond
+\[
+ D(0,v)=\{p:p\text{ and }v-p\text{ are future causal}\}
+\]
+onto $D(0,(\tau,0))$. Translation reduces arbitrary endpoints to $v=Q-P$.
+Combining the proved measure preservation with the actual rest-frame integral
+therefore gives
+\[
+ \operatorname{Vol}D(P,Q)
+ =\frac{v_d}{(d+1)2^d}\tau^{d+1},\qquad
+ v_d=\frac{\pi^{d/2}}{\Gamma(d/2+1)}.
+\]
+
+Null endpoints require a separate argument, because the normalization divides
+by $\tau$. Let $T=\|X\|$ and $e=\|X\|^{-1}X$, with $e=0$ when $X=0$.
+Then $\|e\|\leq1$ and $\langle e,X\rangle=T$. For $(t,x)\in D(0,(T,X))$,
+\[
+ \langle e,x\rangle\leq\|x\|\leq t,
+ \qquad T-\langle e,x\rangle
+ =\langle e,X-x\rangle\leq\|X-x\|\leq T-t.
+\]
+Hence $t=\langle e,x\rangle$. This graph has zero product measure. For every
+fixed spatial $x$, its time section is a singleton, and Fubini applies to the
+measurable graph. Thus the volume formula extends to null and coincident
+endpoints with $\tau=0$. In four spacetime dimensions it is $\pi\tau^4/24$.
+
+The construction and measure preservation are
+\path{TongWorld.exists_rest_lorentz_boost}. The arbitrary-endpoint formulas are
+\path{TongWorld.general_causal_diamond_volume} and
+\path{TongWorld.general_four_dimensional_diamond_volume}.

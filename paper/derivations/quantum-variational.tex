@@ -143,8 +143,10 @@ kernel supplies two mathematically different continuations when $\omega>0$
 select which one describes observed dynamics.
 The Lean file checks matrix composition, powers, spectral modes, the Markov
 semigroup and stochastic entries, the unitary group and its exact return
-probability. The spectral-logarithm computation in this paragraph is an explicit
-paper derivation; no general unbounded spectral theorem is claimed formalized.
+probability. Appendix~\ref{app:unbounded-quantum} extends this finite example to an
+injective positive contraction on an arbitrary Hilbert space. Its spectral
+logarithm, maximal self-adjoint domain, transfer semigroup, and unitary
+dynamics are constructed in Lean without a spectral-gap assumption.
 
 \subsection{Binary signal eigenvalues and entropy saving}
 For $0\leq p\leq1$ let $s=\sqrt{p(1-p)}$. The normalized signal states in the
@@ -172,8 +174,8 @@ they do not assert a physical-qubit count or an unrestricted classical simulatio
 lower bound.
 
 \subsection{Local Fisher variation and the wave equation}
-This subsection supplies the differential derivation used in the main text;
-it is not included among the finite Lean certificates above. Let $m>0$,
+The amplitude and phase variations connect the information functional to the
+wave equation. Let $m>0$,
 $\kappa>0$, and assume $\rho>0$ and $S$ are sufficiently smooth on an open
 spacetime region. Take compactly supported smooth variations, or boundary
 conditions that remove the displayed integration-by-parts terms. For

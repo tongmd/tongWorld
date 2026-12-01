@@ -1,0 +1,574 @@
+\section{Continuous field derivations}
+\label{app:continuous-fields-metric}
+This section records the analytic statements checked by the Lean kernel.
+The field equations below act on functions on continuous space. Integrals are
+Lebesgue integrals. The regulated proper-time integrals are ordinary integrals
+over a positive compact interval.
+
+\subsection{Gaussian integrals and entropy}
+Let $A$ be a real symmetric positive-definite $d\times d$ matrix, and set
+\[
+ Z(A)=\sqrt{\frac{(2\pi)^d}{\det A}},\qquad
+ p_A(x)=Z(A)^{-1}\exp\!\left(-\tfrac12x^\top Ax\right).
+\]
+Orthogonal diagonalization, preservation of Euclidean volume, and the
+one-dimensional Gaussian integral give
+\begin{equation}
+ \int_{\mathbb R^d}e^{-x^\top Ax/2+J^\top x}\,dx
+ =Z(A)\exp\!\left(\tfrac12J^\top A^{-1}J\right).
+ \label{eq:lean-continuous-gaussian-source}
+\end{equation}
+The proof constructs $A^{-1}J$, verifies $A(A^{-1}J)=J$, completes the square,
+and applies translation invariance of Lebesgue measure. This constructs the normalizer and the required change of variables.
+The corresponding Lean results are
+\texttt{matrix\_\allowbreak gaussian\_\allowbreak integral},
+\texttt{matrix\_\allowbreak gaussian\_\allowbreak normalized}, and
+\texttt{matrix\_\allowbreak gaussian\_\allowbreak source\_\allowbreak integral} in
+\texttt{GaussianAnalysis.lean}.
+
+For each $v\in\mathbb R^d$, the source formula makes the moment-generating
+function finite for every real argument. Its analytic differentiation theorem
+therefore applies, giving
+\[
+ \mathbb E_{p_A}[v^\top X]=0,\qquad
+ \mathbb E_{p_A}[(v^\top X)^2]=v^\top A^{-1}v,
+\]
+and polarization gives
+$\mathbb E_{p_A}[(v^\top X)(w^\top X)]=v^\top A^{-1}w$.
+This route proves the integrability required for each differentiation and for
+all integer projection moments. It is implemented by
+\texttt{matrix\_\allowbreak gaussian\_\allowbreak mgf},
+\texttt{matrix\_\allowbreak gaussian\_\allowbreak projection\_\allowbreak integrable},
+\texttt{matrix\_\allowbreak gaussian\_\allowbreak second\_\allowbreak moment}, and
+\texttt{matrix\_\allowbreak gaussian\_\allowbreak cross\_\allowbreak moment} in
+\texttt{GaussianMoments.lean}.
+
+The entropy statement is a continuous-measure theorem. If $q\geq0$,
+$\int q=1$, $q\log q$ and $qE$ are integrable, and
+$\int qE=\int p_AE$ for $E(x)=x^\top Ax/2$, then
+\[
+ h(q)\leq h(p_A),\qquad
+ h(q)=h(p_A)\ \Longleftrightarrow\ q=p_A\quad\text{almost everywhere}.
+\]
+The equality criterion follows from the integral of the nonnegative scalar
+relative-entropy gap. Gaussian-side integrability is derived from its moments.
+The checked theorems are
+\texttt{continuous\_\allowbreak gibbs\_\allowbreak maximum\_\allowbreak entropy} and
+\texttt{matrix\_\allowbreak gaussian\_\allowbreak maximum\_\allowbreak entropy}.
+
+\subsection{Heat resolvent}
+For the same positive-definite $A$, the matrix exponential is the convergent
+power-series exponential. Spectral decomposition gives
+\[
+ e^{-sA}=U\,\operatorname{diag}(e^{-s\lambda_1},\ldots,e^{-s\lambda_d})U^\top.
+\]
+Each matrix entry is integrable on $(0,\infty)$, and
+\begin{equation}
+ \int_0^\infty (e^{-sA})_{ij}\,ds=(A^{-1})_{ij}.
+\end{equation}
+\texttt{matrix\_\allowbreak heat\_\allowbreak spectral} and
+\texttt{matrix\_\allowbreak heat\_\allowbreak resolvent} in \texttt{MatrixResolvent.lean}
+prove the spectral assembly and every entrywise integral, including
+integrability. The identity holds for every finite positive-definite precision matrix.
+
+\input{derivations/continuum-resolvent}
+
+\subsection{Fisher variation}
+Let $\Omega=\prod_{i=1}^d[a_i,b_i]$ with $d\geq1$ and $a_i\leq b_i$.
+For $R\in C^2(\mathbb R^d)$ define
+\[
+ \mathcal I[R]=4\int_\Omega\sum_i(\partial_iR)^2\,dx.
+\]
+If $R$ is nonzero, the product and quotient rules prove
+$\mathcal I[R]=\int_\Omega |\nabla\rho|^2/\rho\,dx$ for $\rho=R^2$.
+For every $C^1$ variation $\eta$ vanishing whenever any coordinate lies on its
+boundary hyperplane,
+\begin{align}
+ \mathcal I[R+\varepsilon\eta]
+ &=\mathcal I[R]+8\varepsilon\int_\Omega\nabla R\cdot\nabla\eta\,dx
+   +4\varepsilon^2\int_\Omega|\nabla\eta|^2\,dx,\\
+ \left.\frac{d}{d\varepsilon}\mathcal I[R+\varepsilon\eta]\right|_0
+ &=-8\int_\Omega\eta\Delta R\,dx.
+ \label{eq:lean-fisher-box-variation}
+\end{align}
+The derivatives here are evaluations of the actual Fr\'echet derivative on
+coordinate basis vectors. The boundary identity follows from the
+finite-dimensional divergence theorem.
+The results are \texttt{box\_\allowbreak integration\_\allowbreak by\_\allowbreak parts},
+\texttt{boxFisher\_\allowbreak amplitude\_\allowbreak identity}, and
+\texttt{boxFisher\_\allowbreak first\_\allowbreak variation} in
+\texttt{BoxVariation.lean} and \texttt{FisherFields.lean}.
+
+\subsection{Madelung equivalence}
+Consider real $R(t,x),S(t,x)$, a finite spatial coordinate set, and
+$\psi=R e^{iS/\hbar}$ on a patch with $R\ne0$, $m\ne0$, and $\hbar\ne0$.
+Assume differentiability of the temporal restrictions and twice
+differentiability of each spatial coordinate restriction. Direct
+complex differentiation yields
+\begin{align}
+ &i\hbar\partial_t\psi+\frac{\hbar^2}{2m}\Delta\psi-V\psi=0\\
+ &\quad\Longleftrightarrow\quad
+ \begin{cases}
+ \partial_tS+|\nabla S|^2/(2m)+V-\hbar^2\Delta R/(2mR)=0,\\
+ \partial_tR+(2\nabla R\cdot\nabla S+R\Delta S)/(2m)=0.
+ \end{cases}
+\end{align}
+A separate product-rule theorem identifies the second equation with
+$\partial_t(R^2)+\nabla\cdot(R^2\nabla S/m)=0$.
+The results in \texttt{MultidimensionalFields.lean} establish these statements for every
+finite spatial dimension. The equivalence holds on each chosen nonzero-amplitude phase patch.
+For $C^2$ fields, \texttt{spatialLaplacian\_\allowbreak eq\_\allowbreak frechet\_\allowbreak trace} in
+\texttt{CoordinateBridge.lean} identifies the coordinate-restriction Laplacian
+with the sum of the Fr\'echet partial derivatives used in the Fisher variation.
+
+\subsection{Maxwell equations}
+Let $\sigma_i$ be constant diagonal inverse-metric coefficients, and let
+$A_i\in C^2(\mathbb R^d)$. Write
+\[
+ F_{ij}=\partial_i A_j-\partial_j A_i,\quad
+ M_j=\sum_i\sigma_i\partial_iF_{ij},\quad
+ \Box_\sigma f=\sum_i\sigma_i\partial_i^2f.
+\]
+Symmetry of the actual second Fr\'echet derivative gives both
+$F[A+d\chi]=F[A]$ for $\chi\in C^2$ and
+$\partial_iF_{jk}+\partial_jF_{ki}+\partial_kF_{ij}=0$.
+It also proves
+\[
+ M_j=\Box_\sigma A_j-\partial_j\!\left(\sum_i\sigma_i\partial_iA_i\right).
+\]
+Thus an identically vanishing Lorenz divergence reduces the Maxwell operator
+to the wave operator. These are the checked results
+\texttt{fieldStrength\_\allowbreak gauge\_\allowbreak invariant},
+\texttt{fieldStrength\_\allowbreak bianchi},
+\texttt{maxwell\_\allowbreak wave\_\allowbreak decomposition}, and
+\texttt{maxwell\_\allowbreak lorenz\_\allowbreak gauge}.
+
+For the actual action
+\[
+ S_M[A]=-\frac14\sum_{i,j}\sigma_i\sigma_j\int_\Omega F_{ij}^2\,dx,
+\]
+and $C^2$ test potentials vanishing on every boundary hyperplane,
+\begin{equation}
+ \left.\frac{d}{d\varepsilon}S_M[A+\varepsilon\eta]\right|_0
+ =\sum_{i,j}\sigma_i\sigma_j\int_\Omega\eta_j\partial_iF_{ij}\,dx.
+\end{equation}
+\texttt{maxwellAction\_\allowbreak first\_\allowbreak variation} derives this Gateaux derivative by
+an exact quadratic expansion, integration by parts, and antisymmetry.
+For nonzero signature weights, stationarity for all such admissible potentials
+implies $M_j=0$ pointwise in the open box. The theorem
+\texttt{maxwell\_\allowbreak of\_\allowbreak stationary} in \texttt{FieldStationarity.lean}
+first uses smooth compactly supported test potentials to obtain the equation
+almost everywhere, then uses continuity to obtain the pointwise conclusion.
+The distribution-theoretic fundamental lemma supplies the passage from
+test-function integrals to the Euler--Lagrange equation.
+
+
+\subsection{Plane-wave dispersion}
+For a constant diagonal inverse metric $\sigma$, define the actual mode
+$f(x)=a\cos(\ell\cdot x)$. Direct Fr\'echet differentiation gives
+\[
+ \partial_i f=-a\ell_i\sin(\ell\cdot x),\qquad
+ \partial_i^2 f=-\ell_i^2 f,\qquad
+ \Box_\sigma f=-\left(\sum_i\sigma_i\ell_i^2\right)f.
+\]
+For $a\ne0$, evaluating at $x=0$ proves that $\Box_\sigma f=0$
+everywhere if and only if $\sum_i\sigma_i\ell_i^2=0$.
+For the vector potential $A_j=a_j\cos(\ell\cdot x)$,
+\[
+ \partial^j A_j=-\left(\sum_j\sigma_j a_j\ell_j\right)
+                       \sin(\ell\cdot x).
+\]
+Thus transverse polarization $\sum_j\sigma_j a_j\ell_j=0$ supplies
+the Lorenz gauge. For a nonzero polarization vector, the actual source-free
+Maxwell equations are equivalent to the same null-wavevector condition.
+With $\ell=(-\omega,k)$ and $\sigma=(c^{-2},-1,\ldots,-1)$,
+this gives the ideal plane-mode dispersion relation
+\[
+ \omega^2=c^2\sum_j k_j^2.
+\]
+\texttt{PlaneWaveDispersion.lean} checks the derivatives and both directions
+of this equivalence. Its final theorem is
+\texttt{minkowski\_\allowbreak maxwell\_\allowbreak planeWave\_\allowbreak dispersion}.
+
+\subsection{Klein--Gordon action}
+For a real $C^2$ field $\phi$ and a $C^1$ test field $\eta$ satisfying the box
+boundary condition, define
+\[
+ S_{\mathrm{KG}}[\phi]=\frac12\int_\Omega
+       \left(\sum_i\sigma_i(\partial_i\phi)^2-m^2\phi^2\right)dx.
+\]
+Expanding $S_{\mathrm{KG}}[\phi+\varepsilon\eta]$ as a quadratic polynomial in
+$\varepsilon$ and integrating each coordinate term by parts gives
+\begin{align*}
+ \left.\frac{d}{d\varepsilon}S_{\mathrm{KG}}[\phi+\varepsilon\eta]\right|_0
+ &=\int_\Omega\left(\sum_i\sigma_i\partial_i\phi\partial_i\eta
+                         -m^2\phi\eta\right)dx\\
+ &=-\int_\Omega\eta(\Box_\sigma\phi+m^2\phi)\,dx.
+\end{align*}
+The action mass parameter is $m/\hbar$ when this equation is used with the
+semiclassical scaling in the next subsection. The actual action derivative is checked by
+\texttt{kleinGordonAction\_\allowbreak first\_\allowbreak variation} in
+\texttt{KleinGordonAction.lean}.
+
+Stationarity for every admissible test field therefore implies
+$\Box_\sigma\phi+m^2\phi=0$ pointwise in the open box, by
+\texttt{kleinGordon\_\allowbreak of\_\allowbreak stationary} and the same smooth-test fundamental lemma.
+
+\subsection{Klein--Gordon WKB expansion}
+For a finite spacetime coordinate set, define
+\[
+ P_\sigma[S]=\sum_i\sigma_i(\partial_iS)^2,\qquad
+ T_\sigma[R,S]=\sum_i\sigma_i
+       (2\partial_iR\partial_iS+R\partial_i^2S).
+\]
+Under the same twice differentiable coordinate-restriction hypotheses,
+$\psi_\hbar=R e^{iS/\hbar}$ satisfies the exact identity
+\begin{equation}
+ \hbar^2 e^{-iS/\hbar}
+       (\Box_\sigma+m^2/\hbar^2)\psi_\hbar
+ =R(m^2-P_\sigma[S])+i\hbar T_\sigma[R,S]+\hbar^2\Box_\sigma R.
+ \label{eq:lean-wkb-exact}
+\end{equation}
+Consequently its left side tends to $R(m^2-P_\sigma[S])$ as
+$\hbar\to0$ through nonzero real values. If the scaled, dephased residual tends
+to zero and $R\ne0$, then $P_\sigma[S]=m^2$.
+The checked theorems in \texttt{KleinGordonWKB.lean} are
+\texttt{kleinGordon\_\allowbreak scaled\_\allowbreak polar\_\allowbreak identity},
+\texttt{kleinGordon\_\allowbreak wkb\_\allowbreak limit}, and
+\texttt{kleinGordon\_\allowbreak eikonal\_\allowbreak of\_\allowbreak small\_\allowbreak residual}.
+The limit is pointwise in spacetime for fixed $R,S$.
+
+\input{derivations/eikonal-rays}
+
+\subsection{Rest-energy phase}
+Write $\chi=e^{-imc^2t/\hbar}\psi$ with nonzero $m,c,\hbar$.
+Twice differentiating the time factor gives
+\[
+ \partial_t^2\chi=e^{-imc^2t/\hbar}
+ \left(\partial_t^2\psi-\frac{2imc^2}{\hbar}\partial_t\psi
+       -\frac{m^2c^4}{\hbar^2}\psi\right).
+\]
+The phase is spatially constant, so its spatial Laplacian factors out.
+Consequently
+\begin{align*}
+ &-\frac{\hbar^2}{2m}e^{imc^2t/\hbar}
+   \left(c^{-2}\partial_t^2-\Delta+\frac{m^2c^2}{\hbar^2}\right)\chi\\
+ &\qquad=i\hbar\partial_t\psi+\frac{\hbar^2}{2m}\Delta\psi
+                     -\frac{\hbar^2}{2mc^2}\partial_t^2\psi.
+\end{align*}
+\texttt{kleinGordon\_\allowbreak rest\_\allowbreak phase\_\allowbreak identity}
+in \texttt{KleinGordonRestPhase.lean} checks the exact differential identity.
+It retains the second-time-derivative correction explicitly.
+
+\subsection{Metric derivatives}
+Let $A(t)$ be a differentiable real matrix curve with derivative $H$ at $t$.
+The determinant is a continuous multilinear function of its rows, hence
+\[
+ \frac{d}{dt}\det A(t)=
+ \sum_i\det\bigl(A(t)\text{ with row }i\text{ replaced by }H_i\bigr).
+\]
+When $\det A(t)\ne0$, Cramer's rule transforms this into Jacobi's formula
+\[
+ \frac{d}{dt}\det A(t)=\det A(t)\operatorname{tr}(A(t)^{-1}H).
+\]
+For $s\det g(t)>0$, where $s$ specifies the sign convention,
+\begin{equation}
+ \frac{d}{dt}\sqrt{s\det g(t)}
+ =\frac12\sqrt{s\det g(t)}\operatorname{tr}(g(t)^{-1}\dot g(t)).
+\end{equation}
+These are derivatives of actual matrix curves, checked by
+\texttt{matrix\_\allowbreak det\_\allowbreak hasDerivAt\_\allowbreak rows},
+\texttt{matrix\_\allowbreak det\_\allowbreak hasDerivAt}, and
+\texttt{metric\_\allowbreak volume\_\allowbreak hasDerivAt} in \texttt{MetricVariation.lean}.
+
+Differentiating $\frac12\log\det A(t)$ on a nonzero-determinant patch gives
+\[
+ \frac{d}{dt}\left(\tfrac12\log\det A(t)\right)
+ =\tfrac12\operatorname{tr}(A(t)^{-1}H).
+\]
+For a contravariant metric curve $q(t)=g(t)^{-1}$, the identity
+$\det(q^{-1})=(\det q)^{-1}$ and the reciprocal rule give
+\[
+ \frac{d}{dt}\sqrt{s\det(q(t)^{-1})}
+ =-\tfrac12\sqrt{s\det(q(t)^{-1})}
+          \operatorname{tr}(q(t)^{-1}\dot q(t)).
+\]
+These formulas are checked by \texttt{gaussian\_\allowbreak logdet\_\allowbreak hasDerivAt} and
+\texttt{inverse\_\allowbreak metric\_\allowbreak volume\_\allowbreak hasDerivAt}.
+
+
+The inverse derivative is itself constructed from differentiability of the
+adjugate/determinant formula. Differentiating $A(t)A(t)^{-1}=I$ then yields
+\[
+ \frac{d}{dt}A(t)^{-1}=-A(t)^{-1}\dot A(t)A(t)^{-1}.
+\]
+\texttt{matrix\_\allowbreak inv\_\allowbreak hasDerivAt} in \texttt{MetricInverse.lean} checks this
+step for every differentiable nonsingular real matrix curve.
+
+\subsection{Regulated heat coefficients}
+Suppose a heat trace $H$ admits the quantified expansion
+\[
+ H(s)=\frac{V+sC/6+r(s)}{(4\pi s)^2},\qquad
+ |r(s)|\leq Ks^2,\quad K\geq0,
+\]
+on $[\epsilon,s_0]$, where $0<\epsilon\leq s_0$ and $r$ is continuous.
+For a four-dimensional scalar Laplacian the imported heat-coefficient theorem
+identifies $V=\int\sqrt g$ and $C=\int\sqrt g\,R$.
+Define the regulated functional
+\[
+ \Gamma_{\epsilon,s_0}
+ =-\frac12\int_\epsilon^{s_0}\frac{e^{-\mu^2s}}sH(s)\,ds.
+\]
+Substitution and linearity of the integrable terms give
+\begin{align}
+ \Gamma_{\epsilon,s_0}
+ ={}&-\frac{V}{32\pi^2}\int_\epsilon^{s_0}e^{-\mu^2s}s^{-3}\,ds
+      -\frac{C}{192\pi^2}\int_\epsilon^{s_0}e^{-\mu^2s}s^{-2}\,ds
+      +\mathcal R_{\epsilon,s_0},\\
+ \mathcal R_{\epsilon,s_0}
+ ={}&-\frac1{32\pi^2}\int_\epsilon^{s_0}e^{-\mu^2s}r(s)s^{-3}\,ds.
+\end{align}
+Since $0<e^{-\mu^2s}\leq1$,
+\[
+ |e^{-\mu^2s}r(s)s^{-3}|\leq K/s,
+ \qquad
+ |\mathcal R_{\epsilon,s_0}|
+ \leq\frac{K}{32\pi^2}\log\frac{s_0}{\epsilon}.
+\]
+The coefficients and the retained logarithmic error bound are checked by
+\texttt{regulatedHeatAction\_\allowbreak expansion} and
+\texttt{heatAction\_\allowbreak remainder\_\allowbreak bound} in \texttt{HeatEffectiveAction.lean}.
+Both the expansion and the bound apply on the specified local interval.
+The infrared part of the proper-time functional is a separate contribution.
+
+\subsection{Palatini identity}
+For a differentiable connection field $\Gamma^a{}_{bc}(x)$ define
+\[
+ R_{ij}[\Gamma]=\sum_k\left(\partial_k\Gamma^k{}_{ij}
+ -\partial_j\Gamma^k{}_{ik}
+ +\sum_l(\Gamma^k{}_{kl}\Gamma^l{}_{ij}
+             -\Gamma^k{}_{jl}\Gamma^l{}_{ik})\right).
+\]
+Perturbing the actual field by $\Gamma+\varepsilon C$ and differentiating
+its coordinate derivatives and products gives
+\begin{align*}
+ \delta R_{ij}={}&\sum_k(\partial_k C^k{}_{ij}-\partial_j C^k{}_{ik})\\
+ &+\sum_{k,l}\bigl(C^k{}_{kl}\Gamma^l{}_{ij}
+       +\Gamma^k{}_{kl}C^l{}_{ij}
+       -C^k{}_{jl}\Gamma^l{}_{ik}
+       -\Gamma^k{}_{jl}C^l{}_{ik}\bigr).
+\end{align*}
+For a torsion-free connection and a symmetric perturbation in the two lower
+indices, expansion of the covariant derivative of the $(1,2)$ tensor $C$
+cancels the connection terms in pairs and yields
+\[
+ \delta R_{ij}=\nabla_k C^k{}_{ij}-\nabla_j C^k{}_{ik}.
+\]
+The derivative and its covariant rewriting are checked by
+\texttt{connectionRicci\_\allowbreak hasDerivAt} and
+\texttt{ricci\_\allowbreak variation\_\allowbreak eq\_\allowbreak covariant\_\allowbreak divergence} in
+\texttt{PalatiniVariation.lean}. The connection is an independent continuous
+field in these theorems. Specialization to the Levi--Civita connection of a
+metric requires its compatibility and metric-variation identities.
+
+\subsection{Levi--Civita variation}
+For a symmetric nondegenerate coordinate metric, set
+\[
+ L_{abc}=\tfrac12(\partial_b g_{ac}+\partial_c g_{ab}-\partial_a g_{bc}),
+ \qquad \Gamma^a{}_{bc}=\sum_d g^{ad}L_{dbc}.
+\]
+Multiplication by the metric and $gg^{-1}=I$ give
+$\sum_d g_{ad}\Gamma^d{}_{bc}=L_{abc}$.
+Symmetry of the metric then gives
+\[
+ \Gamma^a{}_{bc}=\Gamma^a{}_{cb},\qquad
+ \partial_k g_{ij}=\sum_d
+       (g_{id}\Gamma^d{}_{kj}+g_{jd}\Gamma^d{}_{ki}).
+\]
+Thus the constructed connection is torsion free and metric compatible.
+These identities are checked by \texttt{leviCivita\_\allowbreak lowering},
+\texttt{leviCivita\_\allowbreak torsion\_\allowbreak free}, and
+\texttt{leviCivita\_\allowbreak metric\_\allowbreak compatible} in
+\texttt{LeviCivitaConnection.lean}.
+
+For a differentiable metric perturbation $g_\varepsilon=g+\varepsilon h$,
+linearity of the spatial partial derivatives gives
+$L[g_\varepsilon]=L[g]+\varepsilon L[h]$.
+Combining this with the actual inverse-matrix derivative yields
+\[
+ \left.\frac{d}{d\varepsilon}\Gamma^a{}_{bc}[g_\varepsilon]\right|_0
+ =\sum_d\left[-(g^{-1}hg^{-1})^{ad}L_{dbc}[g]
+                        +g^{ad}L_{dbc}[h]\right].
+\]
+\texttt{leviCivita\_\allowbreak metric\_\allowbreak hasDerivAt} checks this identity for the defined
+connection field whenever the metric is nonsingular at the evaluation point.
+
+\subsection{Contracted curvature variation}
+Write $q=g^{-1}$ and $v=\sqrt{\sigma\det g}$ on a fixed-sign metric patch.
+Differentiating $gq=I$ and using metric compatibility gives
+\[
+ \partial_k q^{ij}
+ =-\Gamma^i{}_{kl}q^{lj}-\Gamma^j{}_{kl}q^{il},
+ \qquad \partial_k v=v\Gamma^l{}_{kl}.
+\]
+For a connection variation $C^a{}_{bc}$ define
+\[
+ W^k=q^{ij}C^k{}_{ij}-q^{ki}C^j{}_{ij}.
+\]
+The product rule and the two compatibility identities give
+\[
+ q^{ij}\delta R_{ij}=\nabla_kW^k,
+ \qquad vq^{ij}\delta R_{ij}=\partial_k(vW^k).
+\]
+On a coordinate box, a $C^1$ variation $C$ vanishing on the boundary
+therefore satisfies
+\[
+ \int vq^{ij}\delta R_{ij}\,dx=0.
+\]
+The construction uses the actual coordinate derivatives of $q$, $v$, and
+$C$. The contraction identity and its volume form are checked in
+\texttt{TensorContractions.lean} and \texttt{PalatiniDivergence.lean}.
+The final integral equality is
+\texttt{contracted\_\allowbreak palatini\_\allowbreak integral\_\allowbreak zero}.
+
+\subsection{Admissible metric curves}
+Every smooth compactly supported symmetric test tensor is an admissible
+metric tangent. To construct the curve, let $K=\operatorname{supp}h$ and
+suppose $\sigma\det q(x)>0$ throughout the coordinate patch.
+Continuity makes
+\[
+ U=\{(\varepsilon,x):\sigma\det(q(x)+\varepsilon h(x))>0\}
+\]
+open, and $\{0\}\times K\subset U$.
+The compactness tube lemma supplies $\delta>0$ such that
+$(-\delta,\delta)\times K\subset U$.
+Outside $K$ the perturbation is zero, so this same interval works for all
+$x$. Define
+\[
+ s_\delta(\varepsilon)=\frac\delta2\sin\frac{2\varepsilon}{\delta},
+ \qquad q_\varepsilon=q+s_\delta(\varepsilon)h.
+\]
+Then $|s_\delta(\varepsilon)|\leq\delta/2<\delta$,
+$s_\delta(0)=0$, and $s'_\delta(0)=1$.
+The curve is smooth, preserves nondegeneracy for every parameter value,
+and has derivative $h$ at zero. These statements are checked by
+\texttt{compact\_\allowbreak metric\_\allowbreak admissible\_\allowbreak curve} and
+\texttt{saturatedMetric\_\allowbreak contDiff} in \texttt{MetricAdmissibility.lean}.
+
+\subsection{Joint metric derivatives}
+For a jointly $C^3$ metric family $g(\varepsilon,x)$, the inverse is jointly
+$C^3$ and its Levi--Civita connection is jointly $C^2$.
+Symmetry of the second Fr\'echet derivative gives
+\[
+ \partial_\varepsilon\partial_i\Gamma^a{}_{bc}
+ =\partial_i\partial_\varepsilon\Gamma^a{}_{bc}.
+\]
+Consequently the nonlinear family obeys the same Ricci variation formula
+with $C=\partial_\varepsilon\Gamma$ evaluated at the chosen parameter.
+The derivative is obtained by differentiating the actual curvature
+expression, including its spatial derivatives.
+\texttt{JointFieldCalculus.lean} supplies the mixed-derivative identity and
+\texttt{metricRicci\_\allowbreak family\_\allowbreak hasDerivAt} in
+\texttt{MetricFamilies.lean} gives the resulting curvature derivative.
+
+A jointly $C^1$ scalar density on a compact coordinate box also admits
+differentiation under the integral. Its continuous parameter derivative
+is bounded on a compact parameter interval times the box, which supplies
+the integrable dominating function. Thus
+\[
+ \left.\frac{d}{d\varepsilon}\int_B F(\varepsilon,x)\,dx\right|_0
+ =\int_B\partial_\varepsilon F(0,x)\,dx.
+\]
+\texttt{box\_\allowbreak parameter\_\allowbreak integral\_\allowbreak hasDerivAt} in
+\texttt{BoxParameterIntegral.lean} checks this analytic step.
+
+\subsection{Einstein--Hilbert variation}
+Work on a finite-dimensional coordinate box $B\subset\mathbb R^d$, with
+$C^3$ metric components defined on $\mathbb R^d$ and nondegenerate there.
+Variations have compact support in the box interior. These hypotheses
+provide smooth extensions for all coordinate derivatives and keep the
+stationarity statement local to $B$.
+Use the inverse metric $q^{ij}=g^{ij}$ as the varied field and write
+\[
+ R=q^{ij}R_{ij}[g],\qquad
+ I[q]=\int_B v(R-2\Lambda)\,dx,\qquad v=\sqrt{\sigma\det g}.
+\]
+For a jointly $C^3$ nondegenerate symmetric family $q_\varepsilon$, set
+$h=\partial_\varepsilon q|_0$ and
+$C=\partial_\varepsilon\Gamma[q_\varepsilon^{-1}]|_0$.
+The inverse-volume derivative, product rule, and curvature derivative give
+\[
+ \delta\bigl[v(R-2\Lambda)\bigr]
+ =v\left[h^{ij}R_{ij}
+       -\frac12\operatorname{tr}(gh)(R-2\Lambda)\right]
+       +vq^{ij}\delta R_{ij}.
+\]
+The density is jointly $C^1$, so the compact domination argument above
+justifies differentiating its integral. If $h$ is supported in the box
+interior, then $q_\varepsilon=q$ on a neighborhood of every boundary point.
+The inverse metric and its first spatial derivatives agree there as well.
+Consequently $C=0$ on the boundary, and the contracted Palatini integral
+vanishes. Symmetry of $g$ gives
+$\operatorname{tr}(gh)=g_{ij}h^{ij}$, hence
+\[
+ \delta I[q](h)=\int_B v h^{ij}
+ \left(R_{ij}-\frac12g_{ij}R+\Lambda g_{ij}\right)dx.
+\]
+The nonlinear density and integral derivatives are checked in
+\texttt{EinsteinHilbertVariation.lean}.
+\texttt{MetricGerms.lean} checks the boundary-locality step, including the
+parameter derivative of the actual Levi--Civita connection.
+
+\subsection{Einstein equation}
+The constructed Ricci tensor is symmetric. For any torsion-free connection,
+the antisymmetric part is
+\[
+ R_{ij}-R_{ji}
+ =\partial_i\Gamma^k{}_{jk}-\partial_j\Gamma^k{}_{ik}.
+\]
+For the metric connection,
+$\Gamma^k{}_{ik}=\partial_i\log v$.
+Equality of mixed second derivatives of $\log v$ therefore gives
+$R_{ij}=R_{ji}$, as checked in \texttt{RicciSymmetry.lean}.
+
+Let $\mathcal E_{ij}=R_{ij}-\tfrac12g_{ij}R+\Lambda g_{ij}$.
+For any smooth compact scalar test $f$, choose the symmetric tensor
+$h=f(e_i e_j^\top+e_j e_i^\top)$.
+Its pairing with the symmetric tensor $\mathcal E$ is
+$2fv\mathcal E_{ij}$, including when $i=j$.
+The scalar fundamental lemma and $v>0$ then imply
+\[
+ \delta I[q](h)=0\quad\text{for all compact symmetric }h
+ \quad\Longrightarrow\quad \mathcal E_{ij}=0
+ \quad\text{throughout the box interior}.
+\]
+Every such test is realized by the admissible saturated curve constructed
+above. Thus nondegeneracy preserves the full compact test class.
+The tensor fundamental lemma is implemented in
+\texttt{SymmetricTensorTests.lean}, and the compact-variation and stationary
+metric statements are in \texttt{EinsteinHilbertTests.lean}.
+
+For matter, fix its remaining fields and define the symmetric stress tensor
+by its actual directional variation
+\[
+ \delta S_m[q](h)=-\frac1{2c}\int_B vT_{ij}h^{ij}\,dx.
+\]
+This convention pairs with the gravitational action
+\[
+ S[q]=\frac{c^3}{16\pi G}I[q]+S_m[q].
+\]
+Its first variation is
+\[
+ \delta S[q](h)=\int_B vh^{ij}
+ \left[\frac{c^3}{16\pi G}\mathcal E_{ij}
+                         -\frac1{2c}T_{ij}\right]dx.
+\]
+For continuous symmetric $T$, stationarity and the same tensor fundamental
+lemma give, for nonzero $c$ and $G$,
+\[
+ R_{ij}-\frac12g_{ij}R+\Lambda g_{ij}
+ =\frac{8\pi G}{c^4}T_{ij}.
+\]
+\texttt{EinsteinMatter.lean} composes the actual matter-action variation
+with the Einstein--Hilbert derivative and derives the numerical and
+$c$-dependent coefficient.

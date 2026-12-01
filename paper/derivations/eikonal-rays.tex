@@ -1,0 +1,57 @@
+\subsection{Eikonal rays}
+The eikonal equation also determines the phase accumulated along a
+characteristic. Work in length coordinates $x^0=ct$ with constant metric
+$g_{ij}=\sigma_i\delta_{ij}$, where $\sigma_0=1$ and the spatial signs are
+$-1$. Let $S$ have a $C^2$ extension and satisfy
+\begin{equation}
+ P_\sigma[S]=\sum_i\sigma_i(\partial_iS)^2=m^2c^2
+ \label{eq:eikonal-ray-shell}
+\end{equation}
+on an open patch, with $m,c>0$. For the phase convention $e^{iS/\hbar}$,
+define the characteristic velocity by
+\[
+ u^i(x)=-\frac{\sigma_i\partial_i S(x)}m,
+ \qquad \frac{dq^i}{d\tau}=u^i(q(\tau)).
+\]
+For example, $S=\mathbf p\cdot\mathbf x-Et$ gives the future-directed
+orientation when $E>0$. Differentiating
+\eqref{eq:eikonal-ray-shell} and commuting the second derivatives gives
+\[
+ 0=\partial_iP_\sigma[S]
+   =2\sum_j\sigma_j\partial_jS\,\partial_j\partial_iS,
+ \qquad
+ \frac{d^2q^i}{d\tau^2}
+   =\frac{\sigma_i}{m^2}
+      \sum_j\sigma_j\partial_jS\,\partial_j\partial_iS=0.
+\]
+Thus the characteristic has zero acceleration in these constant-metric
+coordinates. Its speed and phase derivative are
+\begin{equation}
+ \sum_i\sigma_i\left(\frac{dq^i}{d\tau}\right)^2=c^2,
+ \qquad
+ \frac{d}{d\tau}S(q(\tau))
+   =-\frac{P_\sigma[S](q(\tau))}{m}=-mc^2.
+\end{equation}
+The first identity makes $\tau$ proper time. Integrating the second over any
+compact parameter interval contained in the patch gives the actual
+free-particle action
+\begin{equation}
+ S(q(b))-S(q(a))
+ =-mc\int_a^b
+      \sqrt{\sum_i\sigma_i\left(\frac{dq^i}{d\tau}\right)^2}\,d\tau
+ =-mc^2(b-a).
+ \label{eq:eikonal-ray-action}
+\end{equation}
+
+\texttt{EikonalRays.lean} proves these statements for the actual
+Fr\'echet gradient and derivatives of the same curve.
+The theorem
+\texttt{kleinGordon\_\allowbreak wkb\_\allowbreak free\_\allowbreak particle}
+composes them with the preceding WKB limit, using mass parameter $mc$ in
+\eqref{eq:lean-wkb-exact}. On an open nonzero-amplitude patch, a vanishing
+scaled residual gives \eqref{eq:eikonal-ray-shell}, then zero acceleration,
+proper-time normalization, and \eqref{eq:eikonal-ray-action} along each
+characteristic. The amplitude and phase have $C^2$ extensions; the
+nonzero-amplitude and residual conditions are local to the patch. The
+characteristic equation specifies the first derivative, while the second
+derivative and action identities follow from it.

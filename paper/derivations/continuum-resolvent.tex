@@ -1,0 +1,98 @@
+\subsection{Continuum resolvent}
+\label{app:continuum-resolvent}
+Let $V$ be a finite-dimensional real inner-product space with its Euclidean
+Lebesgue measure. Write $d=\dim V$, and assume $D>0$ and $\mu>0$. The normalized
+heat kernel is
+\[
+ K_s(x)=(4\pi Ds)^{-d/2}\exp\!\left(-\frac{\|x\|^2}{4Ds}\right),
+ \qquad s>0.
+\]
+With the convention
+$\widehat f(\xi)=\int_V e^{-2\pi i\langle x,\xi\rangle}f(x)\,dx$,
+the finite-dimensional Gaussian integral gives
+\[
+ \int_V K_s(x)\,dx=1,
+ \qquad \widehat K_s(\xi)=e^{-4\pi^2Ds\|\xi\|^2}.
+\]
+Both identities follow from Gaussian integration.
+
+Define the killed Green kernel by
+\[
+ G(x)=\int_0^\infty e^{-\mu s}K_s(x)\,ds.
+\]
+For $x\ne0$ this integral converges by the endpoint bounds for the heat integral derived above. At the origin it diverges when
+$d\ge2$. The Lean definition uses the Bochner integral, which selects a value
+at such points. The statements below concern the resulting almost-everywhere
+representative, so the value at the origin does not affect its Fourier
+transform or convolution.
+
+Since the integrand is nonnegative, its integral over time and space is
+\[
+ \int_0^\infty\int_V e^{-\mu s}K_s(x)\,dx\,ds
+ =\int_0^\infty e^{-\mu s}\,ds=\mu^{-1}<\infty.
+\]
+Thus the joint integrand and $G$ are integrable. Multiplication by the Fourier
+character preserves its absolute value, so Fubini's theorem applies to the
+Fourier integral and yields
+\begin{align*}
+ \widehat G(\xi)
+ &=\int_0^\infty e^{-\mu s}\widehat K_s(\xi)\,ds\\
+ &=\int_0^\infty e^{-(\mu+4\pi^2D\|\xi\|^2)s}\,ds
+ =\frac{1}{\mu+4\pi^2D\|\xi\|^2}.
+\end{align*}
+This is the Fourier transform of the same radial heat integral used in the
+Bessel and large-distance estimates.
+
+\paragraph{Inverse identities.}
+For integrable complex functions, define
+$(g*f)(x)=\int_V g(y)f(x-y)\,dy$. The convolution theorem follows from
+Fubini and the additive Fourier character. In particular,
+\[
+ \widehat{G*f}(\xi)
+ =\frac{\widehat f(\xi)}{\mu+4\pi^2D\|\xi\|^2}.
+\]
+Let $b_1,\ldots,b_d$ be an orthonormal basis, and define the differential
+operator
+\[
+ \Delta f(x)=\sum_j D\bigl(y\mapsto Df(y)b_j\bigr)(x)b_j,
+ \qquad A f=\mu f-D\Delta f.
+\]
+For every Schwartz function $f$, differentiation under the Fourier integral
+and Parseval's finite-dimensional identity give
+\[
+ \widehat{\Delta f}(\xi)=-4\pi^2\|\xi\|^2\widehat f(\xi),
+ \qquad \widehat{Af}(\xi)=(\mu+4\pi^2D\|\xi\|^2)\widehat f(\xi).
+\]
+The function $Af$ is Schwartz. The convolution $G*(Af)$ is continuous and
+integrable, and its Fourier transform equals $\widehat f$. Fourier inversion
+therefore proves
+\[
+ G*(Af)=f.
+\]
+
+For the other composition, the Schwartz bounds give constants $C_k$ bounding
+each derivative of $f$ on all of $V$. The derivative of the convolution
+integrand is bounded by $C_1|G(y)|$, which is integrable. Dominated
+differentiation consequently proves the Fr\'echet derivative identity
+\[
+ D(G*f)(x)b_j=G*(D_{b_j}f)(x).
+\]
+Applying the same argument to $D_{b_j}f$ gives the second derivatives.
+Linearity of the convergent integrals then yields
+\[
+ A(G*f)=G*(Af)=f.
+\]
+The heat integral therefore supplies both inverse identities on Schwartz
+sources, with the derivatives of $G*f$ derived from the convolution itself.
+Its normalization is
+\[
+ G=(\mu-D\Delta)^{-1}
+   =D^{-1}(-\Delta+\mu/D)^{-1}
+\]
+on this test-function core.
+
+The Lean module \path{TongWorld/ContinuumResolvent.lean} proves the Gaussian
+normalization, the joint integrability, the Fourier multiplier, the
+convolution theorem and both inverse identities. The final theorems are
+\path{killedGreen_schwartz_resolvent} and
+\path{killedGreen_schwartz_equation}.

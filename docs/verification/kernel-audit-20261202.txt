@@ -1,0 +1,1 @@
+Kernel audit: 2013 theorem declarations; 2492 safe declarations; only approved foundational axioms.

@@ -1,0 +1,171 @@
+\subsection{Unbounded spectral dynamics}
+\label{app:unbounded-quantum}
+
+\paragraph{Actual spectral representation.}
+For an arbitrary complex Hilbert space and bounded self-adjoint $T$, the
+formal development constructs a measure space $(X,\mu)$, a measurable real
+function $\varphi$, and a unitary $U:\mathcal H\to L^2(X,\mu)$ such that
+$UTU^{-1}=M_\varphi$, with $\varphi(x)\in\sigma_{\mathbb R}(T)$.
+The proof first represents each positive scalar continuous-functional-calculus
+functional by a finite regular Riesz measure, then completes the cyclic
+isometry. A maximal orthogonal family of cyclic subspaces is obtained by Zorn's
+lemma. Its orthogonal complement vanishes. Assembling its disjoint measure
+fibres gives the global unitary, including on nonseparable Hilbert spaces.
+The full proof is the attributed Atlas port
+\texttt{BoundedSpectralMeasure.lean}, together with the locally proved dense
+isometry extension. Its strengthened public theorem is
+\texttt{boundedSelfAdjoint\_\allowbreak spectral\_\allowbreak multiplication\_\allowbreak with\_\allowbreak spectrum}.
+
+\paragraph{The maximal multiplication domain.}
+For any measurable real $h$, set
+\[
+ D(M_h)=\{f\in L^2: hf\in L^2\},\qquad M_hf=hf.
+\]
+This is an actual complex submodule and partial linear operator, with equality
+of representatives understood almost everywhere. It is symmetric because
+$h$ is real. For $\varepsilon=\pm1$ the solution of
+$(M_h+i\varepsilon)g=f$ is
+\[
+ g(x)=\frac{f(x)}{h(x)+i\varepsilon}.
+\]
+Both $|1/(h+i\varepsilon)|\le1$ and
+$|h/(h+i\varepsilon)|\le1$, so $g\in D(M_h)$ for every $f\in L^2$.
+Surjectivity of these two resolvents proves density and self-adjointness.
+To see density, if $z\perp D(M_h)$,
+write $z=(M_h+i)x$. The imaginary part of $\langle x,z\rangle=0$
+gives $\|x\|^2=0$. To identify the adjoint domain, take $y\in D(M_h^*)$
+and solve $(M_h-i)x=(M_h^*-i)y$. The adjoint relation makes $y-x$
+orthogonal to the entire range of $M_h+i$, so $y=x\in D(M_h)$.
+These arguments identify Mathlib's actual partial adjoint. They are proved in \texttt{UnboundedSpectralDomains.lean} and
+\texttt{UnboundedMultiplication.lean}.
+
+\paragraph{Strong unitary differentiation.}
+Define $V_t f(x)=e^{-ith(x)}f(x)$. These are actual surjective linear
+isometries, with inverse $V_{-t}$ and $V_{s+t}=V_sV_t$.
+The inequality $|(e^{-ith}-e^{-it_0h})f|^2\le4|f|^2$ and dominated
+convergence prove strong continuity for every $f\in L^2$.
+For $f\in D(M_h)$, the mean value bound
+$|e^{-ith}-1|\le |t|\,|h|$ bounds the squared error of the difference
+quotient by $4|hf|^2$. A second dominated-convergence argument proves
+\[
+ \frac{d}{dt}V_t f=-iM_hV_tf.
+\]
+The domain is invariant because $hV_tf=V_t(hf)$.
+\texttt{MultiplicationDynamics.lean} contains the actual unitary group and
+strong continuity. The file \texttt{EnergyGeneratorDerivative.lean} carries out
+strong differentiation on the maximal domain.
+
+\paragraph{Injective transfer logarithms.}
+If $0\le T$, $\|T\|\le1$, and $T$ is injective, the spectral coordinate
+lies in $[0,1]$. Define $h=-a^{-1}\log\varphi$ for $a>0$.
+This is measurable and nonnegative, but need not be bounded.
+For every $f\in L^2$, the vector $\mathbf1_{\{\varphi=0\}}f$ is in the
+kernel of multiplication by $\varphi$. Injectivity therefore makes it zero.
+Consequently
+\[
+ e^{-ah}f=\varphi f
+\]
+holds almost everywhere, including the spectral value zero. This vectorwise argument applies to arbitrary spectral measures.
+The Hamiltonian on the original space is the partial operator
+$U^{-1}M_hU$, with domain $U^{-1}D(M_h)$. Its self-adjointness is proved by
+transporting symmetry and both surjective resolvents. The nonnegative
+quadratic form and the all-time strong derivative are also transported to
+the original Hilbert space.
+Thus the spectral-gap condition is absent from the construction, while
+$H$, its domain, the transfer exponential, and unitary continuation are
+actual operators. The complete packaging theorem is
+\texttt{injective\_transfer\_full\_dynamics} in
+\texttt{UnboundedDynamics.lean}. The generic transport is in
+\texttt{PartialOperatorTransport.lean} and the logarithmic construction in
+\texttt{UnboundedTransfer.lean}.
+
+\paragraph{The complex-time boundary.}
+For $h\ge0$ and $\operatorname{Re}z\ge0$, multiplication by $e^{-zh}$ is
+bounded by one in norm. Splitting its exponent gives the operator identity
+\[
+ M_{e^{-zh}}=M_{e^{-\operatorname{Re}z\,h}}
+             M_{e^{-i\operatorname{Im}z\,h}}.
+\]
+The first factor is a positive contraction and forms a semigroup. Its strong
+continuity on $[0,\infty)$ follows from dominated convergence with dominating
+function $4|f|^2$. Hence approaching $z=it$ from the right converges strongly
+to the actual unitary $V_t$. The complex multipliers satisfy the semigroup law
+throughout the closed right half-plane.
+
+Suppose $M_h$ has a nonzero vector in its range. If a complex-time multiplier
+preserves every norm, equality in its pointwise $L^2$ contraction forces
+$e^{-\operatorname{Re}z\,h(x)}|f(x)|=|f(x)|$ almost everywhere for every
+$f\in L^2$. When $\operatorname{Re}z>0$, the real exponential is injective,
+so $h(x)f(x)=0$ almost everywhere for every domain vector. This contradicts
+the nonzero range. Conversely $\operatorname{Re}z=0$ makes the multiplier
+have modulus one. Thus norm preservation holds exactly on the imaginary axis
+among the bounded parameters in the closed right half-plane, in arbitrary
+Hilbert dimension. The zero Hamiltonian is correctly excluded.
+The formal statements are in \texttt{ComplexTimeRigidity.lean},
+\texttt{PositiveSemigroupContinuity.lean}, and
+\texttt{ComplexSemigroupBoundary.lean}. The positive semigroup, its strong
+continuity, and this unitary boundary are transported to the original Hilbert
+space in \texttt{UnboundedContinuation.lean}.
+
+The same necessity holds for every complex parameter whose exponential has
+an actual realization on the whole Hilbert space. For
+$\operatorname{Re}z<0$, suppose $C$ realizes multiplication by $e^{-zh}$.
+The bounded multiplier $P=M_{e^{zh}}$ satisfies $CP=I$ pointwise.
+If $C$ preserved every norm, then
+$\|Pf\|=\|CPf\|=\|f\|$ for every $f$.
+The preceding right-half-plane result applied to $-z$ would force
+$\operatorname{Re}(-z)=0$, a contradiction. This proves the full-parameter
+statement under the exact whole-space realization condition in
+\texttt{ComplexTimeRealization.lean}.
+
+\paragraph{Continuous free-mode positivity.}
+The angular-frequency Fourier transform is evaluated explicitly as
+\[
+ \int_{\mathbb R}e^{-ik\xi}
+   \frac{e^{-\omega|\xi|}}{2\omega}\,d\xi
+ =\frac1{k^2+\omega^2},\qquad \omega>0.
+\]
+On the negative and positive half-lines its integrand is a decaying complex
+exponential. Their integrals are respectively
+$(2\omega(\omega-ik))^{-1}$ and
+$(2\omega(\omega+ik))^{-1}$. Their sum gives the stated covariance transform,
+with absolute integrability proved in \texttt{FreeModeFourier.lean}.
+The rational transform is itself integrable, by scaling
+$(1+k^2)^{-1}$. Fourier inversion then recovers the continuous exponential
+kernel. The actual inversion theorem in \texttt{FreeModeInversion.lean}
+uses Mathlib's frequency variable $q=k/(2\pi)$, so its inverse integral has
+phase $e^{2\pi iq\xi}$ and covariance denominator $(2\pi q)^2+\omega^2$.
+
+Let $\omega>0$ and assume $e^{-\omega s}f(s)$ is integrable on $(0,\infty)$.
+For the reflected free-mode covariance, $s,t>0$ implies $|s+t|=s+t$.
+The product-measure integrand is therefore integrable and factors as
+\[
+ \int_0^\infty\!\!\int_0^\infty
+ \frac{\overline{f(s)}e^{-\omega|s+t|}f(t)}{2\omega}\,dt\,ds
+ =\frac1{2\omega}
+ \left|\int_0^\infty e^{-\omega s}f(s)\,ds\right|^2\ge0.
+\]
+Conjugation commutes with the Bochner integral, and the product integral
+factorization uses the proved integrability of both weighted factors.
+\texttt{FreeModeReflection.lean} proves the equality as a complex-valued
+Lebesgue integral together with nonnegativity of its real part.
+
+\paragraph{Unbounded conditional differentiation.}
+For partial clock and system Hamiltonians $H_C,H_S$, let $Q$ be continuous
+and conjugate-linear, with $Q D(H_C)\subseteq D(H_S)$ and
+$QH_Cc+H_SQc=0$ on $D(H_C)$. A clock trajectory $c(t)\in D(H_C)$ satisfying
+$\dot c=-iH_Cc$ in the ambient Hilbert norm then obeys
+\[
+ \frac{d}{dt}Qc(t)=Q\dot c(t)=iQH_Cc(t)=-iH_SQc(t).
+\]
+\texttt{UnboundedRelationalTime.lean} states all these domains explicitly,
+including the version with any nonzero Planck scale $\hbar$.
+In \texttt{UnboundedClockDynamics.lean} the clock is the constructed spectral
+orbit $c(t)=e^{-itH_C/\hbar}c_0$ with $c_0\in D(H_C)$.
+Domain invariance and the strong derivative proved above give its clock
+equation and therefore $i\hbar\,\partial_t Qc(t)=H_SQc(t)$.
+A generalized clock eigenbra outside Hilbert space still requires a rigged
+Hilbert-space model and corresponding continuity assumptions. Likewise,
+Euclidean field axioms that supply reflection positivity, a translation
+semigroup, and the needed regularity remain explicit premises of an OS
+reconstruction.

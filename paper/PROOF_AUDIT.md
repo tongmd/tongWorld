@@ -1,24 +1,28 @@
 # Proof audit
 
-**170 public theorems in 14 modules pass the complete pinned Lean 4.19.0 build and axiom audit.** Every public theorem is present in the explicit audit; the downloaded report and local/compiled source hashes agree. Only `propext`, `Classical.choice`, and `Quot.sound` occur, with no proof placeholders.
+**824 public theorems in 137 modules pass the complete pinned Lean 4.19.0 build.** The independent kernel audit checks 2013 theorem declarations, including private and generated helpers, and traverses all 2492 safe project declarations, including unused proof-valued definitions. Both audits admit only `propext`, `Classical.choice`, and `Quot.sound`. A before/after source guard binds the run to unchanged proof inputs.
 
-Overall status: **WARN for complete-manuscript formalization; PASS for the checked finite library.** The continuous analytic reconstruction chains are not all Lean-certified, and the physical selection claims remain hypotheses. Their status is explicit in the [40-item dependency ledger](PROOF_SKELETON.md). This status does not convert an imported theorem, a paper calculation, or an empirical premise into a new kernel-checked result.
+Status: **PASS for the mathematical scope stated in the [40-item ledger](PROOF_SKELETON.md)**. Named external background theorems and physical hypotheses retain their explicit status. This report does not count an unproved axiom, a prose calculation or an empirical premise as a Lean result.
 
-## Substantive repairs
+## Completed mathematical chains
 
-- Representation selection now has a normalized joint-world model, exact covariance criterion, class-gain formula, finite concentration bounds, and an exact counterexample.
-- Sublinear-score concentration, whole-simplex Gibbs minimization, finite-DAG construction, full finite spectral thresholds, and clock reconstruction have complete proofs.
-- The exact lattice count supplies parity and boundary corrections, with an explicit interior regime for continuum approximation.
-- Detector accuracy is proved for the actual Bernoulli-product PMF. Quantum results use actual complex kernels/matrices; binary entropy now closes the information-bound implication.
-- Stationarity, the p=1/2 comparator exception, positive transfer spacing, the scalar zero mode, nonzero WKB amplitude, and zero-tangent lapse behavior are handled at their application sites.
-- The induced curvature derivation separates the small-parameter expansion, UV interval, and subtraction convention, then derives the stated metric equation with its stress-tensor convention.
+- Actual normalized selection laws, continuous posterior updates, entropy and rank optimization.
+- Ergodic clocks, causal order/volume rigidity, full diamond volume, continuous paths and the constructed Jacobi mechanical clock.
+- Gaussian integrals and moments, matrix heat resolvents, controlled Green asymptotics and both continuum resolvent identities on Schwartz sources.
+- Hilbert completion, bounded spectral representation, maximal self-adjoint logarithmic generators, strong evolution and constructed relational clocks.
+- Predictive output words, actual CFC entropy and tensor powers, exact storage dimensions and original mixed-ensemble entropy bounds, recursive decoder probabilities and explicit classical/quantum CHSH attainment.
+- Actual amplitude/phase, Maxwell and scalar action variations, wave dispersion, the WKB-to-characteristic free-particle action chain and nonrelativistic remainder.
+- Actual nonlinear metric families, curvature derivatives, admissible compact tensor tests and Einstein–Hilbert stationarity with matter.
+- Constructed computational countermodels, sampling tables and lattice dispersion.
 
-## Independent review and evidence
+## Independent review
 
-Fresh source reviewers checked the time/geometry, physical consequences, observer/decision, statistical/information, Hermitian-cone, and continuum derivation subsets. They read actual definitions/proofs and inspected boundary cases; their reports state their own scope and hashes. The compiler run is a separate validation, not inferred from reviewer agreement.
+Fresh reviewers inspected actual definitions, hypotheses and proof chains. Reports retain their source hashes and distinguish the reviewer’s scope from compiler evidence. Substantive repairs include deriving the original-space unbounded generator and its domain, summing the actual all-node decoder law, constructing every admissible metric test, and differentiating the actual field and metric actions. The source reviews and closed findings are preserved in [.aris/traces/proof-checker/20261202](.aris/traces/proof-checker/20261202).
 
-Raw reviews are preserved in [.aris/traces/proof-checker/20261201](.aris/traces/proof-checker/20261201). The statistical review identified stale public coverage documentation; it was rewritten and independently closed against the exact inventory, source hashes, and axiom report. [Machine-readable audit](PROOF_AUDIT.json) contains input hashes, individual findings, review identities and unresolved obligations. [Build report](../docs/BUILD_STATUS.md) links the actual axiom output.
+[Machine-readable audit](PROOF_AUDIT.json) records review artifacts and manuscript input hashes. The [build report](../docs/BUILD_STATUS.md) supplies the complete compiler output, both axiom reports and proof hashes. Earlier reviews remain historical records and are superseded where a later hash-specific closeout resolves their findings.
 
-## Remaining obligations
+## External inputs and physical questions
 
-The ledger distinguishes the unformalized analytic chains—Gaussian differential entropy, full spectral/ergodic and continuum arguments, field variations and gravitational reconstruction—from open physical questions. The most important physical obligation is to demonstrate positive covariance between observer weight and genuinely temporal structure in a specified ensemble, followed by a justified common continuum limit. No theorem currently proves those premises for our universe.
+The full OS quantum-field theorem, general modular theory, manifold heat coefficients and other explicitly cited classification theorems are named background inputs. Their complete general proofs are not included in this library. The checked applications state their analytic premises explicitly.
+
+Selection of physical structure in a specified primordial ensemble and its physical interpretation remain research questions. The formalization proves deductions from these premises; it does not prove that our universe satisfies them. P40 remains open.

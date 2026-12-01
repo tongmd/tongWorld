@@ -1,0 +1,135 @@
+\section{Two-state encoding entropy}
+\label{app:two-state-entropy}
+
+Let \(u,v\in\mathbb C^n\) be unit vectors, with no independence assumption,
+and put
+\[
+ \rho=\tfrac12(uu^\dagger+vv^\dagger),\qquad
+ c=|\langle u,v\rangle|,\qquad
+ a=\tfrac{1+c}{2},\quad b=\tfrac{1-c}{2}.
+\]
+The rank-one multiplication rule is
+\((uv^\dagger)(wx^\dagger)=\langle v,w\rangle ux^\dagger\).
+It proves positivity, trace one, and the exact identities
+\[
+ \operatorname{tr}\rho^2=\tfrac{1+c^2}{2},\qquad
+ \rho^3-\rho^2+\tfrac{1-c^2}{4}\rho=0.
+\]
+These are identities of the actual matrix \(\rho\), including \(c=0\)
+and \(c=1\). Applying faithful continuous functional calculus to the
+last polynomial shows that every spectral value lies in
+\(\{0,a,b\}\). This derives the spectral containment from the matrix identity.
+
+Define \(f(x)=-x\log x\), with its continuous value \(f(0)=0\).
+The entropy used here is
+\[
+ S(\rho)=\operatorname{Re}\operatorname{tr} f(\rho).
+\]
+The finite Hermitian spectral theorem identifies this definition with
+the sum of \(f\) over all eigenvalues, with multiplicity.
+There is no change in entropy from adding zero eigenvalues.
+
+For \(c\ne0\), set
+\[
+ d=\frac{\log b-\log a}{c},\qquad e=-\log a-da,\qquad q(x)=dx^2+ex.
+\]
+Direct multiplication gives \(q(0)=f(0)\), \(q(a)=f(a)\) and
+\(q(b)=f(b)\). The case \(b=0\) is valid because the zero-value
+convention \(\log0=0\) is only used multiplied by zero.
+The proved spectral containment gives \(f(\rho)=q(\rho)\).
+Taking the two trace moments above yields
+\[
+ S(\rho)=d(a^2+b^2)+e(a+b)=f(a)+f(b)
+        =h_{\rm bin}\!\left(\frac{1+c}{2}\right).
+\]
+For \(c=0\), the spectrum lies in \(\{0,\frac12\}\), and
+\(f(x)=-\log(\frac12)x\) on that spectrum. Trace one gives the same
+formula. Thus neither orthogonality nor coincident signals require a
+limiting argument.
+
+For a common POVM \(E_j\), the separately proved actual measurement
+inequality gives
+\[
+ c\leq B:=\sum_j\sqrt{
+     \langle u,E_ju\rangle\langle v,E_jv\rangle}\leq1.
+\]
+The normalization and nonnegativity of both measurement distributions
+are proved from \(E_j\geq0\) and \(\sum_jE_j=I\).
+Binary entropy is decreasing on \([\frac12,1]\), so the actual encoding
+entropy obeys
+\[
+ S(\rho)\geq h_{\rm bin}\!\left(\frac{1+B}{2}\right).
+\]
+For the predictive binary encoding, the constructed signal overlap
+attains this classical overlap, so this is the claimed optimal
+equal-prior two-pure-state entropy bound.
+The equal prior, two pure states and common POVM are essential
+hypotheses. Mixed-state or unequal-prior extensions are separate claims.
+
+The module \texttt{PureStateEntropy.lean} proves the matrix polynomial,
+spectral entropy, and POVM comparison. The module
+\texttt{PredictiveEntropy.lean} applies the comparison to the constructed
+predictive encoding and proves its optimality.
+
+\paragraph{Certified entropy value.}
+For the displayed example $p=3/5$, put
+$q=1/2-\sqrt{6/25}$. Squaring rational bounds gives
+$0.010102\leq q\leq0.010103$.
+The proved Taylor estimate
+\[
+ \left|\log(1-x)+\sum_{j=1}^{n}\frac{x^j}{j}\right|
+ \leq\frac{|x|^{n+1}}{1-|x|},\qquad |x|<1,
+\]
+is applied at the rational endpoints of $64q$ with $n=12$ and at
+those of $1-q$ with $n=3$. Together with the certified bounds on
+$\log2$ and $\log(64q)=6\log2+\log q$, it gives
+\[
+ 4.59491\leq-\log q\leq4.59504,\qquad
+ 0.010153\leq-\log(1-q)\leq0.010155.
+\]
+Multiplication by the nonnegative spectral weights and division by
+$\log2>0$ yield
+\[
+ 0.08145<\frac{S(\rho_{3/5})}{\log2}<0.08155.
+\]
+The formal companion certifies this interval for the actual density
+matrix, which justifies the reported $0.0815$ bits. The calculation is
+in \texttt{PredictiveEntropyNumerics.lean}.
+
+\paragraph{Complete output sequences.}
+Let $U$ be the constructed ancilla unitary and let
+$K_jv=(I\otimes\langle j|)U(v\otimes|0\rangle)$.
+The one-step identity is $K_j\sigma_i=\sqrt{P(j\mid i)}\,\sigma_j$.
+For a word $j_1\cdots j_N$, recursively applying these actual output
+slices gives
+\[
+ \|K_{j_N}\cdots K_{j_1}\sigma_i\|^2
+ =P(j_1\mid i)\prod_{r=2}^N P(j_r\mid j_{r-1}).
+\]
+The empty word has probability one. The inductive step uses linearity
+of the unitary and the output slice, followed by the proved unit norm
+of each signal. Thus one fixed unitary realizes all finite output-word
+statistics. This is proved in \texttt{PredictiveSequences.lean}.
+
+\paragraph{Independent quantum copies.}
+For finite density matrices $A=U\operatorname{diag}(\lambda_i)U^\dagger$
+and $B=V\operatorname{diag}(\mu_j)V^\dagger$, the actual Kronecker product obeys
+\[
+ A\otimes B=(U\otimes V)\operatorname{diag}(\lambda_i\mu_j)
+                 (U\otimes V)^\dagger.
+\]
+The matrix $U\otimes V$ is proved unitary by the mixed-product identity.
+The diagonal conjugation map is a continuous star-algebra homomorphism,
+so it commutes with continuous functional calculus. Taking the trace gives
+\[
+ S(A\otimes B)=\sum_{i,j}-(\lambda_i\mu_j)\log(\lambda_i\mu_j).
+\]
+The continuous identity
+$f(xy)=y f(x)+x f(y)$ for $f(x)=-x\log x$, together with
+$\sum_i\lambda_i=\sum_j\mu_j=1$, yields
+$S(A\otimes B)=S(A)+S(B)$, including zero eigenvalues.
+\texttt{TensorEntropy.lean} proves the spectral representation and this
+identity for the actual matrix entropy. The recursively constructed
+$N$-fold density matrix in \texttt{TensorPowers.lean} is positive and has
+trace one, and induction gives $S(A^{\otimes N})=N S(A)$.
+Dividing by $\log2$ gives the same additivity in bits.

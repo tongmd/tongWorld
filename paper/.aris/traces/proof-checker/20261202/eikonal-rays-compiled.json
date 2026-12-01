@@ -1,0 +1,18 @@
+{
+  "module": "TongWorld.EikonalRays",
+  "external_source": "/Users/stone/output/tongworld-full-lean-20261201/EikonalRays.lean",
+  "sha256": "99684ee4cc7f1ea76ca474966fbed2842c2db1ed0579efdf9af562040bbbdf78",
+  "compiler_metadata": "/Users/stone/output/tongworld-full-lean-20261201/compiler-logs/20261201T183811.802184Z-39915.json",
+  "compiler_exit_code": 0,
+  "timestamp_utc": "2026-12-01T18:39:11.381162+00:00",
+  "scope": "Finite dimension; constant diagonal signature squares one; global C2 amplitude/phase extensions and local open nonzero-amplitude patch; actual local characteristic curve given by first-order actual phase-gradient ODE. Second derivative, metric speed, phase derivative and actual proper-time action are derived. The WKB wrapper uses fixed R,S and actual punctured residual limit.",
+  "theorems": [
+    "eikonal_hessian_characteristic",
+    "eikonal_ray_zero_acceleration",
+    "eikonal_ray_metric_speed",
+    "eikonal_ray_phase_derivative",
+    "eikonal_ray_action",
+    "kleinGordon_wkb_free_particle"
+  ],
+  "tex_fragment": "/Users/stone/output/tongworld-full-lean-20261201/eikonal-rays.tex"
+}

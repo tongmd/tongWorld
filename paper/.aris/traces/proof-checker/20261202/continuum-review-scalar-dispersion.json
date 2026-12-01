@@ -1,0 +1,16 @@
+{
+  "reviewer": "continuum_full independent actual-source review plus independent secondary compiler run",
+  "timestamp_utc": "2026-12-01T18:12:55.958879+00:00",
+  "verdict": "PASS",
+  "source": "TongWorld/ScalarDispersion.lean",
+  "sha256": "616a677590c756fb438d56de84367ee409f45d41b23d63e5ea7892d641de8e1f",
+  "checked_olean_sha256": "bb5e423b2265e196b74e5961db0bfacc0fb3114995c48afdc00191a414bc6aab",
+  "compiler_metadata": "/Users/stone/output/tongworld-full-lean-20261201/compiler-logs/20261201T181210.918088Z-24795.json",
+  "source_matches_secondary": true,
+  "findings": [
+    "massive_planeWave_iff substitutes the actual cosine-mode second derivatives and derives the mass shell from a nonzero amplitude evaluated at the origin. The reverse implication is checked for every coordinate point.",
+    "massive_minkowski_planeWave_iff specializes the actual PDE with c^-2 time coefficient and negative spatial coefficients; its result is \u03a9\u00b2=c\u00b2(|k|\u00b2+\u03bc\u00b2), with c nonzero.",
+    "scalar_mode_energy_momentum uses the actual square root of the nonnegative squared wavevector plus \u03bc\u00b2. With E=\u210fc\u221a(|k|\u00b2+\u03bc\u00b2), p=\u210fk, m=\u210f\u03bc/c it proves E\u00b2=c\u00b2|p|\u00b2+m\u00b2c\u2074. The Euclidean inverse-length frequency is distinct from temporal \u03a9 by the factor c.",
+    "No dispersion conclusion is assumed as a premise. These statements concern ideal constant-coefficient modes and their energy-unit dictionary."
+  ]
+}

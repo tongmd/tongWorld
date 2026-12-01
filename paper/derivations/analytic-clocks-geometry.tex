@@ -1,0 +1,349 @@
+% Full analytic extensions. Integration into the manuscript is owned by the root agent.
+\subsection{Logarithmic calibration}
+Let $f:(0,1]\to\mathbb R$ be continuous and satisfy $f(rs)=f(r)+f(s)$
+whenever $r,s\in(0,1]$. Put $g(x)=f(e^{-x})$ for $x\geq0$. Then $g$ is
+continuous and additive on the nonnegative half-line, and $g(0)=0$.
+To avoid assuming an extension of the original functional equation, construct
+\[
+ G(x)=g(\max(x,0))-g(\max(-x,0)),\qquad x\in\mathbb R.
+\]
+This is continuous. The identity $x=x_+-x_-$ implies
+$(x+y)_++x_-+y_-=(x+y)_-+x_++y_+$. Applying the nonnegative additive law to
+both sides proves $G(x+y)=G(x)+G(y)$. A continuous real additive map is linear,
+so $g(x)=g(1)x$. Substitution $x=-\log r\geq0$ yields
+\[
+ f(r)=-k\log r,\qquad k=f(e^{-1}).
+\]
+In particular $f(e^{-1})>0$ is exactly the positive orientation condition.
+The endpoint $r=1$ is included. This argument supplies the functional-equation
+step on the paper's stated semigroup, without presupposing a law for factors
+larger than one.
+
+\subsection{Ergodic clock calibration}
+Let $(\Omega,\mu)$ be a probability space, let $T$ be measure preserving and
+ergodic, and let $r:\Omega\to(0,\infty)$. Set
+\[
+ \lambda(\omega)=-\log r(\omega),\qquad
+ m=\int\lambda\,d\mu>0,\qquad \lambda\in L^1(\mu).
+\]
+Attenuating factors additionally satisfy $r\leq1$. That sign restriction is
+not needed for the convergence theorem once the positive mean is stated.
+The actual orbit product and calibrated reading are
+\[
+ R_n(\omega)=\prod_{j=0}^{n-1}r(T^j\omega),\qquad
+ \widehat n(\omega)=\frac{-\log R_n(\omega)}m.
+\]
+Positivity of the factors proves $-\log R_n=\sum_{j<n}\lambda\circ T^j$.
+Birkhoff's pointwise theorem, whose full proof is supplied in the Lean
+companion, therefore gives
+\[
+ \frac{\widehat n}n
+ =\frac{1}{m}\frac1n\sum_{j<n}\lambda\circ T^j\longrightarrow1
+ \quad\mu\text{-almost surely}.
+\]
+For finite fluctuations, let the log attenuations $\lambda_i$ be pairwise
+independent, square integrable, and have common mean $m>0$ and variance
+$\sigma^2$. The product identity and linearity of expectation give
+$\mathbb E\widehat n=n$. Independence cancels the cross covariances, hence
+\[
+ \operatorname{Var}(\widehat n)=\frac{n\sigma^2}{m^2},\qquad
+ \frac{\sqrt{\operatorname{Var}(\widehat n)}}n
+ =\frac{\sigma}{m\sqrt n}\quad(n>0,\ \sigma\geq0).
+\]
+This calculation concerns arbitrary log-attenuation laws with these moments,
+rather than only a Bernoulli detector.
+
+For two integrable positive-mean response laws, intersect their two full-measure
+convergence sets and divide the limits. Their calibrated readings have ratio
+tending to one. Independence between the clocks is unnecessary. This statement
+assumes an actual stationary ergodic dynamical system. It does not deduce
+stationarity or ergodicity from observerhood.
+
+\subsection{Continuous proper-time maximality}
+Let $E$ be a real Banach space, and let $T:[a,b]\to\mathbb R$ and
+$X:[a,b]\to E$ have continuous derivatives $v,w$, with
+$\|w(u)\|\leq v(u)$ and $a\leq b$. Define
+\[
+ p(u)=\sqrt{v(u)^2-\|w(u)\|^2},\qquad q(u)=(w(u),p(u))\in E\oplus_2\mathbb R.
+\]
+The causal condition gives $v\geq0$ and
+$\|q(u)\|^2=\|w(u)\|^2+p(u)^2=v(u)^2$, hence $\|q(u)\|=v(u)$.
+Continuity supplies Bochner integrability on the compact interval. The ordinary
+norm inequality for the Bochner integral gives
+\[
+ \left\|\left(\int_a^b w,\int_a^b p\right)\right\|
+ =\left\|\int_a^b q\right\|\leq\int_a^b v.
+\]
+Squaring and applying the fundamental theorem of calculus yields
+\[
+ \left(\int_a^b p\right)^2+\|X(b)-X(a)\|^2
+ \leq(T(b)-T(a))^2.
+\]
+The integral of $p$ is nonnegative, so
+\[
+ \int_a^b\sqrt{v^2-\|w\|^2}
+ \leq\sqrt{(T(b)-T(a))^2-\|X(b)-X(a)\|^2}.
+\]
+For Euclidean $E$, this is the flat-spacetime proper-time inequality in any
+spatial dimension. The straight affine path attains the right side. No division
+by the endpoint proper interval occurs, so null endpoints and coincident
+endpoints are covered. Cut/conjugate-point
+phenomena are different statements and are not inferred from this flat bound.
+
+\subsection{Near-null count correction}
+Fix an integer $k\geq1$ and set $N=n+k$, $J=n$. The continuum area is
+$A_n=kn+k^2/2$. The exact lattice theorem bounds its count correction $e_n$ by
+\[
+ n+k+\tfrac12\leq e_n\leq n+k+1.
+\]
+Division by $n+1$ and the squeeze theorem give $e_n/(n+1)\to1$, while
+$A_n/(n+1)\to k$. Thus $e_n/A_n\to1/k$. This parametrization covers exactly
+the tail of $J=N-k$. On the null ray itself the exact count is $N+1$.
+Consequently relative convergence requires control of the angular distance
+from the cone boundary, not merely increasing endpoint separation.
+
+\subsection{Null family classification}
+In the coordinatewise order on $\mathbb R^2$, an interval $[a,b]$ with $a\leq b$
+is a chain exactly when $a_1=b_1$ or $a_2=b_2$. If both inequalities are strict,
+the corners $(a_1,b_2)$ and $(b_1,a_2)$ are incomparable. If one coordinate is
+fixed, all points are ordered by the other. An order isomorphism and its inverse
+preserve this property. They therefore preserve the relation of sharing a null
+coordinate, including pairs in either order.
+
+Any injective image of a complete horizontal line must have one fixed output
+coordinate. Choose two distinct image points and compare each further point
+with both. Because the map is onto and its inverse preserves null-related
+pairs, the image is the entire corresponding null line. Images of two disjoint
+horizontal lines cannot belong to different families, since a complete
+horizontal and a complete vertical line intersect. Thus one global choice of
+family applies to all rows. If it preserves rows, distinct rows have distinct
+second output coordinates. Null-relatedness along each column then fixes the
+first output coordinate independently of the row. The map is consequently
+\[
+ F(u,v)=(f(u),g(v)),
+\]
+where order preservation in both directions and surjectivity make $f,g$
+one-dimensional increasing order isomorphisms. If the families are exchanged,
+the same proof after one coordinate swap gives $F(u,v)=(g(v),f(u))$.
+This classification requires neither differentiability nor an assumed
+separation of coordinates. Volume preservation subsequently restricts the
+one-dimensional maps. Physical identification with a spacetime continuum is
+still a premise.
+
+\subsection{Radial orbital stability}
+For positive radius, write the effective potential in real-power form
+\[
+ V(r)=\frac{L^2}{2m}r^{-2}-kr^{2-d}.
+\]
+The real-power derivative rule gives
+\[
+ V'(r)=-\frac{L^2}{m}r^{-3}+k(d-2)r^{1-d},\quad
+ V''(r)=\frac{3L^2}{m}r^{-4}-k(d-2)(d-1)r^{-d}.
+\]
+At a stationary radius, multiply $V'(r)=0$ by $r^{-1}$ and substitute to get
+\[
+ V''(r)=k(d-2)(4-d)r^{-d}.
+\]
+For $k>0$, $d>2$ and $r>0$, positive curvature is equivalent to $d<4$.
+At $d=3$, stationarity gives $L^2/m=kr$ and, for every $s>0$,
+\[
+ V(s)-V(r)=\frac{k(s-r)^2}{2rs^2}.
+\]
+Thus $r$ is a strict global minimum on positive radii, not merely a point of
+positive second derivative. At $d=4$, stationarity forces $L^2/(2m)=k$, so the entire potential vanishes
+for every positive radius. This is an actual marginal potential, rather than
+an inference from a zero second derivative alone. The physical requirement of
+strict radial stability, and any random-walk transience criterion used to select
+an integer dimension, remain separately stated assumptions/results.
+
+\subsection{Exponential graph consensus}
+Let $I$ be finite and nonempty. Suppose $w_{ij}=w_{ji}\geq0$ and a connected
+simple graph on $I$ has $w_{ij}>0$ on every edge. Put
+\[
+ Q(x)=\sum_{i,j}w_{ij}(x_i-x_j)^2.
+\]
+Every summand is nonnegative. If $Q(x)=0$, each positive-weight edge has
+$x_i=x_j$, and propagation along actual graph walks makes $x$ constant.
+On the centered unit sphere $\sum_i x_i=0$, $\sum_i x_i^2=1$, this is
+impossible. That sphere is compact, and $Q$ is continuous, so its infimum is
+some $\delta>0$. If the centered sphere is empty (the one-vertex case), any
+positive $\delta$ serves. Rescaling proves the Poincar\'e inequality
+\[
+ Q(x)\geq\delta\sum_i x_i^2\quad\text{whenever }\sum_i x_i=0.
+\]
+Thus the gap is constructed from connectivity and positive edge weights.
+Its relation to the usual nonzero
+Laplacian eigenvalue is $\delta=2\lambda_2$ when the minimum is attained on
+a nonempty centered sphere.
+
+For an actual differentiable solution
+$c_i'=\sum_j w_{ij}(c_j-c_i)$, symmetry gives conservation of the mean $m$.
+Set $x_i=c_i-m$ and $E=\sum_i x_i^2$. Expanding and exchanging the two finite
+indices gives the exact derivative
+\[
+ E'=-Q(x)\leq-\delta E.
+\]
+Consequently $(e^{\delta t}E(t))'\leq0$. Integration, or the derivative
+criterion for global monotonicity, proves for every $t\geq s$,
+\[
+ E(t)\leq e^{-\delta(t-s)}E(s).
+\]
+This is exponential decay of the actual weighted ODE solutions about their
+conserved mean. The componentwise bound $(c_i-m)^2\leq E$ and the exponential limit also prove $c_i(t)\to m$. It does not assert that this ODE is an interacting-field
+renormalization equation.
+
+\subsection{Diamond and Poisson moments}
+The rest-frame region is the measurable subset
+\[
+ \mathcal D_s=\{(t,x):0\leq t\leq s,\ \|x\|\leq\min(t,s-t)\}
+ \subset\mathbb R\times\mathbb R^d.
+\]
+Fubini's theorem for the product Lebesgue measure identifies its measure with
+the integral of its Euclidean-ball slices. The ball-volume theorem gives
+$\operatorname{vol}(B_r)=v_dr^d$, with
+$v_d=(\sqrt\pi)^d/\Gamma(d/2+1)$. Split the time interval at $s/2$. The radius
+is $t$ on the first half and $s-t$ on the second. Reflection of the second
+integral gives
+\[
+ \operatorname{vol}(\mathcal D_s)
+ =2v_d\int_0^{s/2}r^d\,dr
+ =\frac{v_d s^{d+1}}{(d+1)2^d}.
+\]
+The three-ball coefficient $v_3=4\pi/3$ gives
+$\operatorname{vol}(\mathcal D_s)=\pi s^4/24$ in spacetime dimension four.
+This derivation concerns the actual set and its measure, rather than assuming
+its slice formula as a premise.
+
+For a Poisson count of rate $r\geq0$, use the actual probability masses
+$p_n=e^{-r}r^n/n!$. They satisfy $(n+1)p_{n+1}=rp_n$. Shifting the absolutely
+convergent nonnegative series gives
+\[
+ \sum_n np_n=r,\qquad \sum_n n(n-1)p_n=r^2,
+ \qquad \sum_n n^2p_n=r^2+r.
+\]
+These finite sums of the series also prove first- and second-moment
+integrability for the Poisson probability measure. Therefore its actual
+expectation is $r$ and its variance is $r^2+r-r^2=r$, including $r=0$.
+Taking $r=\rho\operatorname{vol}(\mathcal D_s)$ proves the count moments once
+the Poisson sprinkling model and density are specified. The Poisson law is a
+probabilistic model assumption. The two moments are deductions from that law.
+
+
+\subsection{Curved first variation}
+Write a differentiable symmetric metric as a field of continuous bilinear forms
+$g_x(u,v)$ and its actual derivative as $Dg_x[h](u,v)$. Let $x_\epsilon(t)$
+be a differentiable timelike variation with actual velocities
+$v_\epsilon=\partial_t x_\epsilon$, variation $H=\partial_\epsilon x_\epsilon$
+and $W=\partial_\epsilon v_\epsilon=\partial_tH$. At $\epsilon=0$ assume unit
+speed $g_x(v,v)=1$ and the affine geodesic equation in lowered form
+\[
+ Dg_x[v](v,z)+g_x(a,z)=\tfrac12Dg_x[z](v,v)\quad\text{for every }z,
+ \qquad a=\partial_t v.
+\]
+For a nondegenerate metric this is the usual connection equation with the
+first index lowered. The chain rule, bilinearity and metric symmetry give
+\[
+ \partial_\epsilon\sqrt{g_{x_\epsilon}(v_\epsilon,v_\epsilon)}
+ =\frac{Dg_{x_\epsilon}[H](v_\epsilon,v_\epsilon)
+           +2g_{x_\epsilon}(v_\epsilon,W)}
+        {2\sqrt{g_{x_\epsilon}(v_\epsilon,v_\epsilon)}}.
+\]
+Joint continuity and timelikeness give a uniform bound for this derivative on
+a compact parameter strip. This supplies the domination required to
+differentiate the proper-time integral. At the central unit-speed path the
+geodesic equation converts the numerator to
+\[
+ \tfrac12Dg_x[H](v,v)+g_x(v,W)
+ =\frac{d}{dt}\bigl(g_x(v,H)\bigr).
+\]
+The fundamental theorem of calculus therefore proves
+\[
+ \left.\frac{d}{d\epsilon}\right|_{0}
+       \int_a^b\sqrt{g_{x_\epsilon}(v_\epsilon,v_\epsilon)}\,dt
+ =g_{x(b)}(v(b),H(b))-g_{x(a)}(v(a),H(a))=0
+\]
+when the endpoint variation vanishes. This establishes stationarity of the
+actual integral. Global maximality in curved metrics requires additional conditions.
+
+\subsection{Lattice return asymptotics}
+A length-$n$ nearest-neighbor path on $\mathbb Z^d$ is a word in the $2d$
+signed coordinate directions. Give every word probability $(2d)^{-n}$.
+Splitting off its first letter proves that the actual word-count probability
+is the recursively constructed averaging kernel
+\[
+ p_0(x)=\mathbf1_{x=0},\qquad
+ p_{n+1}(x)=\frac1{2d}\sum_{e\in\{\pm e_1,\ldots,\pm e_d\}}p_n(x+e).
+\]
+The upper-bound proof conditions on the sequence of chosen coordinates.
+Given its counts $N_i$, the coordinate kernels factor and each one-dimensional
+factor is at most $\sqrt2/\sqrt{N_i+1}$. A finite multinomial exponential
+estimate controls schedules with any small $N_i$. On all other schedules the
+product is bounded by the corresponding $n^{-d/2}$ factor. This constructs
+an explicit finite constant $C_d$ with $p_n(x)\leq C_d n^{-d/2}$ for $n\geq1$.
+The return series is consequently finite for $d\geq3$, by the real $p$-series
+test. This proves the finite-expected-visit transience criterion for the actual
+nearest-neighbor path law.
+
+For the matching lower bound no local central limit theorem is necessary.
+Finite support makes all fixed-time spatial sums summable. The recurrence
+proves total mass one, symmetry, Chapman--Kolmogorov and the exact second moment
+$\sum_x|x|^2p_n(x)=n$. Hence at least half the probability mass is in the ball
+$|x|^2\leq2n$. This ball lies in a lattice cube with at most
+$6^dn^{d/2}$ sites. Cauchy--Schwarz and Chapman--Kolmogorov give
+\[
+ p_{2n}(0)=\sum_xp_n(x)^2
+ \geq\frac{(\sum_{|x|^2\leq2n}p_n(x))^2}
+              {\#\{x:|x|^2\leq2n\}}
+ \geq\frac{1}{4\,6^d n^{d/2}}.
+\]
+Together these bounds prove $p_{2n}(0)\asymp n^{-d/2}$ in every positive
+integer dimension. The independent planar counting proof rotates a path by
+$(x,y)\mapsto(x+y,x-y)$, giving
+$p_{2n}(0)=\binom{2n}{n}^2/16^n$. A direct binomial induction bounds this below
+by a harmonic term and proves divergence of the planar return series.
+The walk model and its finite-expected-return criterion remain premises of
+the observer-selection argument. Neither is a theorem about observerhood.
+
+\paragraph{Formal counterparts.}
+The principal checked declarations are listed below. Their full statements
+specify the hypotheses. The build and axiom records identify the verified revision.
+{\small\begin{flushleft}
+\path{TongWorld.continuous_multiplicative_clock_logarithmic}\\
+\path{TongWorld.ErgodicProof.birkhoff_pointwise_ergodic}\\
+\path{TongWorld.ergodic_attenuation_clock_calibration}\\
+\path{TongWorld.independent_clock_fluctuations}\\
+\path{TongWorld.continuous_proper_time_maximal}\\
+\path{TongWorld.curved_geodesic_proper_time_stationary}\\
+\path{TongWorld.measure_preserving_null_plane_lorentz}\\
+\path{TongWorld.near_null_relative_correction}\\
+\path{TongWorld.rest_causal_diamond_volume}\\
+\path{TongWorld.four_dimensional_diamond_volume}\\
+\path{TongWorld.poisson_count_variance}\\
+\path{TongWorld.connected_consensus_exponential_decay}\\
+\path{TongWorld.connected_consensus_converges}\\
+\path{TongWorld.stationary_orbit_curvature_positive_iff}\\
+\path{TongWorld.dimension_three_stationary_strict_minimum}\\
+\path{TongWorld.LatticeWalk.srwHeat_sup_bound}\\
+\path{TongWorld.LatticeWalk.kernel_eq_uniform_word_probability}\\
+\path{TongWorld.LatticeWalk.high_dimensional_expected_visits_finite}\\
+\path{TongWorld.LatticeWalk.lattice_return_probability_two_sided}
+\end{flushleft}}
+
+\subsection{Return dimension criterion}
+The lower and upper bounds above imply, for every integer $d>0$,
+\[
+ \sum_{n\geq0}\Pr(S_n=0)<\infty\quad\Longleftrightarrow\quad d\geq3.
+\]
+The forward direction does not assume a local central limit theorem. If
+$d\leq2$, then for $n\geq1$, $\sqrt n^{\,d}\leq n$, so the proved
+lower bound on the even subsequence dominates a positive multiple of the
+harmonic series. Summability of the full series would imply summability of
+that subsequence, a contradiction. The converse is the proved kernel upper
+bound and the $p$-series criterion. Combining this actual walk criterion with
+positive actual second derivative of the stationary radial potential gives
+$d=3$. Transience first supplies $d>2$, and the curvature theorem then gives
+$d<4$. The physical requirement that these two properties are necessary for
+observers remains a modeling premise, not a mathematical theorem.
+The formal statements are
+\path{TongWorld.lattice_return_summable_iff} and
+\path{TongWorld.lattice_transience_and_orbital_stability_dimension}.

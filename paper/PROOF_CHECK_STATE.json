@@ -1,17 +1,30 @@
 {
-  "generated_at": "2026-12-01T15:00:00.343487+00:00",
-  "status": "VERIFIED_FINITE_SCOPE",
+  "generated_at": "2026-12-01T19:04:22.760125+00:00",
+  "status": "VERIFIED_DECLARED_MATHEMATICAL_SCOPE",
   "kernel_build": "PASS",
-  "axiom_audit": "PASS",
-  "public_theorems": 170,
-  "manuscript_pages": 46,
-  "independent_reviews": "completed for declared source subsets; documentation D01 independently closed",
-  "overall_formalization": "PARTIAL_FOR_COMPLETE_MANUSCRIPT",
+  "public_axiom_audit": "PASS",
+  "kernel_environment_audit": "PASS",
+  "public_theorems": 824,
+  "modules": 137,
+  "kernel_theorem_declarations": 2013,
+  "manuscript_pages": 77,
+  "independent_reviews": "hash-specific source reviews retained; complete integrated compiler audit separately passed",
+  "overall_formalization": "LEDGER_MATHEMATICAL_CHAINS_CHECKED_WITH_EXPLICIT_EXTERNAL_BACKGROUND_INPUTS",
   "full_physical_derivation": "OPEN",
-  "next_obligations": [
-    "Formalize remaining analytic import/application chains from PROOF_SKELETON.",
-    "Establish the sign of observer/world covariance in a specified unplanted ensemble.",
-    "Prove justified continuum and physical interpretation bridges."
+  "remaining_external_background": [
+    "Full Osterwalder–Schrader quantum-field reconstruction",
+    "General von Neumann modular theory",
+    "Curved-manifold heat-trace coefficient",
+    "Full spinor/Lorentz covering classification",
+    "Hardy, Gleason and Lovelock theorems",
+    "Universal reversible cellular-automaton construction"
+  ],
+  "open_physical_hypotheses": [
+    "Observer/world covariance sign in a specified unplanted ensemble",
+    "Shared Lorentzian continuum emergence",
+    "Operational interpretation of reconstructed quantum structure",
+    "Event-cone identification",
+    "Dominance of the gravitational effective action"
   ],
   "audit": "PROOF_AUDIT.json",
   "source_inventory": "../docs/theorem-inventory.json"

@@ -1,0 +1,62 @@
+\paragraph{Quantum CHSH attainment.}
+Put $r=1/\sqrt2$, and consider the normalized two-qubit state
+\[
+ |\Phi^+\rangle=r(|00\rangle+|11\rangle).
+\]
+Let Alice's observables be $A_0=Z$ and $A_1=X$, where
+\[
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Bob's observables are $B_0=r(Z+X)$ and $B_1=r(Z-X)$.
+All four matrices are Hermitian and square to the identity.
+For a binary output $a$, define
+$E^x_a=(I+(-1)^aA_x)/2$, and define $F^y_b$ from $B_y$ in the same way.
+Each effect is Hermitian and idempotent, hence positive because it
+is its own Gram matrix. The two effects for each setting sum to $I$.
+Thus these are actual projective measurements on the two tensor factors.
+
+Direct matrix multiplication gives
+\[
+ \langle\Phi^+|A_x\otimes B_y|\Phi^+\rangle
+   =r(-1)^{xy},
+ \qquad
+ p(a,b\mid x,y)=
+ \langle\Phi^+|E^x_a\otimes F^y_b|\Phi^+\rangle
+   =\frac{1+r(-1)^{a\oplus b\oplus xy}}4.
+\]
+The state normalization uses $2r^2=1$, and the correlation computation
+uses $2r^3=r$. Both marginal output laws are uniform, independently
+of the other party's input. Summing the actual Born law over the event
+$a\oplus b=xy$ yields
+\[
+ \Pr(\text{CHSH win}\mid x,y)=\frac{1+1/\sqrt2}{2}.
+\]
+The four correlations also give
+\[
+ \langle A_0B_0\rangle+\langle A_0B_1\rangle+
+ \langle A_1B_0\rangle-\langle A_1B_1\rangle=2\sqrt2.
+\]
+The formal companion proves the matrix identities,
+positive measurement effects, normalized Bell state, full joint Born
+law and the resulting success and CHSH values.
+
+\paragraph{Classical attainment.}
+The classical isotropic boundary also has an explicit local realization.
+Choose three independent fair shared bits $s,t,u$. Define
+\[
+ g_{s,t}(x,y)=xy\oplus\mathbf1_{\{x=s,\,y=t\}},\qquad
+ A=u\oplus g_{s,t}(x,0),\qquad
+ B=u\oplus g_{s,t}(0,y)\oplus g_{s,t}(0,0).
+\]
+Alice's response depends only on $x$ and the shared bits, and Bob's
+response depends only on $y$ and the shared bits.
+Summing their deterministic output law with weight $1/8$ over
+$(s,t,u)$ gives exactly
+\[
+ p(a,b\mid x,y)=\frac{1+\tfrac12(-1)^{a\oplus b\oplus xy}}4.
+\]
+Thus this local model has uniform marginals and conditional CHSH success
+$3/4$ for every input pair. The theorems
+\texttt{classical\_local\_realization} and
+\texttt{classical\_success} verify these finite sums.

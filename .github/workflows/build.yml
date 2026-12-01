@@ -8,20 +8,32 @@ permissions:
 jobs:
   lean:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: 2
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache@v5
+        with:
+          path: .lake
+          key: tongworld-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: tongworld-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
-          build: true
+          use-github-cache: false
+          build: false
           test: false
           lint: false
       - run: bash scripts/check-lean.sh
       - uses: actions/upload-artifact@v4
         with:
           name: lean-axiom-audit
-          path: build/axioms.log
+          path: |
+            build/axioms.log
+            build/kernel-audit.log
+            build/proof-source-hashes.json
+            build/dependency-integrity.json
   paper:
     runs-on: ubuntu-latest
     timeout-minutes: 15

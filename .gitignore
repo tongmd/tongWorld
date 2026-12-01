@@ -8,3 +8,4 @@ build/
 *.synctex.gz
 *.olean
 *.ilean
+__pycache__/

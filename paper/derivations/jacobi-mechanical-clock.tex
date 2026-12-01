@@ -1,0 +1,52 @@
+\section{The Jacobi mechanical clock}
+\label{app:jacobi-mechanical-clock}
+Let $g_q$ be a differentiable symmetric mass metric, $V$ a differentiable potential, and $W(q)=E-V(q)>0$ along the curve. The Jacobi metric is $G_q=2W(q)g_q$. Its actual derivative is
+\[
+ DG_q[z](u,v)=-2\,DV_q[z]g_q(u,v)+2W(q)Dg_q[z](u,v).
+\]
+For any positive continuous kinetic profile $K$ and positive continuous $W$, the pointwise lapse inequality integrates to
+\[
+ \int_a^b\left(\frac{K}{e}+We\right)d\lambda
+ \geq\int_a^b 2\sqrt{KW}\,d\lambda,
+ \qquad e_*=\sqrt{K/W}.
+\]
+The constructed $e_*$ attains equality in the actual interval integral. Thus the elimination is a minimum over continuous positive lapse fields. In the geometric application $K=g_q(q',q')/2$, the reduced integrand is $\sqrt{G_q(q',q')}$.
+
+Take a unit-speed Jacobi geodesic $q(\lambda)$ and write $v=q'$ and $a=q''$. Unit speed means $2Wg(v,v)=1$, so its minimizing lapse is $e_*=1/(2W)$. Define the mechanical time by
+\[
+ t(\lambda)=\int_{\lambda_0}^{\lambda}\frac{ds}{2W(q(s))}.
+\]
+The fundamental theorem of calculus gives $t'=1/(2W)>0$. The inverse function theorem constructs a local inverse $\lambda(t)$ on an open time interval. The physical path $Q(t)=q(\lambda(t))$ has actual derivatives
+\[
+ \dot Q=2Wv,
+ \qquad
+ \ddot Q=4W^2a-4W\,DV[v]v.
+\]
+These follow by differentiating the same composed path. The acceleration is not an independently chosen variable.
+
+The lowered Jacobi geodesic equation is
+\[
+ DG[v](v,z)+G(a,z)=\frac12DG[z](v,v).
+\]
+Substitute the derivative of $G$ and multiply by $2W$. Using $2Wg(v,v)=1$ gives
+\[
+ g(\ddot Q,z)+Dg[\dot Q](\dot Q,z)
+       -\frac12Dg[z](\dot Q,\dot Q)=-DV[z]
+\]
+for every test vector $z$. This is Newton's equation in the specified variable mass metric, written with its index lowered. The same normalization gives
+\[
+ \frac12g(\dot Q,\dot Q)+V=E.
+\]
+Conversely, under the same normalization and the displayed velocity and acceleration change, the Newton equation implies the Jacobi connection equation. The algebraic equivalence and the constructed local change of parameter are separate checked steps. The geodesic-to-stationary-length theorem supplies the corresponding stationary reduced action under its stated smoothness and endpoint conditions. No global minimality past conjugate points is asserted.
+
+The formal statements include
+{\small\begin{flushleft}
+\path{jacobi_lapse_action_minimum}\\
+\path{lapse_clock_local_inverse}\\
+\path{lapse_reparameterized_derivatives}\\
+\path{jacobiMetric_hasFDerivAt}\\
+\path{jacobi_geodesic_newton_iff}\\
+\path{unit_jacobi_lapse}\\
+\path{jacobi_mechanical_energy}\\
+\path{jacobi_geodesic_mechanical_trajectory}.
+\end{flushleft}}

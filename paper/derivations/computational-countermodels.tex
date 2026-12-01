@@ -1,0 +1,75 @@
+\section{Computational countermodels}
+\label{app:computational-countermodels}
+
+\subsection{Changing the description machine}
+Let $U$ be a partial recursive prefix machine and fix a finitely encoded
+output $w_*$. Define
+\[
+ U_*(0)=w_*,\qquad U_*(1p)=U(p),
+\]
+with every other code undefined. The code $0$ cannot prefix an old program,
+whose first bit is $1$. Prefix relations between old programs reduce to the
+corresponding relations in the halting domain of $U$. Thus $U_*$ remains
+prefix-free. Its decoder is primitive recursive, and partial evaluation of
+$U$ preserves partial recursiveness. Undefined codes retain nontermination.
+
+If a computable compiler $c$ simulates another machine $V$ through $U$ and
+$|c(p)|\leq |p|+k$, then $c_*(p)=1c(p)$ simulates $V$ through $U_*$ and
+$|c_*(p)|\leq|p|+k+1$. The construction therefore preserves the universal
+compiler property and assigns $w_*$ a one-bit code. The distinction between
+the description of a world and the description of its interpreter determines
+where the construction stores its complexity.
+\texttt{DescriptionMachines.lean} checks the partial evaluator, halting-domain
+prefix relation, and computable compiler transformation.
+
+\subsection{Finite Boolean computation}
+Use the ordinary input, constant, AND, OR, and NOT operations. For each input
+row $r\in\{0,1\}^n$, construct the conjunction
+\[
+ C_r(x)=\bigwedge_{i=1}^n
+ \begin{cases}x_i,&r_i=1,\\ \neg x_i,&r_i=0.\end{cases}
+\]
+It evaluates to true exactly when $x=r$. For a Boolean function $f$, the
+finite circuit
+\[
+ C_f(x)=\bigvee_{r:f(r)=1}C_r(x)
+\]
+therefore evaluates to $f(x)$ on every input. Apply the construction to each
+output bit for a finite protocol. Empty inputs and constant outputs are
+included. The circuit has an explicit finite syntax and a recursively defined
+evaluation function in \texttt{BooleanCircuits.lean}. This construction
+establishes realizability and makes no efficiency claim.
+
+\subsection{Exact rational sampling}
+For a nonnegative rational probability vector $q_i$ with $\sum_iq_i=1$, write
+$q_i=a_i/b_i$ with $a_i\geq0$ and $b_i>0$. Choose
+\[
+ D=\prod_i b_i,\qquad c_i=a_i\prod_{j\ne i}b_j.
+\]
+Then $c_i\in\mathbb N$, $c_i=q_iD$, and $\sum_i c_i=D>0$.
+The finite seed space
+$\Omega=\{(i,j)\mid 0\leq j<c_i\}$ has $D$ elements. Its uniform law,
+pushed forward by $(i,j)\mapsto i$, is exactly $q_i$.
+The proof constructs the counts before computing the actual projection
+probability. It therefore applies to every finite rational law, including
+zero-probability outcomes.
+
+\subsection{A nonrelativistic lattice mode}
+For lattice sites $n\in\mathbb Z$, set $\psi_\theta(n)=e^{in\theta}$ and
+\[
+ (H\psi)(n)=J\bigl(2\psi(n)-\psi(n+1)-\psi(n-1)\bigr).
+\]
+The exponential addition rule gives the exact generalized eigenmode
+\[
+ H\psi_\theta=2J(1-\cos\theta)\psi_\theta.
+\]
+With $\theta=ak$, the identity $1-\cos(ak)=2\sin^2(ak/2)$ and the derivative
+of sine at zero give
+\[
+ \lim_{k\to0,\ k\ne0}\frac{2J(1-\cos ak)}{k^2}=Ja^2.
+\]
+\texttt{LatticeDispersion.lean} proves the actual difference-operator identity
+and punctured limit. These Bloch functions are generalized modes on the
+infinite lattice. Their quadratic low-momentum dispersion supplies the
+counterexample to identifying local reversible dynamics with a universal
+linear massless dispersion.

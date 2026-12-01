@@ -1,0 +1,104 @@
+\section{Selection and optimal rank}
+\label{app:entropy-rank-selection}
+
+\subsection{Observation entropy}
+Let $p$ be a discrete probability law with finite Shannon entropy and let
+$g:A\to B$ be a deterministic observation. Neither alphabet needs to be finite.
+Write $q_b=\sum_{a:g(a)=b}p_a$. The fiber sums are nonnegative and sum to one.
+For every positive atom, $p_a\le q_{g(a)}\le1$, so
+\[
+ 0\le -p_a\log q_{g(a)}\le -p_a\log p_a.
+\]
+The upper bound proves summability before any regrouping. Summing over fibers
+then gives $H(q)=\sum_a-p_a\log q_{g(a)}$. Consequently
+\begin{equation}
+ H(p)=H(q)+\sum_a p_a\log\frac{q_{g(a)}}{p_a}\ge H(q),
+ \label{eq:discrete-observation-chain}
+\end{equation}
+where zero atoms contribute zero. Thus the deterministic quotient cannot
+increase state entropy even on a countably supported infinite state space.
+The Lean proof establishes coarse-law normalization and entropy summability,
+as well as the exact identity, in \texttt{EntropyStructure}.
+
+The reversible record example uses the actual Boolean involution
+$C(x,m)=(x,m\oplus x)$. With fair $X$ and blank memory, the input law has mass
+$1/2$ on $(0,0)$ and $(1,0)$. Its pushforward has mass $1/2$ on $(0,0)$ and
+$(1,1)$. Both joint entropies are $\log2$, whereas mutual information changes
+from zero to $\log2$. For a uniformly random $n$-bit memory, exactly one of
+$2^n$ strings matches a prescribed history. \texttt{RecordInformation}
+checks the involution, pushforward, entropy identities, and counting formula.
+
+\subsection{Continuous selection}
+Fix a reference measure $\mu$, a normalized density $q$, and a nonnegative
+selection weight $z$. If $Z=\int qz\,d\mu>0$ and $qz$ is integrable, then
+$q_O=qz/Z$ is a normalized density. For $qf$ and $qfz$ integrable, expanding
+the centered product and using $\int q\,d\mu=1$ gives
+\begin{align}
+ \operatorname{Cov}_q(f,z)
+ &=\int q(f-\E_q f)(z-Z)\,d\mu
+   =\int qfz\,d\mu-Z\E_q f,\\
+ \E_{q_O}f-\E_q f&=\frac{\operatorname{Cov}_q(f,z)}{Z}.
+\end{align}
+These integrability conditions make both expectations and the covariance
+ordinary finite integrals. The formal statement proves posterior normalization
+and integrability together with the identity.
+
+The inverse-weight argument has an additional, exact condition in an infinite
+space. For a target probability density $q$ and a strictly positive weight $w$,
+there exists a normalized prior $p$ with positive finite evidence and posterior
+$pw/\int pw=q$ if and only if
+\begin{equation}
+  Z_{\rm inv}=\int\frac{q}{w}\,d\mu<\infty.
+  \label{eq:inverse-weight-condition}
+\end{equation}
+Here $q/w$ is measurable and integrable. In the
+forward construction, $Z_{\rm inv}>0$ follows from normalization of $q$ and
+$w>0$, and $p=q/(wZ_{\rm inv})$ has evidence $1/Z_{\rm inv}$. Conversely,
+any realizing prior satisfies $q/w=p/\int pw$, which proves integrability.
+The finite-support nonidentifiability theorem is therefore a special case of
+an exact normalizability criterion, proved in \texttt{ContinuousSelection}.
+
+For a finite observer library with maximum score $s_*$, the actual partition
+function obeys
+\[
+ Ns_*\le\log\sum_j e^{Ns_j}\le Ns_*+\log k.
+\]
+With a normalized prior $\nu$ and $\nu_*>0$, its analogue is
+$Ns_*+\log\nu_*\le\log\sum_j\nu_j e^{Ns_j}\le Ns_*$.
+\texttt{SelectionLogBounds} derives positivity and then applies the logarithm.
+
+\subsection{Optimal matrix rank}
+The threshold rule follows from the geometry of the kernel of each competing map. Let $T:E\to F$
+act between finite-dimensional real inner-product spaces. Choose an orthonormal
+eigenbasis $b_i$ of $T^*T$, with eigenvalues $\lambda_i=s_i^2\ge0$.
+For an arbitrary competing map $B$, let $P$ be the orthogonal projection onto
+$\ker B$ and put $q_i=\|Pb_i\|^2$. Parseval's identity gives
+\[
+ 0\le q_i\le1,\qquad
+ \sum_iq_i=\dim\ker B=\dim E-\rank B.
+\]
+Projection contracts the Hilbert--Schmidt norm. Since $BP=0$,
+\begin{equation}
+ \|T-B\|_F^2\ge\|(T-B)P\|_F^2
+ =\|TP\|_F^2=\sum_i\lambda_iq_i.
+\end{equation}
+Therefore, for $\eta\ge0$,
+\begin{equation}
+ \|T-B\|_F^2+\eta\rank B
+ \ge\sum_i\bigl[\lambda_iq_i+\eta(1-q_i)\bigr]
+ \ge\sum_i\min(\lambda_i,\eta).
+ \label{eq:rank-global-lower-bound}
+\end{equation}
+Retain exactly the modes with $\lambda_i>\eta$ using
+$T_\eta x=\sum_{\lambda_i>\eta}\langle b_i,x\rangle Tb_i$.
+The retained images are nonzero and orthogonal, so its rank is exactly their
+number, and its discarded squared error is
+$\sum_{\lambda_i\le\eta}\lambda_i$. It attains
+\eqref{eq:rank-global-lower-bound} and is a global optimizer over all $B$.
+
+If no eigenvalue equals $\eta$, equality forces $q_i=0$ for
+$\lambda_i>\eta$ and $q_i=1$ for $\lambda_i<\eta$. The dimension identity
+then fixes the rank of every optimizer. At a tie, retaining or discarding the
+corresponding mode gives the same objective. The Lean development
+\texttt{RankApproximation} constructs the spectral basis, proves the projection
+and rank identities, and establishes global optimality and the rank conclusion.

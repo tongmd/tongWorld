@@ -87,11 +87,10 @@ $e^{-as}$ is integrable over $s>0$ and
 \end{equation}
 The endpoint antiderivative is $-e^{-as}/a$; its infinite endpoint
 vanishes because $a>0$. A finite orthonormal eigendecomposition then
-gives $A^{-1}=\int_0^\infty e^{-sA}\,ds$ entry by entry. The Lean
-result here checks the actual improper integral and integrability of
-each positive scalar mode. Matrix spectral calculus, Gaussian covariance,
-and Green functions on infinite spaces have additional hypotheses and
-are treated separately.
+gives $A^{-1}=\int_0^\infty e^{-sA}\,ds$ entry by entry. The scalar integral and its matrix spectral assembly are checked in
+\texttt{MatrixResolvent.lean}. Appendix~\ref{app:continuous-fields-metric}
+derives the actual Gaussian covariance, and Appendix~\ref{app:continuum}
+treats the convergent Green integral and its asymptotic remainder.
 
 \subsection{Conservation and dissipation in weighted consensus}
 \label{sec:consensus-conservation}
@@ -147,7 +146,7 @@ $e\downarrow0$, but it is not attained within the domain $e>0$.
 Consequently the positive stationary-lapse formula requires a nonzero
 tangent; at a zero tangent the elimination is an infimum statement.
 
-\subsection{The Gaussian-path saddle is a unique global minimum}
+\subsection{The heat-kernel minimum}
 \label{sec:global-heat-saddle}
 
 For $a>0$, $b>0$, $c\geq0$, and $s>0$, define
@@ -174,12 +173,29 @@ $c=d/2$, with $r>0$, $D>0$, $\lambda>0$, $d\geq0$. Substitution gives
 \begin{equation}
  s_* = \frac{\sqrt{d^2+4\lambda r^2/D}-d}{4\lambda}.
 \end{equation}
-This exact global optimization does not assume that a Laplace
-approximation is accurate. The diffusion limit that supplies the kernel,
-the accuracy of a saddle approximation to its integral, and the
-large-distance remainder are separate analytic questions.
+The large-distance limit follows directly from the minimizing scale. For
+$a=Ar^2$, $A>0$, put $C=\sqrt{4bA}/(2b)$. Dividing by $r>0$ gives
+\[
+ \frac{s_*(r)}r
+ =\frac{\sqrt{(c/r)^2+4bA}-c/r}{2b}\longrightarrow C.
+\]
+Thus $s_*(r)\to\infty$ and
+\[
+ \frac{\log s_*(r)}r
+ =\frac{\log s_*(r)}{s_*(r)}\frac{s_*(r)}r\longrightarrow0.
+\]
+The full minimized cost consequently satisfies
+\[
+ \frac{F_r(s_*(r))}r\longrightarrow \frac AC+bC=\sqrt{4bA}.
+\]
+For $A=1/(4D)$ this is $\sqrt{\lambda/D}$, with
+$C=1/(2\sqrt{D\lambda})$. The module
+\texttt{HeatSaddleAsymptotics.lean} checks both limits of these actual
+functions. The separate Green-function calculation proves the asymptotic
+of the integral itself, including its logarithmic correction and a bounded
+remainder.
 
-\subsection{Finite detector calibration and accuracy}
+\subsection{Finite detector accuracy}
 \label{sec:finite-detector-accuracy}
 
 \begin{theorem}[Finite detector calibration and accuracy]

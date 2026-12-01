@@ -1,0 +1,13 @@
+{
+  "reviewer": "root",
+  "author": "tongworld_time_geometry",
+  "status": "PASS_EXACT_STATEMENTS",
+  "source_sha256": {
+    "TongWorld/LorentzBoost.lean": "99a92e187b11c2afcbf7696e8d23b93913e69d7f738ee166cf6041a560f551e0",
+    "TongWorld/GeneralDiamond.lean": "6092faa056104c6221a0190b704e114bcad71abb34423c34c6d8e3f9f7578477",
+    "TongWorld/BesselBounds.lean": "bce88fea5e4b96389981c9e8bd6d29ba3b5b1267f1d28d9bd41b0a454e7fc96e",
+    "TongWorld/GreenHeatIntegral.lean": "0c30bcb4dfb3240e3f1c88010628964b22be8e51c71b681dd6a71a7c687977bf",
+    "TongWorld/GreenFunction.lean": "bbbadcbfb95593bff8a0bbb961eaa30f7ddf65a3c1576eef7eb7af613c361613"
+  },
+  "report": "root-geometry-green-review.md"
+}

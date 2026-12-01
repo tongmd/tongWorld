@@ -63,10 +63,41 @@ Since $\det A=1$ makes $A$ invertible, applying the same statement with
 $A^{-1}$ proves preservation in both directions. Thus these are full complex
 special-linear congruences, rather than only diagonal real scalings.
 
-The formal results establish a faithful four-real-coordinate representation,
-the exact determinant, the positive cone, and its determinant-preserving
-complex congruence action. Identifying these coordinates with event
-displacements remains a physical hypothesis. The classification of the action
-as a double cover of the proper orthochronous Lorentz group and the choice of
-an invariant clock functional are separate results, not silently included in
-the matrix certificates.
+The congruences compose according to
+$C_A C_B=C_{AB}$, with $C_A(X)=AXA^\dagger$.
+Their kernel is exactly $\{I,-I\}$. To see this, if $C_A$ fixes every Hermitian
+matrix, its action on $I$ gives $AA^\dagger=I$. Consequently $A$ commutes
+with every Hermitian matrix. Commutation with the diagonal Pauli matrix
+forces both off-diagonal entries of $A$ to vanish. Commutation with the first
+Pauli matrix makes its diagonal entries equal, so $A=cI$.
+The determinant condition gives $c^2=1$ and hence $c=\pm1$.
+For $A=\operatorname{diag}(e^{\eta/2},e^{-\eta/2})$, direct multiplication gives
+\[
+ t'=t\cosh\eta+z\sinh\eta,\qquad
+ z'=z\cosh\eta+t\sinh\eta,\qquad x'=x,\quad y'=y.
+\]
+\texttt{SpinorAction.lean} checks the action, its exact kernel, and these
+coordinates. The full image classification as the proper orthochronous
+Lorentz group is the standard spinorial representation theorem. Identifying
+the matrix cone with event displacements remains the physical premise.
+
+\paragraph{Full Hermitian duration geometry.}
+The Pauli-coordinate theorem identifies every positive semidefinite complex
+\(2\times2\) matrix with a future Lorentz-cone vector. The norm triangle
+inequality and the proved reverse proper-interval inequality therefore give
+\[
+ \sqrt{\det(A+B)}\geq\sqrt{\det A}+\sqrt{\det B}
+\]
+directly, including singular matrices. Induction gives the corresponding
+bound for every finite positive-matrix polygon.
+For positive-definite \(X\), let \(S=X^{1/2}\). Its positive determinant is
+\(\det S=\sqrt{\det X}\). The constructed matrix
+\[
+ A=\sqrt{\det S}\,S^{-1}
+\]
+has determinant one and satisfies
+\(AXA^\dagger=\sqrt{\det X}\,I\). Thus any function invariant under these
+special-linear congruences and homogeneous under positive real scaling
+satisfies \(f(X)=f(I)\sqrt{\det X}\). Invariance and homogeneity are the
+functional hypotheses being classified; existence of a normalizing matrix
+is proved.

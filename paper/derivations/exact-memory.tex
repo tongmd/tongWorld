@@ -1,0 +1,80 @@
+\section{Exact memory retrieval}
+\label{app:exact-memory}
+Predictive compression and exact storage impose different measurement tasks.
+For exact storage of every $n$-bit word, a classical encoder $f$ and decoder $g$
+satisfy $g(f(x))=x$ for every $x\in\{0,1\}^n$. The encoder is injective, so its
+memory has at least $2^n$ distinguishable states.
+
+The quantum bound holds even if each requested bit uses a different binary
+POVM. Let $|\psi_x\rangle$ be normalized states in a $D$-dimensional Hilbert
+space, and let $E_{i,0}+E_{i,1}=I$ be positive effects that retrieve bit $i$
+with certainty. For distinct words $x,y$, choose an index $i$ with
+$x_i\ne y_i$. The common-POVM overlap bound gives
+\[
+ |\langle\psi_x|\psi_y\rangle|
+ \leq\sum_{b=0}^1
+ \sqrt{\langle\psi_x|E_{i,b}|\psi_x\rangle
+             \langle\psi_y|E_{i,b}|\psi_y\rangle}=0.
+\]
+The $2^n$ vectors are orthonormal and hence linearly independent. Therefore
+\[
+ D\geq2^n.
+\]
+Each requested index may use its own decoding POVM.
+
+Mixed encoding states obey the same bound. Write the spectral
+decomposition of a positive trace-one matrix as
+$\rho_x=\sum_j\lambda_{xj}|u_{xj}\rangle\langle u_{xj}|$.
+Its eigenvalues are nonnegative and sum to one. Select one positive eigenvalue
+for each $x$. For every positive effect $E$ with zero outcome probability,
+\[
+ 0=\operatorname{Re}\operatorname{tr}(E\rho_x)
+   =\sum_j\lambda_{xj}\langle u_{xj}|E|u_{xj}\rangle
+\]
+is a sum of nonnegative terms. The selected eigenvector therefore has zero
+probability for every wrong-bit effect, simultaneously. POVM normalization
+makes each correct-bit probability one. These selected pure states satisfy
+the preceding bound, giving $D\geq2^n$ for arbitrary density matrices as well.
+The modules \texttt{ExactRetrieval.lean} and \texttt{MixedRetrieval.lean}
+construct this argument from effects, traces and eigenvectors.
+
+\paragraph{Mixed encoding entropy.}
+The entropy bound also holds for the original mixed encoding matrices.
+Let $\rho_x\geq0$, $\tr\rho_x=1$, for every $x\in\{0,1\}^n$.
+Suppose each requested bit $i$ has a binary POVM $E_{i,b}$ satisfying
+\[
+ \tr(E_{i,b}\rho_x)=\mathbf1_{\{x_i=b\}}.
+\]
+Write the spectral decomposition as
+$\rho_x=\sum_k\lambda_{xk}|u_{xk}\rangle\langle u_{xk}|$.
+If $\lambda_{xk}>0$, every zero outcome of $\rho_x$ is also a zero
+outcome of $u_{xk}$. Indeed, its contribution belongs to the nonnegative
+sum $\sum_k\lambda_{xk}\langle u_{xk},E_{i,b}u_{xk}\rangle$.
+POVM completeness then makes its correct-bit probability one.
+For distinct words $x,y$, choose a bit where they differ.
+The positive-effect overlap inequality gives
+$\langle u_{xk},u_{y\ell}\rangle=0$ whenever both spectral weights are
+positive. Expanding the two spectral matrices into rank-one terms therefore
+gives $\rho_x\rho_y=0$.
+
+Trace one implies $0\leq\lambda_{xk}\leq1$, hence
+$\rho_x-\rho_x^2\geq0$. Put $S=\sum_x\rho_x$. The vanishing cross
+products give
+\[
+ S-S^2=\sum_x(\rho_x-\rho_x^2)\geq0.
+\]
+Since $S\geq0$, each eigenvalue $s$ satisfies $s-s^2\geq0$ and
+therefore $s\leq1$. The actual uniform average
+$\bar\rho=2^{-n}\sum_x\rho_x$ consequently obeys
+\[
+ 0\leq\bar\rho\leq2^{-n}I,\qquad \tr\bar\rho=1.
+\]
+For every positive eigenvalue $\lambda$ of $\bar\rho$,
+$-\log\lambda\geq n\log2$. Zero eigenvalues contribute zero by the
+continuous entropy convention. Summing the weighted inequalities yields
+\[
+ S(\bar\rho)\geq n\log2,\qquad S(\bar\rho)/\log2\geq n.
+\]
+\texttt{MixedMemoryEntropy.lean} proves this chain for the averaged
+density matrix. The argument allows arbitrary ranks, mixed encodings,
+bit-dependent measurements and $n=0$.

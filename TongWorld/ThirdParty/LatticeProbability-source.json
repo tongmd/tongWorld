@@ -1,0 +1,96 @@
+{
+  "repository": "https://github.com/nitromannitol/Lattice-Probability",
+  "revision": "6dae8322ce1ae5750cac7058fd58bc3afb20d932",
+  "original_toolchain": "Lean 4.35.0-rc2",
+  "status": "Adapted modules compiled and public load-bearing theorems audited with pinned Lean/mathlib 4.19.0; only standard propext, Classical.choice, Quot.sound axioms.",
+  "files": [
+    {
+      "path": "LatticeProb/Lattice/Site.lean",
+      "sha256": "87024e1c0d31075088d73613a6e6fae5cbdf744fea669b31c3b532f2f38629fd"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/Basic.lean",
+      "sha256": "4709f261a8129353eaddfaa70bf061f88cfc3656f0692fffb4a8f2291b7c2b40"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/SRW.lean",
+      "sha256": "f675759346764e2434b52d81d4d7bccecd9178ae157d3006e182f7ea0a34e572"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/Lazy.lean",
+      "sha256": "5a186464b87a54df7628f74f384fc0865310b22a045cb29ca2c22c6e12974fc3"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/OneDim.lean",
+      "sha256": "c1bc00b482a0f23fd0fd14d425fd856b1adfb6d8ce1d79422cdfd545cfcd82dc"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/Decomp.lean",
+      "sha256": "41a3039663e8af87b768a5b8a764789f8d6279c05853d353e6df636764f8ad1e"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/SRWDecomp.lean",
+      "sha256": "357a41d0f9cc282141a49fe016a5329e9f0434673f4f5a0481f0beda307d963a"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/SRWOneDim.lean",
+      "sha256": "a0029eee6a982033af8f2e41b8e88f1ed00f8a8d931b9a0ba4d87133d4998cc3"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/LazyBox.lean",
+      "sha256": "aa476ffad3db026ff6c28de755625ee3f20f9aa6eec717748453b8a522591540"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/Moment.lean",
+      "sha256": "fddcdf521d4994a93b965ca32c7632255b174dd7a4a8f2c5d54e4fce52ee084f"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/Series.lean",
+      "sha256": "bf245b78dffc6ab018e198e11220d78b56ca1403237a35b102f84cc469a498d6"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/GreenBounds.lean",
+      "sha256": "81f7e9b0ef6441996dd1b42bff5554c6e61dd8c39e3014b6367f68e8b65a7992"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/SRWSup.lean",
+      "sha256": "bdec4a8971adca3d88077b2622275b282c28ea39da67136b373055169af29a6c"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/PolyaRecurrence.lean",
+      "sha256": "06611f85ffe4a9ccf7bd38345230973525d7bedb5f7d212cfc23296847e30ef4"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/SRWDiag.lean",
+      "sha256": "377571bbf7675c8fecf95822cbdd2e0d46a26fcb858efb4992c032283e08240f",
+      "scope": "Selected support declarations and SRWDiag through diagonal lower bound only"
+    },
+    {
+      "path": "LatticeProb/Walk/GreenAndPotential/Shells.lean",
+      "sha256": "187462071a2472859bfe0f2ec077894601c247a5c2c6a941248c183b1d86fbb9",
+      "scope": "Selected support declarations and SRWDiag through diagonal lower bound only"
+    },
+    {
+      "path": "LatticeProb/Walk/SimpleRandomWalkKernels/Path.lean",
+      "sha256": "1097fa6637d5846908f5dc816ba044de9adc112606b56b991e2d458bf54f28f4",
+      "scope": "Selected support declarations and SRWDiag through diagonal lower bound only"
+    },
+    {
+      "path": "LatticeProb/Parking/ParticleHole.lean",
+      "sha256": "6008d33e8b6d6e56461172642745a536ca3df5fc7f0231666cbc93d7853d67a1",
+      "scope": "Selected support declarations and SRWDiag through diagonal lower bound only"
+    },
+    {
+      "path": "LatticeProb/Parking/ParticleHoleLemmas.lean",
+      "sha256": "b06b8a820c42cca877baa024c973931beb4e2fd6696ce7485d339debade7035f",
+      "scope": "Selected support declarations and SRWDiag through diagonal lower bound only"
+    }
+  ],
+  "adapted_source_sha256": {
+    "LatticeWalkKernel.lean": "e9aacf7c36de7ed212812451414146eff22a310097a774d0fb6e54f0478882a6",
+    "LatticeWalkRecurrence.lean": "fccf22614a6ba0376c9dce84409476b4499c3ae3e16121dd825f1bd10d85711b",
+    "LatticeWalkTransience.lean": "22e522ea165bfc5e6920ac4c5426d923e75765364a34146bb94b14f26e7f55ec",
+    "LatticeWalkAsymptotics.lean": "b3a2084d625dfd7af3d44c3b64cd484d812543cdc52bedc65ebdbb99e0e97aa6"
+  },
+  "audit": "paper/.aris/traces/proof-checker/20261202/time-geometry-axioms.txt"
+}
