@@ -1,5 +1,7 @@
 # TongWorld
 
+[![Verify TongWorld](https://github.com/tongmd/tongWorld/actions/workflows/build.yml/badge.svg)](https://github.com/tongmd/tongWorld/actions/workflows/build.yml)
+
 **A Computational and Anthropic Framework for Emergent Physics** — Tong Zhang, working paper, 2026-12-01.
 
 A timeless universe of relational patterns, computational crystallization, observer selection, common measurable clocks, causal geometry, and conditional quantum/gravitational reconstruction. The framework is a research proposal, not a completed theory of all physics.
@@ -12,7 +14,7 @@ A timeless universe of relational patterns, computational crystallization, obser
 
 ## Verification status
 
-**LaTeX:** compiled locally (see `docs/BUILD_STATUS.md`). **Lean:** source authored, but not kernel-checked in the authoring environment: Lean/Lake was unavailable and the toolchain download failed. A GitHub Actions workflow is provided to build the project and inspect its theorem dependencies. There is no claim of a successful Lean build until an actual run passes. No proof is intentionally replaced by an admitted theorem or a user-defined axiom.
+**Lean and LaTeX pass in [GitHub Actions run 46639137938](https://github.com/tongmd/tongWorld/actions/runs/46639137938)** on commit `5cf5ce5`. The pinned Lean 4.19.0 build checks the companion library, and `scripts/check-lean.sh` checks its axiom dependencies and rejects proof placeholders. The PDF also compiles locally with the new teaser. See [build details](docs/BUILD_STATUS.md) and [formalization scope](docs/FORMALIZATION.md) for the exact mathematical coverage.
 
 ## Reproduce
 

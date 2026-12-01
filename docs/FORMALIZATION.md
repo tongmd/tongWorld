@@ -1,6 +1,6 @@
 # Formalization coverage
 
-All listed theorem names are in the `TongWorld` namespace. This is a proof-source inventory, **not a kernel-verification report**. Run the pinned build and inspect the audit to establish status. Assumptions appear as theorem arguments. Standard mathlib foundations may rely on classical choice, propositional extensionality and quotient soundness.
+All listed theorem names are in the `TongWorld` namespace. The library and all 43 public declarations passed the pinned Lean 4.19.0 build and axiom audit in [GitHub Actions run 46639137938](https://github.com/tongmd/tongWorld/actions/runs/46639137938). Assumptions appear as theorem arguments. The downloaded audit contains only the standard foundational axioms `Classical.choice`, `propext`, and `Quot.sound`, with no `sorryAx`. See [build details and the preserved report](BUILD_STATUS.md).
 
 | Paper topic | Lean declarations | Exact scope |
 |---|---|---|
