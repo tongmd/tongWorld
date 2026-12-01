@@ -17,12 +17,11 @@ A timeless universe of relational patterns, computational crystallization, obser
 Install [elan](https://github.com/leanprover/elan) and a LaTeX distribution including `latexmk`, `newtx`, TikZ and PGFPlots. The Lean toolchain and mathlib release are both pinned to v4.19.0. From the project root:
 
 ```sh
-lake update
 lake exe cache get
 make check
 ```
 
-Run `make lean` or `make paper` independently. The Lean target runs `lake build` and writes an axiom report to `build/axioms.log`. The LaTeX target generates `paper/TongWorld.pdf`. The initial repository does not include a generated `lake-manifest.json`; run `lake update` to resolve and record transitive dependencies.
+Run `make lean` or `make paper` independently. The Lean target runs `lake build` and writes an axiom report to `build/axioms.log`. The LaTeX target generates `paper/TongWorld.pdf`. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 
 The CI workflow checks Lean and the paper independently and uploads the PDF and axiom-audit log. Do not infer proof validity from the presence of a file or a CI configuration.
 
