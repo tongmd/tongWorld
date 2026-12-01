@@ -1,0 +1,37 @@
+name: Verify TongWorld
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+          build: true
+          test: false
+          lint: false
+      - run: bash scripts/check-lean.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lean-axiom-audit
+          path: build/axioms.log
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: xu-cheng/latex-action@v3
+        with:
+          working_directory: paper
+          root_file: TongWorld.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TongWorld-paper
+          path: paper/TongWorld.pdf
