@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-01T15:00:00.343487+00:00",
+  "status": "VERIFIED_FINITE_SCOPE",
+  "kernel_build": "PASS",
+  "axiom_audit": "PASS",
+  "public_theorems": 170,
+  "manuscript_pages": 46,
+  "independent_reviews": "completed for declared source subsets; documentation D01 independently closed",
+  "overall_formalization": "PARTIAL_FOR_COMPLETE_MANUSCRIPT",
+  "full_physical_derivation": "OPEN",
+  "next_obligations": [
+    "Formalize remaining analytic import/application chains from PROOF_SKELETON.",
+    "Establish the sign of observer/world covariance in a specified unplanted ensemble.",
+    "Prove justified continuum and physical interpretation bridges."
+  ],
+  "audit": "PROOF_AUDIT.json",
+  "source_inventory": "../docs/theorem-inventory.json"
+}

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 scripts/theorem-inventory.py
 if ! command -v lake >/dev/null 2>&1; then
   echo 'Lean/Lake is not installed. Install elan and the pinned lean-toolchain.' >&2
   exit 127

@@ -1,0 +1,852 @@
+[
+  {
+    "name": "TongWorld.reach_bound",
+    "source": "TongWorld/Causal.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.reach_complete",
+    "source": "TongWorld/Causal.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.reach_iff",
+    "source": "TongWorld/Causal.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.null_order",
+    "source": "TongWorld/Causal.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.diamond_interval",
+    "source": "TongWorld/Causal.lean",
+    "line": 58
+  },
+  {
+    "name": "TongWorld.separable_volume_rigidity",
+    "source": "TongWorld/Causal.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.null_scaling_invariant",
+    "source": "TongWorld/Causal.lean",
+    "line": 97
+  },
+  {
+    "name": "TongWorld.null_boundary_invariant",
+    "source": "TongWorld/Causal.lean",
+    "line": 105
+  },
+  {
+    "name": "TongWorld.boost_interval",
+    "source": "TongWorld/Causal.lean",
+    "line": 110
+  },
+  {
+    "name": "TongWorld.invariant_speed",
+    "source": "TongWorld/Causal.lean",
+    "line": 118
+  },
+  {
+    "name": "TongWorld.invariant_speed_left",
+    "source": "TongWorld/Causal.lean",
+    "line": 126
+  },
+  {
+    "name": "TongWorld.proper_interval_superadditive",
+    "source": "TongWorld/Causal.lean",
+    "line": 141
+  },
+  {
+    "name": "TongWorld.two_segment_action_minimal",
+    "source": "TongWorld/Causal.lean",
+    "line": 166
+  },
+  {
+    "name": "TongWorld.shared_clock_of_minors",
+    "source": "TongWorld/ClockStructure.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.shared_clock_unique_scale",
+    "source": "TongWorld/ClockStructure.lean",
+    "line": 24
+  },
+  {
+    "name": "TongWorld.shared_clock_additive_positive",
+    "source": "TongWorld/ClockStructure.lean",
+    "line": 67
+  },
+  {
+    "name": "TongWorld.continuous_stationary_clock_affine",
+    "source": "TongWorld/ClockStructure.lean",
+    "line": 85
+  },
+  {
+    "name": "TongWorld.increasing_stationary_clock",
+    "source": "TongWorld/ClockStructure.lean",
+    "line": 102
+  },
+  {
+    "name": "TongWorld.finite_dag_longest_paths",
+    "source": "TongWorld/ClockStructure.lean",
+    "line": 112
+  },
+  {
+    "name": "TongWorld.decision_event_probability",
+    "source": "TongWorld/DecisionStructure.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.finite_bayes_policy",
+    "source": "TongWorld/DecisionStructure.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.randomized_decision_bound",
+    "source": "TongWorld/DecisionStructure.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.coarse_policy_success",
+    "source": "TongWorld/DecisionStructure.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.finer_record_bayes_advantage",
+    "source": "TongWorld/DecisionStructure.lean",
+    "line": 59
+  },
+  {
+    "name": "TongWorld.null_lattice_rectangle_card",
+    "source": "TongWorld/FiniteGeometry.lean",
+    "line": 66
+  },
+  {
+    "name": "TongWorld.null_lattice_rectangle_card_closed",
+    "source": "TongWorld/FiniteGeometry.lean",
+    "line": 114
+  },
+  {
+    "name": "TongWorld.lattice_diamond_card_null",
+    "source": "TongWorld/FiniteGeometry.lean",
+    "line": 127
+  },
+  {
+    "name": "TongWorld.lattice_causal_diamond_card",
+    "source": "TongWorld/FiniteGeometry.lean",
+    "line": 160
+  },
+  {
+    "name": "TongWorld.lattice_diamond_area_error",
+    "source": "TongWorld/FiniteGeometry.lean",
+    "line": 175
+  },
+  {
+    "name": "TongWorld.lattice_diamond_relative_error",
+    "source": "TongWorld/FiniteGeometry.lean",
+    "line": 196
+  },
+  {
+    "name": "TongWorld.normed_proper_interval_superadditive",
+    "source": "TongWorld/FiniteGeometry.lean",
+    "line": 233
+  },
+  {
+    "name": "TongWorld.finite_proper_interval_maximal",
+    "source": "TongWorld/FiniteGeometry.lean",
+    "line": 257
+  },
+  {
+    "name": "TongWorld.hermitianTwo_isHermitian",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 15
+  },
+  {
+    "name": "TongWorld.hermitianTwo_det",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.complex_posSemidef_det_nonneg",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 29
+  },
+  {
+    "name": "TongWorld.hermitianTwo_quadratic_identity",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.hermitianTwo_posSemidef_iff",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 46
+  },
+  {
+    "name": "TongWorld.pauliCoordinate_det",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 88
+  },
+  {
+    "name": "TongWorld.pauliCoordinate_posSemidef_iff",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 97
+  },
+  {
+    "name": "TongWorld.specialLinear_congruence_det",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 123
+  },
+  {
+    "name": "TongWorld.complex_congruence_posSemidef",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 130
+  },
+  {
+    "name": "TongWorld.specialLinear_congruence_posSemidef_iff",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 136
+  },
+  {
+    "name": "TongWorld.hermitian_has_pauli_coordinates",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 154
+  },
+  {
+    "name": "TongWorld.pauli_coordinates_unique",
+    "source": "TongWorld/HermitianCone.lean",
+    "line": 174
+  },
+  {
+    "name": "TongWorld.entropyQuadratic_concave",
+    "source": "TongWorld/InformationBounds.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.binary_pinsker_nats",
+    "source": "TongWorld/InformationBounds.lean",
+    "line": 54
+  },
+  {
+    "name": "TongWorld.binary_pinsker_bits",
+    "source": "TongWorld/InformationBounds.lean",
+    "line": 79
+  },
+  {
+    "name": "TongWorld.information_causality_entropy_power_bound",
+    "source": "TongWorld/InformationBounds.lean",
+    "line": 94
+  },
+  {
+    "name": "TongWorld.information_causality_from_binary_entropy",
+    "source": "TongWorld/InformationBounds.lean",
+    "line": 116
+  },
+  {
+    "name": "TongWorld.observer_world_marginal",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.observer_joint_probability",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.observer_expectation_shift",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.observer_improvement_iff",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 66
+  },
+  {
+    "name": "TongWorld.constant_observer_partition",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.selected_class_gain",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 88
+  },
+  {
+    "name": "TongWorld.selected_class_improves_iff",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 96
+  },
+  {
+    "name": "TongWorld.representation_preference_without_world_selection",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 106
+  },
+  {
+    "name": "TongWorld.extensive_weight_ratio_bound",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 115
+  },
+  {
+    "name": "TongWorld.observer_partition_score_bounds",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 133
+  },
+  {
+    "name": "TongWorld.prior_weighted_partition_bounds",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 152
+  },
+  {
+    "name": "TongWorld.extensive_posterior_deficit",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 172
+  },
+  {
+    "name": "TongWorld.score_order_robust",
+    "source": "TongWorld/ObserverSelection.lean",
+    "line": 193
+  },
+  {
+    "name": "TongWorld.clock_calibration_iff_trivial_holonomy",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 46
+  },
+  {
+    "name": "TongWorld.graph_precision_and_inverse_positive",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 82
+  },
+  {
+    "name": "TongWorld.connected_graph_zero_energy",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 101
+  },
+  {
+    "name": "TongWorld.positive_mode_resolvent",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 110
+  },
+  {
+    "name": "TongWorld.positive_lapse_bound",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 119
+  },
+  {
+    "name": "TongWorld.positive_lapse_minimizer",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 144
+  },
+  {
+    "name": "TongWorld.spectralSubsetCost_eq_residual",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 167
+  },
+  {
+    "name": "TongWorld.spectral_subset_threshold",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 177
+  },
+  {
+    "name": "TongWorld.heat_saddle_unique_minimum",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 271
+  },
+  {
+    "name": "TongWorld.consensus_conservation_and_dissipation",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 340
+  },
+  {
+    "name": "TongWorld.FiniteClock.detector_integral",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 539
+  },
+  {
+    "name": "TongWorld.FiniteClock.detector_variance",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 544
+  },
+  {
+    "name": "TongWorld.FiniteClock.detector_relative_rms",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 571
+  },
+  {
+    "name": "TongWorld.FiniteClock.detector_fractional_chebyshev",
+    "source": "TongWorld/PhysicalConsequences.lean",
+    "line": 603
+  },
+  {
+    "name": "TongWorld.reflection_positive",
+    "source": "TongWorld/Quantum.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.conditional_product_factorization",
+    "source": "TongWorld/Quantum.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.binary_signal_norm",
+    "source": "TongWorld/Quantum.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.binary_signal_overlap",
+    "source": "TongWorld/Quantum.lean",
+    "line": 41
+  },
+  {
+    "name": "TongWorld.bernoulli_growth",
+    "source": "TongWorld/Quantum.lean",
+    "line": 48
+  },
+  {
+    "name": "TongWorld.base_le_one_of_uniform_bound",
+    "source": "TongWorld/Quantum.lean",
+    "line": 65
+  },
+  {
+    "name": "TongWorld.information_causality_bound",
+    "source": "TongWorld/Quantum.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.chsh_squared_bound",
+    "source": "TongWorld/Quantum.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.hermitian_minkowski",
+    "source": "TongWorld/Quantum.lean",
+    "line": 89
+  },
+  {
+    "name": "TongWorld.hermitian_eigenvalue_cone",
+    "source": "TongWorld/Quantum.lean",
+    "line": 96
+  },
+  {
+    "name": "TongWorld.hermitian_null_congruence",
+    "source": "TongWorld/Quantum.lean",
+    "line": 108
+  },
+  {
+    "name": "TongWorld.massless_speed",
+    "source": "TongWorld/Quantum.lean",
+    "line": 118
+  },
+  {
+    "name": "TongWorld.complex_conditional_product",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 15
+  },
+  {
+    "name": "TongWorld.complex_likelihood_absorption",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.complex_boundary_reflection_positive",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 50
+  },
+  {
+    "name": "TongWorld.boundary_mixture_form",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.joint_reflection_positive",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 98
+  },
+  {
+    "name": "TongWorld.factorized_conditioning_positive",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 107
+  },
+  {
+    "name": "TongWorld.conditionedKernel_probability",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 126
+  },
+  {
+    "name": "TongWorld.conditionedKernel_form",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 140
+  },
+  {
+    "name": "TongWorld.conditionedKernel_reflection_positive",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 157
+  },
+  {
+    "name": "TongWorld.oppositeJoint_is_probability",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 176
+  },
+  {
+    "name": "TongWorld.independent_fair_reflection_positive",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 185
+  },
+  {
+    "name": "TongWorld.opposite_event_probability",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 194
+  },
+  {
+    "name": "TongWorld.arbitrary_conditioning_breaks_reflection_positivity",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 199
+  },
+  {
+    "name": "TongWorld.twoStateKernel_mul",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 207
+  },
+  {
+    "name": "TongWorld.twoStateKernel_one",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 213
+  },
+  {
+    "name": "TongWorld.twoStateKernel_modes",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 217
+  },
+  {
+    "name": "TongWorld.twoStateKernel_quadratic",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 224
+  },
+  {
+    "name": "TongWorld.twoStateKernel_positive",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 233
+  },
+  {
+    "name": "TongWorld.twoStateKernel_pow",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 240
+  },
+  {
+    "name": "TongWorld.twoStateMarkov_semigroup",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 251
+  },
+  {
+    "name": "TongWorld.twoStateMarkov_stochastic",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 257
+  },
+  {
+    "name": "TongWorld.twoStateUnitary_unitary",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 274
+  },
+  {
+    "name": "TongWorld.twoStateUnitary_group",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 294
+  },
+  {
+    "name": "TongWorld.twoStateUnitary_return_probability",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 304
+  },
+  {
+    "name": "TongWorld.binarySignalDensity_eq_ensemble",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 324
+  },
+  {
+    "name": "TongWorld.binarySignalDensity_spectrum",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 339
+  },
+  {
+    "name": "TongWorld.binarySignalSpectrum_probability",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 348
+  },
+  {
+    "name": "TongWorld.binarySignal_entropy_lt_one_bit",
+    "source": "TongWorld/QuantumStructure.lean",
+    "line": 363
+  },
+  {
+    "name": "TongWorld.observational_refinement",
+    "source": "TongWorld/Selection.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.decision_refinement",
+    "source": "TongWorld/Selection.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.static_odds",
+    "source": "TongWorld/Selection.lean",
+    "line": 30
+  },
+  {
+    "name": "TongWorld.normalize_sum",
+    "source": "TongWorld/Selection.lean",
+    "line": 41
+  },
+  {
+    "name": "TongWorld.anthropic_nonidentifiability",
+    "source": "TongWorld/Selection.lean",
+    "line": 48
+  },
+  {
+    "name": "TongWorld.posterior_deficit_bound",
+    "source": "TongWorld/Selection.lean",
+    "line": 94
+  },
+  {
+    "name": "TongWorld.two_type_concentration",
+    "source": "TongWorld/Selection.lean",
+    "line": 116
+  },
+  {
+    "name": "TongWorld.finite_relative_mass_vanishes",
+    "source": "TongWorld/Selection.lean",
+    "line": 126
+  },
+  {
+    "name": "TongWorld.finite_ratio_concentration",
+    "source": "TongWorld/Selection.lean",
+    "line": 141
+  },
+  {
+    "name": "TongWorld.reversal_symmetry",
+    "source": "TongWorld/Selection.lean",
+    "line": 151
+  },
+  {
+    "name": "TongWorld.boltzmannWeight_pos",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 30
+  },
+  {
+    "name": "TongWorld.thermalPartition_pos",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.prior_gibbs_variational",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 43
+  },
+  {
+    "name": "TongWorld.thermalMoment_hasDerivAt",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.thermalLaw_moment",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.thermalVariance_expansion",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 83
+  },
+  {
+    "name": "TongWorld.thermalVariance_nonneg",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 101
+  },
+  {
+    "name": "TongWorld.logPartition_hasDerivAt",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 109
+  },
+  {
+    "name": "TongWorld.thermalMean_hasDerivAt",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 119
+  },
+  {
+    "name": "TongWorld.logPartition_second_derivative",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 132
+  },
+  {
+    "name": "TongWorld.thermalMean_deriv_nonpos",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 143
+  },
+  {
+    "name": "TongWorld.prior_gibbs_unique_minimizer",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 151
+  },
+  {
+    "name": "TongWorld.thermalEntropy_identity",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 175
+  },
+  {
+    "name": "TongWorld.thermalEntropy_hasDerivAt",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 194
+  },
+  {
+    "name": "TongWorld.thermalEntropy_deriv_nonpos",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 209
+  },
+  {
+    "name": "TongWorld.thermal_exponential_moment",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 218
+  },
+  {
+    "name": "TongWorld.thermal_energy_tail_bound",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 234
+  },
+  {
+    "name": "TongWorld.thermalMean_antitone",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 268
+  },
+  {
+    "name": "TongWorld.logPartition_convex",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 275
+  },
+  {
+    "name": "TongWorld.extensive_exp_vanishes",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 290
+  },
+  {
+    "name": "TongWorld.extensive_score_ratio_vanishes",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 306
+  },
+  {
+    "name": "TongWorld.normalize_at_pivot",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 325
+  },
+  {
+    "name": "TongWorld.extensive_score_concentration",
+    "source": "TongWorld/StatisticalStructure.lean",
+    "line": 336
+  },
+  {
+    "name": "TongWorld.path_depth_bound",
+    "source": "TongWorld/Time.lean",
+    "line": 16
+  },
+  {
+    "name": "TongWorld.minimal_logical_depth",
+    "source": "TongWorld/Time.lean",
+    "line": 26
+  },
+  {
+    "name": "TongWorld.log_clock_additive",
+    "source": "TongWorld/Time.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.repeated_clock",
+    "source": "TongWorld/Time.lean",
+    "line": 41
+  },
+  {
+    "name": "TongWorld.stationary_increment_additive",
+    "source": "TongWorld/Time.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.shared_clock_minor",
+    "source": "TongWorld/Time.lean",
+    "line": 54
+  },
+  {
+    "name": "TongWorld.rank_one_threshold",
+    "source": "TongWorld/Time.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.three_dimensional_selection",
+    "source": "TongWorld/Time.lean",
+    "line": 71
+  },
+  {
+    "name": "TongWorld.kl_term_lower_bound",
+    "source": "TongWorld/Variational.lean",
+    "line": 14
+  },
+  {
+    "name": "TongWorld.kl_term_strict",
+    "source": "TongWorld/Variational.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.finiteKL_nonneg",
+    "source": "TongWorld/Variational.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.finiteKL_pos_of_ne",
+    "source": "TongWorld/Variational.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.finiteKL_eq_zero_iff",
+    "source": "TongWorld/Variational.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.finitePartition_pos",
+    "source": "TongWorld/Variational.lean",
+    "line": 86
+  },
+  {
+    "name": "TongWorld.gibbsLaw_pos",
+    "source": "TongWorld/Variational.lean",
+    "line": 90
+  },
+  {
+    "name": "TongWorld.gibbsLaw_sum",
+    "source": "TongWorld/Variational.lean",
+    "line": 94
+  },
+  {
+    "name": "TongWorld.gibbs_variational_identity",
+    "source": "TongWorld/Variational.lean",
+    "line": 101
+  },
+  {
+    "name": "TongWorld.gibbs_minimum_value",
+    "source": "TongWorld/Variational.lean",
+    "line": 113
+  },
+  {
+    "name": "TongWorld.gibbs_unique_minimizer",
+    "source": "TongWorld/Variational.lean",
+    "line": 121
+  },
+  {
+    "name": "TongWorld.entropy_uniform_gap",
+    "source": "TongWorld/Variational.lean",
+    "line": 145
+  },
+  {
+    "name": "TongWorld.entropy_le_log_card",
+    "source": "TongWorld/Variational.lean",
+    "line": 155
+  }
+]

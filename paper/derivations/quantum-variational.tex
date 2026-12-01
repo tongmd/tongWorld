@@ -1,0 +1,233 @@
+% Included by the main manuscript; no preamble or new packages required.
+\section{Finite Gibbs and quantum-structure derivations}
+\label{app:quantum-variational}
+The following results concern finite mathematical models. They do not establish
+that observer selection enforces their hypotheses. Natural logarithms are used;
+entropy in bits is obtained by dividing by $\log 2$.
+
+\subsection{Support, relative entropy, and the exact Gibbs minimizer}
+Let $I$ be a finite nonempty admissible support and let $w_i>0$ for every $i\in I$.
+Set $Z=\sum_iw_i$ and $p_i=w_i/Z$. A candidate $q$ satisfies $q_i\geq0$ and
+$\sum_iq_i=1$; zero entries of $q$ are permitted. We use $0\log0=0$. Define
+\[
+ D(q\Vert p)=\sum_iq_i(\log q_i-\log p_i),\qquad
+ H(q)=-\sum_iq_i\log q_i,\qquad
+ J_w(q)=-\sum_iq_i\log w_i-H(q).
+\]
+Reference weights that vanish are excluded from $I$ before applying the theorem.
+This is essential: finite real logarithms cannot represent an infinite energy at
+a forbidden world.
+
+For $q>0$ and $p>0$, the scalar inequality $\log(p/q)\leq p/q-1$ gives
+\[
+ q(\log q-\log p)\geq q-p.
+\]
+Equality holds exactly when $p/q=1$. At $q=0$ the left side is zero whereas
+$q-p=-p<0$, so the inequality and its strict equality characterization also hold
+there. Summing yields $D(q\Vert p)\geq\sum_i(q_i-p_i)=0$. If $q\ne p$, at
+least one scalar inequality is strict and all others are weak, so $D(q\Vert p)>0$.
+Consequently $D(q\Vert p)=0$ if and only if $q=p$.
+
+Since $\log p_i=\log w_i-\log Z$, normalization of $q$ gives
+\begin{align*}
+ D(q\Vert p)
+ &=\sum_iq_i\log q_i-\sum_iq_i\log w_i
+   +\Bigl(\sum_iq_i\Bigr)\log Z\\
+ &=J_w(q)+\log Z.
+\end{align*}
+Thus $J_w(q)=D(q\Vert p)-\log Z$, its minimum is $-\log Z$, and $p$ is its
+unique minimizer on the entire simplex, including its boundary. Taking $w_i=1$
+gives the further identity
+\[
+ D(q\Vert u)=\log|I|-H(q),\qquad u_i=|I|^{-1},
+\]
+so $H(q)\leq\log|I|$, with equality exactly at the uniform distribution.
+These statements are machine-checked in \texttt{Variational.lean}, including the
+strict scalar inequality, normalization of the Gibbs law, and equality cases.
+
+\subsection{Complex reflection positivity and conditioning}
+Let $B$ and $X$ be finite sets, $w_b\geq0$, and $c_b(x)\in\mathbb R$.
+For the probabilistic interpretation assume additionally that $w$ and every
+$c_b$ are probability distributions. These extra normalization and sign
+conditions are not needed for the algebraic positivity itself. Set
+$K_b(x,y)=c_b(x)c_b(y)$. For any $f:X\to\mathbb C$, finite distributivity and
+conjugate linearity give
+\begin{align*}
+ \sum_{x,y}K_b(x,y)\overline{f(x)}f(y)
+ &=\left(\sum_xc_b(x)\overline{f(x)}\right)
+   \left(\sum_yc_b(y)f(y)\right)\\
+ &=\left|\sum_xc_b(x)f(x)\right|^2.
+\end{align*}
+Multiplying by $w_b$ and summing gives a real nonnegative quantity. In the
+probability model this is precisely
+$\mathbb E[\overline{f(X_-)}f(X_+)]$ under conditional independence and identical
+conditional laws across the reflecting boundary. The formal theorem proves
+both vanishing imaginary part and nonnegative real part; it does not replace
+complex tests with real ones.
+
+Writing $K=\sum_b w_bK_b$, for a factorized likelihood $L(x,y)=\overline{a(x)}a(y)$,
+\[
+ \sum_{x,y}K(x,y)L(x,y)\overline{f(x)}f(y)
+ =\sum_{x,y}K(x,y)\overline{a(x)f(x)}a(y)f(y).
+\]
+Hence the original reflection-positive form applied to $af$ proves positivity
+of the weighted form. To interpret this algebra as ordinary conditioning,
+$L$ must be real nonnegative on the support and its normalizer must be strictly
+positive. Division by that normalizer then preserves positivity. In particular,
+a nonnegative real $a$ satisfies the likelihood condition. For a completely
+arbitrary complex $a$, the displayed algebra holds but need not define a
+probability measure. For real $a\geq0$ and $K\geq0$, the Lean development also defines the actual
+normalizer $Z=\sum_{x,y}K(x,y)a(x)a(y)$, proves nonnegative normalized entries
+$K(x,y)a(x)a(y)/Z$ whenever $Z>0$, and proves preservation of the complex
+reflection form. Normalization follows by summing the numerator and dividing
+by the same positive $Z$.
+
+The conditioning qualification is necessary. Let $X_-,X_+$ be independent fair
+signs. Their unconditioned law is $K(x,y)=1/4$ and is reflection positive, since
+$\mathbb E[\overline{f(X_-)}f(X_+)]=|\mathbb E f|^2$. The event
+$E=\{X_-\ne X_+\}$ has probability $1/2$. Its conditional law assigns probability
+$1/2$ to each opposite-sign pair and zero to the two equal-sign pairs. It is
+normalized and nonnegative. For the real sign observable $f(x)=x$,
+\[
+ \mathbb E[\overline{f(X_-)}f(X_+)]\mid_E=-1<0.
+\]
+All four finite sums, including the event probability and negative reflected
+correlation, are evaluated exactly in \texttt{QuantumStructure.lean}.
+
+\subsection{The two-state transfer kernel and its distinct continuations}
+For $r\in\mathbb C$, define
+\[
+ T(r)=\frac12\begin{pmatrix}1+r&1-r\\1-r&1+r\end{pmatrix}.
+\]
+Direct multiplication gives $T(r)T(s)=T(rs)$ and $T(1)=I$. The vectors
+$v_+=(1,1)^\top$ and $v_-=(1,-1)^\top$ have eigenvalues $1$ and $r$, respectively.
+They are orthogonal and span $\mathbb C^2$, so for real $r\in(0,1]$ the kernel is
+positive definite, self-adjoint, and a contraction. More explicitly, writing
+$z=\alpha v_++\beta v_-$ gives
+$z^\dagger T(r)z=2|\alpha|^2+2r|\beta|^2>0$ for nonzero $z$.
+The composition identity inductively gives $T(r)^n=T(r^n)$.
+
+Let $a>0$ and $\omega\geq0$, and put $r=e^{-a\omega}$. Define the orthogonal
+projections $P_\pm=v_\pm v_\pm^\dagger/2$. The spectral logarithm is obtained
+by applying the scalar logarithm to the two positive eigenvalues:
+\[
+ T(r)=P_++e^{-a\omega}P_-,\quad
+ H=-a^{-1}\log T(r)=\omega P_-
+ =\frac\omega2\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+There is no infinite-dimensional functional-calculus assumption in this explicit
+diagonalization. Its real continuation is
+$M(t)=P_++e^{-\omega t}P_-=T(e^{-\omega t})$.
+For $t\geq0$, both entries $(1\pm e^{-\omega t})/2$ are nonnegative and each
+row sums to one. Moreover $M(s)M(t)=M(s+t)$ and
+$M(t)v_-=e^{-\omega t}v_-$, so the alternating-mode correlation is nonincreasing, and strictly decays when
+$\omega>0$.
+
+The unitary continuation is instead
+\[
+ U(t)=P_++e^{-i\omega t}P_-
+ =T(\cos(\omega t)-i\sin(\omega t)).
+\]
+Conjugation reverses the phase, so
+$U(t)^\dagger U(t)=T(e^{i\omega t}e^{-i\omega t})=T(1)=I$;
+angle addition gives $U(s)U(t)=U(s+t)$.
+Assuming the Born measurement rule, its return probability is
+\begin{align*}
+ |U_{00}(t)|^2
+ &=\frac14\bigl((1+\cos(\omega t))^2+\sin^2(\omega t)\bigr)\\
+ &=\frac{1+\cos(\omega t)}2=\cos^2(\omega t/2).
+\end{align*}
+The Markov return probability is $(1+e^{-\omega t})/2$. Thus a positive static
+kernel supplies two mathematically different continuations when $\omega>0$
+(they coincide at $\omega=0$); it does not
+select which one describes observed dynamics.
+The Lean file checks matrix composition, powers, spectral modes, the Markov
+semigroup and stochastic entries, the unitary group and its exact return
+probability. The spectral-logarithm computation in this paragraph is an explicit
+paper derivation; no general unbounded spectral theorem is claimed formalized.
+
+\subsection{Binary signal eigenvalues and entropy saving}
+For $0\leq p\leq1$ let $s=\sqrt{p(1-p)}$. The normalized signal states in the
+main text have average density matrix
+\[
+ \rho=\begin{pmatrix}1/2&s\\s&1/2\end{pmatrix},
+ \qquad \rho v_\pm=(1/2\pm s)v_\pm.
+\]
+Thus its eigenvalue distribution is $q_\pm=1/2\pm s$. Since
+$p(1-p)=1/4-(p-1/2)^2\leq1/4$ and $s\geq0$, we have $s\leq1/2$;
+hence $q_\pm\geq0$ and $q_++q_-=1$. If $0<p<1$, then $s>0$ and this
+distribution is nonuniform. The strict entropy theorem already proved gives
+\[
+ H(q)=\log2-D(q\Vert(1/2,1/2))<\log2.
+\]
+This proves the claimed saving below one bit of ensemble entropy without a
+numerical approximation. At $p=1/2$ the spectrum is $(1,0)$ and both quantum
+and deterministic classical predictive models have zero predictive-state
+entropy. A strict advantage over the two-state classical predictor therefore
+requires $p\ne1/2$ in addition to $0<p<1$. At the excluded endpoints $p=0,1$
+the spectrum is uniform and the entropy saving vanishes. The Lean statements
+check the equal mixture of the signal projectors, both matrix eigenvectors,
+nonnegative normalized eigenvalue formulas, and the strict entropy bound;
+they do not assert a physical-qubit count or an unrestricted classical simulation
+lower bound.
+
+\subsection{Local Fisher variation and the wave equation}
+This subsection supplies the differential derivation used in the main text;
+it is not included among the finite Lean certificates above. Let $m>0$,
+$\kappa>0$, and assume $\rho>0$ and $S$ are sufficiently smooth on an open
+spacetime region. Take compactly supported smooth variations, or boundary
+conditions that remove the displayed integration-by-parts terms. For
+\[
+ L=\rho\left(S_t+\frac{|\nabla S|^2}{2m}+V\right)
+       +\kappa\frac{|\nabla\rho|^2}{\rho},
+\]
+variation in $S$ gives
+\[
+ \delta_S\mathcal A=\int\left(\rho\,\partial_t\delta S
+       +\frac\rho m\nabla S\cdot\nabla\delta S\right)
+ =-\int\left(\partial_t\rho+
+       \nabla\cdot\frac{\rho\nabla S}{m}\right)\delta S.
+\]
+Hence the continuity equation is
+$\partial_t\rho+\nabla\cdot(\rho\nabla S/m)=0$.
+For the density variation,
+\[
+ \frac{\partial L}{\partial\rho}
+ =S_t+\frac{|\nabla S|^2}{2m}+V
+       -\kappa\frac{|\nabla\rho|^2}{\rho^2},\qquad
+ \nabla\cdot\frac{\partial L}{\partial\nabla\rho}
+ =2\kappa\left(\frac{\Delta\rho}{\rho}
+                  -\frac{|\nabla\rho|^2}{\rho^2}\right).
+\]
+The corresponding Euler--Lagrange equation is therefore
+\[
+ S_t+\frac{|\nabla S|^2}{2m}+V
+ -2\kappa\frac{\Delta\rho}{\rho}
+ +\kappa\frac{|\nabla\rho|^2}{\rho^2}=0.
+\]
+Writing $R=\sqrt\rho>0$ and differentiating $\rho=R^2$ gives
+$\Delta\rho=2R\Delta R+2|\nabla R|^2$ and
+$|\nabla\rho|^2=4R^2|\nabla R|^2$. Consequently the last two terms combine
+exactly to $-4\kappa\Delta R/R$.
+
+Set $h=\sqrt{8m\kappa}>0$ and $\psi=R e^{iS/h}$. Direct differentiation gives
+\begin{align*}
+ ih\,\partial_t\psi
+ &=e^{iS/h}(ihR_t-RS_t),\\
+ \Delta\psi
+ &=e^{iS/h}\left(\Delta R+\frac{2i}{h}\nabla R\cdot\nabla S
+     +\frac{iR}{h}\Delta S-\frac{R}{h^2}|\nabla S|^2\right).
+\end{align*}
+Comparing real parts of
+$ih\,\partial_t\psi=-(h^2/2m)\Delta\psi+V\psi$ yields
+\[
+ S_t+\frac{|\nabla S|^2}{2m}+V-\frac{h^2}{2m}\frac{\Delta R}{R}=0,
+\]
+which is the density equation because $h^2/(2m)=4\kappa$.
+Comparing imaginary parts yields
+$R_t=-(\nabla R\cdot\nabla S)/m-R\Delta S/(2m)$; multiplication by $2R$
+recovers precisely the continuity equation. Thus the two variational equations
+and the Schr\"odinger equation are locally equivalent under these positivity,
+smoothness, and phase assumptions. The argument excludes zeros of $\rho$ and
+does not establish a globally single-valued phase, circulation quantization,
+a measurement rule, or a physical value of $h$.

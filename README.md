@@ -14,7 +14,11 @@ A timeless universe of relational patterns, computational crystallization, obser
 
 ## Verification status
 
-**Lean and LaTeX pass in [GitHub Actions run 46639137938](https://github.com/tongmd/tongWorld/actions/runs/46639137938)** on commit `5cf5ce5`. The pinned Lean 4.19.0 build checks the companion library, and `scripts/check-lean.sh` checks its axiom dependencies and rejects proof placeholders. The PDF also compiles locally with the new teaser. See [build details](docs/BUILD_STATUS.md) and [formalization scope](docs/FORMALIZATION.md) for the exact mathematical coverage.
+**170 public theorems across 14 modules pass the pinned Lean 4.19.0 build and axiom audit.** The expanded manuscript is 46 pages and compiles without overfull boxes or unresolved references. [Checked source hashes and axiom report](docs/BUILD_STATUS.md) · [40-item claim ledger](paper/PROOF_SKELETON.md) · [proof review](paper/PROOF_AUDIT.md).
+
+The central additions are an exact observer/world selection criterion, finite concentration and resource-response bounds, constructive shared-clock reconstruction, exact causal-diamond counting, detector accuracy, and actual complex quantum matrix proofs. The continuous analytic reconstructions and physical hypotheses have separate status in the ledger.
+
+The [GitHub workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml) repeats both the Lean and paper checks on every push. The inventory guard checks that every public theorem is included in the axiom audit.
 
 ## Reproduce
 
@@ -33,4 +37,4 @@ The CI workflow checks Lean and the paper independently and uploads the PDF and 
 
 ## Scope
 
-The code concerns mathematical consequences of explicit hypotheses, including a finite non-identifiability theorem, geometric selection, finite reachability, a scalar version of volume rigidity, light-cone invariance, and conditional quantum-information algebra. The observer-to-physical-time bridge, full quantum reconstruction, 3+1-dimensional continuum emergence and Einstein dynamics are not verified theorems of this project. The paper explains why these remain physical hypotheses.
+The library certifies mathematical consequences of explicit hypotheses. The observer-to-physical-time bridge, full quantum field reconstruction, Lorentzian continuum emergence and Einstein dynamics remain research obligations. The paper develops their conditional analytic steps and names the missing physical inputs.

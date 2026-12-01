@@ -1,0 +1,32 @@
+Independent mathematical review of observer marginalization
+
+Reviewer: quantum/statistical subagent, reviewing root-authored sources.
+Method: direct inspection of full statements, derivations and Lean definitions; no new compiler claim for these two files.
+
+Reviewed source SHA-256:
+3121330d2c7d44b50cb0238be6c3c268c201a0860248bf41ce463261c3116875  paper/derivations/observer-selection.tex
+1e67b71afc3fef5f591ebf91eb5b4f9a532845c542076543383aae8a8c0613ed  TongWorld/ObserverSelection.lean
+
+Verdict: Mathematical identities and inequalities pass, with one explicit hypothesis clarification requested below. This review does not certify unformalized cosmological interpretations.
+
+Verified correspondences:
+- observer_world_marginal and observer_joint_probability justify the joint/marginal laws under nonnegative kernel and positive total evidence.
+- observer_expectation_shift and observer_improvement_iff give exactly the covariance criterion. The manuscript supplies a normalized prior, so the covariance is ordinary covariance.
+- selected_class_gain and selected_class_improves_iff reproduce the class formulas for 0<p<1 and positive evidence. The interpretation of a,b as conditional class means follows from splitting the finite sum.
+- The two-world kernel has total evidence 4, diagonal joint masses 3/8, off-diagonal masses 1/8, conditional preferred representation 3/4, and unchanged world masses 1/2.
+- extensive_weight_ratio_bound and extensive_posterior_deficit supply the displayed finite-size estimate. The stated size threshold follows for k>1,A>0,delta>0,Delta>0 by monotonicity of exp/log; N remains nonnegative as stated.
+- Typewise sublinear remainders admit a common eventual bound for a fixed finite family. The rate Delta-2epsilon and the warning against extending this uniformly to infinite families are correct.
+- Counting and normalized-prior partition bounds match observer_partition_score_bounds and prior_weighted_partition_bounds. Their logarithmic consequences require N>0 and positive maximizing prior mass, both supplied in the text.
+- score_order_robust matches the margin>2epsilon conclusion.
+
+Requested clarification (minor hypothesis propagation):
+The finite-size subsection explicitly states a_*>0 but should also state a_i>=0 for every competitor, or simply a_i>0 for all types. These signs are hypotheses of the Lean ratio/deficit theorems and ensure that the normalized weights are probabilities. Earlier use of the word weights suggests this interpretation, but making it explicit removes ambiguity.
+
+Optional presentation clarification:
+The numerical 3,1 / 1,3 table is an unnormalized positive kernel. It is permitted by the text's instance-count weighting option. A common rescaling by 1/4 leaves the joint and world laws unchanged and makes the kernel rows sum to one. No contradiction with normalized conditional priors follows.
+
+Edge cases checked:
+Zero observer weight for some worlds; positive global evidence; p=0 or p=1 excluded from strict class comparison; singleton type family; no competitors; tied or zero score gap excluded from strict concentration; positive best prior required for logarithmic lower bound; exponentially varying library/prior outside the fixed-library limit.
+
+Unproved physical bridges:
+Neither the covariance sign nor the relative class means are forced positive by observer existence. Choosing likelihoods, counting observer instances, or selecting a representation prior remains a modeling choice. The manuscript preserves these distinctions.

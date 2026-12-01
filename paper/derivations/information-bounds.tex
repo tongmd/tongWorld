@@ -1,0 +1,48 @@
+\section{The binary entropy bound in information causality}
+\label{app:information-bounds}
+Write $h(p)=-p\log p-(1-p)\log(1-p)$ in nats, with the continuous endpoint
+convention $0\log0=0$, and define
+\[
+ g(p)=h(p)+2(p-1/2)^2,\qquad 0\leq p\leq1.
+\]
+The function $g$ is continuous on the closed interval. On its interior,
+\begin{align*}
+ g'(p)&=\log(1-p)-\log p+4p-2,\\
+ g''(p)&=4-\frac1{1-p}-\frac1p
+       =-\frac{(2p-1)^2}{p(1-p)}\leq0.
+\end{align*}
+Consequently $g$ is concave on $[0,1]$, including its endpoints. Entropy
+symmetry gives $g(1-p)=g(p)$. Applying midpoint concavity to $p$ and $1-p$
+therefore yields
+\[
+ g(p)=\frac{g(p)+g(1-p)}2\leq g(1/2)=\log2,
+ \qquad 2(p-1/2)^2\leq\log2-h(p).
+\]
+Put $p=(1+z)/2$, where $-1\leq z\leq1$. Division by the strictly positive
+$\log2$ proves the exact inequality used in the main text:
+\[
+ 1-h_2\left(\frac{1+z}{2}\right)
+ \geq\frac{z^2}{2\log2},\qquad h_2=h/\log2.
+\]
+This proof covers $z=\pm1$ by continuity rather than differentiating entropy
+at a deterministic distribution. The Lean development checks the derivatives,
+closed-interval concavity, midpoint argument, and conversion to bits.
+
+To separate the mathematical implication from the operational premise, assume
+$|E|\leq1$ and the recursive information-causality entropy budget
+\[
+ 2^k\left[1-h_2\left(\frac{1+E^k}{2}\right)\right]\leq1
+ \quad\text{for every integer }k\geq0.
+\]
+Since $|E^k|\leq1$, the proved entropy inequality gives
+\[
+ \frac{(2E^2)^k}{2\log2}\leq1,
+ \qquad (2E^2)^k\leq2\log2\quad\text{for every }k.
+\]
+A real base greater than one has unbounded nonnegative integer powers, so
+$2E^2\leq1$ and $(4E)^2\leq8$. The complete implication from the displayed
+entropy budget to the squared CHSH bound is kernel checked by
+\texttt{information\_\allowbreak causality\_\allowbreak from\_\allowbreak binary\_\allowbreak entropy}. The recursive box
+protocol, its independent-resource assumptions, and information causality
+itself remain operational premises. This deduction neither proves those
+premises from observerhood nor uniquely reconstructs the quantum correlation set.

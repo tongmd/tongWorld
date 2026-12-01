@@ -1,0 +1,191 @@
+\subsection{Exact reconstruction and uniqueness of a shared clock}
+\label{sec:exact-clock-reconstruction}
+
+Let $M:A\times I\to\mathbb R$ be a response matrix, with no finiteness
+assumption needed for the following algebra. Suppose every $2\times2$ minor
+vanishes and choose a nonzero pivot $p=M_{a_0i_0}$. Define
+\begin{equation}
+ r_a=\frac{M_{ai_0}}p,\qquad \tau_i=M_{a_0i}.
+\end{equation}
+The minor with rows $a,a_0$ and columns $i,i_0$ gives
+$pM_{ai}=M_{ai_0}M_{a_0i}$; dividing by $p$ proves
+$M_{ai}=r_a\tau_i$. Thus vanishing minors, together with a nonzero
+pivot, are sufficient for an explicit common scalar coordinate. The
+normalization is $r_{a_0}=1$. The all-zero matrix must be treated separately:
+it has a factorization, but it does not determine a common coordinate.
+
+If $M_{ai}=r_a\tau_i=r'_a\tau'_i$ and the same pivot is nonzero,
+then $r_{a_0},r'_{a_0},\tau_{i_0},\tau'_{i_0}$ are nonzero. Set
+$c=r'_{a_0}/r_{a_0}$. Equality at row $a_0$ gives
+$\tau'_i=\tau_i/c$ for every $i$. Substitution at column $i_0$,
+followed by cancellation of $\tau'_{i_0}$, gives $r'_a=cr_a$
+for every $a$. Consequently the factorization is unique up to a nonzero
+scale; if both reference rates are positive, this scale is positive.
+
+The clock interpretation requires additional structure. If the reference
+row is nonnegative, the reference column is positive, and
+$M_{a_0,k}=M_{a_0,i}+M_{a_0,j}$ whenever the specified composition
+$i\circ j=k$ is defined, then the explicit factors satisfy $r_a>0$,
+$\tau_i\geq0$, and $\tau_k=\tau_i+\tau_j$ for each such composition.
+The composition may be partial, so finite interval samples and
+zero-duration identity intervals are included. These conditions are preserved
+by positive changes of scale. The proof uses the given additive row and
+positivity; neither property follows from vanishing minors alone.
+
+\subsection{Continuous stationary increments determine an affine clock}
+\label{sec:continuous-affine-clock}
+
+Suppose $f:\mathbb R\to\mathbb R$ is continuous and
+\begin{equation}
+ f(x+y)-f(x)=f(y)-f(0)\qquad(x,y\in\mathbb R).
+\end{equation}
+Writing $g(x)=f(x)-f(0)$ gives $g(x+y)=g(x)+g(y)$ and $g(0)=0$.
+For every integer $m$, additivity gives $g(m)=mg(1)$, including
+negative integers because $g(-x)=-g(x)$. For integers $m$ and positive
+integers $n$, $ng(m/n)=g(m)=mg(1)$, hence
+$g(m/n)=(m/n)g(1)$. For any real $x$, choose rational $q_k\to x$.
+Continuity gives
+$g(x)=\lim_k g(q_k)=\lim_k q_kg(1)=xg(1)$. Therefore
+\begin{equation}
+ f(x)=[f(1)-f(0)]x+f(0).
+\end{equation}
+If $f$ is strictly increasing, the slope is positive because
+$f(1)>f(0)$; conversely a positive slope gives strictly positive
+forward increments. This is a statement on the full real domain.
+A restricted interval domain requires compatible extension or its own
+local functional-equation argument. Positivity refers to the scale or
+forward increments, rather than the values of $f$ on all of $\mathbb R$.
+
+\subsection{Existence of the longest-path clock on a finite acyclic graph}
+\label{sec:finite-longest-path-clock}
+
+Let $V$ be finite and let $u\to v$ be an acyclic dependency relation,
+meaning that no nonempty directed path returns to its starting vertex.
+Its transitive closure is a strict partial order and is well founded:
+a descending sequence in a finite set repeats a vertex and would produce
+a directed cycle. We show by induction in this order that the set of
+path lengths ending at each $v$ has an attained maximum $d(v)$.
+
+At $v$, the induction hypothesis supplies an attained finite maximum
+$d(u)$ for each predecessor $u\to v$. If there are none, the only
+path ending at $v$ has length zero, so $d(v)=0$. Otherwise define
+\begin{equation}
+ d(v)=\max_{u\to v}\{d(u)+1\}.
+\end{equation}
+The finite maximum is attained. Extending an attaining predecessor path
+by its final edge constructs a path of length $d(v)$. Every nonzero
+path ending at $v$ has a predecessor $u$ and a prefix of length at most
+$d(u)$, so its length is at most $d(v)$. This proves both existence
+and attainment, including isolated vertices.
+
+Extending an attaining path at $u$ proves $d(u)+1\leq d(v)$ for every
+edge. For any other nonnegative integer labeling $\ell$ with
+$\ell(v)\geq\ell(u)+1$, induction along a path of length $k$ gives
+$k\leq\ell(v)$. Applying this to an attaining path proves
+$d(v)\leq\ell(v)$ for every vertex. Therefore $d$ also minimizes
+the maximum label on a nonempty graph. On an empty graph, the empty
+labeling is the unique labeling, with the usual zero convention for
+the finite supremum.
+
+\subsection{Exact causal-diamond counts and the continuum error}
+\label{sec:exact-diamond-count}
+
+Consider the inclusive causal interval from $(0,0)$ to $(N,J)$ in
+the integer dependency lattice, where $N\geq0$ and $|J|\leq N$.
+The allowed edges change $n$ by $1$ and $j$ by $-1,0,$ or $1$.
+The already established reachability criterion says its nodes satisfy
+\begin{equation}
+ |j|\leq n,\qquad |J-j|\leq N-n.
+\end{equation}
+Set $a=N+J$ and $b=N-J$, which are nonnegative integers of equal
+parity. Under $u=n+j$, $v=n-j$, the four inequalities become
+$0\leq u\leq a$ and $0\leq v\leq b$. Integer $(n,j)$ map
+precisely to pairs with $u\equiv v\pmod2$: the inverse is
+$n=(u+v)/2$, $j=(u-v)/2$. This is a bijection, including the boundary.
+
+For arbitrary nonnegative integer bounds $a,b$, the number of equal-parity
+pairs in the inclusive rectangle is
+\begin{align}
+ C(a,b)
+ &=\left(\left\lfloor\frac a2\right\rfloor+1\right)
+   \left(\left\lfloor\frac b2\right\rfloor+1\right)
+   +\left\lfloor\frac{a+1}2\right\rfloor
+    \left\lfloor\frac{b+1}2\right\rfloor\\
+ &=\left\lfloor\frac{(a+1)(b+1)+1}{2}\right\rfloor.
+\end{align}
+The first term counts even-even pairs and the second odd-odd pairs.
+For the second identity, write $a=2p+\epsilon$, $b=2q+\eta$ with
+$\epsilon,\eta\in\{0,1\}$. If both remainders vanish, the rectangle
+has odd cardinality and equal-parity pairs outnumber unequal-parity pairs
+by one. If either remainder is one, these two classes have equal cardinality.
+These two cases give the displayed floor expression.
+
+For a causal diamond, $a+b=2N$ and $ab=N^2-J^2$, so the exact count is
+\begin{equation}
+ \boxed{\#I((0,0),(N,J))
+   =\left\lfloor\frac{N^2-J^2}{2}\right\rfloor+N+1.}
+ \label{eq:exact-diamond-count}
+\end{equation}
+Writing $\epsilon=(N-J)\bmod2$ gives the exact finite correction
+\begin{equation}
+ \#I=\frac{N^2-J^2}{2}+N+1-\frac\epsilon2,
+ \qquad
+ N+\frac12\leq \#I-\frac{N^2-J^2}{2}\leq N+1.
+\end{equation}
+Thus the continuum area has an explicit additive error, rather than an
+unspecified asymptotic remainder. At a null separation $J=\pm N$,
+the area is zero while the exact count is $N+1$. At $N=J=0$ the
+closed interval contains its single endpoint. Away from the null limit,
+if $|J|\leq\rho N$ with fixed $0\leq\rho<1$ and $N>0$, then
+\begin{equation}
+ 0\leq
+ \frac{\#I-(N^2-J^2)/2}{(N^2-J^2)/2}
+ \leq\frac{2(N+1)}{(1-\rho^2)N^2}.
+\end{equation}
+This proves a uniform $O(N^{-1})$ relative error on each such interior
+cone. It gives no uniform relative approximation when the continuum
+area vanishes or remains comparable to the boundary correction.
+
+\subsection{Proper-duration maximization for finitely many segments}
+\label{sec:finite-proper-duration}
+
+Use normalized coordinates with $c=1$, so that spatial coordinates have
+been converted to time units. Let $x,y$ belong to a real normed spatial vector space, with
+$\|x\|\leq t$ and $\|y\|\leq s$. Define
+\begin{equation}
+ L(t,x)=\sqrt{t^2-\|x\|^2}.
+\end{equation}
+This is the Minkowski proper interval
+when the spatial norm is Euclidean. The nonnegative quantities
+$t\pm\|x\|$ and $s\pm\|y\|$ satisfy
+\begin{align}
+ L(t,x)+L(s,y)
+ &\leq\sqrt{(t+s)^2-(\|x\|+\|y\|)^2}\\
+ &\leq\sqrt{(t+s)^2-\|x+y\|^2}.
+\end{align}
+For the first inequality, set $a=t+\|x\|$, $b=t-\|x\|$,
+$c=s+\|y\|$, $d=s-\|y\|$. The elementary inequality
+$\sqrt{ab}+\sqrt{cd}\leq\sqrt{(a+c)(b+d)}$ follows by squaring
+nonnegative sides and using
+$(ad+bc)^2-4abcd=(ad-bc)^2\geq0$. The second inequality follows
+from $\|x+y\|\leq\|x\|+\|y\|$ and monotonicity of the
+nonnegative square root. Every radicand used in the first comparison
+is nonnegative because each segment lies in the future cone.
+
+For a finite family of segments $\|x_i\|\leq t_i$, their sum is
+also causal since $\|\sum_i x_i\|\leq\sum_i\|x_i\|\leq\sum_i t_i$.
+Induction with the binary inequality proves
+\begin{equation}
+ \sum_i\sqrt{t_i^2-\|x_i\|^2}
+ \leq\sqrt{\left(\sum_i t_i\right)^2-
+                 \left\|\sum_i x_i\right\|^2}.
+\end{equation}
+Thus the straight displacement maximizes summed proper duration among
+all finite causal polygonal paths with the same endpoints, in every
+Euclidean spatial dimension. Restoring physical coordinates gives
+$\tau(t,x)=\sqrt{t^2-\|x\|^2/c^2}$; multiplication by $-mc^2\leq0$
+reverses the inequality for the free-particle action. Null and zero-length
+segments are included; no inverse matrix or limiting argument is needed
+for these boundary cases. Extension to arbitrary continuous curves
+requires a specified curve class and the corresponding integration or
+approximation theorem.

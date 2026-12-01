@@ -1,0 +1,151 @@
+\section{Observer marginalization and selection of world structure}
+\label{app:observer-selection}
+
+\subsection{Optimal finite compatibility decisions}
+Let $p(r,y)$ be the joint probability of a record and target in finite alphabets,
+with a nonempty target alphabet. For a deterministic policy $\delta$, summing
+the indicator of its success event gives
+\[
+ P(\delta(R)=Y)=\sum_{r,y}p(r,y)\mathbf1_{\{\delta(r)=y\}}
+ =\sum_r p(r,\delta(r)).
+\]
+Choose a maximizing target separately at every record. Finiteness guarantees
+that each maximum is attained, so
+\[
+ \max_\delta P(\delta(R)=Y)=\sum_r\max_y p(r,y)
+ =\sum_{r:P(R=r)>0}P(R=r)\max_yP(Y=y\mid R=r).
+\]
+Records of zero probability contribute zero and need no conditional-law
+convention. A randomized decision $q(y\mid r)$ cannot do better, because
+$\sum_yq(y\mid r)p(r,y)\le\max_y p(r,y)$ whenever the decision probabilities
+are nonnegative and sum to one. Finally let a coarse record be $C=g(F)$.
+Its joint law is $p_C(c,y)=\sum_{f:g(f)=c}p_F(f,y)$. For every coarse policy
+$\gamma$, direct exchange of the finite sums gives
+\[
+ \sum_c p_C(c,\gamma(c))=\sum_f p_F(f,\gamma(g(f))).
+\]
+An optimal fine-record policy therefore performs at least as well as every
+coarse-record policy. These existence, randomization, and marginalization
+claims are proved in \texttt{DecisionStructure.lean}. They quantify the value of
+a more informative record before its additional resource cost is charged.
+
+\subsection{The joint ensemble and its marginal}
+Let $\mathcal W$ and $\Theta$ be finite, let $\mu$ be a probability law on
+$\mathcal W$, and let $\nu(\theta\mid W)$ be a conditional probability law on
+representations. Define the nonnegative kernel
+\begin{equation}
+ k(W,\theta)=\nu(\theta\mid W)e^{-\beta C(W,\theta)}L(W,\theta),\qquad
+ Z_O(W)=\sum_\theta k(W,\theta),\qquad
+ Z=\sum_W\mu(W)Z_O(W)>0.
+ \label{eq:joint-kernel}
+\end{equation}
+Here $L$ can denote a compatibility probability or an explicitly chosen
+instance-count weight; these choices define different ensembles. The joint law
+and the induced world law are
+\begin{equation}
+ P_O(W,\theta)=\frac{\mu(W)k(W,\theta)}Z,\qquad
+ P_O(W)=\frac{\mu(W)Z_O(W)}Z.
+ \label{eq:world-marginal}
+\end{equation}
+Both formulas follow by finite summation, with nonnegativity and normalization
+checked by \texttt{observer\_\allowbreak joint\_\allowbreak probability}. In particular, if the
+representation kernel is normalized separately in every world, then $Z_O(W)=1$
+and its marginal is exactly $\mu$. Reweighting representations within each world
+therefore changes world frequencies only when their total weights differ.
+
+\subsection{An exact criterion for selecting a physical property}
+For any real world observable $f$, finite marginalization gives
+\begin{align}
+ \E_{P_O}f-\E_\mu f
+ &=\frac{\E_\mu[fZ_O]}{\E_\mu Z_O}-\E_\mu f\\
+ &=\frac{\operatorname{Cov}_\mu(f,Z_O)}{\E_\mu Z_O}.
+ \label{eq:selection-covariance-proof}
+\end{align}
+Since the denominator is positive, the sign of the shift equals the sign of
+the covariance. This proves the criterion for every finite observable, including
+indicators of an effective-law class or a measured clock-consistency score.
+
+For a class $A$ with $p=\mu(A)\in(0,1)$, put
+$a=\E_\mu[Z_O\mid A]$ and $b=\E_\mu[Z_O\mid A^c]$. Splitting the evidence over
+$A$ and its complement yields
+\begin{align}
+ P_O(A)&=\frac{pa}{pa+(1-p)b},\\
+ P_O(A)-p&=\frac{p(1-p)(a-b)}{pa+(1-p)b}.
+ \label{eq:class-selection}
+\end{align}
+Consequently $P_O(A)>p$ exactly when $a>b$. A resource-efficient representation
+supports a claim about world selection when it increases this conditional mean
+weight. Its success relative to other representations in the same world is a
+different comparison.
+
+An exact two-world example separates the comparisons. Take an equal prior on
+$W_0,W_1$, and observer kernels
+\[
+ \begin{array}{c|cc|c}
+ &\theta_0&\theta_1&Z_O\\\hline
+ W_0&3&1&4\\
+ W_1&1&3&4
+ \end{array}
+\]
+The favored representation has conditional probability $3/4$ in each world,
+whereas both worlds retain probability $1/2$. The four joint probabilities are
+$3/8,1/8,1/8,3/8$. This counterexample is checked by
+\texttt{representation\_\allowbreak preference\_\allowbreak without\_\allowbreak world\_\allowbreak selection}.
+
+\subsection{Finite-size concentration and robustness}
+Write the weight of type $i$ as
+$w_i(N)=a_i\exp(Ns_i+r_i(N))$, with $a_i\ge0$. Fix a best type $*$, with $a_*>0$, and suppose
+for each competitor that
+\[
+ a_i/a_*\le A,\quad s_*-s_i\ge\Delta>0,\quad
+ r_i(N)\le B,\quad r_*(N)\ge-B.
+\]
+Then, for $N\ge0$,
+\begin{equation}
+ \frac{w_i(N)}{w_*(N)}\le A e^{2B-N\Delta},\qquad
+ 1-P_N(*)\le (k-1)A e^{2B-N\Delta}.
+ \label{eq:finite-selection-bound}
+\end{equation}
+For the second inequality, put $R=\sum_{i\ne *}w_i/w_*$; the deficit is
+$R/(1+R)\le R$. Thus a sufficient size for error at most $\delta\in(0,1)$ is
+\[
+ N\ge\frac{2B+\log((k-1)A/\delta)}\Delta
+\]
+when $k>1$ and $A>0$. This exposes the dependence on prior odds, the score gap,
+and the number of competitors. With $r_i(N)=o(N)$, for any
+$\epsilon\in(0,\Delta/2)$ all remainders eventually satisfy
+$|r_i(N)|\le\epsilon N$ simultaneously because the family is finite. The same
+calculation gives decay at rate at least $\Delta-2\epsilon$. No common threshold
+follows for an infinite family without a uniform remainder bound and control of
+its total competing mass.
+
+Perturbation of every score by at most $\epsilon$ preserves any ordering whose
+original margin exceeds $2\epsilon$. This elementary stability result is useful
+for comparing resource conventions: a claimed robust dominant class needs a
+margin larger than the uncertainty induced by those conventions. It does not
+remove the unrestricted-prior non-identifiability theorem.
+
+\subsection{Representation multiplicity and the effective world score}
+For a fixed world with $m$ candidate representations and scores $s_\theta$,
+let $s_*=\max_\theta s_\theta$. Under counting weights,
+\begin{equation}
+ e^{Ns_*}\le\sum_\theta e^{Ns_\theta}\le m e^{Ns_*}.
+\end{equation}
+Taking logarithms for $N>0$ gives
+$s_*\le N^{-1}\log\sum_\theta e^{Ns_\theta}\le s_*+N^{-1}\log m$.
+With a normalized conditional prior $\nu$ and a maximizing representation of
+positive mass $\nu_*$, the corresponding bounds are instead
+\begin{equation}
+ s_*+\frac{\log\nu_*}{N}
+ \le\frac1N\log\sum_\theta\nu_\theta e^{Ns_\theta}\le s_*.
+ \label{eq:library-bounds}
+\end{equation}
+For a fixed finite library, both identify $s_*$ as the limiting effective world
+score. If the library grows exponentially with $N$, or if the mass of its best
+representation becomes exponentially small, the multiplicity or prior term
+contributes at leading order. Counting implementations and assigning a
+normalized representation prior are therefore distinct modeling decisions.
+The exponential inequalities, both prior conventions, the finite concentration
+bound, and score robustness are kernel checked in
+\texttt{ObserverSelection.lean}; the displayed logarithmic consequences follow
+by monotonicity of the logarithm on positive numbers.

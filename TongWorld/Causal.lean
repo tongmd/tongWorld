@@ -100,7 +100,8 @@ theorem null_scaling_invariant (a b u v : ℝ) (h : a * b = 1) :
     (a * u) * (b * v) = (a * b) * (u * v) := by ring
     _ = u * v := by rw [h, one_mul]
 
-/-- The future null cone is invariant under positive reciprocal scalings. -/
+/-- The full null boundary is invariant under reciprocal scalings.
+Preserving its future orientation additionally requires positive scalings. -/
 theorem null_boundary_invariant (a b u v : ℝ) (h : a * b = 1) :
     (a * u) * (b * v) = 0 ↔ u * v = 0 := by
   rw [null_scaling_invariant a b u v h]

@@ -1,0 +1,72 @@
+\section{The complex Hermitian positive cone}
+\label{app:hermitian-cone}
+This derivation concerns actual complex matrices and their quadratic forms.
+It does not assume that a postulated pair of eigenvalues characterizes
+positivity. Write
+\[
+ M(a,d,c)=\begin{pmatrix}a&c\\\overline c&d\end{pmatrix},
+ \qquad a,d\in\mathbb R,\quad c\in\mathbb C.
+\]
+Then
+\[
+ M\succeq0\quad\Longleftrightarrow\quad
+ a\geq0,\quad d\geq0,\quad |c|^2\leq ad.
+\]
+For necessity, the coordinate vectors give nonnegative diagonal entries.
+The general Gram-factorization theorem for a positive Hermitian matrix gives
+$M=B^\dagger B$, hence $\det M=|\det B|^2\geq0$. Since direct expansion gives
+$\det M=ad-|c|^2$, the third inequality follows. The Gram-factorization theorem
+is an existing mathlib result used explicitly by the formal proof.
+
+For sufficiency, let $Q=(u,v)^\dagger M(u,v)$, which is real because $M$ is
+Hermitian. Direct expansion yields
+\[
+ aQ=|au+cv|^2+(ad-|c|^2)|v|^2.
+\]
+If $a>0$, the right side is nonnegative, so $Q\geq0$. If $a=0$, the determinant
+inequality forces $c=0$, and $Q=d|v|^2\geq0$. Thus the proof includes the
+singular boundary instead of inserting a strict-positivity assumption.
+
+Now set
+\[
+ X(t,x,y,z)=
+ \begin{pmatrix}t+z&x-iy\\x+iy&t-z\end{pmatrix}.
+\]
+Every complex Hermitian $2\times2$ matrix has exactly one such representation:
+\[
+ t=\frac{M_{00}+M_{11}}2,\qquad
+ z=\frac{M_{00}-M_{11}}2,\qquad
+ x=\operatorname{Re}M_{01},\qquad
+ y=-\operatorname{Im}M_{01},
+\]
+where the diagonal entries are real by Hermiticity. Both existence and
+uniqueness of these real coordinates are checked in Lean. The determinant and
+positive cone are therefore
+\[
+ \det X=t^2-x^2-y^2-z^2,\qquad
+ X\succeq0\ \Longleftrightarrow\
+ t\geq\sqrt{x^2+y^2+z^2}.
+\]
+Indeed, nonnegative diagonals imply $t\geq0$, and the determinant condition
+gives $t^2\geq x^2+y^2+z^2$. Conversely the cone inequality implies
+$t\geq|z|$ and a nonnegative determinant, so the proved matrix criterion applies.
+The origin and null boundary are included.
+
+For an arbitrary complex matrix $A$ with $\det A=1$,
+\[
+ \det(AXA^\dagger)
+ =\det A\,\det X\,\overline{\det A}=\det X.
+\]
+Congruence preserves positive semidefiniteness because
+$v^\dagger AXA^\dagger v=(A^\dagger v)^\dagger X(A^\dagger v)$.
+Since $\det A=1$ makes $A$ invertible, applying the same statement with
+$A^{-1}$ proves preservation in both directions. Thus these are full complex
+special-linear congruences, rather than only diagonal real scalings.
+
+The formal results establish a faithful four-real-coordinate representation,
+the exact determinant, the positive cone, and its determinant-preserving
+complex congruence action. Identifying these coordinates with event
+displacements remains a physical hypothesis. The classification of the action
+as a double cover of the proper orthochronous Lorentz group and the choice of
+an invariant clock functional are separate results, not silently included in
+the matrix certificates.

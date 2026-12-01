@@ -1,0 +1,20 @@
+{
+  "TongWorld/Causal.lean": "65482f606e52d002270d2b88c801345d432bc6ca86520f7b6695e50324ffda06",
+  "TongWorld/ClockStructure.lean": "1eae57917dfc791907cf265b5d1b18bdcb990209729376a99d809f2760404d66",
+  "TongWorld/DecisionStructure.lean": "74bd84b37b1c9883b209540a09d7b6cd279d5a11be36761a0e0aafba01717070",
+  "TongWorld/FiniteGeometry.lean": "67cb2f6116b87ca4fed74bbbe58451c9d5e80b2fb5724c9acafbe2b6e6d7b07f",
+  "TongWorld/HermitianCone.lean": "104099c2c2fb7fc93a0fa58d3958747a8bb14c18a77bb13784a13c895e04f5be",
+  "TongWorld/InformationBounds.lean": "8c2b09e90b9eba0890494329de176adc232d3d90953449ebb26fd12e7d429fc9",
+  "TongWorld/ObserverSelection.lean": "1e67b71afc3fef5f591ebf91eb5b4f9a532845c542076543383aae8a8c0613ed",
+  "TongWorld/PhysicalConsequences.lean": "7790c039f826ae7457bec19673b15e86111c575a125a740e89ac816fff5ddc24",
+  "TongWorld/Quantum.lean": "850e80aa7a2351fdfff08b2778bb047014fe27e0be3c8498ccbbb4d496fabee7",
+  "TongWorld/QuantumStructure.lean": "02fadcb5cd1ca5f00a6406c982ffe1d399197d789bd117679060bfb0f1a4d1e9",
+  "TongWorld/Selection.lean": "7f19ffb6a210c4a405309a7f7700c67f39f85b7a186702bf2e9fe134c7aaaeae",
+  "TongWorld/StatisticalStructure.lean": "57687c83d81e891201e25375145c22625b94d2e6125e561bdd6f612f76ff48ae",
+  "TongWorld/Time.lean": "4e3a3fa6eb0b729dd9c1fbb59935f9b0262a84c7fc1bbe3306354a7fcb11a0e6",
+  "TongWorld/Variational.lean": "3d9061b99bf90ba437add96252afb2434c043a98c0268b03eade9a53b1b414ba",
+  "TongWorld.lean": "553e4c9f460bef07815807bb839a2c71ba35a32cf7018cf4522068d6da898528",
+  "Audit.lean": "46f036361b304f05d1f27351b5ae4a365c3e55e24e85853ded9a7d60b9a4cfb4",
+  "lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "lake-manifest.json": "bbb6728d3257797287f055e9e0bbd82607c00bb63277242a6c808ac2f3a7537c"
+}

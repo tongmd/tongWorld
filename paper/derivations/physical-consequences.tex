@@ -1,0 +1,272 @@
+\subsection{Finite spectral thresholding with all tie cases}
+\label{sec:finite-spectral-threshold}
+
+Let $I$ be a finite set of spectral modes, let $w_i\geq0$ be their
+squared singular values, and let $\eta\geq0$ be a rank penalty. For
+the retained subset $S\subseteq I$, define
+\begin{equation}
+ C(S)=\sum_{i\notin S}w_i+\eta|S|
+     =\sum_{i\in I}\begin{cases}\eta,&i\in S,\\w_i,&i\notin S.\end{cases}
+\end{equation}
+Each summand can be minimized independently. The set
+$T=\{i:w_i>\eta\}$ attains the minimum
+$\sum_i\min(w_i,\eta)$. More precisely, $S$ is minimizing if and
+only if it includes every $w_i>\eta$ and excludes every $w_i<\eta$;
+indices with $w_i=\eta$ can be included or excluded freely.
+
+To prove necessity, omitting a mode with $w_i>\eta$ increases its
+summand strictly, and including one with $w_i<\eta$ does the same.
+Every other summand is at least its individual minimum, so no other
+choice can compensate for that increase. Sufficiency follows because
+the stated choices minimize every summand. This proves the entire
+finite scalar selection problem, including a zero penalty and all ties.
+Connecting it to the original matrix approximation objective still uses
+the Eckart--Young theorem for the residual at a fixed rank; this matrix
+approximation result is a separate imported ingredient.
+
+\subsection{Clock calibration from closed-loop consistency}
+\label{sec:clock-calibration-holonomy}
+
+Let $G$ be a connected undirected graph and assign a positive ratio
+$r_{uv}$ to each oriented edge. For a finite walk $p$, let $R(p)$ be
+the product of its edge ratios, with $R(\varnothing)=1$. Then
+\begin{equation}
+ \begin{aligned}
+ &R(p)=1\text{ for every closed walk }p\\
+ &\quad\Longleftrightarrow\quad
+ r_{uv}=s_v/s_u\text{ on every edge, for some }s_v>0.
+ \end{aligned}
+\end{equation}
+The condition is imposed on all closed walks, including a two-edge
+walk that immediately returns along its starting edge. Thus reciprocal
+calibration $r_{vu}=r_{uv}^{-1}$ is itself a consequence.
+
+For the forward implication, fix a root $o$ and choose a walk $p_v$
+from $o$ to each vertex $v$, possible by connectedness. Set
+$s_v=R(p_v)>0$. For any edge $u\to v$, close both $p_v$ and
+$p_u$ followed by this edge using the reversed walk $p_v^{-1}$.
+Closed-loop consistency gives
+\begin{equation}
+ s_vR(p_v^{-1})=1,
+ \qquad s_ur_{uv}R(p_v^{-1})=1.
+\end{equation}
+The reversed-walk product is positive, so cancellation gives
+$r_{uv}=s_v/s_u$. Conversely, if such positive $s_v$ exist, every
+walk from $u$ to $v$ has product $s_v/s_u$ by telescoping, so every
+closed-walk product is one. This construction does not require a finite
+graph; all individual walks are finite. It calibrates the local unit
+of a clock without constraining metric duration accumulated on distinct
+spacetime paths.
+
+\subsection{Graph precision and scalar resolvents}
+\label{sec:graph-precision-modes}
+
+For a finite simple undirected graph, the Laplacian satisfies
+\begin{equation}
+ x^\top L_Gx=\frac12\sum_{i,j:\,i\sim j}(x_i-x_j)^2\geq0.
+\end{equation}
+Let $\alpha>0$, $\beta\geq0$, and $A=\alpha I+\beta L_G$.
+For every nonzero vector $x$,
+\begin{equation}
+ x^\top Ax=\alpha\sum_i x_i^2+\beta x^\top L_Gx>0.
+\end{equation}
+Thus $A$ is positive definite, $\det A>0$, and its inverse is positive
+definite. The positive mass term removes the constant-mode singularity
+even if the graph is disconnected. If the graph is connected, the
+zero-energy vectors of $L_G$ are exactly the constants: zero energy
+forces equality on every edge, and finite paths propagate that equality
+between any two vertices. These are finite matrix conclusions. They
+supply the precision and covariance positivity used by a Gaussian model;
+maximum differential entropy is a further theorem about probability
+densities and moment constraints.
+
+For every positive eigenvalue $a>0$ of a precision matrix,
+$e^{-as}$ is integrable over $s>0$ and
+\begin{equation}
+ \int_0^\infty e^{-as}\,ds=\frac1a.
+\end{equation}
+The endpoint antiderivative is $-e^{-as}/a$; its infinite endpoint
+vanishes because $a>0$. A finite orthonormal eigendecomposition then
+gives $A^{-1}=\int_0^\infty e^{-sA}\,ds$ entry by entry. The Lean
+result here checks the actual improper integral and integrability of
+each positive scalar mode. Matrix spectral calculus, Gaussian covariance,
+and Green functions on infinite spaces have additional hypotheses and
+are treated separately.
+
+\subsection{Conservation and dissipation in weighted consensus}
+\label{sec:consensus-conservation}
+
+Let $I$ be finite, $w_{ij}=w_{ji}\geq0$, and suppose differentiable
+functions $c_i:\mathbb R\to\mathbb R$ solve
+\begin{equation}
+ c_i'(\ell)=\sum_jw_{ij}(c_j(\ell)-c_i(\ell)).
+\end{equation}
+Summing over $i$ and exchanging the two finite indices gives
+\begin{equation}
+ \frac{d}{d\ell}\sum_i c_i
+ =\sum_{i,j}w_{ij}c_j-\sum_{i,j}w_{ij}c_i=0.
+\end{equation}
+The total is consequently constant on the real parameter domain; for
+nonempty $I$, division by $|I|$ proves conservation of the mean.
+For $E(\ell)=\sum_i c_i(\ell)^2$, symmetrization yields
+\begin{align}
+ E'(\ell)
+ &=2\sum_{i,j}c_iw_{ij}(c_j-c_i)\\
+ &=\sum_{i,j}w_{ij}\bigl[c_i(c_j-c_i)+c_j(c_i-c_j)\bigr]\\
+ &=-\sum_{i,j}w_{ij}(c_i-c_j)^2\leq0.
+\end{align}
+Thus $E$ is nonincreasing. These conclusions hold for every actual
+differentiable solution and need no connectivity assumption. On a
+connected graph the only zero-dissipation states are constants when
+the positive-weight edges connect all vertices. Exponential convergence
+requires the additional spectral-gap argument on the orthogonal
+complement of that constant mode; the conservation and dissipation
+theorem alone does not quantify a convergence rate.
+
+\subsection{Global lapse elimination and the zero-velocity boundary}
+\label{sec:global-lapse-elimination}
+
+For $a\geq0$, $b>0$, and $e>0$,
+\begin{equation}
+ \frac ae+be\geq2\sqrt{ab},
+ \qquad
+ \frac ae+be=2\sqrt{ab}\quad\Longleftrightarrow\quad a=be^2.
+\end{equation}
+Indeed, $a/e$ and $be$ are nonnegative and their product is $ab$.
+The identity $(a/e+be)^2-4ab=(a/e-be)^2\geq0$, followed by
+comparison of nonnegative square roots, gives the inequality. Equality
+is equivalent to $a/e=be$, hence to $a=be^2$. If $a>0$, the unique
+positive equality point is $e=\sqrt{a/b}$, establishing a global
+minimum rather than merely a stationary equation.
+
+For the Jacobi integrand, use $a=h_{ij}q'^iq'^j/2$ and $b=E-V$.
+For the diffusion integrand, use $a=\|q'\|^2/(4D)$ and
+$b=\lambda(q)$. Their stated reduced integrands follow by substitution.
+If the tangent is zero, then $a=0$ and the infimum is zero as
+$e\downarrow0$, but it is not attained within the domain $e>0$.
+Consequently the positive stationary-lapse formula requires a nonzero
+tangent; at a zero tangent the elimination is an infimum statement.
+
+\subsection{The Gaussian-path saddle is a unique global minimum}
+\label{sec:global-heat-saddle}
+
+For $a>0$, $b>0$, $c\geq0$, and $s>0$, define
+\begin{equation}
+ F(s)=\frac as+bs+c\log s,
+ \qquad
+ s_* =\frac{\sqrt{c^2+4ba}-c}{2b}.
+\end{equation}
+The numerator is positive because $c^2+4ba>c^2$ and $c\geq0$.
+Squaring its defining equation gives $bs_*^2+cs_*=a$.
+For any $x>0$, substitution of this identity yields the exact gap
+\begin{equation}
+ F(x)-F(s_*)=
+ \frac{b(x-s_*)^2}{x}
+ +c\left(\log x-\log s_*+\frac{s_*}{x}-1\right).
+\end{equation}
+The logarithm inequality $\log y\leq y-1$, applied to
+$y=s_*/x>0$, makes the parenthesized term nonnegative. The first term
+is nonnegative and is strictly positive when $x\neq s_*$. Therefore
+$s_*$ is the unique global minimizer on the full positive half-line.
+
+In the heat-kernel expression, $a=r^2/(4D)$, $b=\lambda$, and
+$c=d/2$, with $r>0$, $D>0$, $\lambda>0$, $d\geq0$. Substitution gives
+\begin{equation}
+ s_* = \frac{\sqrt{d^2+4\lambda r^2/D}-d}{4\lambda}.
+\end{equation}
+This exact global optimization does not assume that a Laplace
+approximation is accurate. The diffusion limit that supplies the kernel,
+the accuracy of a saddle approximation to its integral, and the
+large-distance remainder are separate analytic questions.
+
+\subsection{Finite detector calibration and accuracy}
+\label{sec:finite-detector-accuracy}
+
+\begin{theorem}[Finite detector calibration and accuracy]
+\label{thm:finite-detector-calibration}
+Let $m\geq 1$ and $n\geq 0$ be integers, and let $0<q\leq1$.
+On the finite sample space $\Omega=\{0,1\}^{m\times n}$, assign the
+probability
+\[
+ p(\omega)=\prod_{a=1}^{m}\prod_{r=1}^{n}
+ q^{\omega_{ar}}(1-q)^{1-\omega_{ar}}.
+\]
+An empty product is one. Define the detector counts and calibrated estimate by
+\[
+ K_a(\omega)=\sum_{r=1}^{n}\omega_{ar},\qquad
+ \widehat n(\omega)=\frac{1}{mq}\sum_{a=1}^{m}K_a(\omega).
+\]
+Then
+\[
+ \mathbb E[\widehat n]=n,
+ \qquad
+ \operatorname{Var}(\widehat n)=\frac{n(1-q)}{mq}.
+\]
+If $n\geq1$, the root-mean-square fractional error is
+\[
+ \left(\mathbb E\left[\left(\frac{\widehat n-n}{n}\right)^2\right]\right)^{1/2}
+ =\sqrt{\frac{1-q}{mnq}}.
+\]
+For every $\varepsilon>0$ and $n\geq1$,
+\[
+ \Pr\!\left(\left|\frac{\widehat n-n}{n}\right|\geq\varepsilon\right)
+ \leq \frac{1-q}{mnq\varepsilon^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+All factors of $p$ are nonnegative. Summing independently over the two
+values of each coordinate gives
+$\sum_{\omega\in\Omega}p(\omega)=(q+(1-q))^{mn}=1$.
+Thus $p$ defines a probability measure, including the case $n=0$.
+
+List the $N=mn$ coordinates in lexicographic order, and write $S_N$ for
+their sum. We derive its moments directly from the product measure.
+The empty sequence has $S_0=0$. Splitting the $(N+1)$-coordinate sum
+according to its first bit gives, for any function $f$,
+\[
+ \mathbb E_{N+1}[f]
+ =(1-q)\mathbb E_N[f(0,\cdot)]
+   +q\mathbb E_N[f(1,\cdot)].
+\]
+Since $S_{N+1}(b,\omega)=b+S_N(\omega)$, this implies
+\[
+ \mathbb E[S_{N+1}]=\mathbb E[S_N]+q,
+ \qquad
+ \mathbb E[S_{N+1}^2]=\mathbb E[S_N^2]+2q\mathbb E[S_N]+q.
+\]
+Induction from $N=0$ yields
+\[
+ \mathbb E[S_N]=Nq,
+ \qquad
+ \mathbb E[S_N^2]=(Nq)^2+Nq(1-q).
+\]
+For the second formula, its increment from $N$ to $N+1$ is
+$2Nq^2+q$, exactly the increment in the recurrence. Expanding the
+squared centered deviation and using total mass one therefore gives
+$\operatorname{Var}(S_N)=Nq(1-q)$.
+
+The identity $\widehat n=S_{mn}/(mq)$ and positivity of $mq$ give
+\[
+ \mathbb E[\widehat n]=\frac{mnq}{mq}=n,\qquad
+ \operatorname{Var}(\widehat n)
+ =\frac{mnq(1-q)}{m^2q^2}=\frac{n(1-q)}{mq}.
+\]
+When $n>0$, unbiasedness implies
+\[
+ \mathbb E\left[\left(\frac{\widehat n-n}{n}\right)^2\right]
+ =\frac{\operatorname{Var}(\widehat n)}{n^2}
+ =\frac{1-q}{mnq},
+\]
+and taking nonnegative square roots proves the RMS identity.
+Finally, the sample space is finite, so the estimator is square-integrable.
+Chebyshev's inequality at the positive threshold $\varepsilon n$ gives
+\[
+ \Pr(|\widehat n-n|\geq\varepsilon n)
+ \leq\frac{\operatorname{Var}(\widehat n)}{\varepsilon^2n^2}
+ =\frac{1-q}{mnq\varepsilon^2}.
+\]
+Since $n>0$, this event is precisely the fractional-error event in the
+statement.
+\end{proof}
+

@@ -1,0 +1,161 @@
+% Included by the main manuscript. Finite-model results, not thermodynamic axioms.
+\section{Resource sensitivity, fluctuations, and sublinear-score concentration}
+\label{app:statistical-structure}
+These deductions apply to finite ensembles with a specified reference measure
+and specified resource scores. They provide quantitative tests of selection
+within that model; they do not determine which reference measure or resource
+functional describes the universe.
+
+\subsection{A prior-relative variational principle}
+Let $I$ be finite and nonempty, let $\pi_i>0$, and fix real energies $E_i$.
+For $\beta\in\mathbb R$, define
+\[
+ w_i(\beta)=\pi_i e^{-\beta E_i},\qquad
+ Z(\beta)=\sum_iw_i(\beta)>0,\qquad
+ p_i(\beta)=w_i(\beta)/Z(\beta).
+\]
+If $\sum_i\pi_i=1$, then $D(q\Vert\pi)$ below is ordinary relative entropy.
+For an unnormalized positive reference measure the same formula defines a
+relative-entropy objective, whose additive normalization constant is retained.
+Candidate distributions may lie on the boundary of the simplex; $0\log0=0$.
+For any $q_i\geq0$ with $\sum_iq_i=1$,
+\begin{align*}
+ D(q\Vert p_\beta)
+ &=\sum_iq_i\bigl(\log q_i-\log\pi_i+\beta E_i+\log Z(\beta)\bigr)\\
+ &=D(q\Vert\pi)+\beta\sum_iq_iE_i+\log Z(\beta).
+\end{align*}
+The KL theorem from Appendix~\ref{app:quantum-variational} therefore gives
+\[
+ \beta\mathbb E_qE+D(q\Vert\pi)\geq-\log Z(\beta),
+\]
+with equality if and only if $q=p_\beta$. This is a unique minimizer statement
+on the full finite probability simplex, not merely a stationary-point equation.
+The prior must be strictly positive on the declared admissible support;
+zero-weight states are removed before applying the theorem.
+
+\subsection{Log evidence and the fluctuation-response identity}
+For an integer $k\geq0$, write
+\[
+ M_k(\beta)=\sum_i\pi_i e^{-\beta E_i}E_i^k,\qquad M_0=Z,
+ \qquad m(\beta)=M_1(\beta)/M_0(\beta).
+\]
+Every sum is finite, so differentiating each summand gives the exact recurrence
+\[
+ M_k'(\beta)=-M_{k+1}(\beta).
+\]
+In particular, the logarithmic derivative of the positive partition function is
+\[
+ \frac{d}{d\beta}\log Z(\beta)=\frac{-M_1}{M_0}=-m(\beta).
+\]
+Since $\sum_i p_i=1$ and $\sum_i p_iE_i=m$, expansion of the squared deviations
+gives
+\begin{align*}
+ v(\beta)&=\sum_i p_i(\beta)(E_i-m(\beta))^2\\
+ &=\frac{M_2(\beta)}{M_0(\beta)}-m(\beta)^2\geq0.
+\end{align*}
+Applying the quotient rule to $m=M_1/M_0$ yields
+\[
+ m'(\beta)=\frac{-M_2M_0+M_1^2}{M_0^2}=-v(\beta),
+ \qquad \frac{d^2}{d\beta^2}\log Z(\beta)=v(\beta)\geq0.
+\]
+Thus the mean resource energy is globally nonincreasing as its penalty
+increases, and $\log Z$ is convex on the entire real parameter line. These
+conclusions do not assume a thermodynamic interpretation of $\beta$.
+They also do not assert a strict response: constant energies give zero
+variance, a constant mean, and affine log evidence.
+
+The Lean development certifies the full moment derivative recurrence,
+normalization-to-moment identities, the squared-deviation expansion,
+nonnegative variance, both derivatives of log evidence, and the resulting
+global monotonicity and convexity. Imported calculus facts are the derivative
+rules for finite sums, products, quotients, exponential and logarithm, together
+with the ordinary derivative criteria for monotonicity and convexity.
+No infinite-volume limit or exchange of an infinite sum and derivative occurs.
+
+\subsection{Entropy response and its reference-measure qualification}
+For counting-measure reference weights $\pi_i=1$, substituting $q=p_\beta$
+in the variational identity gives
+\[
+ H(p_\beta)=\beta m(\beta)+\log Z(\beta).
+\]
+Differentiation and cancellation of $m$ against $(\log Z)'$ give
+\[
+ \frac{d}{d\beta}H(p_\beta)
+ =m+\beta(-v)-m=-\beta v.
+\]
+Hence entropy has a nonpositive derivative for $\beta\geq0$. The derivative
+identity itself holds for every real $\beta$. These statements are proved
+for the actual Gibbs entropy, rather than for a separately defined surrogate.
+For general nonuniform priors the entropy formula instead contains
+$-\mathbb E_{p_\beta}\log\pi$:
+\[
+ H(p_\beta)=\beta m(\beta)-\mathbb E_{p_\beta}\log\pi+\log Z(\beta).
+\]
+Dropping this term would incorrectly claim the uniform-reference entropy
+response for arbitrary priors. The formal entropy-response theorem therefore
+states its counting-measure hypothesis explicitly.
+
+\subsection{A finite exponential-moment tail bound}
+For any real tilt $t$, direct multiplication of the weights gives
+\[
+ \mathbb E_{p_\beta}e^{tE}
+ =\frac{\sum_i\pi_i e^{-\beta E_i}e^{tE_i}}{Z(\beta)}
+ =\frac{Z(\beta-t)}{Z(\beta)}.
+\]
+Let $S\subseteq I$ satisfy $E_i\geq a$ for all $i\in S$, and let $t\geq0$.
+Monotonicity of the exponential and nonnegative probability weights imply
+\[
+ e^{ta}\sum_{i\in S}p_i
+ \leq\sum_{i\in S}p_i e^{tE_i}
+ \leq\sum_i p_i e^{tE_i}.
+\]
+Division by $e^{ta}>0$ therefore proves the finite Chernoff bound
+\[
+ p_\beta(S)\leq e^{-ta}\frac{Z(\beta-t)}{Z(\beta)}.
+\]
+The tilt may be chosen to improve the bound; no optimizing tilt is assumed to
+exist. At $t=0$ the formula reduces to $p_\beta(S)\leq1$. This result controls
+an energy-defined event in a specified ensemble. It does not identify any
+particular energy threshold with observerhood or a physical law.
+
+\subsection{Concentration with arbitrary sublinear remainders}
+To justify the concentration proposition beyond a bounded-error surrogate,
+let the finite type weights have the form
+\[
+ W_i(N)=a_i\exp\bigl(Ns_i+r_i(N)\bigr),\qquad
+ a_i>0,\qquad r_i(N)/N\longrightarrow0.
+\]
+Suppose $j$ is the unique maximizer of the real scores: $s_i<s_j$ for every
+$i\ne j$. No uniform bound or convergence of $r_i(N)$ itself is required.
+For a competitor $i$, put $\delta_i=s_i-s_j<0$ and
+$d_i(N)=r_i(N)-r_j(N)$. Then $d_i(N)/N\to0$, and for $N\geq1$,
+\[
+ N\delta_i+d_i(N)=N\left(\delta_i+\frac{d_i(N)}N\right)\longrightarrow-\infty.
+\]
+Indeed the factor in parentheses tends to the strictly negative constant
+$\delta_i$, while $N\to+\infty$. Continuity of the exponential at negative
+infinity gives
+\[
+ \frac{W_i(N)}{W_j(N)}
+ =\frac{a_i}{a_j}e^{N\delta_i+d_i(N)}\longrightarrow0.
+\]
+The exact finite normalization identity is
+\[
+ \frac{W_j(N)}{\sum_iW_i(N)}
+ =\frac{1}{1+\sum_{i\ne j}W_i(N)/W_j(N)}.
+\]
+The competitor sum tends to zero because the type set is finite. Its denominator
+therefore tends to one, proving posterior concentration at $j$.
+The Lean theorem \texttt{extensive\_\allowbreak score\_\allowbreak concentration} proves this conclusion
+for the actual normalized weights, starting from the typewise $o(N)$ conditions.
+Its proof also certifies the nonzero-pivot normalization identity and the
+relative exponential limit; it does not assume those steps as premises.
+
+For the paper's independent-compatibility model, set
+$s_i=\log p_i-\beta c_i$ and
+$r_i(N)=-\beta(C_i(N)-Nc_i)$. Fixed $\beta$ and $C_i(N)=Nc_i+o(N)$ give the
+required remainder condition. Types with $p_i=0$ have zero weight for every
+$N\geq1$ and can be removed before defining the finite real scores. The theorem
+requires a finite type family and a unique maximal score. It does not cover
+an increasing family of competing types, a tied maximum, or a continuum of
+types without additional arguments.

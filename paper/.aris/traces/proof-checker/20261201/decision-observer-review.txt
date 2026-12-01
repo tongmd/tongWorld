@@ -1,0 +1,33 @@
+Independent decision/observer mathematical review
+
+Reviewer: quantum/statistical subagent; root authored the decision and observer sources.
+Scope: source-level mathematical review and comparison of manuscript claims with exact Lean statements. The ongoing complete build is a separate validation step.
+
+Reviewed SHA-256:
+74bd84b37b1c9883b209540a09d7b6cd279d5a11be36761a0e0aafba01717070  TongWorld/DecisionStructure.lean
+1e67b71afc3fef5f591ebf91eb5b4f9a532845c542076543383aae8a8c0613ed  TongWorld/ObserverSelection.lean
+96b1b6f2484091e33d0f55c0e9ea9b66f60e34638a0f3cc002ec58901ebde6da  paper/derivations/observer-selection.tex
+14dc6fb67a00e58eac61dcf712e3526260dce7c283c032f83276e8d87e399784  paper/PROOF_SKELETON.md
+
+Verdict: PASS for the mathematical decision and observer arguments. No logical or probabilistic error was found. Scope notes below distinguish stronger algebraic Lean statements from their probability interpretation.
+
+1. Operational decision assumptions
+The appendix explicitly supplies a finite joint probability p(r,y), a nonempty target alphabet, and a nonnegative randomized policy with each row summing to one. Randomized-policy success uses the same joint law and a policy kernel depending only on the record; it does not allow extra information about the hidden target. In Lean, p may be any real array: this strengthens the optimization identities but does not independently establish probability normalization or success in [0,1]. The manuscript's joint-probability assumption supplies that interpretation.
+
+2. Bayes optimizer and randomization
+finite_bayes_policy chooses an attained maximum in each finite nonempty target row, then sums the pointwise bounds. This proves existence of an optimal deterministic policy. randomized_decision_bound uses nonnegative normalized decision rows, so its weighted sum cannot exceed the selected maximum. It does not claim an advantage over policies with additional information or a different task law. The conditional-probability expression in the appendix handles zero-probability records correctly by omitting their zero contributions; row maximization itself remains defined there.
+
+3. True marginalization and refinement
+coarse_policy_success uses the actual aggregate p_C(c,y)=sum_{f:forget(f)=c}p_F(f,y), not a substituted decoder or an unrelated coarse distribution. Exchanging finite sums gives exact equality with the fine policy obtained by composition. finer_record_bayes_advantage then applies the genuinely optimal fine policy. This covers deterministic forgetting/refinement; a general stochastic Blackwell comparison is not asserted. Empty or zero-mass coarse fibers contribute zero without special conventions.
+
+4. Observer appendix
+The actual joint normalization, world marginal, covariance shift, class criterion, two-world counterexample, score-gap bound, library-prior distinctions, and robustness calculations remain correct. The previously requested competitor-sign assumption is now explicit as a_i>=0, matching the Lean hypotheses. Positive total evidence and 0<p<1 are retained at the required application sites. Finite-family sublinear concentration is distinguished from unsupported uniform infinite-family claims. The 3,1 / 1,3 example is a valid unnormalized kernel; common positive rescaling would preserve its joint posterior.
+
+5. Ledger scope for reviewed quantum/statistical modules
+P03 and P09-P11 correctly state finite support, strict positive reference weights, zero candidate masses, actual o(N) remainders, and the uniform/counting-reference restriction on the entropy derivative. P29-P34 correctly retain probability-conditioning restrictions, the operational measurement interpretation, stationary binary predictive comparison, information-causality budget, and general Hilbert reconstruction as separate assumptions or imports. P35 correctly includes actual matrix cone/congruence results while labeling invariant-duration normalization and matrix reverse triangle as manuscript derivations and physical event-cone identification as open. No theorem in these modules establishes cosmological universality or derives the required operational axioms from observerhood.
+
+Wording precision:
+- P38 now correctly says prior nonnegativity/normalization, since target zero masses yield zero prior masses. The initial wording concern is resolved.
+- P29 now correctly specifies nonnegative real factored conditioning. Complex likelihood absorption is separately formalized as an identity; interpreting arbitrary complex factors as probabilities still requires real nonnegative configuration likelihoods. The initial scope-precision concern is resolved.
+
+Remaining imported or physical inputs are appropriately labeled: generic finite spectral/Gram results, infinite-dimensional reconstruction, quantum measurement/protocol premises, and the world-selection covariance sign. No new source code was changed for this review.
