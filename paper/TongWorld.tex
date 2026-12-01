@@ -1,4 +1,4 @@
-% TongWorld -- self-contained source. Compile twice with pdflatex.
+% TongWorld -- compile with the accompanying figures using latexmk.
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[margin=26mm,includefoot]{geometry}
@@ -45,21 +45,16 @@ This idea unifies several intuitions: simple recursion can describe immense comp
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=7mm and 6mm]
-\node[nodebox,text width=37mm] (a) {Timeless configurations\\and relations};
-\node[nodebox,text width=37mm,right=of a] (b) {Computational\\crystallization};
-\node[nodebox,text width=37mm,right=of b] (c) {Observer\\as a pattern};
-\node[hypbox,text width=57mm,below=10mm of b] (d) {Anthropic conditioning\\$+$ resource-sensitive measure};
-\node[resbox,text width=57mm,below=of d] (e) {Selected representation\\order, clocks, intervention};
-\node[nodebox,text width=37mm,below left=10mm and 6mm of e.south] (f) {Causal geometry\\and invariant speed};
-\node[nodebox,text width=37mm,below=10mm of e] (g) {Quantum\\structure};
-\node[nodebox,text width=37mm,below right=10mm and 6mm of e.south] (h) {Effective\\gravity};
-\draw[arr] (a)--(b);\draw[arr] (b)--(c);
-\draw[hyp] (a.south) |- (d.west);\draw[hyp] (c.south) |- (d.east);\draw[arr] (b)--(d);
-\draw[arr] (d)--(e);
-\draw[hyp] (e.south west)--(f.north);\draw[hyp] (e)--(g);\draw[hyp] (e.south east)--(h.north);
-\end{tikzpicture}
-\caption{The TongWorld research architecture. Solid arrows denote relations represented explicitly in the toy models; dashed arrows identify selection hypotheses or bridges requiring additional physical assumptions. The diagram is not a proof of the entire chain.}
+\includegraphics[width=\linewidth]{figures/teaser.png}
+\par\smallskip
+{\small $P_N(\theta\mid\Ocal_N)\propto w_\theta e^{-\beta C_\theta(N)}p_\theta^N
+\qquad s_\theta=\log p_\theta-\beta c_\theta$}
+\caption{Observer selection in a timeless relational ensemble.
+(a) An observer is a pattern embedded in a static network.
+(b) Conditioning reweights candidate representations according to compatibility and resource cost.
+(c) Under a shared-response model, distinct processes calibrate to common intervals.
+(d) Given a local dependency order and a suitable continuum volume measure, interval counts fix a Lorentzian scale.
+The dashed link marks the hypothesis that observer selection favors the structures required by these conditional models.}
 \label{fig:framework}
 \end{figure}
 

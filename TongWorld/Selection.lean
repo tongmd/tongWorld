@@ -120,7 +120,7 @@ theorem two_type_concentration (r : ℝ) (hr : 0 ≤ r) (h1 : r < 1) :
   have hd : Tendsto (fun n : ℕ => 1 + r ^ n) atTop (𝓝 (1 + 0)) :=
     tendsto_const_nhds.add hp
   have hc : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) := tendsto_const_nhds
-  simpa using hc.div hd (by norm_num : (1 : ℝ) + 0 ≠ 0)
+  simpa only [add_zero, div_one] using hc.div hd (by norm_num : (1 : ℝ) + 0 ≠ 0)
 
 /-- Finite sums of vanishing relative weights also vanish. -/
 theorem finite_relative_mass_vanishes {ι : Type*} (s : Finset ι)
@@ -145,7 +145,7 @@ theorem finite_ratio_concentration {ι : Type*} (s : Finset ι)
   have hd : Tendsto (fun n : ℕ => 1 + ∑ i ∈ s, r i n) atTop (𝓝 (1 + 0)) :=
     tendsto_const_nhds.add hp
   have hc : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1) := tendsto_const_nhds
-  simpa using hc.div hd (by norm_num : (1 : ℝ) + 0 ≠ 0)
+  simpa only [add_zero, div_one] using hc.div hd (by norm_num : (1 : ℝ) + 0 ≠ 0)
 
 /-- Time-reversal invariance of unnormalized selection weights. -/
 theorem reversal_symmetry {W : Type*} (reverse : W → W)

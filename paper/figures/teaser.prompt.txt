@@ -1,0 +1,22 @@
+Use case: scientific-educational / infographic-diagram.
+Create a publication-quality scientific teaser for TongWorld, a theoretical research paper on observer-selected temporal representations in a timeless relational universe. This is a visual scientific explanation, not a software architecture flowchart or marketing illustration.
+
+Canvas: very wide landscape, approximately 2.7:1, pure white background, generous quiet whitespace, flat vector-like drawing with precise fine strokes and crisp high-resolution typography. Restrained journal figure style. Palette: dark blue ink #203849 for typography and outlines, teal #087F85 for selected compatible structures and clock relations, muted amber #A46B26 only for hypothetical links, pale blue-gray for context. No gradients, shadows, glossy 3D, decorative stars, cosmos, robots, brains, eyeballs, glass, stock icons, giant headline, outer frame, rounded cards or watermark.
+
+Compose FOUR clearly separated, equally sized visual scenes across the width. Small consistent panel labels and short headings at top, exactly:
+(a) Static relations
+(b) Observer selection
+(c) Common clocks
+(d) Causal geometry
+
+Panel (a): An organic irregular finite network of tiny dark/pale gray nodes and thin undirected edges. No axis and no arrowheads anywhere within this panel. Highlight a small connected four-node motif in teal as an EMBEDDED observer pattern, with a fine teal outline around only the motif. Repeat the same motif lightly elsewhere in the larger network. A small leader line identifies the highlighted motif with the exact label "observer pattern". Make this graph structurally legible, not a hairball.
+
+Panel (b): Show statistical reweighting of the SAME candidate structures, not evolution or reproduction. Two small arrangements of three candidate mini-networks, aligned vertically; a slim horizontal right arrow between the arrangements denotes conditioning. One compatible teal network becomes visually prominent on the right; other alternatives remain present but pale. Clearly label the two sides "prior" and "conditioned". Under the scene, two short readable labels on separate lines: "Compatibility" and "Resource cost". Do not use numeric bars, sample measurements, tables, invented formulas, reward icons or claim that weights have been measured. Visual emphasis rather than different network sizes indicates selection.
+
+Panel (c): Two differently responding process traces in separate horizontal rows, the upper teal and the lower slate. They share precisely the SAME three vertical interval guides labelled A, B, C at the SAME horizontal positions. Both traces terminate cleanly before the next panel. A simple shared interval ruler beneath the two rows has the same A/B/C guide locations. The point is different local responses calibrated to one common interval coordinate. Exact small labels "process 1", "process 2", and "shared intervals". No measured axes, numerical data or units. Traces are schematic illustrative repeated responses, not an experimental plot.
+
+Panel (d): A neat 1+1-dimensional spacetime causal diamond drawn as a two-dimensional rhombus, bottom event A and top event B, using teal boundary lines and a faint teal interior. Sparse regular lattice points lie INSIDE the diamond, with fine directed upward local dependency edges. A vertical upward axis labelled "ct" and a horizontal axis labelled "x". A small label "order + volume" below the drawing. The cone boundaries have slopes ±1 in these coordinates. Keep all labels and lines from colliding.
+
+Scientific relationships: one modest solid gray connector from (a) to (b), representing the specified conditioning model. One amber dashed connector from (b) to (c), labelled "selection hypothesis" in small clear text. A fine amber bracket groups (c) and (d) with the short label "Conditional models". Do NOT draw an arrow from clocks to geometry that claims clocks alone derive geometry. Do NOT depict prior worlds turning into physical worlds over time. No quantum or gravity branches in this teaser.
+
+Typography: clean scientific sans-serif, no more than two font sizes besides panel letters. Text must be correctly spelled, comfortably legible at 158 mm total print width, horizontal, with enough space around it. Keep each scene visually uncluttered and deliberate. Make the linework and scientific objects the main content, not enclosing boxes.

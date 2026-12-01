@@ -4,7 +4,9 @@
 
 A timeless universe of relational patterns, computational crystallization, observer selection, common measurable clocks, causal geometry, and conditional quantum/gravitational reconstruction. The framework is a research proposal, not a completed theory of all physics.
 
-- [Paper (PDF)](paper/TongWorld.pdf) · [LaTeX source](paper/TongWorld.tex) (all seven figures are native TikZ/PGFPlots).
+![Observer-conditioned selection in a timeless relational ensemble](paper/figures/teaser.png)
+
+- [Paper (PDF)](paper/TongWorld.pdf) · [LaTeX source](paper/TongWorld.tex). The teaser uses the built-in image-generation tool; the other six figures use TikZ/PGFPlots. [Figure prompt and generation record](paper/figures/teaser.generation.json).
 - [Formalization coverage and limitations](docs/FORMALIZATION.md).
 - [Lean source](TongWorld/) · [axiom audit](Audit.lean).
 
@@ -17,6 +19,8 @@ A timeless universe of relational patterns, computational crystallization, obser
 Install [elan](https://github.com/leanprover/elan) and a LaTeX distribution including `latexmk`, `newtx`, TikZ and PGFPlots. The Lean toolchain and mathlib release are both pinned to v4.19.0. From the project root:
 
 ```sh
+git clone https://github.com/tongmd/tongWorld.git
+cd tongWorld
 lake exe cache get
 make check
 ```
@@ -28,14 +32,3 @@ The CI workflow checks Lean and the paper independently and uploads the PDF and 
 ## Scope
 
 The code concerns mathematical consequences of explicit hypotheses, including a finite non-identifiability theorem, geometric selection, finite reachability, a scalar version of volume rigidity, light-cone invariance, and conditional quantum-information algebra. The observer-to-physical-time bridge, full quantum reconstruction, 3+1-dimensional continuum emergence and Einstein dynamics are not verified theorems of this project. The paper explains why these remain physical hypotheses.
-
-## Publish the prepared repository
-
-The project archive contains an initial local Git commit. If the remote does not exist, authenticate GitHub CLI under the intended account and run the following from the extracted `tongWorld` directory:
-
-```sh
-gh auth login
-gh repo create tongmd/tongWorld --private --source=. --remote=origin --push
-```
-
-The example chooses private visibility for the unpublished working paper. Change `--private` to `--public` only if you intend to release it openly. GitHub Actions will run on the pushed commit; inspect the actual run results before calling any proof kernel-verified.

@@ -1,0 +1,17 @@
+{
+  "tool": "image_gen.imagegen",
+  "mode": "built-in",
+  "model_identifier": "not exposed by the built-in tool",
+  "created_at_utc": "2026-12-01T11:40:13.167776+00:00",
+  "asset": "teaser.png",
+  "sha256": "81099b97cea31816aaa8b99563ff66cbfa429e5db4d1542dd9e637c8e513c55d",
+  "prompt": "teaser.prompt.txt",
+  "purpose": "Conceptual illustration of observer-conditioned selection and separate conditional clock and geometry models. No measured results.",
+  "review": [
+    "Embedded observer in a static undirected network",
+    "Conditioning changes emphasis, not world structure",
+    "Shared interval guides across schematic processes",
+    "Geometry shown under explicit conditional assumptions",
+    "Caption and selection equation typeset in LaTeX"
+  ]
+}
