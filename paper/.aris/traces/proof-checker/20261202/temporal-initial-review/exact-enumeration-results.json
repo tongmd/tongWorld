@@ -1,0 +1,1125 @@
+{
+  "3": {
+    "worlds": 8,
+    "tasks_per_world": 216,
+    "ordered_worlds": 6,
+    "success_probability_histogram": {
+      "1": 6,
+      "53/54": 2
+    },
+    "minimum_vs_odd_cycle_mismatches": 0,
+    "examples": [
+      {
+        "bits": [
+          0,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 216
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 216
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 212,
+          "1": 4
+        },
+        "p_budget_zero": "53/54"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 216
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 216
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 212,
+          "1": 4
+        },
+        "p_budget_zero": "53/54"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 216
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 216
+        },
+        "p_budget_zero": "1"
+      }
+    ]
+  },
+  "4": {
+    "worlds": 64,
+    "tasks_per_world": 4096,
+    "ordered_worlds": 24,
+    "success_probability_histogram": {
+      "1": 24,
+      "127/128": 16,
+      "503/512": 24
+    },
+    "minimum_vs_odd_cycle_mismatches": 0,
+    "examples": [
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "triangles": 2,
+        "cost_histogram": {
+          "0": 4024,
+          "1": 72
+        },
+        "p_budget_zero": "503/512"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "triangles": 1,
+        "cost_histogram": {
+          "0": 4064,
+          "1": 32
+        },
+        "p_budget_zero": "127/128"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      },
+      {
+        "bits": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "triangles": 0,
+        "cost_histogram": {
+          "0": 4096
+        },
+        "p_budget_zero": "1"
+      }
+    ]
+  }
+}

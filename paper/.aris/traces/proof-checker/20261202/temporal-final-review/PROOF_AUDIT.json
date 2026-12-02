@@ -1,0 +1,496 @@
+{
+  "audit_skill": "proof-checker",
+  "verdict": "PASS",
+  "reason_code": "DECLARED_SOURCE_PROOF_OBLIGATIONS_DISCHARGED",
+  "summary": "Independent complete-source audit finds the fixed finite temporal-selection mechanism, weighted robustness, actual iid and shared-budget laws, exact world counts, common rank and memory obstruction mathematically sound modulo standard imports. No unresolved load-bearing gap; compiler/axiom completion is separate evidence.",
+  "generated_at": "2026-12-02T01:22:18.943312+00:00",
+  "audited_input_hashes": {
+    "/Users/stone/projects/tongWorld/TongWorld/FiniteProductLaw.lean": "sha256:8f12deb2eae64b06c38e7ec6b6f36d8c125f94142f0e552a084eea9b1a8edba4",
+    "/Users/stone/projects/tongWorld/TongWorld/FiniteResourceBudget.lean": "sha256:20f495f3eabd222a37e49a10d34610b963fc41af487f0b3e018c8b63dd7dcbe4",
+    "/Users/stone/projects/tongWorld/TongWorld/InterventionRepair.lean": "sha256:a5372e367f4317f52a5bc96f63270d175437a8f8ee849fa8e78784bf1499627a",
+    "/Users/stone/projects/tongWorld/TongWorld/WeightedInterventionRepair.lean": "sha256:1ad370c28e755408e2e3c336c4cb1ac840d699ca65041bc26e67ac4ba2cee53f",
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentOrder.lean": "sha256:76255ddd9eba9dec5ffde566e7c86b5bb3c50002f44226962568c1d11d7d7816",
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentCounting.lean": "sha256:d8c093c27f9812867b4a993d2ad2cf8324e66d723e5da0e8513ae293323516ad",
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentPairEncoding.lean": "sha256:3c9840b764a9fa431322f7ae3f8730eeb1af65bba1c526e03966b95b7b6fd6d2",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalPosterior.lean": "sha256:6b31c442f8ef61adcfc8f99bd357091e263c11b266c72a58e838ee3b7acffc2a",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalSelectionModel.lean": "sha256:db71307b6dddb66af3bf2321af6513c4cc192ea54023deb369ffe41e45b3d6ff",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalSelectionMain.lean": "sha256:02da5a7b8a6a099b167036f7190e9b5c17c0bc0e3b67a4454f9cb9ecdfda437f",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalSelectionExperiments.lean": "sha256:67e0f6e921094ccf77918c4dac8ad122e8405fce4ab6900db113f4ae26b9bee9",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalSelectionRobustness.lean": "sha256:8854d8e58276f4e3fc1a648d3fa9e7f4b13da642d7e3e1ac334a6a0c756fc272",
+    "/Users/stone/projects/tongWorld/TongWorld/CompressionObstruction.lean": "sha256:92dec7afecbff558a985ab8095c83950129fd8b76c75fe535fbc60c2f90483ca",
+    "/Users/stone/projects/tongWorld/TongWorld/SharedBudgetControl.lean": "sha256:940154fa532d045b681e1faf84d318741e171417484bc86b0d4653969d128e6f",
+    "/Users/stone/projects/tongWorld/TongWorld/SelfParentProbability.lean": "sha256:372b5a5143d6d14bf0e7bcd4ecc6cc7f2fd048f65d89b0853a9cd453b5f37875",
+    "derivations/temporal-selection-main.tex": "sha256:c5c7f463f7be091b95594ce87b5e436883068477e3081d4362cad8faff8edb28",
+    "derivations/temporal-selection-proof.tex": "sha256:26f9e4d6e8ebb1dbfd22b067d65a3883e71652f1774f074e8e538e8ed0d90c3d",
+    "derivations/computational-countermodels.tex": "sha256:917090b97fb724b5a22b0352e113ded3ebe5ec6e669198c705c4600cee5d5420",
+    "TongWorld.tex": "sha256:c2d23d6e65facb1cba4c6f171b862130f986917f2bc53c2112d3fbf0f3f264f0",
+    "/Users/stone/projects/tongWorld/TongWorld.lean": "sha256:f2ad5bb4b92e80596374bb2485d67e6a67163972f0939194c0c4a49cb5c1e1ca",
+    "/Users/stone/projects/tongWorld/lakefile.toml": "sha256:7838d981cf5cc7cb3646a19312ef966ced3cb63be51ebb594cad74a3d296ae69",
+    "/Users/stone/projects/tongWorld/lean-toolchain": "sha256:55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+  },
+  "trace_path": "/Users/stone/output/tongworld-temporal-final-review-20261202",
+  "prompt_path": "/Users/stone/output/tongworld-temporal-final-review-20261202/REVIEW_PROMPT.md",
+  "raw_review_path": "/Users/stone/output/tongworld-temporal-final-review-20261202/PROOF_AUDIT.md",
+  "thread_id": null,
+  "agent_id": "/root/temporal_final_review",
+  "reviewer_model": null,
+  "reviewer_reasoning": null,
+  "identity_note": "Canonical agent identity is exposed; exact model/effort and thread ID are not exposed to this reviewer and are not invented.",
+  "independence": {
+    "fresh_review_agent": true,
+    "prior_review_verdicts_used": false,
+    "repository_proofs_or_manuscript_edited": false,
+    "builds_run": false
+  },
+  "details": {
+    "proof_axis_status": "sound-modulo-imports",
+    "coverage": {
+      "complete_lean_modules": [
+        "TongWorld/FiniteProductLaw.lean",
+        "TongWorld/FiniteResourceBudget.lean",
+        "TongWorld/InterventionRepair.lean",
+        "TongWorld/WeightedInterventionRepair.lean",
+        "TongWorld/TournamentOrder.lean",
+        "TongWorld/TournamentCounting.lean",
+        "TongWorld/TournamentPairEncoding.lean",
+        "TongWorld/TemporalPosterior.lean",
+        "TongWorld/TemporalSelectionModel.lean",
+        "TongWorld/TemporalSelectionMain.lean",
+        "TongWorld/TemporalSelectionExperiments.lean",
+        "TongWorld/TemporalSelectionRobustness.lean",
+        "TongWorld/CompressionObstruction.lean",
+        "TongWorld/SharedBudgetControl.lean",
+        "TongWorld/SelfParentProbability.lean"
+      ],
+      "complete_temporal_manuscript_fragments": [
+        "paper/derivations/temporal-selection-main.tex",
+        "paper/derivations/temporal-selection-proof.tex"
+      ],
+      "scoped_manuscript_files": {
+        "paper/derivations/computational-countermodels.tex": "Memory capacity and semantics subsection only; other countermodels not independently audited",
+        "paper/TongWorld.tex": "Abstract, introduction, temporal transition, identifiability, research/status framing, conclusion, formal companion scope; unrelated physics sections excluded"
+      },
+      "inspected_integration_context": [
+        "TongWorld.lean",
+        "lakefile.toml",
+        "lean-toolchain"
+      ]
+    },
+    "coverage_complete_for_declared_scope": true,
+    "theorems_audited": 183,
+    "theorem_declarations_by_module": {
+      "TongWorld/FiniteProductLaw.lean": [
+        "productMass_nonneg",
+        "productMass_sum",
+        "cylinderMass_eq",
+        "productMass_cylinder",
+        "weighted_bad_event_bound"
+      ],
+      "TongWorld/FiniteResourceBudget.lean": [
+        "budgetSuccess_nonneg",
+        "budgetSuccess_le_one",
+        "budgetSuccess_zero",
+        "budgetSuccess_le_one_sub_zero",
+        "budgetSuccess_ge_top",
+        "budgetSuccess_antitone",
+        "budgetSuccess_eq_zero_of_lt",
+        "truncatedGeometricBudget_nonneg",
+        "finite_geometric_tail",
+        "truncatedGeometricBudget_tail",
+        "truncatedGeometricBudget_sum",
+        "truncatedGeometricBudget_top",
+        "truncatedGeometricBudget_zero",
+        "exponential_resource_weight_from_budget"
+      ],
+      "TongWorld/InterventionRepair.lean": [
+        "all_clamped_satisfies",
+        "repair_cardinality_exists",
+        "minimumRepair_attained",
+        "minimumRepair_le",
+        "minimumRepair_le_card",
+        "minimumRepair_eq_zero_iff",
+        "withinBudget_iff_minimumRepair_le",
+        "withinBudget_of_card_le",
+        "zero_bias_satisfies",
+        "zero_bias_minimumRepair_zero",
+        "evaluate_equation",
+        "wellFounded_repairable",
+        "acyclic_minimumRepair_zero",
+        "supported_acyclic_minimumRepair_zero",
+        "acyclic_withinBudget",
+        "odd_triangle_inconsistent",
+        "odd_triangle_not_repairable",
+        "odd_triangle_needs_clamp",
+        "odd_triangle_minimumRepair_pos"
+      ],
+      "TongWorld/WeightedInterventionRepair.lean": [
+        "weightedCost_unit",
+        "weightedWithinBudget_unit_iff",
+        "weightedCost_nonneg",
+        "weightedCost_pos",
+        "weightedCost_eq_zero_iff",
+        "weightedWithinBudget_zero_iff",
+        "acyclic_weightedWithinBudget",
+        "odd_triangle_not_weightedWithinBudget_zero",
+        "odd_triangle_not_weightedWithinBudget_of_lt_prices",
+        "weightedWithinBudget_of_totalCost_le",
+        "zero_prices_weightedWithinBudget"
+      ],
+      "TongWorld/TournamentOrder.lean": [
+        "triangle_free_transitive",
+        "transitive_triangle_free",
+        "triangle_free_iff_transitive",
+        "triangle_of_not_transitive",
+        "triangle_vertices_distinct",
+        "mem_tournamentPredecessors",
+        "tournamentRank_lt_of_edge",
+        "tournament_edge_iff_rank_lt",
+        "tournamentRank_lt_card",
+        "tournamentRank_injective",
+        "tournamentRankEquiv_val",
+        "exists_common_order_of_no_triangle",
+        "triangle_free_acyclic",
+        "isTournament_relabel",
+        "tournamentRank_relabel",
+        "isTournament_of_injective_coordinate",
+        "coordinate_triangle_free",
+        "exists_triangle_free_tournament"
+      ],
+      "TongWorld/TournamentCounting.lean": [
+        "orderedWorldOfPerm_edge",
+        "tournamentRank_of_perm",
+        "orderedRankPerm_val",
+        "orderedRankPerm_edge",
+        "orderedRankPerm_ofPerm",
+        "orderedWorldOfPerm_rank",
+        "card_orderedWorld",
+        "card_tournamentWorld_le"
+      ],
+      "TongWorld/TournamentPairEncoding.lean": [
+        "bitOrientation_diag",
+        "bitOrientation_reverse",
+        "bitOrientation_isTournament",
+        "tournamentWorld_diag",
+        "tournamentWorld_reverse",
+        "tournamentBits_ofBits",
+        "tournamentOfBits_bits",
+        "card_tournamentPair",
+        "card_tournamentWorld"
+      ],
+      "TongWorld/TemporalPosterior.lean": [
+        "independent_all_success",
+        "priorMass_nonneg",
+        "selectedMass_nonneg",
+        "worldEvidence_split",
+        "selectedMass_eq_prior",
+        "selectedMass_lower",
+        "selectedMass_upper",
+        "worldPosterior_exact_split",
+        "worldPosterior_lower_bound",
+        "worldEvidence_pos_of_good_lower",
+        "worldPosterior_mem_unitInterval",
+        "worldPosterior_robust_deficit",
+        "worldPosterior_deficit",
+        "worldPosterior_tendsto_one"
+      ],
+      "TongWorld/TemporalSelectionModel.lean": [
+        "localTrialMass_pos",
+        "localTrialMass_sum",
+        "trialMass_nonneg",
+        "trialMass_sum",
+        "trialParent_supported",
+        "trialRepair_le_card",
+        "trialRepair_zero_of_acyclic",
+        "triangleCylinder_mass",
+        "triangleCylinder_repair_positive",
+        "localTrialMass_cube",
+        "operationalSuccess_actual_probability",
+        "operationalSuccess_nonneg",
+        "operationalSuccess_le_one",
+        "operationalSuccess_ordered",
+        "operationalSuccess_cyclic_bound",
+        "operationalSuccess_eq_one_iff_ordered",
+        "operationalSuccess_constructs_common_order"
+      ],
+      "TongWorld/TemporalSelectionMain.lean": [
+        "ordered_count_mass",
+        "unordered_count_mass",
+        "cast_budget_sum",
+        "tournamentSuccess_nonneg",
+        "tournamentSuccess_ordered",
+        "tournamentSuccess_cyclic_bound",
+        "temporal_rate_mem_Ico",
+        "uniform_temporal_selection_bound",
+        "temporal_selection_tendsto_one",
+        "uniform_temporal_selection_tendsto_one",
+        "selected_world_common_order"
+      ],
+      "TongWorld/TemporalSelectionExperiments.lean": [
+        "jointMass_nonneg",
+        "jointMass_sum",
+        "jointSuccess_mass_eq_operationalSuccess",
+        "jointSequenceMass_nonneg",
+        "jointSequenceMass_sum",
+        "independent_joint_success_probability",
+        "selfFalseTrial_repair_zero",
+        "selfFalseTrial_mass",
+        "operationalSuccess_ge_selfFalse_mass",
+        "operationalSuccess_pos",
+        "independent_joint_success_pos",
+        "truncatedGeometricBudget_one",
+        "operationalSuccess_fullBudget",
+        "zeroBiasTrial_repair_zero",
+        "zeroBiasTrial_jointSuccess",
+        "zero_bias_success_probability"
+      ],
+      "TongWorld/TemporalSelectionRobustness.lean": [
+        "weightedOperationalSuccess_actual_probability",
+        "weighted_joint_law_normalized",
+        "weightedOperationalSuccess_eq_successMass",
+        "weighted_independent_success_likelihood",
+        "weightedTrialSuccess_nonneg",
+        "weightedTrialSuccess_le_one",
+        "weightedOperationalSuccess_nonneg",
+        "weightedOperationalSuccess_le_one",
+        "weightedOperationalSuccess_ordered",
+        "weightedTriangle_budget_bound",
+        "triangleCylinder_mass_lower",
+        "weightedOperationalSuccess_cyclic_bound",
+        "weightedOperationalSuccess_eq_one_iff_ordered",
+        "weighted_gap_in_unitInterval",
+        "weighted_worldPosterior_selection"
+      ],
+      "TongWorld/CompressionObstruction.lean": [
+        "exactOn_injective",
+        "exactOn_card_le",
+        "exists_exactOn_of_card_le",
+        "exactOn_exists_iff",
+        "mem_successSet",
+        "arbitrary_saturated_successSet",
+        "exactOn_bits_bound"
+      ],
+      "TongWorld/SharedBudgetControl.lean": [
+        "zeroBudgetSuccess_eq_operational",
+        "zeroBudgetSuccess_nonneg",
+        "zeroBudgetSuccess_ordered",
+        "zeroBudgetSuccess_lt_one",
+        "independent_trial_mass_sum",
+        "sharedExperimentMass_nonneg",
+        "sharedExperimentMass_sum",
+        "fullBudget_trial_success",
+        "shared_mode_likelihood",
+        "shared_budget_actual_likelihood",
+        "sharedBudgetLikelihood_ordered",
+        "sharedBudgetLikelihood_tendsto",
+        "shared_budget_cyclic_limit",
+        "priorMass_add_compl",
+        "sharedBudgetPosterior_tendsto",
+        "sharedBudgetPosterior_limit_lt_one"
+      ],
+      "TongWorld/SelfParentProbability.lean": [
+        "selfParent_event_mass",
+        "selfParentEvent_repair_zero",
+        "operationalSuccess_ge_selfParent_mass"
+      ]
+    },
+    "claims": [
+      {
+        "id": "TS01",
+        "statement": "Actual normalized local task and budget laws",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "FiniteProductLaw",
+          "FiniteResourceBudget",
+          "TemporalSelectionModel"
+        ]
+      },
+      {
+        "id": "TS02",
+        "statement": "Attained minimum over actual clamp sets, values and satisfying states",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "InterventionRepair"
+        ]
+      },
+      {
+        "id": "TS03",
+        "statement": "Ordered worlds solve every task without repair",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "InterventionRepair",
+          "TournamentOrder",
+          "TemporalSelectionModel"
+        ]
+      },
+      {
+        "id": "TS04",
+        "statement": "Cyclic worlds have derived failure mass at least q0/(8 n^3)",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "FiniteProductLaw",
+          "InterventionRepair",
+          "TemporalSelectionModel"
+        ]
+      },
+      {
+        "id": "TS05",
+        "statement": "Exact world counts from actual inverse encodings",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "TournamentCounting",
+          "TournamentPairEncoding"
+        ]
+      },
+      {
+        "id": "TS06",
+        "statement": "Actual iid task-budget all-success likelihood equals p(G)^N",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "TemporalPosterior",
+          "TemporalSelectionExperiments"
+        ]
+      },
+      {
+        "id": "TS07",
+        "statement": "Complete posterior, evidence positivity, finite bound and fixed-model convergence",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "TemporalPosterior",
+          "TemporalSelectionMain"
+        ]
+      },
+      {
+        "id": "TS08",
+        "statement": "One rank within each selected world for all supported tasks; label invariance",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "TournamentOrder",
+          "TemporalSelectionMain"
+        ]
+      },
+      {
+        "id": "TS09",
+        "statement": "Positive prices/full-support independent laws derive weighted gap and posterior selection",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "WeightedInterventionRepair",
+          "TemporalSelectionRobustness"
+        ]
+      },
+      {
+        "id": "TS10",
+        "statement": "Shared budget actual likelihood and nonconcentrating posterior limit",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "SharedBudgetControl"
+        ]
+      },
+      {
+        "id": "TS11",
+        "statement": "Exact self-parent event lower bound p(G)>=n^(-n)",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "SelfParentProbability"
+        ]
+      },
+      {
+        "id": "TS12",
+        "statement": "Full-budget and all-copy negative controls",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "TemporalSelectionExperiments"
+        ]
+      },
+      {
+        "id": "TS13",
+        "statement": "Memory capacity bound and arbitrary saturated success-set construction",
+        "status": "SOURCE_PASS",
+        "modules": [
+          "CompressionObstruction"
+        ]
+      },
+      {
+        "id": "TS14",
+        "statement": "Manuscript separates logical order, computation costs and physical duration",
+        "status": "SOURCE_PASS",
+        "modules": []
+      }
+    ],
+    "issues": [
+      {
+        "id": "F1",
+        "category": "MISSING_DERIVATION",
+        "severity": "MAJOR",
+        "impact": "LOCAL",
+        "status": "RESOLVED",
+        "proof_status": "formerly coverage mismatch, not refuted",
+        "location": "paper/derivations/temporal-selection-proof.tex Eq. ts-positive-likelihood; TemporalSelectionExperiments original witness",
+        "finding": "Paper stated n^(-n), original formal witness gave only (2n)^(-n).",
+        "strategy": "ADD_DERIVATION",
+        "resolution": "SelfParentProbability proves selfParent_event_mass and operationalSuccess_ge_selfParent_mass with unrestricted signs."
+      },
+      {
+        "id": "F2",
+        "category": "SCOPE_OVERCLAIM",
+        "severity": "MINOR",
+        "impact": "LOCAL",
+        "status": "RESOLVED",
+        "proof_status": "formerly ambiguous wording",
+        "location": "paper/TongWorld.tex abstract",
+        "finding": "Unqualified unrepairable could mean impossible at any budget although all-clamping always works.",
+        "strategy": "WEAKEN_CLAIM",
+        "resolution": "Abstract now says unrepairable within its sampled budget."
+      },
+      {
+        "id": "F3",
+        "category": "REFERENCE_MISMATCH",
+        "severity": "MAJOR",
+        "impact": "LOCAL",
+        "status": "RESOLVED_SOURCE_INTEGRATION",
+        "proof_status": "compiler verification separately pending with parent",
+        "location": "TongWorld.lean umbrella imports",
+        "finding": "Initial umbrella did not import new modules, so its imported-environment audit could not certify their inclusion.",
+        "strategy": "ADD_REFERENCE",
+        "resolution": "Final umbrella imports all fifteen reviewed modules; full build/axiom audit is separately owned by parent."
+      }
+    ],
+    "open_mathematical_issues": [],
+    "counterexample_checks": "/Users/stone/output/tongworld-temporal-final-review-20261202/exact_source_checks.json",
+    "quantifier_scope": "Fixed finite n, fixed task and budget law, fixed positive prices where used, fixed prior with positive ordered mass, N\u2192infinity; no uniform varying-model claim.",
+    "assumed_model_premises": [
+      "Tournament directions and pairwise comparability",
+      "Specified signed Boolean local equations and clamp semantics",
+      "Independent local task draws",
+      "Independent fresh budgets per repetition for concentration",
+      "q0>0",
+      "Nonnegative normalized distributions",
+      "Positive ordered prior mass",
+      "Strictly positive clamp prices and rho>0 for weighted extension"
+    ],
+    "derived_not_assumed": [
+      "Repair minimum and feasibility bridge",
+      "Odd-triangle inconsistency and positive failure gap",
+      "Exact full/ordered world counts",
+      "Normalized actual iid likelihood power",
+      "Complete world posterior and fixed-model limit",
+      "Common rank for all supported tasks within a selected world"
+    ],
+    "excluded_claims": [
+      "Physical duration or clock calibration",
+      "Selection of direction/comparability itself",
+      "Sparse or undirected ensemble theorem",
+      "Computational or memory bounded repair algorithm",
+      "Unique labeled world order",
+      "Broad physics modules",
+      "Literature novelty"
+    ],
+    "kernel_verification": {
+      "run_by_this_reviewer": false,
+      "status": "SEPARATE_PARENT_WORKFLOW",
+      "source_placeholder_scan": "PASS",
+      "final_umbrella_inclusion": "PASS",
+      "note": "Parent reported individual SelfParent/SharedBudget checks passed and full frozen-hash build running. This source review does not claim independent compiler or transitive axiom audit completion."
+    },
+    "snapshot_integrity": "All source bytes rechecked unchanged immediately after snapshot creation"
+  }
+}

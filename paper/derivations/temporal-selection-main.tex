@@ -1,0 +1,246 @@
+\section{Selection of common order}
+\label{sec:temporal-selection}
+
+Limited intervention resources select a common evaluation order in a finite
+ensemble containing every orientation of local dependencies. The mechanism is
+consistency under changing local constraints. A directed cycle can impose
+incompatible requirements on its variables. An observer can repair such a
+requirement by replacing a local equation, provided its control budget permits
+the replacement. A world with a common order supports every task without this
+repair cost. Conditioning on successful tasks therefore changes the probability
+of world structure itself.
+
+The connection between cyclic equations, solvability, and interventions is
+developed in the theory of structural causal models \cite{bongers2021}. General
+selection by a covariance also has an established mathematical form
+\cite{price1970}. The result here connects a specified distribution of local
+mechanisms and finite control budgets to a success probability, counts the
+complete competing world ensemble, and reconstructs the common order selected
+by conditioning. The success difference is obtained from the task equations.
+
+\subsection{Static world ensemble}
+
+Let $V$ be a set of $n\geq3$ labeled vertices. A world $G$ assigns exactly one
+direction to every pair of distinct vertices and has no self edges. Such a
+directed graph is a tournament. Let $\mathcal G_n$ contain all these worlds and
+let $\mathcal T_n$ contain the transitive worlds. The labels identify variables.
+They specify no order that a world must respect. The uniform world prior gives
+\begin{equation}
+ |\mathcal G_n|=2^{\binom n2},\qquad
+ |\mathcal T_n|=n!,\qquad
+ \Prob(G\in\mathcal T_n)=\frac{n!}{2^{\binom n2}}.
+ \label{eq:ts-world-counts}
+\end{equation}
+Thus the prior includes every cyclic orientation. A complete graph provides a
+setting in which a compatible order, if selected, compares every pair of
+vertices. Local mechanisms then use only a subset of these possible
+dependencies.
+
+A task independently assigns each vertex $v$ a uniformly sampled candidate
+parent $s_v\in V$ and a fair bit $b_v$. Its simultaneous Boolean constraints are
+\begin{equation}
+ x_v=F_v^G(x;s,b),\qquad
+ F_v^G(x;s,b)=
+ \begin{cases}
+ x_{s_v}\oplus b_v,&s_v\to_G v,\\
+ b_v,&\text{otherwise},
+ \end{cases}
+ \label{eq:ts-local-equations}
+\end{equation}
+where $\oplus$ denotes addition modulo two. An active dependency copies or
+complements its parent. An unsupported candidate gives a constant boundary
+condition. Each local draw has the same distribution in every world, and the
+active graph has at most one incoming edge per vertex. The equations describe a
+static configuration. An evaluation order will be a property reconstructed
+from their possible dependencies.
+
+Consistency already separates some tasks on a directed triangle. Take
+$V=\{a,b,c\}$ and $a\to_G b\to_G c\to_G a$. When the candidate parents activate
+this cycle and the local bits are all one, the task becomes
+\begin{equation}
+ x_a=x_c\oplus1,\qquad
+ x_b=x_a\oplus1,\qquad
+ x_c=x_b\oplus1.
+ \label{eq:ts-triangle-example}
+\end{equation}
+Substitution requires $x_a=x_a\oplus1$, so the task has no assignment. Replacing
+the equation at $a$ by $x_a=0$ makes $x_b=1$ and $x_c=0$ a consistent assignment.
+This example requires exactly one local intervention.
+
+\subsection{Finite intervention resources}
+
+An observer can clamp a vertex by replacing its local equation with a chosen
+constant. For a task $(s,b)$, let $k_G(s,b)$ be the smallest number of clamps
+that permits a consistent assignment. The optimization ranges over every
+clamp set $C\subseteq V$, every choice of clamp values $c\in\{0,1\}^V$, and
+every state $x\in\{0,1\}^V$ satisfying
+\begin{equation}
+ x_v=
+ \begin{cases}
+ c_v,&v\in C,\\
+ F_v^G(x;s,b),&v\notin C.
+ \end{cases}
+ \qquad
+ k_G(s,b)=\min |C|.
+ \label{eq:ts-minimum-repair}
+\end{equation}
+Clamping all vertices always works, so this minimum is attained and lies in
+$\{0,\ldots,n\}$. The criterion accepts any consistent assignment. It does not
+require a unique solution or charge a task separately for each successful
+controller.
+
+The task also supplies a random control budget $B\in\{0,\ldots,n\}$, independent
+of the local draws. Every task receives a fresh independent budget. Write
+$q_\ell=\Prob(B=\ell)$, with $q_\ell\geq0$,
+$\sum_{\ell=0}^n q_\ell=1$, and $q_0>0$. Success means that some intervention
+using at most $B$ clamps realizes a consistent state. Its probability is
+\begin{equation}
+ p(G)=\Prob\bigl(k_G(s,b)\leq B\bigr)
+ =\frac1{(2n)^n}
+   \sum_{s\in V^V}\sum_{b\in\{0,1\}^V}
+   \sum_{\ell=0}^n q_\ell\,
+        \mathbf1_{\{k_G(s,b)\leq\ell\}}.
+ \label{eq:ts-operational-success}
+\end{equation}
+The charged resource is access to local equation replacements. The observer
+may choose any repair strategy, with full knowledge of the task. This makes a
+failure with insufficient control resources a bound on every allowed observer.
+Program length, memory, and the time taken to find a repair are separate costs
+that the present task does not charge.
+
+The budget distribution also gives an operational meaning to an exponential
+resource factor. For a truncated geometric budget with
+$\Prob(B\geq k)=t^k$ on $0\leq k\leq n$, where $0<t<1$, the same success
+probability is $p(G)=\E_{s,b}[t^{k_G(s,b)}]$. Choosing $t=e^{-\beta}$ gives
+$\E_{s,b}[e^{-\beta k_G(s,b)}]$. Appendix~\ref{app:temporal-selection} constructs
+and normalizes this finite budget law.
+
+\subsection{Selection and reconstruction}
+
+The following theorem derives a uniform success difference and includes the
+full number of competing worlds. Let $\mu$ be a fixed prior on
+$\mathcal G_n$. Draw $N$ tasks independently conditional on the same world.
+Each task draws a fresh budget independently of every other budget and local draw. Let $\mathcal S_N$ mean that all tasks succeed. Denote the resulting world
+posterior by $\Pi_N$.
+
+\begin{theorem}[Control budgets select a common order]
+\label{thm:ts-main}
+Under the world, task, and budget model above, put
+\begin{equation}
+ \delta=\frac{q_0}{8n^3},\qquad r=1-\delta.
+ \label{eq:ts-gap}
+\end{equation}
+Then $0<r<1$, every $G\in\mathcal T_n$ has $p(G)=1$, and every
+$G\notin\mathcal T_n$ has $p(G)\leq r$. With
+$g=\mu(\mathcal T_n)>0$ and $h=\mu(\mathcal G_n\setminus\mathcal T_n)$,
+\begin{equation}
+ \Pi_N(G)=\frac{\mu(G)p(G)^N}{\sum_{H\in\mathcal G_n}\mu(H)p(H)^N},
+ \qquad
+ \Pi_N(\mathcal T_n)\geq\frac{g}{g+h r^N}.
+ \label{eq:ts-posterior}
+\end{equation}
+In particular, $\Pi_N(\mathcal T_n)\to1$ as $N\to\infty$ for fixed $n$ and
+$\mu$. Under the uniform prior,
+\begin{equation}
+ \Pi_N(\mathcal T_n)\geq
+ \frac{n!}{n!+\bigl(2^{\binom n2}-n!\bigr)(1-\delta)^N}.
+ \label{eq:ts-uniform-bound}
+\end{equation}
+For every selected transitive world, the coordinate
+\begin{equation}
+ \tau_G(v)=\#\{u\in V:u\to_G v\}
+ \label{eq:ts-rank}
+\end{equation}
+is a bijection from $V$ to $\{0,\ldots,n-1\}$ and satisfies
+$u\to_G v\iff\tau_G(u)<\tau_G(v)$. Every active parent relation in every
+supported task respects this same coordinate.
+\end{theorem}
+
+\begin{proof}
+An active graph supported by a transitive world is acyclic. Evaluating its
+equations in the world's order produces a state without clamps, so every task
+succeeds. A nontransitive tournament contains a directed triangle. Fix that
+triangle and require its local draws to activate its edges with all local bits
+equal to one. Independence gives this event probability $(2n)^{-3}$. The
+triangle equations then have the form in Eq.~\eqref{eq:ts-triangle-example},
+so every repair needs a clamp. The independent event $B=0$ therefore causes
+failure with probability at least $q_0(2n)^{-3}=\delta$.
+
+Independence across tasks gives likelihood $p(G)^N$. The ordered worlds retain
+total unnormalized mass $g$, and the remaining worlds contribute at most
+$h r^N$. This proves Eq.~\eqref{eq:ts-posterior} and its uniform specialization.
+For the coordinate, $u\to_G v$ makes the predecessor set of $u$ a proper subset
+of the predecessor set of $v$. Their cardinalities strictly increase. Every
+pair is comparable, so all ranks are distinct and fill the stated range.
+Appendix~\ref{app:temporal-selection} supplies the counting, normalization, and
+complete reconstruction arguments.
+\end{proof}
+
+The factor multiplying $(1-\delta)^N$ in Eq.~\eqref{eq:ts-uniform-bound}
+accounts for the prior abundance of cyclic worlds. The theorem compares their
+total mass with the total mass of ordered worlds. It establishes this comparison
+after optimizing over all permitted repairs. The index $N$ counts independent
+compatibility requirements in the ensemble, so the argument uses no primordial
+clock to accumulate them.
+
+\subsection{Resource robustness}
+
+The same selection mechanism permits heterogeneous control prices and local
+sampling laws. Give a clamp at vertex $v$ any fixed price $c_v>0$, so a clamp
+set $C$ costs $\sum_{v\in C}c_v$. Let the independent local draw at $v$ have a
+normalized distribution $p_v(s,b)$ with $p_v(s,b)\geq\rho>0$ for every possible
+parent and bit. Draw a fresh nonnegative budget from any finite distribution,
+independently of the local draws, with a zero-budget outcome of probability
+$q_0>0$.
+
+\begin{proposition}[Positive prices and full support]
+\label{prop:ts-robust}
+Under these changed task and resource laws, ordered worlds still succeed with
+probability one. Every cyclic world has success probability at most
+$1-q_0\rho^3$. The posterior bounds and concentration conclusion of
+Theorem~\ref{thm:ts-main} hold with $r=1-q_0\rho^3$.
+\end{proposition}
+\begin{proof}
+The empty clamp set remains free, so the ordered-world construction is
+unchanged. In a cyclic world, the fixed triangle event has probability at least
+$\rho^3$ by local independence. Positive prices make every nonempty clamp set
+unaffordable at zero budget. Hence the triangle event and that budget outcome
+cause failure with probability at least $q_0\rho^3$. The same finite posterior
+calculation applies.
+\end{proof}
+
+Because the local sample spaces are finite, every fixed independent law with
+full support supplies such a $\rho$. Thus changing intervention prices or
+local probabilities within this class preserves selection. The rate depends
+on the smallest local probability and the mass of the zero-budget outcome.
+
+\subsection{Controls and scope}
+
+Resource scarcity and the choice of local constraints both contribute to the
+selection mechanism. If every task supplies budget $B=n$, every world succeeds
+because all equations can be replaced. If all local bits are fixed to zero,
+the zero state satisfies every task in every world without intervention.
+Either change leaves the world prior unchanged after conditioning. The
+assumption $q_0>0$ supplies the uniform failure event used in the theorem.
+
+Fresh budgets across tasks are substantive. If a budget is sampled once, with
+probability $q_0$ of zero and $1-q_0$ of enough resources to clamp every vertex,
+the latter observers can pass arbitrarily many contexts in any world. For
+$0<q_0<1$ and initial ordered mass $0<g<1$, the ordered posterior then tends to
+$g/[g+(1-g)(1-q_0)]<1$. Appendix~\ref{app:temporal-selection} derives this
+control from the actual shared-budget experiment.
+
+Cyclic worlds also retain positive success probability in the stated model.
+When every vertex chooses itself as its candidate parent, every equation is
+constant because tournaments have no self edges. This event has probability
+$n^{-n}$ and succeeds for every bit assignment and every budget. Thus
+$p(G)\geq n^{-n}$ for all worlds. Every world with positive prior mass retains
+positive posterior mass at finite $N$.
+
+The selected coordinate supplies a common logical order for evaluating local
+dependencies. The present ensemble takes local direction, pairwise
+comparability, and the control task as its physical modeling premises.
+It derives the compatibility of those directions with a single global order.
+A duration scale requires calibrated process responses, and a spacetime model
+requires spatial locality and metric structure. The finite result isolates a
+selection mechanism that can be studied before adding those structures.

@@ -1,0 +1,17 @@
+{
+  "snapshot_at": "2026-12-02T00:52:34.444875+00:00",
+  "files": {
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentOrder.lean": "sha256:76255ddd9eba9dec5ffde566e7c86b5bb3c50002f44226962568c1d11d7d7816",
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentCounting.lean": "sha256:d8c093c27f9812867b4a993d2ad2cf8324e66d723e5da0e8513ae293323516ad",
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentPairEncoding.lean": "sha256:3c9840b764a9fa431322f7ae3f8730eeb1af65bba1c526e03966b95b7b6fd6d2",
+    "/Users/stone/projects/tongWorld/TongWorld/InterventionRepair.lean": "sha256:a5372e367f4317f52a5bc96f63270d175437a8f8ee849fa8e78784bf1499627a",
+    "/Users/stone/projects/tongWorld/TongWorld/FiniteProductLaw.lean": "sha256:87577fc7a5a90ee7ab744a45bd56b20d2c162fb445de3001e3ead6d6302fd3e0",
+    "/Users/stone/projects/tongWorld/TongWorld/FiniteResourceBudget.lean": "sha256:20f495f3eabd222a37e49a10d34610b963fc41af487f0b3e018c8b63dd7dcbe4",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalSelectionModel.lean": "sha256:db71307b6dddb66af3bf2321af6513c4cc192ea54023deb369ffe41e45b3d6ff",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalPosterior.lean": "sha256:6b8800f092592f3c17553ed3234e9771b60f140880b0af6cf19638c97de17f23",
+    "/Users/stone/projects/tongWorld/TongWorld/CompressionObstruction.lean": "sha256:92dec7afecbff558a985ab8095c83950129fd8b76c75fe535fbc60c2f90483ca",
+    "/Users/stone/output/tongworld-novelty-20261202/temporal-selection-proof-package.md": "sha256:f28f3c77b18936b75247bf69bb149827e0cd055c6ddaaea5153612ca6b1e33f0",
+    "/Users/stone/projects/tongWorld/TongWorld/WeightedInterventionRepair.lean": "sha256:30f66060c982baf9eddfc95d81ac02343979a1e01bd8743fd838bb7082535cf3"
+  },
+  "weighted_addendum_at": "2026-12-02T00:58:15.159802+00:00"
+}

@@ -485,6 +485,41 @@
     "line": 57
   },
   {
+    "name": "TongWorld.CompressionObstruction.exactOn_injective",
+    "source": "TongWorld/CompressionObstruction.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.CompressionObstruction.exactOn_card_le",
+    "source": "TongWorld/CompressionObstruction.lean",
+    "line": 48
+  },
+  {
+    "name": "TongWorld.CompressionObstruction.exists_exactOn_of_card_le",
+    "source": "TongWorld/CompressionObstruction.lean",
+    "line": 59
+  },
+  {
+    "name": "TongWorld.CompressionObstruction.exactOn_exists_iff",
+    "source": "TongWorld/CompressionObstruction.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.CompressionObstruction.mem_successSet",
+    "source": "TongWorld/CompressionObstruction.lean",
+    "line": 96
+  },
+  {
+    "name": "TongWorld.CompressionObstruction.arbitrary_saturated_successSet",
+    "source": "TongWorld/CompressionObstruction.lean",
+    "line": 105
+  },
+  {
+    "name": "TongWorld.CompressionObstruction.exactOn_bits_bound",
+    "source": "TongWorld/CompressionObstruction.lean",
+    "line": 123
+  },
+  {
     "name": "TongWorld.connected_consensus_gap",
     "source": "TongWorld/ConsensusDecay.lean",
     "line": 36
@@ -1095,6 +1130,96 @@
     "line": 257
   },
   {
+    "name": "TongWorld.TemporalSelection.productMass_nonneg",
+    "source": "TongWorld/FiniteProductLaw.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.TemporalSelection.productMass_sum",
+    "source": "TongWorld/FiniteProductLaw.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cylinderMass_eq",
+    "source": "TongWorld/FiniteProductLaw.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.TemporalSelection.productMass_cylinder",
+    "source": "TongWorld/FiniteProductLaw.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weighted_bad_event_bound",
+    "source": "TongWorld/FiniteProductLaw.lean",
+    "line": 73
+  },
+  {
+    "name": "TongWorld.TemporalSelection.budgetSuccess_nonneg",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.TemporalSelection.budgetSuccess_le_one",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.TemporalSelection.budgetSuccess_zero",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.TemporalSelection.budgetSuccess_le_one_sub_zero",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 42
+  },
+  {
+    "name": "TongWorld.TemporalSelection.budgetSuccess_ge_top",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 62
+  },
+  {
+    "name": "TongWorld.TemporalSelection.budgetSuccess_antitone",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 75
+  },
+  {
+    "name": "TongWorld.TemporalSelection.budgetSuccess_eq_zero_of_lt",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 87
+  },
+  {
+    "name": "TongWorld.TemporalSelection.truncatedGeometricBudget_nonneg",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 100
+  },
+  {
+    "name": "TongWorld.TemporalSelection.truncatedGeometricBudget_tail",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 129
+  },
+  {
+    "name": "TongWorld.TemporalSelection.truncatedGeometricBudget_sum",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 143
+  },
+  {
+    "name": "TongWorld.TemporalSelection.truncatedGeometricBudget_top",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 147
+  },
+  {
+    "name": "TongWorld.TemporalSelection.truncatedGeometricBudget_zero",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 151
+  },
+  {
+    "name": "TongWorld.TemporalSelection.exponential_resource_weight_from_budget",
+    "source": "TongWorld/FiniteResourceBudget.lean",
+    "line": 157
+  },
+  {
     "name": "TongWorld.partialD_add_const_mul",
     "source": "TongWorld/FisherFields.lean",
     "line": 20
@@ -1518,6 +1643,101 @@
     "name": "TongWorld.information_causality_from_binary_entropy",
     "source": "TongWorld/InformationBounds.lean",
     "line": 116
+  },
+  {
+    "name": "TongWorld.InterventionRepair.all_clamped_satisfies",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.InterventionRepair.repair_cardinality_exists",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 40
+  },
+  {
+    "name": "TongWorld.InterventionRepair.minimumRepair_attained",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.InterventionRepair.minimumRepair_le",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 60
+  },
+  {
+    "name": "TongWorld.InterventionRepair.minimumRepair_le_card",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 67
+  },
+  {
+    "name": "TongWorld.InterventionRepair.minimumRepair_eq_zero_iff",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 73
+  },
+  {
+    "name": "TongWorld.InterventionRepair.withinBudget_iff_minimumRepair_le",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 89
+  },
+  {
+    "name": "TongWorld.InterventionRepair.withinBudget_of_card_le",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 99
+  },
+  {
+    "name": "TongWorld.InterventionRepair.zero_bias_satisfies",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 107
+  },
+  {
+    "name": "TongWorld.InterventionRepair.zero_bias_minimumRepair_zero",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 112
+  },
+  {
+    "name": "TongWorld.InterventionRepair.evaluate_equation",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 125
+  },
+  {
+    "name": "TongWorld.InterventionRepair.wellFounded_repairable",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 133
+  },
+  {
+    "name": "TongWorld.InterventionRepair.acyclic_minimumRepair_zero",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 141
+  },
+  {
+    "name": "TongWorld.InterventionRepair.supported_acyclic_minimumRepair_zero",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 156
+  },
+  {
+    "name": "TongWorld.InterventionRepair.acyclic_withinBudget",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 166
+  },
+  {
+    "name": "TongWorld.InterventionRepair.odd_triangle_inconsistent",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 175
+  },
+  {
+    "name": "TongWorld.InterventionRepair.odd_triangle_not_repairable",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 182
+  },
+  {
+    "name": "TongWorld.InterventionRepair.odd_triangle_needs_clamp",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 196
+  },
+  {
+    "name": "TongWorld.InterventionRepair.odd_triangle_minimumRepair_pos",
+    "source": "TongWorld/InterventionRepair.lean",
+    "line": 212
   },
   {
     "name": "TongWorld.lapse_clock_local_inverse",
@@ -3350,6 +3570,81 @@
     "line": 25
   },
   {
+    "name": "TongWorld.TemporalSelection.selfParent_event_mass",
+    "source": "TongWorld/SelfParentProbability.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.TemporalSelection.selfParentEvent_repair_zero",
+    "source": "TongWorld/SelfParentProbability.lean",
+    "line": 57
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_ge_selfParent_mass",
+    "source": "TongWorld/SelfParentProbability.lean",
+    "line": 65
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zeroBudgetSuccess_eq_operational",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zeroBudgetSuccess_nonneg",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zeroBudgetSuccess_ordered",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zeroBudgetSuccess_lt_one",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 44
+  },
+  {
+    "name": "TongWorld.TemporalSelection.sharedExperimentMass_nonneg",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.TemporalSelection.sharedExperimentMass_sum",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 87
+  },
+  {
+    "name": "TongWorld.TemporalSelection.shared_budget_actual_likelihood",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 113
+  },
+  {
+    "name": "TongWorld.TemporalSelection.sharedBudgetLikelihood_ordered",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 130
+  },
+  {
+    "name": "TongWorld.TemporalSelection.sharedBudgetLikelihood_tendsto",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 133
+  },
+  {
+    "name": "TongWorld.TemporalSelection.shared_budget_cyclic_limit",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 141
+  },
+  {
+    "name": "TongWorld.TemporalSelection.sharedBudgetPosterior_tendsto",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 168
+  },
+  {
+    "name": "TongWorld.TemporalSelection.sharedBudgetPosterior_limit_lt_one",
+    "source": "TongWorld/SharedBudgetControl.lean",
+    "line": 221
+  },
+  {
     "name": "TongWorld.positive_invertible_spectrum",
     "source": "TongWorld/SpectralDynamics.lean",
     "line": 17
@@ -3600,6 +3895,371 @@
     "line": 11
   },
   {
+    "name": "TongWorld.TemporalSelection.independent_all_success",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.TemporalSelection.priorMass_nonneg",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.TemporalSelection.selectedMass_nonneg",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 71
+  },
+  {
+    "name": "TongWorld.TemporalSelection.worldEvidence_split",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.TemporalSelection.selectedMass_eq_prior",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 87
+  },
+  {
+    "name": "TongWorld.TemporalSelection.selectedMass_lower",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 98
+  },
+  {
+    "name": "TongWorld.TemporalSelection.selectedMass_upper",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 112
+  },
+  {
+    "name": "TongWorld.TemporalSelection.worldPosterior_exact_split",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 127
+  },
+  {
+    "name": "TongWorld.TemporalSelection.worldPosterior_lower_bound",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 135
+  },
+  {
+    "name": "TongWorld.TemporalSelection.worldEvidence_pos_of_good_lower",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 150
+  },
+  {
+    "name": "TongWorld.TemporalSelection.worldPosterior_mem_unitInterval",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 162
+  },
+  {
+    "name": "TongWorld.TemporalSelection.worldPosterior_robust_deficit",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 175
+  },
+  {
+    "name": "TongWorld.TemporalSelection.worldPosterior_deficit",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 207
+  },
+  {
+    "name": "TongWorld.TemporalSelection.worldPosterior_tendsto_one",
+    "source": "TongWorld/TemporalPosterior.lean",
+    "line": 219
+  },
+  {
+    "name": "TongWorld.TemporalSelection.jointMass_nonneg",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.TemporalSelection.jointMass_sum",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.TemporalSelection.jointSuccess_mass_eq_operationalSuccess",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 43
+  },
+  {
+    "name": "TongWorld.TemporalSelection.jointSequenceMass_nonneg",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 55
+  },
+  {
+    "name": "TongWorld.TemporalSelection.jointSequenceMass_sum",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 60
+  },
+  {
+    "name": "TongWorld.TemporalSelection.independent_joint_success_probability",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 67
+  },
+  {
+    "name": "TongWorld.TemporalSelection.selfFalseTrial_repair_zero",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.TemporalSelection.selfFalseTrial_mass",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_ge_selfFalse_mass",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 87
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_pos",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 100
+  },
+  {
+    "name": "TongWorld.TemporalSelection.independent_joint_success_pos",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 106
+  },
+  {
+    "name": "TongWorld.TemporalSelection.truncatedGeometricBudget_one",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 115
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_fullBudget",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 131
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zeroBiasTrial_repair_zero",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 144
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zeroBiasTrial_jointSuccess",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 148
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zero_bias_success_probability",
+    "source": "TongWorld/TemporalSelectionExperiments.lean",
+    "line": 158
+  },
+  {
+    "name": "TongWorld.TemporalSelection.ordered_count_mass",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.TemporalSelection.unordered_count_mass",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cast_budget_sum",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 60
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentSuccess_nonneg",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentSuccess_ordered",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 73
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentSuccess_cyclic_bound",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 80
+  },
+  {
+    "name": "TongWorld.TemporalSelection.temporal_rate_mem_Ico",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 89
+  },
+  {
+    "name": "TongWorld.TemporalSelection.uniform_temporal_selection_bound",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 105
+  },
+  {
+    "name": "TongWorld.TemporalSelection.temporal_selection_tendsto_one",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 122
+  },
+  {
+    "name": "TongWorld.TemporalSelection.uniform_temporal_selection_tendsto_one",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 134
+  },
+  {
+    "name": "TongWorld.TemporalSelection.selected_world_common_order",
+    "source": "TongWorld/TemporalSelectionMain.lean",
+    "line": 143
+  },
+  {
+    "name": "TongWorld.TemporalSelection.localTrialMass_pos",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.TemporalSelection.localTrialMass_sum",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 26
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trialMass_nonneg",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trialMass_sum",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trialParent_supported",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 50
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trialRepair_le_card",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 58
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trialRepair_zero_of_acyclic",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 62
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangleCylinder_mass",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangleCylinder_repair_positive",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 91
+  },
+  {
+    "name": "TongWorld.TemporalSelection.localTrialMass_cube",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 113
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_actual_probability",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 132
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_nonneg",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 145
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_le_one",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 152
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_ordered",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 163
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_cyclic_bound",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 173
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_eq_one_iff_ordered",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 192
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_constructs_common_order",
+    "source": "TongWorld/TemporalSelectionModel.lean",
+    "line": 207
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedOperationalSuccess_actual_probability",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weighted_joint_law_normalized",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedOperationalSuccess_eq_successMass",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 57
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weighted_independent_success_likelihood",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 69
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedTrialSuccess_nonneg",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 84
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedTrialSuccess_le_one",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 93
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedOperationalSuccess_nonneg",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 104
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedOperationalSuccess_le_one",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 114
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedOperationalSuccess_ordered",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 130
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedTriangle_budget_bound",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 151
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangleCylinder_mass_lower",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 183
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedOperationalSuccess_cyclic_bound",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 201
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weightedOperationalSuccess_eq_one_iff_ordered",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 225
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weighted_gap_in_unitInterval",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 247
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weighted_worldPosterior_selection",
+    "source": "TongWorld/TemporalSelectionRobustness.lean",
+    "line": 272
+  },
+  {
     "name": "TongWorld.partialD_sum",
     "source": "TongWorld/TensorContractions.lean",
     "line": 8
@@ -3808,6 +4468,181 @@
     "name": "TongWorld.three_dimensional_selection",
     "source": "TongWorld/Time.lean",
     "line": 71
+  },
+  {
+    "name": "TongWorld.TemporalSelection.orderedWorldOfPerm_edge",
+    "source": "TongWorld/TournamentCounting.lean",
+    "line": 44
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentRank_of_perm",
+    "source": "TongWorld/TournamentCounting.lean",
+    "line": 51
+  },
+  {
+    "name": "TongWorld.TemporalSelection.orderedRankPerm_val",
+    "source": "TongWorld/TournamentCounting.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.TemporalSelection.orderedRankPerm_edge",
+    "source": "TongWorld/TournamentCounting.lean",
+    "line": 80
+  },
+  {
+    "name": "TongWorld.TemporalSelection.orderedRankPerm_ofPerm",
+    "source": "TongWorld/TournamentCounting.lean",
+    "line": 85
+  },
+  {
+    "name": "TongWorld.TemporalSelection.orderedWorldOfPerm_rank",
+    "source": "TongWorld/TournamentCounting.lean",
+    "line": 92
+  },
+  {
+    "name": "TongWorld.TemporalSelection.card_orderedWorld",
+    "source": "TongWorld/TournamentCounting.lean",
+    "line": 109
+  },
+  {
+    "name": "TongWorld.TemporalSelection.card_tournamentWorld_le",
+    "source": "TongWorld/TournamentCounting.lean",
+    "line": 121
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangle_free_transitive",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.TemporalSelection.transitive_triangle_free",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 41
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangle_free_iff_transitive",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangle_of_not_transitive",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangle_vertices_distinct",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 60
+  },
+  {
+    "name": "TongWorld.TemporalSelection.mem_tournamentPredecessors",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 85
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentRank_lt_of_edge",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 92
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournament_edge_iff_rank_lt",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 110
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentRank_lt_card",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 126
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentRank_injective",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 138
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentRankEquiv_val",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 165
+  },
+  {
+    "name": "TongWorld.TemporalSelection.exists_common_order_of_no_triangle",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 171
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangle_free_acyclic",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 181
+  },
+  {
+    "name": "TongWorld.TemporalSelection.isTournament_relabel",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 192
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentRank_relabel",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 205
+  },
+  {
+    "name": "TongWorld.TemporalSelection.isTournament_of_injective_coordinate",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 224
+  },
+  {
+    "name": "TongWorld.TemporalSelection.coordinate_triangle_free",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 233
+  },
+  {
+    "name": "TongWorld.TemporalSelection.exists_triangle_free_tournament",
+    "source": "TongWorld/TournamentOrder.lean",
+    "line": 240
+  },
+  {
+    "name": "TongWorld.TemporalSelection.bitOrientation_diag",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 29
+  },
+  {
+    "name": "TongWorld.TemporalSelection.bitOrientation_reverse",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.TemporalSelection.bitOrientation_isTournament",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 40
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentWorld_diag",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentWorld_reverse",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 69
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentBits_ofBits",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournamentOfBits_bits",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 85
+  },
+  {
+    "name": "TongWorld.TemporalSelection.card_tournamentPair",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 106
+  },
+  {
+    "name": "TongWorld.TemporalSelection.card_tournamentWorld",
+    "source": "TongWorld/TournamentPairEncoding.lean",
+    "line": 113
   },
   {
     "name": "TongWorld.twoFieldAction_amplitude_variation",
@@ -4118,5 +4953,60 @@
     "name": "TongWorld.entropy_le_log_card",
     "source": "TongWorld/Variational.lean",
     "line": 155
+  },
+  {
+    "name": "TongWorld.InterventionRepair.weightedCost_unit",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 26
+  },
+  {
+    "name": "TongWorld.InterventionRepair.weightedWithinBudget_unit_iff",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 30
+  },
+  {
+    "name": "TongWorld.InterventionRepair.weightedCost_nonneg",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 43
+  },
+  {
+    "name": "TongWorld.InterventionRepair.weightedCost_pos",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 48
+  },
+  {
+    "name": "TongWorld.InterventionRepair.weightedCost_eq_zero_iff",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 56
+  },
+  {
+    "name": "TongWorld.InterventionRepair.weightedWithinBudget_zero_iff",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.InterventionRepair.acyclic_weightedWithinBudget",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 80
+  },
+  {
+    "name": "TongWorld.InterventionRepair.odd_triangle_not_weightedWithinBudget_zero",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 90
+  },
+  {
+    "name": "TongWorld.InterventionRepair.odd_triangle_not_weightedWithinBudget_of_lt_prices",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 102
+  },
+  {
+    "name": "TongWorld.InterventionRepair.weightedWithinBudget_of_totalCost_le",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 120
+  },
+  {
+    "name": "TongWorld.InterventionRepair.zero_prices_weightedWithinBudget",
+    "source": "TongWorld/WeightedInterventionRepair.lean",
+    "line": 128
   }
 ]

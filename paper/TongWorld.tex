@@ -32,7 +32,7 @@
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-What if the primordial universe contains no physical time, but only a sufficiently rich space of configurations and relations? TongWorld proposes that an observer is itself a pattern in this space, and that the representation of time becomes prevalent because it provides an extraordinary competitive advantage in prediction, intervention, and coordination. The framework combines computational crystallization (statistical amplification of compatible or replicating structures), anthropic conditioning, and an explicit computational-economy hypothesis. We derive an exact covariance criterion for when observer selection changes the distribution of world structures, together with finite-size concentration bounds and resource fluctuation-response identities. A constructive shared-clock theorem recovers a common scale from calibrated responses. An exact causal-diamond count identifies the regime in which discrete volume approximates a Lorentzian interval, including its nonuniform behavior near the null boundary. Complementary derivations connect positive transfer operators, quantum predictive compression, information causality, and induced gravitational dynamics. A Lean companion checks the finite and continuous mathematical constructions, including probability integrals, operator domains, and field variations. Throughout, we distinguish deductions within specified models from conjectures about the actual universe. Counterexamples establish that observer existence and an unspecified resource minimum alone do not identify quantum mechanics, spacetime dimension, or general relativity. The resulting framework is a unified inverse problem rather than a claimed theory of everything: determine whether resource-efficient, observer-supporting static structures concentrate in a universality class with the effective laws of our world.
+Can limited observers select a common order from a static ensemble that supplies no global clock? TongWorld studies this question through conditional distributions over relational worlds. We construct a finite model containing every orientation of pairwise dependencies. Local Boolean constraints define intervention tasks, and observers can replace equations within a random control budget. We prove that every globally ordered world solves every task without intervention, whereas every cyclic world has a uniformly positive probability of a task unrepairable within its sampled budget. Conditioning on independent successful tasks concentrates the world distribution on the ordered class, even after accounting for the abundance of cyclic worlds. A predecessor count reconstructs the same order for every supported task. The result persists under arbitrary positive intervention prices and independent local task laws with full support. A memory-capacity counterexample shows why the operational task matters. The selected coordinate gives logical order. Calibrated responses and geometric assumptions then support separate reconstructions of duration and causal intervals. Further conditional constructions connect positive transfer operators, quantum predictive compression, and effective gravitational dynamics. A Lean companion checks the finite selection mechanism and the subsequent mathematical implications with their explicit regularity and domain conditions. The framework identifies a resource-based mechanism for order selection and states the additional physical structure needed to connect it to measurable time.
 \end{abstract}
 \noindent\textbf{Keywords:} timeless universe; observer patterns; computational crystallization; anthropic selection; relational time; causal sets; quantum reconstruction; computational economy.
 
@@ -41,7 +41,9 @@ Imagine a world builder with no desire to simulate more than is necessary. A con
 
 The central conjecture of TongWorld is more specific than the assertion that time is unreal. An observer is a special pattern: it contains records, a predictive representation, a mechanism for action, and structural conditions for its own persistence. Among possible observer patterns, the ability to exploit a regular direction of relations may give a decisive advantage. The observer that only recognizes a configuration has less useful information than one that can infer which configurations are accessible, which are compatible with an intervention, and how they are related quantitatively. A temporal coordinate is potentially a remarkably compact representation of these relations. The prevalence of observers using such a coordinate, rather than the existence of an external clock, is the primary explanatory target.
 
-This idea unifies several intuitions: simple recursion can describe immense complexity; repeated patterns can dominate a suitable ensemble; the existence of observers conditions what can be observed; and computational economy may favor reusing a shared description over individually simulating all details. The hypothesis that the primordial structure is analogous to a native computational substrate, possibly continuous or analog rather than a digital virtual machine, motivates the search for resource measures that do not presuppose our current hardware architecture. It does not establish that nature is literally a simulator.
+The mechanism studied here is the cost of maintaining consistency under local changes. A directed cycle can demand that a Boolean variable equal its own complement. Repairing that task requires replacing an equation. A common order supports forward evaluation without such a replacement. We turn this difference into an explicit selection theorem over all tournaments, including every cyclic orientation. The observer can choose any clamp set and any satisfying assignment. The proof derives the success difference from the equations and the available control resources.
+
+Observer-based reconstructions already have a mathematical foundation. M\"uller derives the appearance of computable laws from universal induction over observer states \cite{muller2020}. TongWorld's finite selection result fixes a different operational experiment. It samples local mechanisms and budgets independently, then conditions the complete world ensemble on feasible interventions. The theory of cyclic structural causal models supplies the relevant distinction between graph structure and solvability \cite{bongers2021}. Our construction connects that distinction to an explicit world-selection bound and a recovered common rank.
 
 \begin{figure}[htbp]
 \centering
@@ -58,7 +60,7 @@ The dashed link marks the hypothesis that observer selection favors the structur
 \label{fig:framework}
 \end{figure}
 
-The paper is organized around an inverse problem. Instead of beginning with a known Hamiltonian or spacetime metric, we specify static structures and a selection measure, then ask which effective descriptions are typical. Sections 2--4 establish the ensemble and the observer-selection mechanism. Sections 5--7 address the emergence of clocks, causal order and relativistic geometry. Sections 8--10 explore quantum and gravitational reconstruction. The final sections state obstructions and an empirical program. Existing results from computational mechanics, causal-set theory, quantum foundations and statistical physics are used as conditional modules, not claimed as novel derivations of established results.
+The finite theorem provides a starting point for the broader inverse problem. Section~\ref{sec:temporal-selection} derives common-order selection under the stated task law. The later clock and geometry constructions ask which additional response laws turn that order into measurable duration and spacetime intervals. Quantum and gravitational reconstructions impose their own operator and geometric premises. The common question is which of those premises can themselves be selected by a specified observer task.
 
 \section{Relational foundations}
 \subsection{Timeless configurations}
@@ -192,6 +194,7 @@ The sum includes every admissible representation. For an effective-law class $A$
  =\frac{\operatorname{Cov}_\mu(f,Z_O)}{\E_\mu Z_O}.
  \label{eq:selection-covariance}
 \end{equation}
+Equation~\eqref{eq:selection-covariance} is the selection part of the Price covariance identity \cite{price1970}. It describes the change once the world weights are specified.
 In particular, if $p=\mu(A)\in(0,1)$, $a=\E_\mu[Z_O\mid A]$, and $b=\E_\mu[Z_O\mid A^c]$, then
 \begin{equation}
  P_O(A)-p=\frac{p(1-p)(a-b)}{pa+(1-p)b}.
@@ -202,7 +205,7 @@ Thus worlds with a common temporal structure gain probability precisely when the
  1-P_N(*)\le (k-1)A e^{2B-N\Delta},
  \label{eq:main-finite-bound}
 \end{equation}
-where $\Delta$ is the score gap, $A$ bounds competitor prior odds, and $B$ bounds the log-weight remainders. The bound specifies how much evidence is needed to amplify a given structural advantage.
+where $\Delta$ is the score gap, $A$ bounds competitor prior odds, and $B$ bounds the log-weight remainders. The bound specifies how much evidence is needed to amplify a given structural advantage. Section~\ref{sec:temporal-selection} derives such an advantage from an intervention task and counts the full competing ensemble.
 
 \subsection{Resource response}
 The selection measure also predicts how a resource penalty changes the selected ensemble. On a finite admissible support, let $p_\beta(i)=\pi_i e^{-\beta E_i}/Z(\beta)$, with fixed $\pi_i>0$ and real scores $E_i$. Direct differentiation gives
@@ -218,6 +221,8 @@ Thus stronger resource penalties lower the mean cost, and variability controls t
 \end{equation}
 Appendix~\ref{app:statistical-structure} derives these relations, proves global monotonicity and convexity, and states the reference-measure condition needed for an entropy response law.
 
+\input{derivations/temporal-selection-main}
+
 \section{Measurable time}
 \subsection{Order and logical depth}
 We distinguish four objects: the logical order of dependencies, the orientation of records, the metric duration assigned to a path, and the phenomenology of temporal experience. A representation useful for prediction may explain the statistical prevalence of the first three, conditional on structure, but does not itself derive the last one.
@@ -231,7 +236,7 @@ Suppose an admissible dependency network is a directed acyclic graph $G=(V,E)$. 
 The pointwise minimal feasible labeling is $t(v)=0$ at sources and $t(v)=1+\max_{u\to v}t(u)$ otherwise. It also minimizes the maximum depth.
 \end{proposition}
 \begin{proof} Each directed path of length $k$ forces its endpoint to have depth at least $k$. The longest-path labeling satisfies every edge constraint and attains these lower bounds. \end{proof}
-This resembles logical clocks in distributed computation \cite{lamport1978}. The order is not generated by optimizing an undirected graph: acyclicity and dependency orientation were supplied. The minimum total number of operations is different from the minimum parallel depth. There is no warrant to identify either with proper time without further geometry.
+This resembles logical clocks in distributed computation \cite{lamport1978}. For this scheduling calculation, the dependency graph is supplied. Section~\ref{sec:temporal-selection} gives a separate selection mechanism for a common order in a directed ensemble. The minimum total number of operations is different from the minimum parallel depth. There is no warrant to identify either with proper time without further geometry.
 
 Predictive memory can also be asymmetric. Consider the static joint table
 \begin{equation}
@@ -642,9 +647,11 @@ The previous sections assemble conditional bridges, not a deductive chain starti
 Let a finite candidate class contain worlds $W_i$ with $L_i=P(\Ocal\mid W_i)>0$ and finite costs $E_i$. If the base measure is unconstrained, then every probability distribution $q_i$ on these worlds is the observer-conditioned distribution for some base measure, even at fixed costs.
 \end{theorem}
 \begin{proof} Choose $\mu_{0,i}=Z^{-1}q_i e^{E_i}/L_i$. In the observer posterior, the unnormalized weight $\mu_{0,i}e^{-E_i}L_i$ is proportional to $q_i$. Normalization gives the required distribution. \end{proof}
-For infinite classes, the analogous construction requires integrability. The finite counterexample already establishes that no unique physical laws follow from unspecified base measure, observer likelihood and cost. Two further obstructions are particularly relevant.
+For infinite classes, the analogous construction requires integrability. The finite counterexample already establishes that no unique physical laws follow from unspecified base measure, observer likelihood and cost. The inverse-weight construction permits changing the prior with the desired posterior. The selection limit in Theorem~\ref{thm:ts-main} instead fixes a prior with positive ordered mass and then lets the number of independent tasks grow. The two quantifier orders answer different questions. Further obstructions identify which resource assumptions need operational content.
 
 \paragraph{Machine dependence.} A universal prefix machine $U_*$ can be defined by $U_*(0)=W_*$ and $U_*(1p)=U(p)$ on valid programs $p$ of an existing prefix machine. A chosen finitely describable world then has a one-bit description under a universal machine. Appendix~\ref{app:computational-countermodels} constructs the partial recursive interpreter and its compiler explicitly. The invariance theorem for Kolmogorov complexity bounds differences between fixed machines by constants, but those constants can matter for choosing a single law. Treating a complex instruction as primitive similarly alters operation count unless the cost of the instruction set itself is charged. The apparent distinction between analog native operations and digital virtualization motivates a more principled resource model, rather than resolving this dependence by fiat.
+
+\paragraph{Memory capacity.} Suppose the answers to a complete query family distinguish worlds, and an observer has $m$ memory states. Exact retrieval on a set $S$ requires $|S|\leq m$ because the encoding must be injective there. Conversely, an unrestricted decoder can store a lookup table for any such subset. Every subset with $m$ worlds can be exactly the success set of a capacity-optimal code. A memory-state budget alone therefore leaves the semantic identity of the preferred subset undetermined when decoder description length and acquisition cost are uncharged. Appendix~\ref{app:memory-obstruction} proves both directions. The intervention task in Section~\ref{sec:temporal-selection} specifies a resource that the observer must use to change inconsistent equations.
 
 \paragraph{Observer existence is insufficient.} A finite classical directed Boolean constraint network can realize memory, prediction, communication and arbitrary finite computational protocols. Reversible cellular automata can perform universal computation without a continuum of pure states or $3+1$ geometry. This is a counterexample for the operational definition of observer used here, not a claim to demonstrate subjective consciousness in an automaton. Moreover, any finite experiment tree with finite-precision conditional probabilities can be implemented by a classical sampling table, using global information if necessary. Such a simulator is not necessarily local or efficient, so it does not conflict with Bell's theorem. Observational equivalence does not uniquely identify the underlying machine. Even quantum theory with local reversible dynamics need not be Lorentzian: a tight-binding Hamiltonian $H=J(2I-S-S^\dagger)$ gives $E(k)=2J[1-\cos(ka)]\sim Ja^2k^2$, unlike the linear massless relativistic dispersion.
 
@@ -675,7 +682,7 @@ Resource efficiency & Gates, memory, depth, precision & Report separately before
 \end{tabularx}
 \end{table}
 
-The key null hypothesis is that scalar temporal representations are no more prevalent in observer-compatible networks than in comparable non-observer networks after controlling for model class, resource budget, and planted structure. A positive result would require a reliable selection advantage beyond general compression, not merely recovery of a time coordinate already encoded in the generator. A negative result would constrain the proposed observer-selection mechanism in that ensemble. It would not falsify every possible timeless ontology.
+Theorem~\ref{thm:ts-main} resolves order selection in the specified finite intervention model. Extending it to noisy sparse mechanisms and observers with computational budgets remains a distinct task. For those broader ensembles, the key null hypothesis is that scalar temporal representations are no more prevalent in observer-compatible networks than in comparable non-observer networks after controlling for model class, resource budget, and planted structure. A positive result would require a reliable selection advantage beyond general compression, not merely recovery of a time coordinate already encoded in the generator. A negative result would constrain the proposed observer-selection mechanism in that ensemble. It would not falsify every possible timeless ontology.
 
 \subsection{Testing universality}
 The next stage is to compare ensembles by their effective response operators. On a graph, the return kernel $P(s)=|V|^{-1}\tr(e^{-sL_G})$ defines a scale-dependent spectral dimension $d_s(s)=-2\,d\log P(s)/d\log s$. A regime $P(s)\propto s^{-D/2}$ indicates effective spectral dimension $D$; it does not establish a Lorentzian manifold. One should separately measure causal-order structure, reflection positivity of candidate transfer kernels, common limiting velocities, and approximate geometric locality. A test of Eq.~\eqref{eq:universality} requires demonstrating robustness across base ensembles, resource definitions and regulator choices, rather than tuning a single generator until it reproduces the desired laws.
@@ -688,7 +695,7 @@ The next stage is to compare ensembles by their effective response operators. On
 \toprule
 Claim & Status & Crucial missing link\\\midrule
 Pattern dominance & Conditional & Realistic measure, extension rates, observer reference class.\\
-Temporal competitive advantage & Conditional toy result & Show genuine time representations maximize compatibility per cost.\\
+Common dependency order & Proved in the task model & Extend selection beyond pairwise tournaments and independent control tasks.\\
 Measurable common time & Conditional & Shared response scale, clock semantics and stationarity.\\
 Temporal arrow & Partial explanation & Reliable records, asymmetric boundary or local symmetry breaking.\\
 Invariant finite speed & Conditional & Lorentzian continuum and observer-independent causal geometry.\\
@@ -701,16 +708,17 @@ Universal convergence & Conjecture & Prove dominance of the required universalit
 \end{table}
 
 \section{Conclusion}
-TongWorld starts from a deliberately austere view of reality. The primordial universe is a space of relations, not a clock-driven machine. Repeated and recursively describable patterns can have substantial statistical or representational advantages, and observers are themselves embedded computational structures. A temporal representation may enable those structures to exploit predictable and controllable relations, a capability that can be amplified into overwhelming conditional abundance in a suitably defined static ensemble.
+Limited control resources select a common dependency order in the finite ensemble constructed here. The mechanism has an operational cause. Cyclic worlds admit local tasks whose equations contradict one another, and resolving those contradictions consumes intervention resources. Ordered worlds evaluate every task without repair. Independent successful tasks therefore concentrate the world distribution on the ordered class, overcoming its small initial fraction under the uniform prior. The selected rank applies to all supported tasks and is unchanged by renaming variables.
 
-The framework's most concrete conclusions are threefold. First, the observer-compatibility exponent minus resource cost determines dominant types in a finite family under the stated extensivity assumptions. This gives a mathematically explicit meaning to anthropic competitive advantage without assuming external time. Second, common measurable scales can emerge from repeated relational factors and shared low-rank structure; a local order and volume can fix a relativistic interval and an invariant speed. Third, quantum and gravitational structures have conditional reconstruction mechanisms that can be placed in the same framework, but neither follows uniquely from the bare observer-existence premise.
+The result survives changes in positive intervention prices and independent local sampling probabilities. Its negative controls identify the roles of task diversity and scarce control. Sufficient resources for every task remove the advantage, as do local rules that always admit a common constant solution. Memory capacity alone also fails to identify which semantic world class should be favored.
 
-The main hypothesis is thus not that all other worlds are impossible. It is that, after a defensible measure and resource model have been specified, worlds capable of supporting resource-efficient observers may disproportionately inhabit a common effective universality class. The claim that time is prevalent because it is useful to observers is the distinctive organizing idea of TongWorld. Its mathematical and empirical burden is to show that usefulness selects precisely the structure of physical time, rather than any other compact latent coordinate. This is a research program with explicit counterexamples and testable intermediate claims, not an assertion that the physical constants, consciousness, or a quantum theory of gravity have already been solved.
+A common logical order is one component of physical time. The remaining constructions show how calibrated responses, causal volume, and operator structure yield duration and conditional physical laws. Establishing that those additional structures are themselves typical requires further specified selection mechanisms. TongWorld now contains a proved finite case in which operational usefulness changes world structure, together with mathematical conditions for pursuing that question beyond the order model.
 
 \clearpage
 
 \appendix
 \input{derivations/observer-selection}
+\input{derivations/temporal-selection-proof}
 \input{derivations/quantum-variational}
 \input{derivations/statistical-structure}
 \input{derivations/entropy-rank-selection}
@@ -748,6 +756,7 @@ statements to the calculations developed here.
 \begin{tabularx}{\linewidth}{@{}p{.24\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Component & Kernel-checked coverage \\\midrule
+Order selection & Actual tournament counts, all-repair feasibility, normalized task and budget laws, derived cyclic failure probability, complete world posterior, common rank, positive-price robustness, and memory-capacity obstruction.\\
 Selection and information & Finite concentration with sublinear remainders; continuous posterior normalization and covariance; entropy under observation; exact inverse-weight realizability.\\
 Variational structure & Unique finite and continuous Gibbs optima; response identities; actual Gaussian normalizers, source moments and covariance; global matrix rank-penalty optimization.\\
 Clocks and causal geometry & Constructed graph clocks and calibration; full ergodic product-clock limit; order/volume rigidity; actual diamond measure and Poisson moments; continuous proper-time bounds; curved geodesics and the constructed Jacobi mechanical clock.\\
@@ -761,7 +770,7 @@ Geometry and effective action & Lattice return laws and radial stability; actual
 
 From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. Source hashes before and after the run must agree. A second audit enumerates the imported kernel environment, including private and generated theorems and unused proof-valued definitions, and rejects every axiom outside the standard logical foundations. \texttt{make paper} compiles the manuscript. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
 
-The open physical obligations are the selection of a temporal structure from an unplanted ensemble, a common Lorentzian continuum limit, the operational interpretation of reconstructed quantum structure, the event-cone identification, and dominance of a gravitational effective action. They enter the research program as explicit hypotheses or conjectures. Mathematical deductions from those premises and evidence for the premises remain separate obligations.
+The finite intervention theorem establishes selection of common dependency order in its specified ensemble. The open physical obligations are extending that mechanism to physical clock responses, a common Lorentzian continuum limit, the operational interpretation of reconstructed quantum structure, the event-cone identification, and dominance of a gravitational effective action. They enter the research program as explicit hypotheses or conjectures. Mathematical deductions from those premises and evidence for the premises remain separate obligations.
 
 \clearpage
 \footnotesize
@@ -794,5 +803,8 @@ The open physical obligations are the selection of a temporal structure from an 
 \bibitem{visser2002} M. Visser. Sakharov's induced gravity: A modern perspective. \emph{Modern Physics Letters A} 17, 977--992 (2002). \href{https://doi.org/10.1142/S0217732302006886}{doi:10.1142/S0217732302006886}.
 \bibitem{dlmf} NIST Digital Library of Mathematical Functions. Sections 10.32 and 10.40: modified Bessel integral representations and large-argument asymptotics. \href{https://dlmf.nist.gov/10.32.E10}{Eq.~10.32.10}; \href{https://dlmf.nist.gov/10.40.E2}{Eq.~10.40.2}.
 \bibitem{lovelock1971} D. Lovelock. The Einstein tensor and its generalizations. \emph{Journal of Mathematical Physics} 12, 498--501 (1971). \href{https://doi.org/10.1063/1.1665613}{doi:10.1063/1.1665613}.
+\bibitem{price1970} G. R. Price. Selection and covariance. \emph{Nature} 227, 520--521 (1970). \href{https://doi.org/10.1038/227520a0}{doi:10.1038/227520a0}.
+\bibitem{bongers2021} S. Bongers, P. Forr\'e, J. Peters, and J. M. Mooij. Foundations of structural causal models with cycles and latent variables. \emph{The Annals of Statistics} 49(5), 2885--2915 (2021). \href{https://doi.org/10.1214/21-AOS2064}{doi:10.1214/21-AOS2064}.
+\bibitem{muller2020} M. P. M\"uller. Law without law: from observer states to physics via algorithmic information theory. \emph{Quantum} 4, 301 (2020). \href{https://doi.org/10.22331/q-2020-07-20-301}{doi:10.22331/q-2020-07-20-301}.
 \end{thebibliography}
 \end{document}

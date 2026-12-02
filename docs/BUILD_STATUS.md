@@ -1,33 +1,34 @@
 # Build status
 
-Verified on December 2, 2026 with the pinned Lean/mathlib **v4.19.0** toolchain and dependency lockfile. The full run checks **824 public declarations in 137 modules**. The independent kernel scan additionally covers **2013 theorem declarations**, including private helpers and generated theorems, within **2492 safe project declarations**.
+Verified on December 2, 2026 with pinned Lean/mathlib **v4.19.0**. The complete run checks **1002 public theorems in 152 modules**. The kernel scan covers **2268 theorem declarations** within **2835 safe project declarations**.
 
 | Check | Result |
 |---|---|
-| Complete `scripts/check-lean.sh` | PASS: source inventory, every module, root import, public audit and kernel audit |
-| Proof-input consistency | PASS: 147 before/after SHA-256 values agree |
-| Transitive axioms | Only `propext`, `Classical.choice`, `Quot.sound`; no proof placeholders or unapproved axioms |
-| Dependency integrity | PASS: all nine actual checkouts match their pinned revisions and are clean; actual Lean version matches the toolchain |
-| Public audit coverage | Exact equality with the 824-declaration source inventory |
-| Manuscript | 77 A4 pages; `latexmk` PASS; no overfull boxes or unresolved references |
-| Layout | Rendered information, Jacobi, field, Einstein, entropy and coverage pages inspected |
-| Public reproduction | [Lean and LaTeX workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml) repeats the checks on pushed revisions |
+| Complete `scripts/check-lean.sh` | PASS, every module, root import, public audit and independent kernel scan |
+| Proof-input consistency | PASS, 162 before/after SHA-256 values agree |
+| Transitive axioms | Only `propext`, `Classical.choice`, `Quot.sound` |
+| Source policy | No proof placeholders, authored axioms, unsafe declarations or disabled kernel checking |
+| Dependency integrity | Nine actual checkouts match their pinned revisions and are clean |
+| Manuscript | 86 pages, latexmk PASS, no unresolved references or overfull boxes |
+| Layout | Full document overview and changed pages inspected; all PDF fonts embedded |
+| Independent review | Complete new mechanism and controls reviewed against actual sources, with exact small-world enumeration |
 
-The local run reuses compiled dependencies whose Lean traces match the exact sources. Previously completed secondary builds were copied only after source, toolchain, lockfile and compiled-artifact hashes agreed. The full normal Lake build and both audits then ran on the combined library. The public Linux workflow is configured to independently compile the committed sources. Its run status is reported by GitHub for each revision.
+The complete local run builds the combined library through its actual root imports. The new modules prove intervention feasibility, actual product probability laws, exact world counts, the derived failure gap, posterior concentration, common rank, positive-price robustness, and the shared-budget counterexample. The old continuous-physics modules remain in the same full audit.
 
 ## Retained evidence
 
-- [Machine-readable verification summary](verification/verification-summary.json).
+- [Verification summary](verification/verification-summary.json).
 - [Exact proof inputs](verification/proof-source-hashes.json).
-- [Actual dependency revisions and toolchain](verification/dependency-integrity.json).
-- [Complete build output](verification/full-build-20261202.log).
-- [Every public theorem's axiom dependencies](verification/axioms-continuous-20261202.txt).
-- [Independent kernel-environment audit](verification/kernel-audit-20261202.txt).
-- [Paper build output](verification/paper-build-20261202.log).
-- [Hash-specific source reviews](../paper/.aris/traces/proof-checker/20261202/).
+- [Actual dependency revisions](verification/dependency-integrity.json).
+- [Complete build](verification/full-build-temporal-20261202.log).
+- [Public axiom audit](verification/axioms-temporal-20261202.txt).
+- [Kernel audit](verification/kernel-audit-temporal-20261202.txt).
+- [Paper build](verification/paper-build-temporal-20261202.log).
+- [Fresh independent review](../paper/.aris/traces/proof-checker/20261202/temporal-final-review/PROOF_AUDIT.md).
+- [Previous complete verification](verification/continuous-20261202/verification-summary.json).
 
-The earlier 43- and 170-declaration reports remain historical evidence for their own source revisions. The current reports and hashes certify this expansion. The build emits ordinary Lean linter warnings for some unused variables and redundant tactics; no compilation or proof-check error remains.
+The [public workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml) independently repeats the Lean and paper checks for each pushed revision. Its status must be read for the actual commit. Ordinary Lean linter warnings remain. LaTeX reports one underfull bibliography line, with no clipping or unresolved content.
 
-## Interpretation
+## Scope
 
-A kernel check establishes the actual theorem under its stated hypotheses. [Formalization coverage](FORMALIZATION.md) and the [40-item ledger](../paper/PROOF_SKELETON.md) distinguish checked mathematical chains, named external background results and open physical hypotheses. The theorem counts include intermediate lemmas and are not counts of scientific contributions.
+The [44-item ledger](../paper/PROOF_SKELETON.md) distinguishes formal conclusions from external background theorems and physical hypotheses. The new finite theorem selects a common logical dependency order in the stated operational ensemble. It does not establish metric time, Lorentzian continuum emergence, or a physical derivation of the entire universe. Declaration counts include proof helpers and are not counts of scientific contributions.

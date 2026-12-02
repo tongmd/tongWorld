@@ -1,28 +1,19 @@
 # Proof audit
 
-**824 public theorems in 137 modules pass the complete pinned Lean 4.19.0 build.** The independent kernel audit checks 2013 theorem declarations, including private and generated helpers, and traverses all 2492 safe project declarations, including unused proof-valued definitions. Both audits admit only `propext`, `Classical.choice`, and `Quot.sound`. A before/after source guard binds the run to unchanged proof inputs.
+**PASS for the declared mathematical scope.** The full Lean run checks 1002 public theorems in 152 modules, and the independent kernel scan checks 2268 theorem declarations. All 162 proof inputs retain identical hashes throughout the run. Only standard foundational axioms occur.
 
-Status: **PASS for the mathematical scope stated in the [40-item ledger](PROOF_SKELETON.md)**. Named external background theorems and physical hypotheses retain their explicit status. This report does not count an unproved axiom, a prose calculation or an empirical premise as a Lean result.
+## New mechanism
 
-## Completed mathematical chains
+The finite intervention model contains all pair orientations. Its task samples local parent/sign choices and a fresh independent budget. Actual satisfiability after any allowed repair defines the success event. Acyclic worlds solve every task, whereas an odd-parity triangle has a fixed positive probability of requiring an unaffordable repair. The derived separation feeds into the complete finite-world posterior, including the exact counts n! and 2^(n choose 2). The posterior tends to the ordered class, whose predecessor counts give a common rank for every supported task.
 
-- Actual normalized selection laws, continuous posterior updates, entropy and rank optimization.
-- Ergodic clocks, causal order/volume rigidity, full diamond volume, continuous paths and the constructed Jacobi mechanical clock.
-- Gaussian integrals and moments, matrix heat resolvents, controlled Green asymptotics and both continuum resolvent identities on Schwartz sources.
-- Hilbert completion, bounded spectral representation, maximal self-adjoint logarithmic generators, strong evolution and constructed relational clocks.
-- Predictive output words, actual CFC entropy and tensor powers, exact storage dimensions and original mixed-ensemble entropy bounds, recursive decoder probabilities and explicit classical/quantum CHSH attainment.
-- Actual amplitude/phase, Maxwell and scalar action variations, wave dispersion, the WKB-to-characteristic free-particle action chain and nonrelativistic remainder.
-- Actual nonlinear metric families, curvature derivatives, admissible compact tensor tests and Einstein–Hilbert stationarity with matter.
-- Constructed computational countermodels, sampling tables and lattice dispersion.
+The extension changes positive intervention prices and independent full-support local distributions. Its separation and concentration are proved from the changed experiment law. The library also proves the normalized geometric budget law, the positive n^(−n) likelihood bound, full-budget and zero-bias controls, a once-sampled budget counterexample, and a memory-capacity obstruction.
 
-## Independent review
+## Independent checks
 
-Fresh reviewers inspected actual definitions, hypotheses and proof chains. Reports retain their source hashes and distinguish the reviewer’s scope from compiler evidence. Substantive repairs include deriving the original-space unbounded generator and its domain, summing the actual all-node decoder law, constructing every admissible metric test, and differentiating the actual field and metric actions. The source reviews and closed findings are preserved in [.aris/traces/proof-checker/20261202](.aris/traces/proof-checker/20261202).
+The [fresh source review](.aris/traces/proof-checker/20261202/temporal-final-review/PROOF_AUDIT.md) reads the complete new mathematical chain and changed manuscript. It checks exact small-world instances and independence/price/prior boundary cases. The earlier review is preserved separately. A discrepancy between the paper's n^(−n) bound and a weaker initial formal bound was resolved by proving the full free-sign self-parent event in `SelfParentProbability`.
 
-[Machine-readable audit](PROOF_AUDIT.json) records review artifacts and manuscript input hashes. The [build report](../docs/BUILD_STATUS.md) supplies the complete compiler output, both axiom reports and proof hashes. Earlier reviews remain historical records and are superseded where a later hash-specific closeout resolves their findings.
+The [compiler summary](../docs/verification/verification-summary.json) and [source manifest](../docs/verification/proof-source-hashes.json) record the separate full executable check. Prior continuous-physics constructions and their reviews remain preserved, with no new claim that their physical premises have been established empirically.
 
-## External inputs and physical questions
+## Scope
 
-The full OS quantum-field theorem, general modular theory, manifold heat coefficients and other explicitly cited classification theorems are named background inputs. Their complete general proofs are not included in this library. The checked applications state their analytic premises explicitly.
-
-Selection of physical structure in a specified primordial ensemble and its physical interpretation remain research questions. The formalization proves deductions from these premises; it does not prove that our universe satisfies them. P40 remains open.
+The selected structure is logical order within each world. The theorem supplies no metric duration or spacetime continuum. The intervention resource charges equation replacements, not solver runtime, memory or code size. Positive prices, independent local tasks, fresh independent budgets and fixed positive initial ordered mass are explicit assumptions. P40 remains open beyond the finite models in P41 and P42.

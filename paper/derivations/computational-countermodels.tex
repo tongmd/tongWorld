@@ -73,3 +73,39 @@ and punctured limit. These Bloch functions are generalized modes on the
 infinite lattice. Their quadratic low-momentum dispersion supplies the
 counterexample to identifying local reversible dynamics with a universal
 linear massless dispersion.
+
+
+\subsection{Memory capacity and semantics}
+\label{app:memory-obstruction}
+Let $W$ be a finite world set, let $Q$ be a query set, and let
+$a_w:Q\to A$ be the correct answers in world $w$. Assume the answer functions
+distinguish worlds. An observer has an encoder $e:W\to M$ and a decoder
+$d:M\times Q\to A$, where $M$ is a nonempty finite memory set with $m$ states
+and $A$ is nonempty. Both functions are unrestricted.
+
+\begin{proposition}[Capacity does not identify a subset]
+Exact answers on $S\subseteq W$ are possible if and only if $|S|\leq m$.
+For every $S$ with $|S|=m$, some observer answers all queries correctly exactly
+on $S$.
+\end{proposition}
+\begin{proof}
+If $e(w)=e(w')$ for two worlds in an exact-answer set, the decoder returns the
+same answers to every query in both worlds. Query separation gives $w=w'$.
+Thus $e$ is injective on the set, whose cardinality cannot exceed $m$.
+
+Conversely, when $|S|\leq m$, choose an injection $j:S\to M$. Set
+$e(w)=j(w)$ on $S$, and let the decoder at $j(w)$ return $a_w$ for every
+query. Fill unused encoder and decoder entries with arbitrary values. This
+constructs an observer exact on $S$. If $|S|=m$, its complete success set
+contains $S$ and has cardinality at most $m$ by the first argument. It is
+therefore exactly $S$.
+\end{proof}
+
+Under a uniform world distribution, every such saturated set attains the same
+maximal exact-answer probability. The result charges memory-state count only.
+The decoder's description length and the cost of acquiring the world are not
+part of the resource budget. It therefore establishes the need to specify
+those costs or an operational task before claiming that a memory minimum
+selects a particular physical structure. The Lean module
+\texttt{CompressionObstruction} constructs the encoder and decoder and proves
+both the cardinality bound and the arbitrary-success-set result.

@@ -1,0 +1,20 @@
+# Actual independent-review assignment
+
+The parent agent sent this task to the fresh reviewer `/root/temporal_final_review`:
+
+> Perform fresh independent mathematical/source audit for actual new TongWorld temporal-selection contribution. Do not edit proofs/manuscript or run builds. Repo /Users/stone/projects/tongWorld. Read relevant AGENTS/memory (RecallOS scope research+project tongworld) and actual sources: TongWorld/{FiniteProductLaw,FiniteResourceBudget,InterventionRepair,WeightedInterventionRepair,TournamentOrder,TournamentCounting,TournamentPairEncoding,TemporalPosterior,TemporalSelectionModel,TemporalSelectionMain,TemporalSelectionExperiments,TemporalSelectionRobustness,CompressionObstruction}.lean; SharedBudgetControl.lean may arrive shortly. Read paper/derivations/temporal-selection-{main,proof}.tex and new memory subsection computational-countermodels.tex plus paper/TongWorld.tex abstract/intro/conclusion/scope. Verify hypotheses/quantifiers actual definitions -> derived gap -> allworld cardinality -> true joint iid likelihood -> posterior/convergence/commonrank, no target conclusion supplied as assumption, cost/task robustness. Try counterexamples and distinguish logical commonorder from physicalduration. Verify manuscript alignment. Keep proof-import/dependency assumptions straight. Specific module budgets may still get final build syntax cleanup; coordinate hash freeze if necessary. Output PROOF_AUDIT.md/json, actual REVIEW_PROMPT.md, allsource hashes under /Users/stone/output/tongworld-temporal-final-review-20261202; send actionable findings early. Fresh substantive review, not style-only. User explicitly asks us to prove the mechanism. No theorem should be declared formal solely from a supplied scoregap; bridge actual task laws. Existing broadphysics modules not your review target. Read complete load-bearing sources, not just theorem names.
+
+This is the actual parent prompt, preserving its wording. No external model response is being represented as a completed review. This agent directly reviewed the mathematical sources and supplied the independent review.
+
+## Review procedure actually followed
+
+- Recalled global/research rules for project `tongworld` from RecallOS, revision `7e31eed379304b84f681934693ce2e834bddec2d`.
+- Read the personal-memory and proof-checker skills and proof-obligation/artifact contracts. No repository `AGENTS.md` or `.recallos.json` was found; the supplied AGENTS instruction was honored.
+- Read all fifteen reviewed Lean sources, including the later-added SharedBudgetControl and SelfParentProbability, rather than relying on declaration names or earlier reviews.
+- Read both complete temporal manuscript fragments and the memory-capacity subsection; inspected abstract, introduction, temporal transition, identifiability, conclusion and formalization scope in the main manuscript.
+- Traced the actual task and budget laws to satisfiability, the uniform failure event, complete world sums, product likelihood and rank reconstruction.
+- Checked fixed-versus-varying quantifiers, independent-versus-shared budgets, price and support boundaries, degeneracy, and logical order versus duration.
+- Independently enumerated every world and every task for n=1,2,3,4, using minimum state-violation count as a separately justified characterization of minimum repair.
+- Did not modify repository proofs/manuscript, run Lean/LaTeX builds, or use prior review verdicts as evidence. Compiler and axiom verification remain separately owned by the parent workflow.
+
+The parent subsequently requested review of `SelfParentProbability.lean` to close the exact n^(-n) manuscript/formalization discrepancy identified during this review. Its final hash was explicitly frozen as `372b5a5143d6d14bf0e7bcd4ecc6cc7f2fd048f65d89b0853a9cd453b5f37875`; this agent read its complete source and independently confirmed that hash. The parent stated that the broader hash-guarded build was running and explicitly asked this reviewer to distinguish mathematical/source review from compiler completion.

@@ -1,0 +1,21 @@
+{
+  "pdf_sha256": "9b4c81cd8d74f0673f57bdf289cfcc8eb1d2553f5563cd37978b7b4a15276bd6",
+  "pages": 86,
+  "full_overview_inspected": true,
+  "detailed_changed_pages_inspected": [
+    1,
+    9,
+    10,
+    31,
+    32,
+    33,
+    83
+  ],
+  "all_fonts_embedded": true,
+  "unresolved_references": false,
+  "overfull_boxes": false,
+  "underfull_bibliography_lines": 1,
+  "new_figures": false,
+  "new_or_changed_prose_style_issues": 0,
+  "scope": "Same A4 working-paper style, focused mathematical addition, no venue/page cap change."
+}

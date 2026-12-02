@@ -1,0 +1,99 @@
+{
+  "kind": "exact exhaustive finite arithmetic, independent source sanity check",
+  "results": [
+    {
+      "n": 1,
+      "world_count": 1,
+      "ordered_world_count": 1,
+      "tasks_per_world": 2,
+      "classes": [
+        {
+          "triangles": 0,
+          "repair_histogram": {
+            "0": 2
+          },
+          "worlds": 1
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "world_count": 2,
+      "ordered_world_count": 2,
+      "tasks_per_world": 16,
+      "classes": [
+        {
+          "triangles": 0,
+          "repair_histogram": {
+            "0": 16
+          },
+          "worlds": 2
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "world_count": 8,
+      "ordered_world_count": 6,
+      "tasks_per_world": 216,
+      "classes": [
+        {
+          "triangles": 0,
+          "repair_histogram": {
+            "0": 216
+          },
+          "worlds": 6
+        },
+        {
+          "triangles": 1,
+          "repair_histogram": {
+            "0": 212,
+            "1": 4
+          },
+          "worlds": 2
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "world_count": 64,
+      "ordered_world_count": 24,
+      "tasks_per_world": 4096,
+      "classes": [
+        {
+          "triangles": 0,
+          "repair_histogram": {
+            "0": 4096
+          },
+          "worlds": 24
+        },
+        {
+          "triangles": 1,
+          "repair_histogram": {
+            "0": 4064,
+            "1": 32
+          },
+          "worlds": 16
+        },
+        {
+          "triangles": 2,
+          "repair_histogram": {
+            "0": 4024,
+            "1": 72
+          },
+          "worlds": 24
+        }
+      ]
+    }
+  ],
+  "algebraic_controls": {
+    "n3_zero_budget_cyclic_success": "53/54",
+    "n3_fresh_half_zero_half_full_success": "107/108",
+    "n3_uniform_prior_shared_budget_ordered_limit": "6/7",
+    "n3_fresh_budget_ordered_limit": "1",
+    "one_unit_budget_n3_n4": "all worlds pass; all repair histogram support lies in {0,1}",
+    "correlated_full_support_marginals": "uniform parent slots, uniform global even-parity sign vector on 3 vertices: all individual (slot, sign) marginals uniform, triangle always even, all worlds pass",
+    "zero_price_triangle_vertex": "zero budget can clamp a free vertex, removing the only possible 3-cycle obstruction",
+    "varying_prior": "for one ordered and one cyclic world with success p<1, choose good prior mass p^(2N)/(1+p^(2N)); selected good posterior p^N/(1+p^N) tends to 0"
+  }
+}

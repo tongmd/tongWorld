@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-01T19:04:22.760125+00:00",
+  "status": "PASS",
+  "toolchain": "Lean 4.19.0",
+  "mathlib_revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "public_theorems": 824,
+  "modules": 137,
+  "kernel_theorem_declarations_including_private_and_generated": 2013,
+  "safe_declarations_audited": 2492,
+  "unchanged_proof_input_files": 147,
+  "manuscript_pages": 77,
+  "observed_allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "source_manifest_sha256": "b4fbab0a69be47fd90fcb7bcc268bedd90bc513a8685b0a320df96bb6c70fa23",
+  "public_report_sha256": "6324f92a20681dffc9e33966a6e3f20135306587057321d40c12ad89497ba72a",
+  "kernel_report_sha256": "1e4fe0e21f3afcd3902dd03ea8108515d82e10425e0ce3f943277e8396961aa5",
+  "full_build_log_sha256": "fb6526b2ece52f397600faa003cbaac7c0d0b7e231546ccaa30882e059a5c763",
+  "manuscript_pdf_sha256": "efb4184a5830bcfb472bf1fc8030999cedd36da7d019e1b3bb1638264e763c69",
+  "verification_host": "local macOS arm64",
+  "configured_ci_host": "Ubuntu via the public workflow; inspect the run for its actual status",
+  "scope_ledger": "paper/PROOF_SKELETON.md"
+}

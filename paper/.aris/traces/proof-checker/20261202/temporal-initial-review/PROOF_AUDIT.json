@@ -1,0 +1,125 @@
+{
+  "audit_skill": "proof-checker",
+  "verdict": "WARN",
+  "reason_code": "MATH_SUPPORTED_FORMAL_INTEGRATION_AND_BUILD_PENDING",
+  "summary": "Core finite-model theorem is mathematically supported, including actual existential feasibility, conservative probability gap and posterior. No counterexample under stated hypotheses. Requested source snapshot is not a complete integrated kernel-checked manuscript proof.",
+  "generated_at": "2026-12-02T00:59:10.101825+00:00",
+  "audited_input_hashes": {
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentOrder.lean": "sha256:76255ddd9eba9dec5ffde566e7c86b5bb3c50002f44226962568c1d11d7d7816",
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentCounting.lean": "sha256:d8c093c27f9812867b4a993d2ad2cf8324e66d723e5da0e8513ae293323516ad",
+    "/Users/stone/projects/tongWorld/TongWorld/TournamentPairEncoding.lean": "sha256:3c9840b764a9fa431322f7ae3f8730eeb1af65bba1c526e03966b95b7b6fd6d2",
+    "/Users/stone/projects/tongWorld/TongWorld/InterventionRepair.lean": "sha256:a5372e367f4317f52a5bc96f63270d175437a8f8ee849fa8e78784bf1499627a",
+    "/Users/stone/projects/tongWorld/TongWorld/FiniteProductLaw.lean": "sha256:87577fc7a5a90ee7ab744a45bd56b20d2c162fb445de3001e3ead6d6302fd3e0",
+    "/Users/stone/projects/tongWorld/TongWorld/FiniteResourceBudget.lean": "sha256:20f495f3eabd222a37e49a10d34610b963fc41af487f0b3e018c8b63dd7dcbe4",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalSelectionModel.lean": "sha256:db71307b6dddb66af3bf2321af6513c4cc192ea54023deb369ffe41e45b3d6ff",
+    "/Users/stone/projects/tongWorld/TongWorld/TemporalPosterior.lean": "sha256:6b8800f092592f3c17553ed3234e9771b60f140880b0af6cf19638c97de17f23",
+    "/Users/stone/projects/tongWorld/TongWorld/CompressionObstruction.lean": "sha256:92dec7afecbff558a985ab8095c83950129fd8b76c75fe535fbc60c2f90483ca",
+    "/Users/stone/output/tongworld-novelty-20261202/temporal-selection-proof-package.md": "sha256:f28f3c77b18936b75247bf69bb149827e0cd055c6ddaaea5153612ca6b1e33f0",
+    "/Users/stone/projects/tongWorld/TongWorld/WeightedInterventionRepair.lean": "sha256:30f66060c982baf9eddfc95d81ac02343979a1e01bd8743fd838bb7082535cf3"
+  },
+  "trace_path": "/Users/stone/output/tongworld-temporal-review-20261202/REVIEW_PROMPT.md",
+  "thread_id": null,
+  "agent_id": "/root/temporal_blind_review",
+  "reviewer_model": null,
+  "reviewer_reasoning": null,
+  "independence": "Fresh sibling agent under inherited configuration; model identifiers not exposed. Draft includes an earlier-review summary, ignored as evidence; not a zero-exposure claim.",
+  "details": {
+    "mathematical_assessment": "SUPPORTED_UNDER_EXACT_HYPOTHESES",
+    "formal_completion": "INCOMPLETE_ON_REVIEWED_SNAPSHOT",
+    "build_status": "NOT_RUN_PER_ASSIGNMENT",
+    "theorems_audited": 12,
+    "issues": [
+      {
+        "id": "F1",
+        "severity": "MAJOR",
+        "category": "UNPROVEN_SUBCLAIM",
+        "proof_status": "FORMAL_INTEGRATION_PENDING",
+        "impact": "GLOBAL",
+        "location": "TemporalSelectionModel.lean:132; TemporalPosterior.lean:22,55,130; TournamentCounting.lean; TournamentPairEncoding.lean",
+        "claim": "The exact uniform tournament posterior is a formally proved conditional mass of all independent task successes.",
+        "explanation": "Generic and operational pieces are present, but the reviewed files do not join them in one specialized theorem and replace prior class masses by exact cardinalities. No mathematical counterexample found.",
+        "strategy": "ADD_DERIVATION",
+        "repair": "Build normalized joint task law, relate its success mass to operationalSuccess, derive conditional all-N mass, and specialize exact cardinalities."
+      },
+      {
+        "id": "F2",
+        "severity": "MAJOR",
+        "category": "UNPROVEN_SUBCLAIM",
+        "proof_status": "FORMAL_EXTENSION_PENDING",
+        "impact": "LOCAL",
+        "location": "WeightedInterventionRepair.lean",
+        "claim": "Positive weighted intervention prices have the same operational posterior gap.",
+        "explanation": "The local weighted obstruction is correct. A weighted experiment probability and integrated posterior are not in the reviewed snapshot.",
+        "strategy": "ADD_DERIVATION",
+        "repair": "Average WeightedWithinBudget under an independent nonnegative budget law and reuse the positive zero-atom cylinder."
+      },
+      {
+        "id": "F3",
+        "severity": "MAJOR",
+        "category": "SCOPE_OVERCLAIM",
+        "proof_status": "UNVERIFIED_IF_ASSERTED_AS_FORMAL",
+        "impact": "LOCAL",
+        "location": "temporal-selection-proof-package.md: theorem item 1, sharp factor 2, threshold, optional refinements and robustness",
+        "claim": "All mathematical refinements in the manuscript are kernel checked.",
+        "explanation": "The draft presently labels refinements informal; retain that distinction. Source modules do not formalize the general odd-cycle count, sharp union, logarithmic threshold, cycle polynomial, exact near-ordered count, or perturbation asymptotics.",
+        "strategy": "ADD_DERIVATION",
+        "repair": "Formalize each published mathematical obligation before a full-coverage claim."
+      },
+      {
+        "id": "S1",
+        "severity": "MAJOR",
+        "category": "HIDDEN_ASSUMPTION",
+        "proof_status": "REQUIRED_ASSUMPTION_EXPLICIT_IN_DRAFT",
+        "impact": "GLOBAL",
+        "location": "task and observer-budget interpretation",
+        "claim": "The same conclusion holds for one random observer budget reused across tasks.",
+        "explanation": "False for n=3: likelihood is (1-q0)+q0(53/54)^N and limiting ordered posterior is 3/(4-q0).",
+        "strategy": "STRENGTHEN_ASSUMPTION",
+        "repair": "Keep fresh independent budgets per task, or supply a uniform conditional failure gap for each persistent resource state."
+      },
+      {
+        "id": "S2",
+        "severity": "MAJOR",
+        "category": "SCOPE_OVERCLAIM",
+        "proof_status": "INVALID_IF_GENERALIZED",
+        "impact": "GLOBAL",
+        "location": "physical interpretation",
+        "claim": "Finite observer resources alone force a unique physical time order.",
+        "explanation": "B=1 permits perfect success for cyclic single-triangle-block worlds; alternative tasks select no structure or select cycles. The present result constructs an ordinal static dependency rank, not physical durations or one distinguished ordering.",
+        "strategy": "WEAKEN_CLAIM",
+        "repair": "State the explicit finite task-model selection theorem and distinguish supplied physical premises from mathematical consequences."
+      }
+    ],
+    "coverage": {
+      "requested_files": 10,
+      "requested_files_read": 10,
+      "additional_weighted_file_read": true,
+      "missing_inputs": [],
+      "imports_recursively_audited": false,
+      "repository_edited": false
+    },
+    "counterexample_tests": {
+      "core_counterexample_found": false,
+      "world_task_pairs_exhaustively_checked": 263872,
+      "n": [
+        3,
+        4
+      ],
+      "min_cost_odd_cycle_mismatches": 0,
+      "relaxed_assumption_counterexamples": 8
+    },
+    "artifacts": [
+      "PROOF_SKELETON.md",
+      "PROOF_AUDIT.md",
+      "exact_enumeration.py",
+      "exact-enumeration-results.json",
+      "input-hashes.json"
+    ],
+    "unresolved_work": [
+      "Core formal probability/cardinality integration",
+      "Weighted probability/posterior integration",
+      "Manuscript-wide optional formalizations",
+      "Final kernel verification at declared source hashes"
+    ]
+  }
+}

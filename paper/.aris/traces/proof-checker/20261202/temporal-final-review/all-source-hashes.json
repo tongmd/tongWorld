@@ -1,0 +1,85 @@
+{
+  "generated_at": "2026-12-02T01:22:18.943312+00:00",
+  "repository": "/Users/stone/projects/tongWorld",
+  "scope": "Exact reviewed finite temporal-selection sources and inspected integration context; not all repository proofs",
+  "sha256": {
+    "TongWorld/FiniteProductLaw.lean": "sha256:8f12deb2eae64b06c38e7ec6b6f36d8c125f94142f0e552a084eea9b1a8edba4",
+    "TongWorld/FiniteResourceBudget.lean": "sha256:20f495f3eabd222a37e49a10d34610b963fc41af487f0b3e018c8b63dd7dcbe4",
+    "TongWorld/InterventionRepair.lean": "sha256:a5372e367f4317f52a5bc96f63270d175437a8f8ee849fa8e78784bf1499627a",
+    "TongWorld/WeightedInterventionRepair.lean": "sha256:1ad370c28e755408e2e3c336c4cb1ac840d699ca65041bc26e67ac4ba2cee53f",
+    "TongWorld/TournamentOrder.lean": "sha256:76255ddd9eba9dec5ffde566e7c86b5bb3c50002f44226962568c1d11d7d7816",
+    "TongWorld/TournamentCounting.lean": "sha256:d8c093c27f9812867b4a993d2ad2cf8324e66d723e5da0e8513ae293323516ad",
+    "TongWorld/TournamentPairEncoding.lean": "sha256:3c9840b764a9fa431322f7ae3f8730eeb1af65bba1c526e03966b95b7b6fd6d2",
+    "TongWorld/TemporalPosterior.lean": "sha256:6b31c442f8ef61adcfc8f99bd357091e263c11b266c72a58e838ee3b7acffc2a",
+    "TongWorld/TemporalSelectionModel.lean": "sha256:db71307b6dddb66af3bf2321af6513c4cc192ea54023deb369ffe41e45b3d6ff",
+    "TongWorld/TemporalSelectionMain.lean": "sha256:02da5a7b8a6a099b167036f7190e9b5c17c0bc0e3b67a4454f9cb9ecdfda437f",
+    "TongWorld/TemporalSelectionExperiments.lean": "sha256:67e0f6e921094ccf77918c4dac8ad122e8405fce4ab6900db113f4ae26b9bee9",
+    "TongWorld/TemporalSelectionRobustness.lean": "sha256:8854d8e58276f4e3fc1a648d3fa9e7f4b13da642d7e3e1ac334a6a0c756fc272",
+    "TongWorld/CompressionObstruction.lean": "sha256:92dec7afecbff558a985ab8095c83950129fd8b76c75fe535fbc60c2f90483ca",
+    "TongWorld/SharedBudgetControl.lean": "sha256:940154fa532d045b681e1faf84d318741e171417484bc86b0d4653969d128e6f",
+    "TongWorld/SelfParentProbability.lean": "sha256:372b5a5143d6d14bf0e7bcd4ecc6cc7f2fd048f65d89b0853a9cd453b5f37875",
+    "paper/derivations/temporal-selection-main.tex": "sha256:c5c7f463f7be091b95594ce87b5e436883068477e3081d4362cad8faff8edb28",
+    "paper/derivations/temporal-selection-proof.tex": "sha256:26f9e4d6e8ebb1dbfd22b067d65a3883e71652f1774f074e8e538e8ed0d90c3d",
+    "paper/derivations/computational-countermodels.tex": "sha256:917090b97fb724b5a22b0352e113ded3ebe5ec6e669198c705c4600cee5d5420",
+    "paper/TongWorld.tex": "sha256:c2d23d6e65facb1cba4c6f171b862130f986917f2bc53c2112d3fbf0f3f264f0",
+    "TongWorld.lean": "sha256:f2ad5bb4b92e80596374bb2485d67e6a67163972f0939194c0c4a49cb5c1e1ca",
+    "lakefile.toml": "sha256:7838d981cf5cc7cb3646a19312ef966ced3cb63be51ebb594cad74a3d296ae69",
+    "lean-toolchain": "sha256:55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea"
+  },
+  "coverage": {
+    "complete_lean_modules": [
+      "TongWorld/FiniteProductLaw.lean",
+      "TongWorld/FiniteResourceBudget.lean",
+      "TongWorld/InterventionRepair.lean",
+      "TongWorld/WeightedInterventionRepair.lean",
+      "TongWorld/TournamentOrder.lean",
+      "TongWorld/TournamentCounting.lean",
+      "TongWorld/TournamentPairEncoding.lean",
+      "TongWorld/TemporalPosterior.lean",
+      "TongWorld/TemporalSelectionModel.lean",
+      "TongWorld/TemporalSelectionMain.lean",
+      "TongWorld/TemporalSelectionExperiments.lean",
+      "TongWorld/TemporalSelectionRobustness.lean",
+      "TongWorld/CompressionObstruction.lean",
+      "TongWorld/SharedBudgetControl.lean",
+      "TongWorld/SelfParentProbability.lean"
+    ],
+    "complete_temporal_manuscript_fragments": [
+      "paper/derivations/temporal-selection-main.tex",
+      "paper/derivations/temporal-selection-proof.tex"
+    ],
+    "scoped_manuscript_files": {
+      "paper/derivations/computational-countermodels.tex": "Memory capacity and semantics subsection only; other countermodels not independently audited",
+      "paper/TongWorld.tex": "Abstract, introduction, temporal transition, identifiability, research/status framing, conclusion, formal companion scope; unrelated physics sections excluded"
+    },
+    "inspected_integration_context": [
+      "TongWorld.lean",
+      "lakefile.toml",
+      "lean-toolchain"
+    ]
+  },
+  "snapshots": {
+    "TongWorld/FiniteProductLaw.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/FiniteProductLaw.lean",
+    "TongWorld/FiniteResourceBudget.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/FiniteResourceBudget.lean",
+    "TongWorld/InterventionRepair.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/InterventionRepair.lean",
+    "TongWorld/WeightedInterventionRepair.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/WeightedInterventionRepair.lean",
+    "TongWorld/TournamentOrder.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/TournamentOrder.lean",
+    "TongWorld/TournamentCounting.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/TournamentCounting.lean",
+    "TongWorld/TournamentPairEncoding.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/TournamentPairEncoding.lean",
+    "TongWorld/TemporalPosterior.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/TemporalPosterior.lean",
+    "TongWorld/TemporalSelectionModel.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/TemporalSelectionModel.lean",
+    "TongWorld/TemporalSelectionMain.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/TemporalSelectionMain.lean",
+    "TongWorld/TemporalSelectionExperiments.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/TemporalSelectionExperiments.lean",
+    "TongWorld/TemporalSelectionRobustness.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/TemporalSelectionRobustness.lean",
+    "TongWorld/CompressionObstruction.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/CompressionObstruction.lean",
+    "TongWorld/SharedBudgetControl.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/SharedBudgetControl.lean",
+    "TongWorld/SelfParentProbability.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld/SelfParentProbability.lean",
+    "paper/derivations/temporal-selection-main.tex": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/paper/derivations/temporal-selection-main.tex",
+    "paper/derivations/temporal-selection-proof.tex": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/paper/derivations/temporal-selection-proof.tex",
+    "paper/derivations/computational-countermodels.tex": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/paper/derivations/computational-countermodels.tex",
+    "paper/TongWorld.tex": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/paper/TongWorld.tex",
+    "TongWorld.lean": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/TongWorld.lean",
+    "lakefile.toml": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/lakefile.toml",
+    "lean-toolchain": "/Users/stone/output/tongworld-temporal-final-review-20261202/inputs/lean-toolchain"
+  }
+}

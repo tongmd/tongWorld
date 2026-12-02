@@ -8,15 +8,28 @@ A timeless universe of relational patterns, computational crystallization, obser
 
 ![Observer-conditioned selection in a timeless relational ensemble](paper/figures/teaser.png)
 
-- [Paper (PDF)](paper/TongWorld.pdf) · [LaTeX source](paper/TongWorld.tex). The teaser uses the built-in image-generation tool; the other six figures use TikZ/PGFPlots. [Figure prompt and generation record](paper/figures/teaser.generation.json).
+- [Paper (PDF)](paper/TongWorld.pdf) · [Direct PDF download](https://raw.githubusercontent.com/tongmd/tongWorld/main/paper/TongWorld.pdf) · [LaTeX source](paper/TongWorld.tex). The teaser uses the built-in image-generation tool; the other six figures use TikZ/PGFPlots. [Figure prompt and generation record](paper/figures/teaser.generation.json).
 - [Formalization coverage and limitations](docs/FORMALIZATION.md).
 - [Lean source](TongWorld/) · [axiom audit](Audit.lean).
 
+## Order selection theorem
+
+Section 5 and Appendix B prove a finite mechanism for common dependency order. The ensemble contains every tournament on n vertices. Independent local Boolean tasks must be satisfied with a freshly sampled intervention budget. Ordered worlds need no repair; every cyclic world has failure probability at least q₀/(8n³), where q₀ is the chance of zero budget. Conditioning on N successful tasks gives
+
+$$
+P(\mathrm{ordered}\mid\mathrm{successes})\geq
+\frac{n!}{n!+(2^{\binom n2}-n!)(1-q_0/(8n^3))^N}.
+$$
+
+The probability tends to one at fixed n. The order is reconstructed from predecessor counts. The proof includes all allowed repairs and all competing worlds, and persists under arbitrary positive clamp prices and independent local laws with full support. Shared budgets, full budgets and all-copy rules give explicit controls. The selected object is a common logical order within each world; metric duration and spacetime geometry require additional premises.
+
+[中文证明说明](docs/ORDER_SELECTION.zh.md) · [Main formal theorem](TongWorld/TemporalSelectionMain.lean) · [Operational model](TongWorld/TemporalSelectionModel.lean) · [Robustness](TongWorld/TemporalSelectionRobustness.lean) · [Shared-budget counterexample](TongWorld/SharedBudgetControl.lean).
+
 ## Verification status
 
-**824 public theorems across 137 modules pass the complete build and axiom audit.** The independent kernel scan checks 2013 theorem declarations, including private and generated helpers. The manuscript is 77 pages.
+**1002 public theorems across 152 modules pass the complete build and axiom audit.** The independent kernel scan checks 2268 theorem declarations, including private and generated helpers. The manuscript is 86 pages.
 
-The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [40-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
+The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [44-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
 
 The major continuous chains now include the ergodic clock limit, Gaussian normalizers and moments, heat resolvents, spectral logarithm and strong evolution, actual recursive random-access channels, mixed-state storage bounds, field stationarity, and the Einstein–Hilbert equation with the stated matter-action convention. The [coverage document](docs/FORMALIZATION.md) links these constructions to their source modules.
 
@@ -39,4 +52,4 @@ The CI workflow checks Lean and the paper independently and uploads the PDF, bot
 
 ## Scope
 
-The library certifies mathematical consequences of explicit hypotheses. World selection in a specified primordial ensemble, continuum emergence, operational interpretation and gravitational dominance remain physical research questions. Named external background results, including full quantum-field reconstruction and curved-manifold heat coefficients, are identified separately from the proofs supplied here. Local action stationarity and its Einstein equation are checked under the ledger’s precise regularity and boundary assumptions.
+The library certifies mathematical consequences of explicit hypotheses. Extension of the finite intervention result to physical clocks, continuum emergence, operational interpretation and gravitational dominance remain physical research questions. Named external background results, including full quantum-field reconstruction and curved-manifold heat coefficients, are identified separately from the proofs supplied here. Local action stationarity and its Einstein equation are checked under the ledger’s precise regularity and boundary assumptions.
