@@ -65,3 +65,9 @@ jobs:
           sha256sum experiments/hierarchical_selection_results.json paper/figures/hierarchical_phase_diagram.pdf > /tmp/hierarchical.sha256
           python scripts/run_hierarchical_selection_experiments.py
           sha256sum --check /tmp/hierarchical.sha256
+      - name: Reproduce modular census and hierarchy figure
+        run: |
+          python scripts/run_modular_hierarchy_experiments.py
+          sha256sum experiments/modular_hierarchy_results.json paper/figures/modular_hierarchy_phase_transition.pdf > /tmp/modular.sha256
+          python scripts/run_modular_hierarchy_experiments.py
+          sha256sum --check /tmp/modular.sha256

@@ -47,8 +47,11 @@ explicit binomial Chernoff exponent. Full budgets and all-copy rules eliminate
 selection. Exact enumeration and sparse graph sampling quantify the
 finite-sample effects. A Lean companion verifies the operational bounds and
 their posterior consequences. Coupling the task to autonomous memory
-selects cyclic worlds with bounded cycle packing and an intrinsic
-order of strongly connected components.
+selects cyclic worlds with bounded cycle packing at a guaranteed repair
+floor. With positive zero-budget mass, a one-bit memory demand yields
+an exact phase transition to a cyclic triple in a total condensation order.
+At zero budget, graded demands make both the number of triples and the
+order depth grow with system size.
 \end{abstract}
 \noindent Keywords Directed graphs, Boolean networks, Bayesian
 conditioning, finite-sample bounds, formal verification.
@@ -97,7 +100,10 @@ random sparse graphs. These examples illustrate the effect of counting
 all inconsistent events rather than bounding only one. Counterexamples
 identify the roles of the task law, budget, and prior. Adding a memory
 requirement shifts selection from acyclic worlds to cyclic worlds whose
-active dependencies are repairable at the guaranteed budget.
+active dependencies are repairable at the guaranteed budget. A positive
+zero-budget atom separates the triangle modules from larger cyclic
+components. We derive the exact memory threshold and distinguish the
+length of the resulting order from recursive nesting across scales.
 
 \section{Static Worlds and Intervention}
 \subsection{Worlds and episodes}
@@ -692,6 +698,12 @@ synthetic experiments on the specified graph and task distributions.
 \subsection{Exact phase diagram}
 \input{derivations/hierarchical-selection-experiment}
 
+\section{Modular Hierarchy Selection}
+\label{sec:modular-hierarchy}
+\input{derivations/modular-hierarchy}
+\subsection{Exact census and scaling}
+\input{derivations/modular-hierarchy-experiment}
+
 \section{Lean Formalization}
 The companion pins matching Lean and mathlib versions.
 It defines repair via actual clamp sets, constants, and states,
@@ -700,7 +712,7 @@ sums the mass of the feasibility event. The posterior uses the
 entire declared world support. Table~\ref{tab:lean} identifies the
 modules for the main calculation and its extensions.
 
-\begin{table}[tbp]
+\begin{table}[!tb]
 \centering\small
 \caption{Source modules and formalized statements.}
 \label{tab:lean}
@@ -723,6 +735,10 @@ explicit uniform exponent, and posterior concentration.\\
 \texttt{DAGUniqueFixedPoint} & Unique fixed states and independent bits from disjoint cycles.\\
 \texttt{SCCCondensation} & Reachability order on strongly connected components.\\
 \texttt{HierarchicalPatternSelection} & Feedback-set solvability, disjoint-cycle penalties, and the exact packing threshold, and strict and noisy concentration.\\
+\texttt{TournamentRigidity} & Feedback-set memory bound, triangle rigidity,
+exact SCC depth, and the one-clamp counterexample.\\
+\texttt{ModularHierarchySelection} & Odd-cycle likelihoods, exact memory
+transitions, tolerated failures, graded selection, and recursive scales.\\
 \texttt{CompressionObstruction} & Memory-state counting and decoder
 construction.\\
 \texttt{SharedBudgetControl} & Likelihood with a common latent budget
@@ -804,8 +820,11 @@ controls locate the effect in the stated task and resource law.
 With a memory requirement, the guaranteed repair budget instead bounds
 the selected cycle packing. The resulting worlds support autonomous
 fixed states and admit an intrinsic order between strongly connected
-components. Condensation depth remains a property of the selected
-ensemble. Connecting the selected order to physical observables
+components. With zero-budget mass, exact memory thresholds select disjoint cyclic
+triples and a total condensation order. Increasing the number of
+demanded bits can grow the module count and order depth together.
+A recursive assignment of tournaments to coarse blocks separately
+constructs logarithmic nesting depth. Connecting the selected order to physical observables
 requires further structure.
 
 

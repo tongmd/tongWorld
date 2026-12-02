@@ -1,8 +1,8 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [54-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [62-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1061 public theorems in 159 modules**. The focused paper presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
+The library contains **1115 public theorems in 161 modules**. The focused paper presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
 
 ## Mathematical chains
 
@@ -41,6 +41,19 @@ The library contains **1061 public theorems in 159 modules**. The focused paper 
   with noisy Phase II, and the full-budget posterior formula. The same
   module counts ordered block codes by a permutation quotient. The
   manuscript proves how to recover each code from its tournament.
+
+
+- [TournamentRigidity](../TongWorld/TournamentRigidity.lean) bounds fixed-state
+  capacity by feedback-set size, proves sharp tournament triangle rigidity,
+  identifies the SCC sizes and exact depth, and constructs both modular
+  tournaments and the one-clamp giant-SCC counterexample.
+- [ModularHierarchySelection](../TongWorld/ModularHierarchySelection.lean)
+  computes the odd-activation probability and modular repair count, proves
+  the Bonferroni gap, and derives exact phase transitions at zero and mixed
+  budgets. It checks geometric posterior deficits, tolerance for failed
+  episodes, graded memory selection, the two scaling limits, and the
+  quotients of the recursive block construction. The labelled modular count
+  and the leading growth orders are derived in the papers.
 
 ## Scope of the conclusions
 

@@ -1,48 +1,56 @@
 # Build status
 
-The December 2, 2026 local verification used Lean and mathlib **v4.19.0**.
-The source inventory contains **1061 public theorems in 159 modules**, including
-30 new public theorems in three hierarchical-selection modules. The kernel
-audit also traversed private and generated declarations.
+The December 3, 2026 local run used Lean and mathlib **v4.19.0**.
+The source inventory contains **1115 public theorems in 161 modules**.
+TournamentRigidity adds 26 public theorems and ModularHierarchySelection
+adds 28. All 159 prior source modules remain intact.
 
 | Check | Result |
 |---|---|
-| Complete make check | Exit 0. Every existing module, all three hierarchical-selection modules, and the combined root import built |
-| Public and kernel axiom audits | 2398 theorem declarations within 3031 safe project declarations. Observed axioms are limited to propositional extensionality, classical choice, and quotient soundness |
-| Source and dependency integrity | 169 proof-input SHA-256 values matched before and after the run. All nine dependency checkouts matched the pins and were clean |
+| Complete `make check` | Exit 0. The 161 modules and root import built, both axiom audits passed, and both papers compiled |
+| Public axiom audit | All 1115 inventory entries printed. The observed axioms are `propext`, `Classical.choice`, and `Quot.sound` |
+| Kernel audit | 2658 theorem declarations within 3341 safe project declarations, including private and generated proofs. Zero custom axioms |
+| Source and dependency integrity | 171 proof-input SHA-256 values matched before and after the run. The nine dependency checkouts were clean and matched their pins |
 | Source policy | Zero proof placeholders, authored axioms, unsafe declarations, or disabled kernel checks |
-| Focused paper | 20 pages with no blank pages |
-| Monograph | 93 pages. New mathematical results in Section 5 and completed experiments in Section 12 |
-| LaTeX checks | Both PDFs compiled with zero errors, undefined references or citations, warnings, or overfull boxes |
-| Numerical reproducibility | Two runs of the new driver produced byte-identical JSON and a byte-identical vector PDF. Independent enumeration reproduced the full FVS, packing, and SCC-depth histogram and checked the local failure probabilities for five representative tournaments |
-| Visual checks | Both paper overviews, the updated pages, and the rasterized hierarchical figure were inspected |
+| Focused paper | 25 pages. The new results and experiments appear in Section 7, with the formalization references in Table 4 |
+| Monograph | 98 pages. The new results appear in Section 5 and the experiments in Section 12 |
+| LaTeX and visual checks | Zero errors, warnings, undefined references or citations, overfull boxes, or blank pages. The vector figure and updated pages were inspected |
+| Working files | LaTeX intermediates are in `build/latex-intermediates/`. There are no LaTeX intermediates or `.aris/` files under `paper/` |
+| Numerical reproducibility | Two runs produced byte-identical JSON and vector PDF. The new census matches every existing six-vertex bin |
 
-The [54-item claim ledger](../paper/PROOF_SKELETON.md) identifies the assumptions
-and scope of each result. The [formalization guide](FORMALIZATION.md) links the
-operational proofs to the source modules. The optimized interior KL expression
-and the exact cycle-counting recurrence are manuscript derivations. The kernel
-checks the explicit uniform Chernoff exponent and the independent
-task-to-binomial likelihood.
+A separate enumeration of parent maps and bias signs reproduced the failure
+laws for the canonical modular tournaments and the giant SCCs on four, five,
+and six vertices. The graded experiment certified at least 99.9% target
+posterior mass by 100,000 episodes with integer arithmetic.
+
+| Reproduced artifact | SHA-256 |
+|---|---|
+| [Modular census and posterior data](../experiments/modular_hierarchy_results.json) | `8425a8459ecc6ab1553b775b78f4c37b8fc7ba781c8946ad9ba3c3b2df49373e` |
+| [Four-panel vector figure](../paper/figures/modular_hierarchy_phase_transition.pdf) | `9ac63ed5ed38f195abdf86d1ba492475cd6b78583e3de97cc78fdd43a5c58b8b` |
+
+The [62-item claim ledger](../paper/PROOF_SKELETON.md) identifies the assumptions
+and scope of each result. The [formalization guide](FORMALIZATION.md) links those
+claims to the checked declarations. The labelled modular-tournament count and the
+leading growth orders for the schedules are manuscript derivations. The kernel
+checks the exact power-law cutoff, the two divergence limits, and the logarithmic
+nesting depth on powers of three.
 
 ## Reproduce the evidence
 
-Run *make check* from the repository root. The Lean check writes the complete
-public axiom output to **build/axioms.log**, the kernel report to
-**build/kernel-audit.log**, and both proof-input and dependency snapshots to
-**build/proof-source-hashes.json** and **build/dependency-integrity.json**. The
-[GitHub workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml)
-runs the corresponding checks and uploads both PDFs and Lean reports for the
-revision it builds.
+Run `make check` from the repository root. Its Lean step writes the public
+axiom output to `build/axioms.log` and the kernel report to
+`build/kernel-audit.log`. The proof-input and dependency snapshots are in
+`build/proof-source-hashes.json` and `build/dependency-integrity.json`.
+The [GitHub workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml)
+runs the checks and uploads both PDFs and the Lean reports for its revision.
 
-Run the [Python driver](../scripts/run_order_selection_experiments.py) to
-reproduce the [JSON results](../experiments/order_selection_results.json) and
-[vector figure](../paper/figures/order_selection_experiments.pdf). The numerical
-census is exact for tournaments with three through five vertices. The sparse
-posteriors use sampled graph priors and exact per-graph task likelihoods.
-
-Run the [hierarchical driver](../scripts/run_hierarchical_selection_experiments.py)
-for the [six-vertex census](../experiments/hierarchical_selection_results.json)
-and [phase diagram](../paper/figures/hierarchical_phase_diagram.pdf).
+Run the [modular hierarchy driver](../scripts/run_modular_hierarchy_experiments.py)
+with Python, NumPy, and Matplotlib to re-create the new census and figure.
+It checks the [original six-vertex data](../experiments/hierarchical_selection_results.json)
+produced by the [hierarchical driver](../scripts/run_hierarchical_selection_experiments.py).
+The [order-selection driver](../scripts/run_order_selection_experiments.py)
+reproduces the [earlier numerical results](../experiments/order_selection_results.json)
+and [vector figure](../paper/figures/order_selection_experiments.pdf).
 
 The [historical build summary](verification/verification-summary.json) records
 the earlier tournament and continuous-physics verification separately.

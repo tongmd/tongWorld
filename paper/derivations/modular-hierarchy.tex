@@ -1,0 +1,188 @@
+A positive probability of drawing zero clamps distinguishes tournaments
+that consume the same guaranteed repair budget. Write $q_0=q(0)$ and let
+$p=1/(2n^3)$ for an $n$-vertex tournament. Let $\mathcal H_{n,m}$ consist
+of tournaments whose directed triangles are exactly $m$ pairwise
+vertex-disjoint triples. The order depth $D$ counts the vertices in the
+longest chain of the strongly connected component (SCC) condensation.
+
+\paragraph{A one-clamp floor permits a single giant component.}
+For any $n\ge4$, direct every edge from the smaller vertex to the larger
+one, except for the edge $n-1\to 0$. Deleting vertex $0$ leaves
+an acyclic graph, and $0\to 1\to n-1\to 0$ certifies that one feedback
+vertex is necessary. The Hamiltonian cycle obtained by visiting all
+vertices in increasing order and returning to zero puts every vertex
+in the same SCC. Thus $D=1$ for all $n$. All episodes are repairable
+when the budget is at least one, and the triangle supports a memory
+bit. The graph therefore attains likelihood one in the one-bit model
+with $q_0=0$.
+
+\paragraph{Feedback sets bound autonomous memory.}
+Let $F$ be a Boolean rule respecting the graph $G$ and $S$ a feedback
+vertex set. Two fixed points agreeing on $S$ agree at each other vertex
+by induction in a topological order of $G\setminus S$. For each vertex,
+all its inputs are either in $S$ or earlier in that order. Hence
+restriction to $S$ is injective and
+$|\mathrm{Fix}(F)|\le 2^{\mathrm{fvs}(G)}$. A rule with $2^m$ distinct
+fixed points can encode $m$ bits and requires $\mathrm{fvs}(G)\ge m$.
+Conversely, $m$ disjoint cycles suffice. Copy the predecessor on each
+cycle and set the other vertices to constants.
+
+\paragraph{Triangle rigidity.}
+A triangle-free tournament is transitive. Indeed, $a\to b\to c$
+forces $a\to c$ because $c\to a$ would form a triangle. A feedback
+set in a tournament is therefore exactly a set hitting every directed
+triangle. If the minimum feedback set size is at least $m$, there
+are at least $m$ triangles. At equality all $m$ are disjoint, because
+two intersecting triangles can be hit by their common vertex and the
+others by at most one vertex each.
+
+A nonsingleton SCC of a tournament contains a directed triangle $T$. The
+paths joining its vertices stay in the component, so its induced
+tournament is cyclic. If a vertex outside $T$ has both an in-neighbor
+and an out-neighbor in $T$, the cyclic order on $T$ supplies an edge
+from a vertex that it beats to a vertex that beats it. These vertices
+form a second triangle with the outside vertex. Otherwise, split the
+outside vertices into $A$, which beat $T$, and $B$, which lose to $T$.
+If there is an edge $b\to a$ with $b\in B$ and $a\in A$, any
+$t\in T$ gives the triangle $t\to b\to a\to t$. Without such an edge,
+$T$ cannot reach $A$ and $B$ cannot reach $T$. Strong connectivity
+then forces both $A$ and $B$ to be empty. Thus any SCC of size at
+least four contains two overlapping triangles.
+
+In $\mathcal H_{n,m}$ each triangle is consequently its own SCC,
+and the other $n-3m$ vertices are singleton SCCs. Between distinct
+SCCs all edges point in one direction, since edges in both directions
+would join the components. The condensation is an acyclic tournament,
+so it defines a total order of depth $D=n-2m\ge n/3$. Conversely,
+ordering $m$ cyclic triples and $n-3m$ singletons and directing
+interblock edges forward produces exactly these worlds. Choose the
+$m$ triple positions among the $n-2m$ ordered blocks, assign labels
+in $n!$ ways, then quotient by $3$ rotations for each oriented triple.
+This gives $|\mathcal H_{n,m}|=\binom{n-2m}{m}n!/3^m$ for $3m\le n$,
+including $n!$ DAGs when $m=0$.
+
+\paragraph{Exact likelihood and separation.}
+A triangle is active with odd parity with probability $p$. Its
+three parent choices have probability $n^{-3}$, and four of the eight
+bias assignments have odd parity. Distinct triangles sharing a
+vertex cannot both be active, because following the unique sampled
+parent from that vertex determines its entire cycle. Disjoint
+triangles use independent local draws. In a single-parent graph
+every weak component either reaches a parentless vertex or has a
+unique directed cycle. Parentless equations propagate, even cycles
+admit a solution, and each odd active cycle requires and suffices
+for one clamp. On $\mathcal H_{n,m}$ every active cycle is a
+triangle. Thus if $Z\sim\mathrm{Binomial}(m,p)$, the operational
+likelihood of a modular world is
+\[
+  s_m(q)=\sum_b q(b)\Pr(Z\le b),\qquad
+  s_m(\delta_0)=(1-p)^m,\qquad s_1(q)=1-q_0p .
+\]
+For $m+1$ distinct triangles the failure event at budget zero
+contains the union of their odd activation events. Pointwise,
+$1_{\{Y>0\}}\ge Y-\binom Y2$ for an event count $Y$, so the union
+has probability at least $(m+1)p-\binom{m+1}{2}p^2$.
+The upper bound $mp$ on modular failure gives the budget-zero gap
+\[
+  p\left(1-\binom{m+1}{2}p\right)\ge \frac{53}{108n^3}>0
+   \quad (1\le m,\ 3m\le n).
+\]
+Here $m(m+1)\le 2m^2\le 2n^2/9$ and $n\ge3$.
+For $m=1$, any excess-triangle world has success at most
+$1-q_0(2p-p^2)<s_1(q)$ whenever $q_0>0$.
+For general $m$ the modular failure at positive budgets is at
+most $\binom m2p^2$ by a union bound on pairs. The gap in total
+failure is consequently at least
+\[
+  q_0p(1-mp)-\binom m2p^2.
+\]
+It is positive when $q_0>\binom m2p/(1-mp)$.
+
+\paragraph{Memory phase transition.}
+Fix $1\le m\le n/3$ and demand $m$ bits with weight
+$0\le\lambda\le1$. The score is the operational likelihood multiplied
+by $1-\lambda$ if the world lacks those bits. Modular worlds have
+score $s_m(q)$ by the disjoint-cycle construction. A different
+world with $m$ bits has at least $m+1$ triangles by the feedback
+bound and triangle rigidity. Its score is strictly below $s_m(q)$
+under the gap condition above. A cyclic world lacking $m$ bits
+has operational likelihood strictly below one when $q_0>0$,
+so its score is below the DAG score whenever the unmet-memory
+factor is positive. At full memory weight its score is zero,
+whereas modular worlds retain positive likelihood.
+
+With positive prior mass on both classes, the strict posterior
+concentrates on DAGs for $\lambda<\lambda_c$, on the union at
+equality, and on $\mathcal H_{n,m}$ for $\lambda>\lambda_c$, where
+\[
+  \lambda_c=1-s_m(q),\qquad
+  \lambda_c(n,1)=\frac{q_0}{2n^3},\qquad
+  \lambda_c(n,m)\big|_{q_0=1}=1-\left(1-\frac1{2n^3}\right)^m .
+\]
+At equality both selected masses are their respective prior
+masses multiplied by $s_m(q)^N$, so their ratio is the prior
+ratio at every $N$. On any finite support, let $s>0$ denote
+the winning score and $r<s$ the highest losing score when
+competitors exist. The posterior deficit is at most
+$(\mu_{\mathrm{lose}}/\mu_{\mathrm{win}})(r/s)^N$.
+
+Noisy conditioning also concentrates on the winners for any
+nonnegative accepted failure fraction $\eta<1-r$, which includes
+$\eta<s-r$. If $\eta>1-s$, the law of large numbers makes target
+acceptance tend to one and competitor acceptance tend to zero.
+If $\eta\le 1-s$ and $0<1-s<1$, compare the two binomial
+probability masses at each accepted count. For competitor
+failure $b>1-s=a$, their ratio increases with the count and
+is bounded by $\exp[-N\,\mathrm{KL}(a\Vert b)]$ at fraction $a$.
+The binomial acceptance ratio has the same bound. A competitor
+with $b=1$ has zero acceptance for $N>0$, and when $a=0$ the
+target always passes.
+
+\paragraph{Graded memory and system size.}
+At $q_0=1$ use non-increasing weights $\lambda_1,\ldots,\lambda_M$
+in $[0,1]$, with $M\le n/3$. Multiply the operational score by
+the complementary weight for each unmet demand. Ability to encode
+$k$ bits implies ability to encode fewer by padding the input
+with zeros. For capacity $r$ capped at $M$, the score is bounded
+by the modular value
+\[
+  S_r=(1-p)^r\prod_{k=r+1}^M(1-\lambda_k).
+\]
+For $r=0$ this bound is one, attained only by DAGs because every
+cyclic tournament has positive failure probability. If $r>0$, the
+triangle bound gives at least $r$ triangles
+and the gap is strict for nonmodular worlds whenever the
+penalty product is positive. The difference between successive
+scores is
+\[
+ S_r-S_{r-1}
+ =(\lambda_r-p)(1-p)^{r-1}\prod_{k=r+1}^M(1-\lambda_k).
+\]
+Thus the maximizing class is precisely $\mathcal H_{n,m}$ when
+$\lambda_m>p>\lambda_{m+1}$, omitting the unavailable inequality
+at either endpoint. Penalties equal to one can cause additional
+zero scores below the maximizer. A single interior equality
+$\lambda_k=p$ gives the adjacent maximizing classes if all
+earlier weights exceed $p$ and all later weights lie below $p$.
+
+Choosing margins above $p$ exactly for $k\le\lfloor n/6\rfloor$
+gives a module count asymptotic to $n/6$ and order depth
+$2n/3+O(1)$. For weights $\lambda_k=c/k^4$, with $0<c\le1$ and
+$M=\lfloor n/3\rfloor$, the largest maximizing index is
+$\min\{\lfloor n/3\rfloor,\lfloor(2cn^3)^{1/4}\rfloor\}$.
+The cap is eventually inactive, so $m\sim(2c)^{1/4}n^{3/4}$
+and $D/n\to1$. Both counts diverge in each schedule. The posterior
+limits here are for fixed size followed by these size limits.
+
+\paragraph{Recursive nesting.}
+A flat tournament has at most two levels of description, comprising
+the vertices inside the SCCs and their total condensation order. The order
+may have linearly many positions. To obtain more nesting levels,
+start with $3^L$ singleton blocks. At scale $\ell<L$, assign a
+modular tournament on the $3^{L-\ell}$ current blocks, all in
+cyclic triples, with forward directions between triples. Identify
+each triple as one new block. Every scale has
+$3^{L-\ell-1}$ SCCs of size three, and after $L$ scales one
+block remains. This construction gives depth $L=\log_3 n$.
+The next scale assigns a new tournament on the blocks. The
+inherited condensation is acyclic and supplies no further cyclic groups.

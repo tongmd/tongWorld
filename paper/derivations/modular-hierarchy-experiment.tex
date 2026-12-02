@@ -1,0 +1,50 @@
+The enumeration reproduces every bin of the previous six-vertex
+census before refining it by triangle structure. To determine two-bit capacity
+exactly, take four prospective Boolean states. Their local truth
+tables exist if and only if two states with different outputs at a
+vertex also differ at some in-neighbor of that vertex. Thus every
+pairwise difference support must have an internal predecessor at
+each of its vertices. Translating all states by the same state
+allows the first to be zero. The driver checks the remaining
+three and all pairwise differences, then evaluates the complete
+finite posterior sum with the derived episode likelihoods. The
+three predicted classes and their order depths appear in
+Figure~\ref{fig:modular-hierarchy}. The reversed-edge examples
+at sizes four, five and six have zero one-clamp failure and
+condensation depth one.
+
+\begin{table}[!htbp]
+\centering\small
+\caption*{Exact six-vertex census at zero budget. The minimum failure
+numerator uses denominator $186624$.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Class & Worlds & SCC depth & Minimum numerator\\
+\midrule
+DAG & 720 & 6 & 0\\
+$\mathcal H_{6,1}$ & 960 & 4 & 432\\
+$\mathcal H_{6,2}$ & 80 & 2 & 863\\
+Other FVS one & 11520 & $\{1,2,3\}$ & 936\\
+Other FVS at least two & 19488 & $\{1,2\}$ & 1968\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/modular_hierarchy_phase_transition.pdf}
+\caption{Zero-budget selection and hierarchy growth.
+(a) Limiting modular mass for one- and two-bit demands. The jumps
+occur at $1/432$ and $863/186624$. At the marked thresholds the
+modular masses are $4/7$ and $1/10$ under the uniform prior.
+(b) Distinct exact failure and depth pairs across all six-vertex
+tournaments, grouped by the census classes.
+(c) Target-class posterior under the three weight pairs
+$(p/2,p/4)$, $(2p,p/2)$, and $(3p,2p)$, with $p=1/432$.
+Each target exceeds $99.9\%$ by $10^5$ episodes.
+(d) Module count and SCC depth for the power law $c=1/16$ and the
+linear schedule. The dotted line gives the one-clamp giant-SCC
+counterexample. The inset counts recursive scales at powers of three.}
+\label{fig:modular-hierarchy}
+\end{figure}
+

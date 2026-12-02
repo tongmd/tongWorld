@@ -158,3 +158,5 @@ import TongWorld.OrderSelectionScaling
 import TongWorld.DAGUniqueFixedPoint
 import TongWorld.SCCCondensation
 import TongWorld.HierarchicalPatternSelection
+import TongWorld.TournamentRigidity
+import TongWorld.ModularHierarchySelection

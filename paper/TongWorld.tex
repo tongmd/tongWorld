@@ -32,7 +32,7 @@
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-Can limited observers select a common order from a static ensemble that supplies no global clock? TongWorld studies this question through conditional distributions over relational worlds. We construct a finite model containing every orientation of pairwise dependencies. Local Boolean constraints define intervention tasks, and observers can replace equations within a random control budget. We prove that every globally ordered world solves every task without intervention, whereas every cyclic world has a uniformly positive probability of a task unrepairable within its sampled budget. Conditioning on independent successful tasks concentrates the world distribution on the ordered class, even after accounting for the abundance of cyclic worlds. A predecessor count reconstructs the same order for every supported task. The result persists under arbitrary positive intervention prices and independent local task laws with full support. Requiring autonomous memory and guaranteeing a repair floor selects cyclic worlds with bounded cycle packing and an intrinsic order of strongly connected components. A memory-capacity counterexample shows why the operational task matters. The selected coordinate gives logical order. Calibrated responses and geometric assumptions then support separate reconstructions of duration and causal intervals. Further conditional constructions connect positive transfer operators, quantum predictive compression, and effective gravitational dynamics. A Lean companion checks the finite selection mechanism and the subsequent mathematical implications with their explicit regularity and domain conditions. The framework identifies a resource-based mechanism for order selection and states the additional physical structure needed to connect it to measurable time.
+Can limited observers select a common order from a static ensemble that supplies no global clock? TongWorld studies this question through conditional distributions over relational worlds. We construct a finite model containing every orientation of pairwise dependencies. Local Boolean constraints define intervention tasks, and observers can replace equations within a random control budget. We prove that every globally ordered world solves every task without intervention, whereas every cyclic world has a uniformly positive probability of a task unrepairable within its sampled budget. Conditioning on independent successful tasks concentrates the world distribution on the ordered class, even after accounting for the abundance of cyclic worlds. A predecessor count reconstructs the same order for every supported task. The result persists under arbitrary positive intervention prices and independent local task laws with full support. Requiring autonomous memory and guaranteeing a repair floor selects cyclic worlds with bounded cycle packing and an intrinsic order of strongly connected components. Positive zero-budget mass gives an exact one-bit memory threshold and selects a cyclic triple in a total condensation order. At zero budget, graded demands can grow both the number of triples and the order depth. The selected coordinate gives logical order. Calibrated responses and geometric assumptions then support separate reconstructions of duration and causal intervals. Further conditional constructions connect positive transfer operators, quantum predictive compression, and effective gravitational dynamics. A Lean companion checks the finite selection mechanism and the subsequent mathematical implications with their explicit regularity and domain conditions. The framework identifies a resource-based mechanism for order selection and states the additional physical structure needed to connect it to measurable time.
 \end{abstract}
 \noindent\textbf{Keywords:} timeless universe; observer patterns; computational crystallization; anthropic selection; relational time; causal sets; quantum reconstruction; computational economy.
 
@@ -225,6 +225,9 @@ Appendix~\ref{app:statistical-structure} derives these relations, proves global 
 \input{derivations/temporal-selection-extensions}
 \subsection{Hierarchical pattern selection}
 \input{derivations/hierarchical-selection}
+\subsection{Modular hierarchy selection}
+\label{sec:modular-hierarchy}
+\input{derivations/modular-hierarchy}
 
 \section{Measurable time}
 \subsection{Order and logical depth}
@@ -724,6 +727,8 @@ Ensembles} gives the full method and numerical tables.
 
 \subsection{Hierarchical phase diagram}
 \input{derivations/hierarchical-selection-experiment}
+\subsection{Modular census and scaling}
+\input{derivations/modular-hierarchy-experiment}
 
 \FloatBarrier
 \section{Research program}
@@ -777,7 +782,7 @@ Universal convergence & Conjecture & Prove dominance of the required universalit
 \end{table}
 
 \section{Conclusion}
-Limited control resources select a common dependency order in the finite ensemble constructed here. The mechanism has an operational cause. Cyclic worlds admit local tasks whose equations contradict one another, and resolving those contradictions consumes intervention resources. Ordered worlds evaluate every task without repair. Independent successful tasks therefore concentrate the world distribution on the ordered class, overcoming its small initial fraction under the uniform prior. The selected rank applies to all supported tasks and is unchanged by renaming variables.
+Limited control resources select a common dependency order in the finite ensemble constructed here. The mechanism has an operational cause. Cyclic worlds admit local tasks whose equations contradict one another, and resolving those contradictions consumes intervention resources. Ordered worlds evaluate every task without repair. Independent successful tasks therefore concentrate the world distribution on the ordered class, overcoming its small initial fraction under the uniform prior. The selected rank applies to all supported tasks and is unchanged by renaming variables. At positive zero-budget mass, autonomous memory can favor disjoint cyclic triples while preserving a total macroscopic order. Recursive grouping adds nesting scales through a new tournament on the blocks at each scale.
 
 The result survives changes in positive intervention prices and independent local sampling probabilities. Its negative controls identify the roles of task diversity and scarce control. Sufficient resources for every task remove the advantage, as do local rules that always admit a common constant solution. Memory capacity alone also fails to identify which semantic world class should be favored.
 
@@ -826,6 +831,8 @@ statements to the calculations developed here.
 \toprule
 Component & Kernel-checked coverage \\\midrule
 Order selection & Actual repair and tournament counts, sparse DAG selection, graded cycle gaps, finite-sample and binomial-tail posterior bounds, common rank, and robustness to positive prices.\\
+Modular hierarchies & Feedback-set memory bound, triangle rigidity,
+exact SCC depth, strict and noisy memory transitions, and scaling.\\
 Selection and information & Finite concentration with sublinear remainders; continuous posterior normalization and covariance; entropy under observation; exact inverse-weight realizability.\\
 Variational structure & Unique finite and continuous Gibbs optima; response identities; actual Gaussian normalizers, source moments and covariance; global matrix rank-penalty optimization.\\
 Clocks and causal geometry & Constructed graph clocks and calibration; full ergodic product-clock limit; order/volume rigidity; actual diamond measure and Poisson moments; continuous proper-time bounds; curved geodesics and the constructed Jacobi mechanical clock.\\

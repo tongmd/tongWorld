@@ -2545,6 +2545,146 @@
     "line": 81
   },
   {
+    "name": "TongWorld.TemporalSelection.triangleOddEvent_mass",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 86
+  },
+  {
+    "name": "TongWorld.TemporalSelection.overlapping_triangleOddEvents_disjoint",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 126
+  },
+  {
+    "name": "TongWorld.TemporalSelection.disjoint_triangleOddEvents_indep",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 244
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_repair_eq_odd_count",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 438
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_repair_zero_iff",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 566
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_zero_budget_success",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 598
+  },
+  {
+    "name": "TongWorld.TemporalSelection.single_triangle_modular_exact_success",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 614
+  },
+  {
+    "name": "TongWorld.TemporalSelection.bonferroni_two_lower_bound",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 647
+  },
+  {
+    "name": "TongWorld.TemporalSelection.excess_triangles_general_budget_gap",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 779
+  },
+  {
+    "name": "TongWorld.TemporalSelection.excess_triangles_zero_budget_gap",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 798
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_exact_budget_success",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 858
+  },
+  {
+    "name": "TongWorld.TemporalSelection.excess_triangles_general_multibit_gap",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1045
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hasMultiBitMemory_mono",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1089
+  },
+  {
+    "name": "TongWorld.TemporalSelection.one_bit_memory_iff_bistable",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1100
+  },
+  {
+    "name": "TongWorld.TemporalSelection.finite_strict_class_selection",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1135
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisy_strict_class_selection",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1372
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zero_budget_memory_phase_transition",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1562
+  },
+  {
+    "name": "TongWorld.TemporalSelection.multimodule_zero_budget_phase_transition",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1588
+  },
+  {
+    "name": "TongWorld.TemporalSelection.multimodule_general_budget_phase_transition",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1610
+  },
+  {
+    "name": "TongWorld.TemporalSelection.graded_memory_selects_optimal_modules",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1755
+  },
+  {
+    "name": "TongWorld.TemporalSelection.graded_memory_phase_selection",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1848
+  },
+  {
+    "name": "TongWorld.TemporalSelection.scaling_modules_and_depth",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1883
+  },
+  {
+    "name": "TongWorld.TemporalSelection.multiscale_nesting_unbounded",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1934
+  },
+  {
+    "name": "TongWorld.TemporalSelection.powerModuleCount_cutoff",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1939
+  },
+  {
+    "name": "TongWorld.TemporalSelection.NestedBlockHierarchy.same_nextBlock_iff",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1974
+  },
+  {
+    "name": "TongWorld.TemporalSelection.NestedBlockHierarchy.nextBlock_surjective",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1979
+  },
+  {
+    "name": "TongWorld.TemporalSelection.NestedBlockHierarchy.nextBlock_fiber_card",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 1984
+  },
+  {
+    "name": "TongWorld.TemporalSelection.multiscale_nested_depth_eq_log",
+    "source": "TongWorld/ModularHierarchySelection.lean",
+    "line": 2001
+  },
+  {
     "name": "TongWorld.polarField_coordinate_second",
     "source": "TongWorld/MultidimensionalFields.lean",
     "line": 29
@@ -4938,6 +5078,136 @@
     "name": "TongWorld.TemporalSelection.card_tournamentWorld",
     "source": "TongWorld/TournamentPairEncoding.lean",
     "line": 113
+  },
+  {
+    "name": "TongWorld.TemporalSelection.fixedPoint_restrict_injective",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 15
+  },
+  {
+    "name": "TongWorld.TemporalSelection.fixedPoint_card_le_pow_fvs",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 29
+  },
+  {
+    "name": "TongWorld.TemporalSelection.multibit_memory_requires_fvs",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cyclePacking_implies_multibit_memory",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 46
+  },
+  {
+    "name": "TongWorld.TemporalSelection.directedTriangle_of_edges",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.TemporalSelection.directedTriangle_vertices_sameSCC",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 69
+  },
+  {
+    "name": "TongWorld.TemporalSelection.mem_directedTriangles",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 92
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournament_dag_iff_no_triangles",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 97
+  },
+  {
+    "name": "TongWorld.TemporalSelection.fvs_of_hits_triangles",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 113
+  },
+  {
+    "name": "TongWorld.TemporalSelection.fvs_le_card_directedTriangles",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 143
+  },
+  {
+    "name": "TongWorld.TemporalSelection.multibit_memory_le_card_directedTriangles",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 156
+  },
+  {
+    "name": "TongWorld.TemporalSelection.overlapping_triangles_strict_fvs",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 162
+  },
+  {
+    "name": "TongWorld.TemporalSelection.min_triangles_rigidity",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 199
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_has_multibit_memory",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 211
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_condensation_total_order",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 233
+  },
+  {
+    "name": "TongWorld.TemporalSelection.mem_sccVertices",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 251
+  },
+  {
+    "name": "TongWorld.TemporalSelection.scc_size_ge_four_has_overlapping_triangles",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 297
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_no_giant_scc",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 382
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_scc_depth",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 406
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_depth_ge_third",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 471
+  },
+  {
+    "name": "TongWorld.TemporalSelection.giant_scc_counterexample_at_budget_one",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 482
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_exists",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 576
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournament_condensation_trichotomy",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 660
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_exact_fvs",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 669
+  },
+  {
+    "name": "TongWorld.TemporalSelection.giantTournament_perfect_at_positive_floor",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 678
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modularTournament_all_triples",
+    "source": "TongWorld/TournamentRigidity.lean",
+    "line": 693
   },
   {
     "name": "TongWorld.twoFieldAction_amplitude_variation",
