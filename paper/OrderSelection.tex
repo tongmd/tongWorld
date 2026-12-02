@@ -46,7 +46,9 @@ conclusion persists under a failure tolerance below the one-task gap, with an
 explicit binomial Chernoff exponent. Full budgets and all-copy rules eliminate
 selection. Exact enumeration and sparse graph sampling quantify the
 finite-sample effects. A Lean companion verifies the operational bounds and
-their posterior consequences.
+their posterior consequences. Coupling the task to autonomous memory
+selects cyclic worlds with bounded cycle packing and an intrinsic
+order of strongly connected components.
 \end{abstract}
 \noindent Keywords Directed graphs, Boolean networks, Bayesian
 conditioning, finite-sample bounds, formal verification.
@@ -93,7 +95,9 @@ its tolerance to failed episodes. We then compute exact posteriors on
 small tournament ensembles and derive empirical-prior posteriors on
 random sparse graphs. These examples illustrate the effect of counting
 all inconsistent events rather than bounding only one. Counterexamples
-identify the roles of the task law, budget, and prior.
+identify the roles of the task law, budget, and prior. Adding a memory
+requirement shifts selection from acyclic worlds to cyclic worlds whose
+active dependencies are repairable at the guaranteed budget.
 
 \section{Static Worlds and Intervention}
 \subsection{Worlds and episodes}
@@ -682,6 +686,12 @@ and empirical sparse failure histograms. NumPy generates the draws
 and Matplotlib writes the vector figure. The computations are
 synthetic experiments on the specified graph and task distributions.
 
+\section{Hierarchical Pattern Selection}
+\label{sec:hierarchical-pattern-selection}
+\input{derivations/hierarchical-selection}
+\subsection{Exact phase diagram}
+\input{derivations/hierarchical-selection-experiment}
+
 \section{Lean Formalization}
 The companion pins matching Lean and mathlib versions.
 It defines repair via actual clamp sets, constants, and states,
@@ -710,6 +720,9 @@ simultaneous-solvability bound, and operational success gap.\\
 ordering of graded rates, and sufficient sample bounds.\\
 \texttt{NoisyOrderSelection} & Bernoulli-product likelihood, tilting,
 explicit uniform exponent, and posterior concentration.\\
+\texttt{DAGUniqueFixedPoint} & Unique fixed states and independent bits from disjoint cycles.\\
+\texttt{SCCCondensation} & Reachability order on strongly connected components.\\
+\texttt{HierarchicalPatternSelection} & Feedback-set solvability, disjoint-cycle penalties, and the exact packing threshold, and strict and noisy concentration.\\
 \texttt{CompressionObstruction} & Memory-state counting and decoder
 construction.\\
 \texttt{SharedBudgetControl} & Likelihood with a common latent budget
@@ -788,8 +801,12 @@ tournament ensemble, and disjoint witnesses increase the
 certified rate. An empirical failure tolerance below the gap
 preserves concentration. Full-budget, all-copy, and shared-budget
 controls locate the effect in the stated task and resource law.
-Which physical observables realize a selected order is a
-separate question.
+With a memory requirement, the guaranteed repair budget instead bounds
+the selected cycle packing. The resulting worlds support autonomous
+fixed states and admit an intrinsic order between strongly connected
+components. Condensation depth remains a property of the selected
+ensemble. Connecting the selected order to physical observables
+requires further structure.
 
 
 \appendix

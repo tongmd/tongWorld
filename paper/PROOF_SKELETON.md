@@ -1,6 +1,6 @@
 # Mathematical dependency and coverage ledger
 
-This 49-item claim ledger covers the focused paper and monograph and refers to the exact public declarations
+This 54-item claim ledger covers the focused paper and monograph and refers to the exact public declarations
 in `../docs/theorem-inventory.json`. A proved implication does not verify its
 physical hypotheses. `FORMAL` means a Lean theorem covers the specified scope;
 `DERIVED` means a manuscript calculation; `IMPORTED` means a named mathematical
@@ -132,6 +132,11 @@ clock reconstruction does not feed back as a proof of its own selection advantag
 | P47 | Monograph §5, focused §3 | Finite deficit retains prior odds and is bounded by termwise exponential envelopes. The graded exponent grows strictly with disjoint packing size. At fixed q₀ and tolerance, the uniform tournament sample threshold is O(n⁵). | FORMAL: `OrderSelectionScaling` proves the heterogeneous posterior inequality, explicit natural ceilings for both the graded and uniform regimes, and strict decrease of the envelopes. The additional O(n⁵/m) simplification follows by the manuscript's elementary lower bound on the graded gap. |
 | P48 | Monograph §5, focused §3 | Accepting at most ηN failures gives a binomial likelihood. For 0≤η<δ, competing likelihoods are at most exp[−N(δ−η)²/(4δ)] and the posterior concentrates on the perfect class. | FORMAL: `NoisyOrderSelection` pushes forward the actual independent task-budget law, derives the binomial mass formula, proves exponential tilting and the explicit exponent, and specializes the limit to DAGs. Interior optimized KL expression is DERIVED in the focused paper. |
 | P49 | Monograph §12, focused §5 and appendix | Rational cycle enumeration gives exact tournament likelihoods through n=5. Task simulations check representative rates through n=6. Sparse curves reweight empirical graph priors under exact, noisy, and control protocols. | DERIVED: odd active cycle count gives the repair cost and disjoint-family inclusion–exclusion. Computational evidence is in `experiments/order_selection_results.json` and reproduced with `scripts/run_order_selection_experiments.py`. |
+| P50 | Monograph §5, focused §6 | A finite DAG has exactly one fixed point for any admissible autonomous Boolean rule. Disjoint cycles support independent bits. | FORMAL in `DAGUniqueFixedPoint`. |
+| P51 | Monograph §5, focused §6 | SCC reachability is a canonical partial order. Loopless DAGs are precisely graphs with singleton SCCs. | FORMAL in `SCCCondensation`. |
+| P52 | Monograph §5, focused §6 | A feedback vertex set bounds each repair. Perfect consistency holds exactly when no packing exceeds the floor. The memory-coupled posterior has strict and noisy concentration and an exact full-budget formula. | FORMAL in `HierarchicalPatternSelection`. |
+| P53 | Monograph §5, focused §6 | The ordered triple-block family has size (3k)! (4/3)^k, and its cyclic subset excludes the (3k)! ordered tournaments. | FORMAL quotient-code cardinality in `HierarchicalPatternSelection`. The recovery of block boundaries from graph SCCs and the cyclic subtraction are DERIVED. |
+| P54 | Monograph §12, focused §6 | The six-vertex census resolves FVS-one, packing-one, and excess-cycle posteriors and compares SCC depth across regimes. | DERIVED by exact cycle and SCC enumeration in `scripts/run_hierarchical_selection_experiments.py`. |
 
 ## Boundary and counterexample obligations
 

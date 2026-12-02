@@ -1,0 +1,144 @@
+Let $G$ be a finite loopless directed graph. In the autonomous memory
+test, each vertex $v$ updates through a Boolean function $F_v$ that
+depends only on its in-neighbors. The test passes if some such family
+has two distinct fixed points. In the coupled protocol the consistency
+test is always applied, and the memory test is required with independent
+probability $\lambda_{\rm mem}$. Thus the one-episode likelihood is
+\begin{equation}
+ p(G)=p_{\rm cons}(G)
+ \begin{cases}
+ 1,&\text{if $G$ supports bistable memory},\\
+ 1-\lambda_{\rm mem},&\text{otherwise}.
+ \end{cases}
+ \label{eq:hierarchical-score}
+\end{equation}
+Here the world specifies a compatibility class of local update rules.
+The test asks whether any compatible rule can store a bit as two
+distinct fixed states.
+
+\paragraph{Unique fixed points on DAGs.}
+For any admissible family $F$, evaluate the vertices in a topological
+order. Each step has already assigned the inputs on which $F_v$
+depends, so it determines a unique output. This constructs a fixed
+point and proves uniqueness by induction along the same order.
+On a directed cycle, let each vertex copy its predecessor and
+set vertices outside the cycle to zero. Both the zero state and
+the cycle indicator are fixed. For vertex-disjoint cycles apply the
+same construction independently to each cycle. Choosing a constant
+bit on each cycle gives an injection of $m$ bits into the fixed-point set
+when the graph contains $m$ disjoint cycles.
+
+\paragraph{The order of strongly connected components.}
+Write $u\leadsto v$ for reachability, including paths of length zero.
+Mutual reachability is reflexive, symmetric, and transitive. On its
+equivalence classes set $[u]\le[v]$ when $u\leadsto v$. Paths within the
+classes ensure that the definition is independent of the representatives.
+Mutual comparison makes the classes equal, so the quotient is a partial
+order. Every edge between different classes respects the strict order.
+A nontrivial directed cycle lies in a single strongly connected
+component (SCC), and in a loopless graph an SCC with two distinct
+vertices contains a directed cycle. This explains why DAGs have
+singleton SCCs and why cyclic modules can coexist with a common
+macroscopic order. The condensation exists even for a single giant
+SCC, in which case it has just one element.
+
+\paragraph{Two repair certificates.}
+A feedback vertex set $S$ meets every directed cycle. Clamp these
+vertices and evaluate the remaining equations in topological order,
+with the clamped values supplied as constants. This costs at most
+$|S|$ for any supported signed-parent task. Conversely, take a family
+of $m$ vertex-disjoint directed cycles with lengths $L_j$, select their
+predecessors, and pin one flip on each cycle. Any repair must clamp
+at least one vertex on every pinned cycle. The pinned draws have
+probability $\prod_{j=1}^{m}(2n)^{-L_j}$, independent of the budget.
+If the floor $b_0$ is the least budget with $q(b_0)>0$, then for
+$m=b_0+1$ the failure gap is at least
+\begin{equation}
+ q(b_0)\prod_{j=1}^{b_0+1}(2n)^{-L_j}
+ \;\ge\;\frac{q(b_0)}{(2n)^n}.
+ \label{eq:hierarchical-gap}
+\end{equation}
+For disjoint triangles the left side is $q(b_0)/(8n^3)^{b_0+1}$.
+The bound fixes one odd sign assignment per cycle. Summing all
+odd assignments gives a larger witness probability.
+
+The exact threshold for this task law is the maximum number $\nu(G)$
+of vertex-disjoint directed cycles. The active dependency graph has at
+most one parent per vertex, so its directed cycles are disjoint.
+Following parents from each vertex either terminates at an equation
+with no parent or reaches an active cycle. An even-parity cycle can be
+solved by assigning one initial bit and propagating around it. An
+odd-parity cycle needs one clamp, which turns it into a path starting
+from the clamped value. All other equations can then be evaluated
+outward from these values or from a parentless vertex. Thus the
+minimum repair cost is exactly the number of active odd cycles. Its
+maximum over local tasks is $\nu(G)$, by activating a maximum packing
+with odd parity. Consequently $p_{\rm cons}(G)=1$ exactly when
+$\nu(G)\le b_0$. The minimum feedback vertex set size is an upper
+bound on $\nu(G)$ and gives a sufficient certificate for perfection.
+
+\begin{theorem}[Three regimes of hierarchical pattern selection]
+\label{thm:hierarchical-selection}
+Fix a finite support and prior. Whenever the perfect class has
+positive prior mass, independent successful episodes concentrate the
+posterior on that class in the following regimes.
+\begin{enumerate}
+\item With $b_0=0$ and $\lambda_{\rm mem}=0$, the perfect class consists
+of DAGs.
+\item With $1\le b_0<n$ and $\lambda_{\rm mem}>0$, the perfect class
+$H$ consists of graphs with $1\le\nu(G)\le b_0$. It contains every
+cyclic graph with a feedback vertex set of size at most $b_0$.
+Each member supports autonomous memory and has a canonical SCC order.
+\item With $b_0=n$, the consistency factor is one on every graph.
+For $\lambda_{\rm mem}=0$ the posterior equals the prior, and for
+$\lambda_{\rm mem}>0$ it converges to the prior conditioned on
+cyclic graphs, provided that class has positive prior mass.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In the first regime every cycle supplies the gap in
+Eq.~\eqref{eq:hierarchical-gap}. In the second regime the DAG score is the complementary memory probability and each graph with excess packing fails by
+Eq.~\eqref{eq:hierarchical-gap}. For
+$\delta=\min\{\lambda_{\rm mem},q(b_0)/(2n)^n\}$ in the second
+regime, Bayes' rule yields
+\begin{equation}
+ 1-P_N(H)\le \frac{\mu(H^c)}{\mu(H)}(1-\delta)^N .
+ \label{eq:hierarchical-posterior}
+\end{equation}
+The same argument applies to the first regime with
+$\delta=q(0)/(2n)^n$. With full budget the likelihood is one on cyclic
+worlds and $(1-\lambda_{\rm mem})^N$ on DAGs, so the limiting conditional
+law retains the relative prior weights of cyclic worlds.
+\end{proof}
+
+\paragraph{Tolerance to observed failures.}
+Let $0\le\eta<\delta$ and condition on at most $\lfloor\eta N\rfloor$
+failures. A perfect world still has likelihood one. A competitor has
+Bernoulli failure probability at least $\delta$. The binomial Chernoff
+bound replaces $(1-\delta)^N$ in Eq.~\eqref{eq:hierarchical-posterior}
+by $\exp[-N(\delta-\eta)^2/(4\delta)]$. This conclusion concerns the
+operationally perfect class. Concentration on a specified FVS-bounded
+family follows when the support outside that family consists entirely
+of DAGs and graphs with excess cycle packing.
+
+\paragraph{Multiplicity of three-vertex blocks.}
+On $n=3k$ labelled vertices, choose $k$ ordered, unordered triples in
+$(3k)!/(3!)^k$ ways. Orient each of the three edges of each triple
+independently and point the interblock edges forward. These choices yield
+distinct tournaments. In a tournament the SCC condensation is totally
+ordered. Each triple contains either one cyclic SCC of size three or
+three singleton SCCs. Therefore SCCs in order recover the triples
+by grouping successive vertices in batches of three without splitting
+an SCC. The block family has cardinality
+\[
+ \frac{(3k)!}{(3!)^k}8^k=(3k)!\left(\frac43\right)^k .
+\]
+It contains all $(3k)!$ DAG tournaments, so its cyclic subset has
+ratio $(4/3)^k-1$ to the DAGs. Each cyclic triple can be repaired by
+one clamp, so for $b_0\ge k$ and $\lambda_{\rm mem}=0$ all members
+are perfect. Under a uniform tournament prior the cyclic block
+family then exceeds the DAG mass for $k\ge3$, with the stated ratio
+at every $N$. The aggregate abundance of other perfect cyclic
+graphs depends on the ensemble. A packing constraint also permits
+large SCCs when their cycles overlap, so it gives no universal
+lower bound on condensation depth.

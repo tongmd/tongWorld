@@ -23,9 +23,17 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1031 public theorems across 156 modules.** The focused paper has 16 pages and the monograph has 90. The kernel scan also checks private and generated proofs.
+**1061 public theorems across 159 modules.** The focused paper has 20 pages and the monograph has 93. The kernel scan also checks private and generated proofs.
 
-The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [49-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
+Hierarchical pattern selection couples local consistency to autonomous
+Boolean memory. The guaranteed budget bounds the maximum number of
+vertex-disjoint cycles in the selected worlds. Their strongly connected
+components carry a canonical partial order. The [six-vertex census](experiments/hierarchical_selection_results.json)
+distinguishes one-clamp feedback sets from the larger class selected by
+a one-clamp operational floor. The [phase diagram](paper/figures/hierarchical_phase_diagram.pdf)
+and its [driver](scripts/run_hierarchical_selection_experiments.py) are included.
+
+The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [54-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
 
 The major continuous chains now include the ergodic clock limit, Gaussian normalizers and moments, heat resolvents, spectral logarithm and strong evolution, actual recursive random-access channels, mixed-state storage bounds, field stationarity, and the Einstein–Hilbert equation with the stated matter-action convention. The [coverage document](docs/FORMALIZATION.md) links these constructions to their source modules.
 
@@ -50,6 +58,7 @@ Reproduce the [numerical results](experiments/order_selection_results.json) and 
 
 ```sh
 python3 scripts/run_order_selection_experiments.py
+python3 scripts/run_hierarchical_selection_experiments.py
 ```
 
 ## Scope

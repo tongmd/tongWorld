@@ -1,0 +1,55 @@
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/hierarchical_phase_diagram.pdf}
+\caption{Exact tournament posteriors for the signed-parent law.
+(a) Largest posterior class after three million episodes
+under a point budget and uniform prior.
+(b) Strict and tolerated conditioning at budget one and memory
+weight $0.2$. The dashed curve accepts a failure fraction at most
+$1/373248$. (c) Class masses without memory and the three-vertex
+block-to-DAG count ratio (inset). (d) Mean SCC reachability depth
+for DAGs, the two repairable cyclic selections, and the unconditioned
+tournament prior.}
+\label{fig:hierarchical-phase-diagram}
+\end{figure}
+
+The six-vertex census enumerates every labelled tournament, each
+simple directed cycle up to rotation, and the SCCs via mutual
+reachability. Removing vertices until every directed triangle is hit
+gives the minimum feedback vertex set size, because an acyclic
+tournament is precisely a triangle-free tournament. With six vertices
+there can be at most two disjoint cycles, and two must be triangles.
+For a cycle of length $L$, the probability of activating it with odd
+parity is $1/(2\cdot 6^L)$. For a disjoint triangle pair the joint
+probability is $1/(4\cdot6^6)$. Inclusion and exclusion over the cycle events gives the
+zero-budget failure probability. The pair sum gives the one-budget
+failure probability, and budget two already pays for every task.
+Table~\ref{tab:hierarchical-census} reports the resulting classes.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Uniform prior and limiting posterior at one clamp with
+positive memory weight over all $32{,}768$ labelled tournaments.}
+\label{tab:hierarchical-census}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Class & Worlds & Single SCC & Limiting mass \\
+\midrule
+Pure DAG & 720 & 0 & 0 \\
+Cyclic, FVS size one & 12,480 & 5,040 & $130/173$ \\
+Other cyclic, packing size one & 4,128 & 1,920 & $43/173$ \\
+Excess cycles, packing size two & 15,440 & 15,360 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The smallest positive one-budget failure probability in the census
+is $1/186624$, and the noisy experiment uses half that value.
+Figure~\ref{fig:hierarchical-phase-diagram}(b) shows concentration on the
+union of the two packing-one classes. The FVS-one subset shares its
+limiting mass with graphs that lack a one-vertex feedback set. Under
+full budget and zero memory weight, the prior dominates the outcome
+and $22{,}320$ worlds have a single SCC. This census also quantifies
+the difference between admitting a canonical order and having a
+large number of ordered levels. The experiment driver and its
+machine-readable output are distributed with the source.

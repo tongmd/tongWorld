@@ -154,3 +154,7 @@ import TongWorld.GeneralGraphSelection
 import TongWorld.DisjointTriangleSelection
 import TongWorld.NoisyOrderSelection
 import TongWorld.OrderSelectionScaling
+
+import TongWorld.DAGUniqueFixedPoint
+import TongWorld.SCCCondensation
+import TongWorld.HierarchicalPatternSelection

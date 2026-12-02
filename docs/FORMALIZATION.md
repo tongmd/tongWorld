@@ -1,8 +1,8 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [49-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [54-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1031 public theorems in 156 modules**. The focused paper presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
+The library contains **1061 public theorems in 159 modules**. The focused paper presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
 
 ## Mathematical chains
 
@@ -27,6 +27,20 @@ The library contains **1031 public theorems in 156 modules**. The focused paper 
 | Field equations | Actual amplitude/phase, Maxwell and scalar action variations, boundary integration and smooth-test stationarity, constructed local polar wave equation, Maxwell/scalar mode dispersion, exact WKB and rest-phase identities, actual eikonal characteristics and free-particle action, global nonrelativistic remainder. | [TwoFieldSchrodinger](../TongWorld/TwoFieldSchrodinger.lean), [FieldStationarity](../TongWorld/FieldStationarity.lean), [PlaneWaveDispersion](../TongWorld/PlaneWaveDispersion.lean), [ScalarDispersion](../TongWorld/ScalarDispersion.lean), [EikonalRays](../TongWorld/EikonalRays.lean), [NonrelativisticEnergy](../TongWorld/NonrelativisticEnergy.lean) |
 | Dimension and curvature | Actual lattice return law and two-sided bounds, recurrence/transience threshold, radial stability, conditional integer dimension, determinant/inverse derivatives, actual nonlinear Levi–Civita/Ricci variation, admissible compact tests and full Einstein–Hilbert stationarity with matter. | [DimensionalSelection](../TongWorld/DimensionalSelection.lean), [MetricFamilies](../TongWorld/MetricFamilies.lean), [EinsteinHilbertTests](../TongWorld/EinsteinHilbertTests.lean), [EinsteinMatter](../TongWorld/EinsteinMatter.lean) |
 | Countermodels | Actual partially recursive tagged prefix interpreter and compiler overhead, arbitrary rational law as a finite sampling table, universal finite Boolean gate construction, actual lattice Bloch mode with quadratic dispersion. | [DescriptionMachines](../TongWorld/DescriptionMachines.lean), [BooleanCircuits](../TongWorld/BooleanCircuits.lean), [LatticeDispersion](../TongWorld/LatticeDispersion.lean) |
+
+## Hierarchical pattern selection
+
+- [DAGUniqueFixedPoint](../TongWorld/DAGUniqueFixedPoint.lean) constructs a unique
+  fixed point by well-founded recursion, and an embedding of Boolean words
+  into fixed states on disjoint feedback blocks.
+- [SCCCondensation](../TongWorld/SCCCondensation.lean) proves partial and strict
+  order on the quotient by mutual reachability.
+- [HierarchicalPatternSelection](../TongWorld/HierarchicalPatternSelection.lean)
+  proves the feedback-set upper bound, the disjoint-cycle gap, the exact
+  packing criterion for perfect consistency, the three phase conclusions
+  with noisy Phase II, and the full-budget posterior formula. The same
+  module counts ordered block codes by a permutation quotient. The
+  manuscript proves how to recover each code from its tournament.
 
 ## Scope of the conclusions
 

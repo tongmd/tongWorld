@@ -32,7 +32,7 @@
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-Can limited observers select a common order from a static ensemble that supplies no global clock? TongWorld studies this question through conditional distributions over relational worlds. We construct a finite model containing every orientation of pairwise dependencies. Local Boolean constraints define intervention tasks, and observers can replace equations within a random control budget. We prove that every globally ordered world solves every task without intervention, whereas every cyclic world has a uniformly positive probability of a task unrepairable within its sampled budget. Conditioning on independent successful tasks concentrates the world distribution on the ordered class, even after accounting for the abundance of cyclic worlds. A predecessor count reconstructs the same order for every supported task. The result persists under arbitrary positive intervention prices and independent local task laws with full support. A memory-capacity counterexample shows why the operational task matters. The selected coordinate gives logical order. Calibrated responses and geometric assumptions then support separate reconstructions of duration and causal intervals. Further conditional constructions connect positive transfer operators, quantum predictive compression, and effective gravitational dynamics. A Lean companion checks the finite selection mechanism and the subsequent mathematical implications with their explicit regularity and domain conditions. The framework identifies a resource-based mechanism for order selection and states the additional physical structure needed to connect it to measurable time.
+Can limited observers select a common order from a static ensemble that supplies no global clock? TongWorld studies this question through conditional distributions over relational worlds. We construct a finite model containing every orientation of pairwise dependencies. Local Boolean constraints define intervention tasks, and observers can replace equations within a random control budget. We prove that every globally ordered world solves every task without intervention, whereas every cyclic world has a uniformly positive probability of a task unrepairable within its sampled budget. Conditioning on independent successful tasks concentrates the world distribution on the ordered class, even after accounting for the abundance of cyclic worlds. A predecessor count reconstructs the same order for every supported task. The result persists under arbitrary positive intervention prices and independent local task laws with full support. Requiring autonomous memory and guaranteeing a repair floor selects cyclic worlds with bounded cycle packing and an intrinsic order of strongly connected components. A memory-capacity counterexample shows why the operational task matters. The selected coordinate gives logical order. Calibrated responses and geometric assumptions then support separate reconstructions of duration and causal intervals. Further conditional constructions connect positive transfer operators, quantum predictive compression, and effective gravitational dynamics. A Lean companion checks the finite selection mechanism and the subsequent mathematical implications with their explicit regularity and domain conditions. The framework identifies a resource-based mechanism for order selection and states the additional physical structure needed to connect it to measurable time.
 \end{abstract}
 \noindent\textbf{Keywords:} timeless universe; observer patterns; computational crystallization; anthropic selection; relational time; causal sets; quantum reconstruction; computational economy.
 
@@ -223,6 +223,8 @@ Appendix~\ref{app:statistical-structure} derives these relations, proves global 
 
 \input{derivations/temporal-selection-main}
 \input{derivations/temporal-selection-extensions}
+\subsection{Hierarchical pattern selection}
+\input{derivations/hierarchical-selection}
 
 \section{Measurable time}
 \subsection{Order and logical depth}
@@ -720,6 +722,9 @@ errors in \path{experiments/order_selection_results.json}. The standalone
 paper \emph{Operational Selection of Common Order in Timeless Relational
 Ensembles} gives the full method and numerical tables.
 
+\subsection{Hierarchical phase diagram}
+\input{derivations/hierarchical-selection-experiment}
+
 \FloatBarrier
 \section{Research program}
 \subsection{Prospective tests of temporal representations}
@@ -853,7 +858,7 @@ The finite intervention theorem establishes selection of common dependency order
 \bibitem{anber2011} M. M. Anber and J. F. Donoghue. Emergence of a universal limiting speed. \emph{Physical Review D} 83, 105027 (2011). \href{https://doi.org/10.1103/PhysRevD.83.105027}{doi:10.1103/PhysRevD.83.105027}.
 \bibitem{os1973} K. Osterwalder and R. Schrader. Axioms for Euclidean Green's functions. \emph{Communications in Mathematical Physics} 31, 83--112 (1973). \href{https://doi.org/10.1007/BF01645738}{doi:10.1007/BF01645738}.
 \bibitem{os1975} K. Osterwalder and R. Schrader. Axioms for Euclidean Green's functions II. \emph{Communications in Mathematical Physics} 42, 281--305 (1975). \href{https://doi.org/10.1007/BF01608978}{doi:10.1007/BF01608978}.
-\bibitem{bell1964} J. S. Bell. On the Einstein Podolsky Rosen paradox. \emph{Physics Physique Fizika} 1, 195--200 (1964). \href{https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195}{doi:10.1103/PhysicsPhysiqueFizika.1.195}.
+\bibitem{bell1964} {\raggedright J. S. Bell. On the Einstein Podolsky Rosen paradox. \emph{Physics Physique Fizika} 1, 195--200 (1964). \href{https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195}{doi:10.1103/PhysicsPhysiqueFizika.1.195}.\par}
 \bibitem{page1983} D. N. Page and W. K. Wootters. Evolution without evolution: Dynamics described by stationary observables. \emph{Physical Review D} 27, 2885--2892 (1983). \href{https://doi.org/10.1103/PhysRevD.27.2885}{doi:10.1103/PhysRevD.27.2885}.
 \bibitem{kuypers2025} S. Kuypers and S. Rijavec. Measuring time in a timeless universe. \emph{Physical Review D} 112, 063544 (2025). \href{https://doi.org/10.1103/qfns-48vq}{doi:10.1103/qfns-48vq}.
 \bibitem{connes1994} A. Connes and C. Rovelli. Von Neumann algebra automorphisms and time-thermodynamics relation in generally covariant quantum theories. \emph{Classical and Quantum Gravity} 11, 2899--2918 (1994). \href{https://arxiv.org/abs/gr-qc/9406019}{arXiv:gr-qc/9406019}.
