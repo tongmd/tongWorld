@@ -42,8 +42,12 @@ jobs:
       - uses: xu-cheng/latex-action@v3
         with:
           working_directory: paper
-          root_file: TongWorld.tex
+          root_file: |
+            OrderSelection.tex
+            TongWorld.tex
       - uses: actions/upload-artifact@v4
         with:
-          name: TongWorld-paper
-          path: paper/TongWorld.pdf
+          name: TongWorld-papers
+          path: |
+            paper/OrderSelection.pdf
+            paper/TongWorld.pdf

@@ -1,0 +1,65 @@
+\subsection{Extensions of order selection}
+\label{sec:order-extensions}
+The same local task law applies to any irreflexive directed graph $G$.
+An unsupported candidate parent yields a constant equation. A directed
+acyclic graph (DAG) admits a solution for every episode by evaluating
+in a topological order, giving $p(G)=1$. If $G$ contains a simple
+directed cycle of length $L$, fix the candidate parents along the
+cycle and prescribe one flip and $L-1$ copies. Any state would then
+require a bit to equal its complement. The prescribed cylinder has
+mass $(2n)^{-L}$, so the independent zero-budget event gives
+\begin{equation}
+ p(G)\le 1-\frac{q_0}{(2n)^L}.
+ \label{eq:sparse-cycle-gap}
+\end{equation}
+Every non-DAG has a simple cycle with $2\le L\le n$. At fixed $n$
+and $q_0>0$, a uniform gap $q_0/(2n)^n$ therefore implies
+posterior concentration on the DAG class under any fixed prior
+assigning that class positive mass. Reachability on a selected
+DAG gives its common partial order. A transitive tournament gives
+a unique total order.
+
+If $m$ vertex-disjoint directed triangles occur in $G$, their
+single-sign inconsistent cylinders are independent. With
+$a_n=(8n^3)^{-1}$, avoiding every witness has probability
+$(1-a_n)^m$. Joint solvability of the triangle equations without
+clamping implies that avoidance event. The zero-budget atom then gives
+\begin{equation}
+ \delta_m=q_0[1-(1-a_n)^m],\qquad
+ p(G)\le 1-\delta_m,\qquad p(G)^N\le e^{-\delta_m N}.
+ \label{eq:graded-cycle-gap}
+\end{equation}
+The last step uses $1-x\le e^{-x}$. For $q_0>0$, the certified
+exponent grows strictly with $m$. If competitors all have at least
+$m$ disjoint triangles and prior odds $R>0$ against the perfect
+class, the posterior deficit is at most $R e^{-\delta_m N}$.
+For $0<\varepsilon<1$, it suffices to take
+$N\ge\max\{0,\lceil\log(R/\varepsilon)/\delta_m\rceil\}$.
+Under a uniform tournament prior $R\le e^{n^2}$ and one
+triangle per competitor suffices. Thus
+\begin{equation}
+ N\ge\left\lceil \frac{8n^3}{q_0}
+       \left[n^2+\log(1/\varepsilon)\right]\right\rceil
+ \label{eq:selection-n-fifth}
+\end{equation}
+guarantees posterior deficit at most $\varepsilon$, an $O(n^5)$
+sufficient size at fixed $q_0,\varepsilon$. Graded bounds apply
+termwise when the packing sizes differ. The rates in
+Eq.~\eqref{eq:graded-cycle-gap} are envelopes on those terms.
+
+For bounded-error conditioning, accept at most $\lfloor\eta N\rfloor$
+failures in $N$ independent episodes. For a world of failure probability
+$f=1-p(G)\ge\delta>\eta\ge0$, the binomial lower tail is bounded
+by $[e^{t\eta}(1-f+fe^{-t})]^N$ for $t\ge0$. Independence yields the
+product of exponential moments. Using $e^{-t}\le1-t+t^2$ and
+$t=(\delta-\eta)/(2\delta)$ bounds acceptance by
+$\exp[-N(\delta-\eta)^2/(4\delta)]$. The perfect class has acceptance
+probability one. Thus its posterior deficit is bounded by
+\begin{equation}
+ R\exp\!\left[-N\frac{(\delta-\eta)^2}{4\delta}\right].
+ \label{eq:selection-noisy}
+\end{equation}
+The gap can shrink with $n$, so the tolerance must be compared with
+the gap of the ensemble at hand. The formal proof companion lists
+the Lean modules for the sparse, disjoint, finite-sample, and noisy
+deductions.

@@ -1,6 +1,6 @@
 # Mathematical dependency and coverage ledger
 
-This ledger refers to the expanded manuscript and the exact public declarations
+This 49-item claim ledger covers the focused paper and monograph and refers to the exact public declarations
 in `../docs/theorem-inventory.json`. A proved implication does not verify its
 physical hypotheses. `FORMAL` means a Lean theorem covers the specified scope;
 `DERIVED` means a manuscript calculation; `IMPORTED` means a named mathematical
@@ -47,6 +47,13 @@ flowchart TD
   OB[Fresh finite budgets with zero-budget mass] --> OR
   OR --> OG[Derived cyclic failure probability]
   OG --> OP[Posterior concentration with complete world counts]
+  OR --> SG[Simple-cycle witnesses for sparse graphs]
+  OR --> DG[Independent cylinders on disjoint triangles]
+  SG --> OP
+  DG --> FS[Finite samples with prior odds]
+  OG --> NO[Binomial tilting under a failure tolerance]
+  SG --> NO
+  NO --> OP
   OP --> OO[Constructed common dependency rank]
   OO -.-> H
   D[Specified finite decision task] --> B[Bayes-optimal policy and record refinement]
@@ -116,12 +123,15 @@ clock reconstruction does not feed back as a proof of its own selection advantag
 | P38 | §12 identifiability | Any finite target law is realized by normalized inverse-weight prior when effective weights are positive. | FORMAL: finite normalized inverse-weight prior and exact posterior; continuous realization iff the inverse-weight target is integrable in `ContinuousSelection`, with positivity and normalization proved. |
 | P39 | §12 countermodels | Arbitrary observer computation, machine dependence, nonlinear dispersion defeat uniqueness from bare observer premises. | FORMAL: actual partially recursive tagged prefix interpreter, prefix-free domain, one-bit distinguished code, preservation of bounded-overhead computable compilers; arbitrary finite rational law to actual uniform finite sampling table; actual lattice Bloch eigenfunction and low-momentum limit. `BooleanCircuits` constructs a finite gate circuit computing every finite Boolean truth table. Universal reversible cellular-automaton construction is IMPORTED. |
 | P40 | §13 universality | Observer-compatible resource-efficient worlds concentrate on physical temporal/Lorentz/quantum/gravitational structure across ensembles. | OPEN. No global axiom or Lean theorem asserts this. |
-
-
 | P41 | §5 common order | Uniform tournament ensemble, independent local parent/sign draws and fresh independent finite budgets with q(0)>0 imply ordered success1, cyclic success≤1−q(0)/(8n³), complete-world posterior bound and concentration, and one common rank for all supported tasks. | FORMAL: `InterventionRepair` defines actual satisfiability and minimizes over all clamp sets/values/states. `FiniteProductLaw` and `FiniteResourceBudget` normalize the task/budget laws. `TemporalSelectionModel` derives the failure event. `TemporalSelectionExperiments` computes the actual iid joint event, positive likelihood, and controls. `SelfParentProbability` sums the entire self-parent event to prove the stronger n^(−n) lower bound. `TournamentOrder`, `TournamentCounting`, and `TournamentPairEncoding` construct the rank and exact counts n! and 2^(n choose 2). `TemporalSelectionMain` instantiates the exact count bound and limit. No score gap, acyclicity, common rank, or transitivity is a premise of the selection theorem. |
 | P42 | §5 resource robustness | Arbitrary positive intervention prices, independent normalized local draw laws bounded below by ρ>0, and a fresh independent nonnegative finite budget law with zero atom q₀>0 give cyclic success≤1−q₀ρ³ and the same posterior concentration. | FORMAL: `WeightedInterventionRepair` uses actual sum prices and existential feasible states. `TemporalSelectionRobustness` proves joint normalization, iid likelihood, derived separation, full-prior bounds, and limit. Price positivity and the full support/independence restrictions are explicit. Solver runtime and program length are uncharged. |
 | P43 | §12 memory obstruction | With an unrestricted decoder and queries that distinguish worlds, exact retrieval on S is possible iff card(S)≤number of memory states. Every capacity-saturating subset is some code's exact success set. | FORMAL `CompressionObstruction`: actual encoder/decoder construction and cardinality bound. Memory capacity alone does not identify the semantic class; this does not constrain separately charged decoder complexity or acquisition costs. |
 | P44 | §5 budget controls | Full control budgets and all-copy local rules remove selection. Sampling a zero/full budget once instead of independently per task changes the likelihood to (1−q₀)+q₀a(G)^N and can leave cyclic worlds with positive limiting posterior. | FORMAL core controls in `TemporalSelectionExperiments`; shared-budget likelihood and limit in `SharedBudgetControl`. The manuscript's complete shared-budget class-posterior calculation explicitly uses finite distributivity and normalization. |
+| P45 | Monograph §5, focused §3 | Sparse irreflexive digraphs have success one on DAGs and failure at least q₀/(2n)^L for a simple directed cycle of length L. Every finite non-DAG has such a cycle, with 2≤L≤n. Positive DAG prior mass and q₀>0 give concentration at fixed n. | FORMAL: `GeneralGraphSelection` extracts a loop from a simple path, builds the single-flip cylinder, and applies the finite prior bound to the actual operational score. |
+| P46 | Monograph §5, focused §3 | For m pairwise vertex-disjoint directed triangles, unmodified simultaneous solvability is at most (1−a)^m, a=1/(8n³), and operational failure is at least q₀[1−(1−a)^m]. | FORMAL: `DisjointTriangleSelection` proves complement-product mass for disjoint cylinders, and connects each witness to both partial solvability and the actual intervention budget event. |
+| P47 | Monograph §5, focused §3 | Finite deficit retains prior odds and is bounded by termwise exponential envelopes. The graded exponent grows strictly with disjoint packing size. At fixed q₀ and tolerance, the uniform tournament sample threshold is O(n⁵). | FORMAL: `OrderSelectionScaling` proves the heterogeneous posterior inequality, explicit natural ceilings for both the graded and uniform regimes, and strict decrease of the envelopes. The additional O(n⁵/m) simplification follows by the manuscript's elementary lower bound on the graded gap. |
+| P48 | Monograph §5, focused §3 | Accepting at most ηN failures gives a binomial likelihood. For 0≤η<δ, competing likelihoods are at most exp[−N(δ−η)²/(4δ)] and the posterior concentrates on the perfect class. | FORMAL: `NoisyOrderSelection` pushes forward the actual independent task-budget law, derives the binomial mass formula, proves exponential tilting and the explicit exponent, and specializes the limit to DAGs. Interior optimized KL expression is DERIVED in the focused paper. |
+| P49 | Monograph §12, focused §5 and appendix | Rational cycle enumeration gives exact tournament likelihoods through n=5. Task simulations check representative rates through n=6. Sparse curves reweight empirical graph priors under exact, noisy, and control protocols. | DERIVED: odd active cycle count gives the repair cost and disjoint-family inclusion–exclusion. Computational evidence is in `experiments/order_selection_results.json` and reproduced with `scripts/run_order_selection_experiments.py`. |
 
 ## Boundary and counterexample obligations
 

@@ -1,11 +1,16 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [44-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [49-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+
+The library contains **1031 public theorems in 156 modules**. The focused paper presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
 
 ## Mathematical chains
 
 | Component | Checked constructions and deductions | Main source modules |
 |---|---|---|
+| Sparse graph selection | DAG success one, simple-cycle extraction and witness mass, and posterior concentration under arbitrary fixed priors with positive DAG mass. | [GeneralGraphSelection](../TongWorld/GeneralGraphSelection.lean) |
+| Graded and joint scaling | Independent disjoint cylinders, simultaneous triangle solvability, strictly improving exponential envelopes, heterogeneous prior sums, and explicit natural-number sample thresholds. | [DisjointTriangleSelection](../TongWorld/DisjointTriangleSelection.lean), [OrderSelectionScaling](../TongWorld/OrderSelectionScaling.lean) |
+| Bounded-error conditioning | Pushforward of independent task-budget samples, binomial mass formula, Chernoff bound and explicit exponent, and posterior concentration on the perfect class and on DAGs. | [NoisyOrderSelection](../TongWorld/NoisyOrderSelection.lean) |
 | Observer selection | Normalized joint laws, covariance selection criterion, finite concentration with arbitrary sublinear remainders, continuous posterior and exact inverse-weight realizability. | [ObserverSelection](../TongWorld/ObserverSelection.lean), [ContinuousSelection](../TongWorld/ContinuousSelection.lean), [StatisticalStructure](../TongWorld/StatisticalStructure.lean) |
 | Operational order selection | Actual all-repair satisfiability, finite joint task/budget law, derived uniform failure event, exact tournament/world counts, complete posterior concentration, and reconstructed common rank. | [TemporalSelectionModel](../TongWorld/TemporalSelectionModel.lean), [TemporalSelectionExperiments](../TongWorld/TemporalSelectionExperiments.lean), [TemporalSelectionMain](../TongWorld/TemporalSelectionMain.lean), [TournamentPairEncoding](../TongWorld/TournamentPairEncoding.lean) |
 | Resource robustness and controls | Arbitrary positive clamp prices, normalized independent local laws with full support, actual weighted feasibility and posterior bounds, full-budget/zero-forcing controls, and shared-budget likelihood. | [WeightedInterventionRepair](../TongWorld/WeightedInterventionRepair.lean), [TemporalSelectionRobustness](../TongWorld/TemporalSelectionRobustness.lean), [SharedBudgetControl](../TongWorld/SharedBudgetControl.lean) |
@@ -37,6 +42,6 @@ The intervention model derives order selection in an ensemble of all tournaments
 
 `make lean` checks source inventory equality, builds every source module, runs every public `#print axioms`, and independently scans the imported kernel environment, including private and generated theorems and unused proof-valued definitions. The latter audit rejects every transitive axiom except `propext`, `Classical.choice`, and `Quot.sound`. A before/after SHA-256 guard rejects changes to proof inputs during verification.
 
-The source inventory is a coverage guard, not a replacement for Lean's kernel. Public theorem counts include intermediate lemmas and are not counts of scientific contributions. Independent reviewers inspected the actual definitions, proof chains and scope, with hash-specific reports retained under [proof-checker traces](../paper/.aris/traces/proof-checker/20261202/).
+The source inventory is a coverage guard, not a replacement for Lean's kernel. Public theorem counts include intermediate lemmas and are not counts of scientific contributions. The kernel audit independently enumerates the compiled environment.
 
 [Third-party provenance](../TongWorld/ThirdParty/README.md) records the adapted Birkhoff, spectral and lattice-walk proofs, their original source revisions, copyright notices and complete supplied licenses. These source adaptations are compiled by the same pinned Lean/mathlib toolchain as the rest of the project.

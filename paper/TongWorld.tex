@@ -9,7 +9,7 @@
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
 \pgfplotsset{compat=1.18}
 \usepackage[font=small,labelfont=bf]{caption}
-\usepackage{fancyhdr}
+\usepackage{fancyhdr,placeins}
 \usepackage{hyperref}
 \definecolor{ink}{HTML}{203849}
 \definecolor{teal}{HTML}{087F85}
@@ -222,6 +222,7 @@ Thus stronger resource penalties lower the mean cost, and variability controls t
 Appendix~\ref{app:statistical-structure} derives these relations, proves global monotonicity and convexity, and states the reference-measure condition needed for an entropy response law.
 
 \input{derivations/temporal-selection-main}
+\input{derivations/temporal-selection-extensions}
 
 \section{Measurable time}
 \subsection{Order and logical depth}
@@ -640,7 +641,7 @@ Its metric variation (with a consistent stress-tensor and curvature convention) 
 \end{equation}
 The four-dimensional Lovelock uniqueness result explains why the Einstein tensor plus a cosmological term is selected among appropriate local, symmetric, divergence-free metric tensors with second-order equations \cite{lovelock1971}. The metric-only premise, smooth manifold limit and truncation of additional operators are nontrivial restrictions. Higher derivatives, extra degrees of freedom and nonlocal terms remain possible. Equation~\eqref{eq:gravityprior} changes a posterior on possible geometries; it does not establish a causal force exerted by observers on spacetime. The measured Newton constant, cosmological constant, and matter content have not been predicted.
 
-\section{Identifiability}
+\section{Identifiability and finite experiments}
 The previous sections assemble conditional bridges, not a deductive chain starting only from the existence of observers. It is possible to make the obstruction precise.
 
 \begin{theorem}[Anthropic non-identifiability]\label{thm:no-go}
@@ -657,8 +658,71 @@ For infinite classes, the analogous construction requires integrability. The fin
 
 Consequently a complete derivation of the actual universe cannot follow from the three premises ``high-dimensional patterns, observer existence, computational economy'' without specifying more structure. This negative conclusion is a useful result: it identifies what a successful theory must make independently precise, and avoids replacing the intended derivation with hidden physical axioms.
 
+\subsection{Completed finite order-selection experiments}
+The experiment enumerates every labelled tournament at each of the sizes in
+Table~\ref{tab:order-experiment}. Its independent budget law gives equal mass
+to zero and the full budget $n$. A trial with zero budget fails precisely when
+one of its active cycles has odd sign parity. Inclusion--exclusion over
+vertex-disjoint cycles gives exact one-task probabilities. Direct evaluation
+of every signed task verifies the smallest tournament enumeration.
+Representative simulations at larger sizes independently check the
+cycle calculations.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Verified finite posteriors. The tournament rows use the uniform
+census at $N=1000$. The sparse rows sample $2048$ graphs per row at
+edge probability $0.3$ and report the empirical-prior posterior at
+$N=8000$. Full-budget and all-copy controls equal the respective prior
+masses.}
+\label{tab:order-experiment}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Ensemble & Target / total & Prior & Zero failures & Comparison\\
+\midrule
+Tournament, $n=3$ & $6/8$ & 0.750000 & 0.999970 & 0.968204 (bound)\\
+Tournament, $n=4$ & $24/64$ & 0.375000 & 0.986724 & 0.614487 (bound)\\
+Tournament, $n=5$ & $120/1024$ & 0.117188 & 0.861159 & 0.179578 (bound)\\
+Sparse, $n=6$ & $281/2048$ & 0.137207 & 0.978959 & 0.567614 (noisy)\\
+Sparse, $n=8$ & $32/2048$ & 0.015625 & 0.809766 & 0.081749 (noisy)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[page=1,width=\linewidth]{figures/order_selection_experiments.pdf}
+\caption{Finite selection from independent intervention tasks.
+(a) Exact tournament posteriors (solid) and the single-triangle lower
+bound (dashed). (b) Group means of cyclic likelihood by directed
+triangle count, including overlapping triangles. (c,d) Sparse graph
+posterior with zero failures (solid) or tolerance $\eta=0.005$ (dashed).
+Dotted lines give the empirical prior and both negative controls.}
+\label{fig:order-experiment}
+\end{figure}
+
+The exact tournament posterior exceeds the single-witness guarantee.
+Cyclic groups with more triangles also have faster mean elimination in
+the census (Figure~\ref{fig:order-experiment}). Grouping by all triangles
+differs from certifying vertex-disjoint packs. Sampling directed graphs
+with independent edges gives DAG selection in the exact-conditioning
+runs. The relaxed criterion retains greater weight on cyclic worlds.
+The plotted tolerance exceeds the worst-case guaranteed gap, so
+Eq.~\eqref{eq:selection-noisy} does not imply concentration at that
+tolerance. A second experiment in the focused paper uses a positive
+tolerance below each empirical gap and shows both posterior deficits
+approaching zero.
+
+The deterministic driver is
+\path{scripts/run_order_selection_experiments.py}. It records the full
+tournament histograms, graph-sample results, and simulation standard
+errors in \path{experiments/order_selection_results.json}. The standalone
+paper \emph{Operational Selection of Common Order in Timeless Relational
+Ensembles} gives the full method and numerical tables.
+
+\FloatBarrier
 \section{Research program}
-\subsection{Testing temporal selection}
+\subsection{Prospective tests of temporal representations}
 TongWorld becomes testable as a model of representation selection before it becomes a theory of fundamental physics. Construct ensembles of finite random constraint networks, with a variety of local factors and graph geometries. Assign variable identities randomly so that a coordinate or layer label is not visible to the learner. Sample both networks with planted temporal-like structures (positive controls) and genuinely unordered, recurrent, or multi-coordinate structures (negative controls and alternative hypotheses). Introduce directed intervention semantics only as an explicit structural choice, and report results separately for directed and undirected ensembles. Use bounded memory and inference budgets to compare observer encodings.
 
 For a task with explicitly specified structural compatibility conditions, an encoding $z_\theta$ is evaluated by its compatibility probability $p_\theta$, memory and computation cost, and held-out predictive and interventional performance. Compare no shared coordinate, a learned scalar coordinate, a vector of coordinates, and a model given the planted ordering as an upper-bound control. Use matched parameter and operation budgets. A high singular-value concentration by itself is not sufficient: common static causes and spatial distances can be low-rank. An emergent temporal candidate must also pass tests of order consistency, interval additivity, independent-clock agreement, and intervention direction.
@@ -682,7 +746,7 @@ Resource efficiency & Gates, memory, depth, precision & Report separately before
 \end{tabularx}
 \end{table}
 
-Theorem~\ref{thm:ts-main} resolves order selection in the specified finite intervention model. Extending it to noisy sparse mechanisms and observers with computational budgets remains a distinct task. For those broader ensembles, the key null hypothesis is that scalar temporal representations are no more prevalent in observer-compatible networks than in comparable non-observer networks after controlling for model class, resource budget, and planted structure. A positive result would require a reliable selection advantage beyond general compression, not merely recovery of a time coordinate already encoded in the generator. A negative result would constrain the proposed observer-selection mechanism in that ensemble. It would not falsify every possible timeless ontology.
+Theorem~\ref{thm:ts-main} resolves order selection in the specified finite intervention model. Section~\ref{sec:order-extensions} covers sparse graphs and bounded-error conditioning for the same signed-parent intervention law. Representations with computational budgets call for a different operational model. For those broader ensembles, the key null hypothesis is that scalar temporal representations are no more prevalent in observer-compatible networks than in comparable non-observer networks after controlling for model class, resource budget, and planted structure. A positive result would require a reliable selection advantage beyond general compression, not merely recovery of a time coordinate already encoded in the generator. A negative result would constrain the proposed observer-selection mechanism in that ensemble. It would not falsify every possible timeless ontology.
 
 \subsection{Testing universality}
 The next stage is to compare ensembles by their effective response operators. On a graph, the return kernel $P(s)=|V|^{-1}\tr(e^{-sL_G})$ defines a scale-dependent spectral dimension $d_s(s)=-2\,d\log P(s)/d\log s$. A regime $P(s)\propto s^{-D/2}$ indicates effective spectral dimension $D$; it does not establish a Lorentzian manifold. One should separately measure causal-order structure, reflection positivity of candidate transfer kernels, common limiting velocities, and approximate geometric locality. A test of Eq.~\eqref{eq:universality} requires demonstrating robustness across base ensembles, resource definitions and regulator choices, rather than tuning a single generator until it reproduces the desired laws.
@@ -695,7 +759,7 @@ The next stage is to compare ensembles by their effective response operators. On
 \toprule
 Claim & Status & Crucial missing link\\\midrule
 Pattern dominance & Conditional & Realistic measure, extension rates, observer reference class.\\
-Common dependency order & Proved in the task model & Extend selection beyond pairwise tournaments and independent control tasks.\\
+Common dependency order & Proved in the task model & Extend the signed-parent task law and the independent budget protocol.\\
 Measurable common time & Conditional & Shared response scale, clock semantics and stationarity.\\
 Temporal arrow & Partial explanation & Reliable records, asymmetric boundary or local symmetry breaking.\\
 Invariant finite speed & Conditional & Lorentzian continuum and observer-independent causal geometry.\\
@@ -756,7 +820,7 @@ statements to the calculations developed here.
 \begin{tabularx}{\linewidth}{@{}p{.24\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Component & Kernel-checked coverage \\\midrule
-Order selection & Actual tournament counts, all-repair feasibility, normalized task and budget laws, derived cyclic failure probability, complete world posterior, common rank, positive-price robustness, and memory-capacity obstruction.\\
+Order selection & Actual repair and tournament counts, sparse DAG selection, graded cycle gaps, finite-sample and binomial-tail posterior bounds, common rank, and robustness to positive prices.\\
 Selection and information & Finite concentration with sublinear remainders; continuous posterior normalization and covariance; entropy under observation; exact inverse-weight realizability.\\
 Variational structure & Unique finite and continuous Gibbs optima; response identities; actual Gaussian normalizers, source moments and covariance; global matrix rank-penalty optimization.\\
 Clocks and causal geometry & Constructed graph clocks and calibration; full ergodic product-clock limit; order/volume rigidity; actual diamond measure and Poisson moments; continuous proper-time bounds; curved geodesics and the constructed Jacobi mechanical clock.\\
@@ -768,7 +832,7 @@ Geometry and effective action & Lattice return laws and radial stability; actual
 \end{tabularx}
 \end{table}
 
-From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. Source hashes before and after the run must agree. A second audit enumerates the imported kernel environment, including private and generated theorems and unused proof-valued definitions, and rejects every axiom outside the standard logical foundations. \texttt{make paper} compiles the manuscript. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
+From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. Source hashes before and after the run must agree. A second audit enumerates the imported kernel environment, including private and generated theorems and unused proof-valued definitions, and rejects every axiom outside the standard logical foundations. \texttt{make paper} compiles the standalone paper and this monograph. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
 
 The finite intervention theorem establishes selection of common dependency order in its specified ensemble. The open physical obligations are extending that mechanism to physical clock responses, a common Lorentzian continuum limit, the operational interpretation of reconstructed quantum structure, the event-cone identification, and dominance of a gravitational effective action. They enter the research program as explicit hypotheses or conjectures. Mathematical deductions from those premises and evidence for the premises remain separate obligations.
 

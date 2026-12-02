@@ -1,4 +1,4 @@
-# Proof audit
+# Historical audit of the original tournament mechanism
 
 **PASS for the declared mathematical scope.** The full Lean run checks 1002 public theorems in 152 modules, and the independent kernel scan checks 2268 theorem declarations. All 162 proof inputs retain identical hashes throughout the run. Only standard foundational axioms occur.
 
@@ -10,7 +10,7 @@ The extension changes positive intervention prices and independent full-support 
 
 ## Independent checks
 
-The [fresh source review](.aris/traces/proof-checker/20261202/temporal-final-review/PROOF_AUDIT.md) reads the complete new mathematical chain and changed manuscript. It checks exact small-world instances and independence/price/prior boundary cases. The earlier review is preserved separately. A discrepancy between the paper's n^(−n) bound and a weaker initial formal bound was resolved by proving the full free-sign self-parent event in `SelfParentProbability`.
+The source review covered the original mathematical chain and its manuscript, including exact small-world instances and independence, price, and prior boundary cases. The compiler evidence below records that revision. A discrepancy between the paper's n^(−n) bound and a weaker initial formal bound was resolved by proving the full free-sign self-parent event in `SelfParentProbability`.
 
 The [compiler summary](../docs/verification/verification-summary.json) and [source manifest](../docs/verification/proof-source-hashes.json) record the separate full executable check. Prior continuous-physics constructions and their reviews remain preserved, with no new claim that their physical premises have been established empirically.
 

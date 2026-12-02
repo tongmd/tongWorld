@@ -1,0 +1,940 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,tabularx}
+\usepackage{xcolor,tikz,pgfplots}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{203849}
+\definecolor{blue}{HTML}{20649A}
+\definecolor{orange}{HTML}{AD5614}
+\hypersetup{colorlinks,linkcolor=ink,citecolor=blue,urlcolor=blue,
+  pdftitle={Operational Selection of Common Order in Timeless Relational Ensembles},
+  pdfauthor={Tong Zhang}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\T}{\mathcal T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\KL}{D_{\mathrm{KL}}}
+\title{\bfseries Operational Selection of Common Order\\ in Timeless Relational Ensembles}
+\author{Tong Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conditioning on solvable local intervention tasks selects a common dependency
+order in a finite ensemble of static directed graphs. Each task samples signed
+Boolean equations and a fresh budget that limits how many equations may be
+replaced. Acyclic graphs solve every task. A directed cycle can make an episode
+inconsistent when no intervention is affordable, and vertex-disjoint
+triangles yield a stronger gap through independence across their local draws.
+For uniform tournaments, the gap and the exact size of the ordered class give
+a polynomial sufficient sample size as the number of vertices grows. For
+sparse graphs, the selected class consists of directed acyclic graphs. The
+conclusion persists under a failure tolerance below the one-task gap, with an
+explicit binomial Chernoff exponent. Full budgets and all-copy rules eliminate
+selection. Exact enumeration and sparse graph sampling quantify the
+finite-sample effects. A Lean companion verifies the operational bounds and
+their posterior consequences.
+\end{abstract}
+\noindent Keywords Directed graphs, Boolean networks, Bayesian
+conditioning, finite-sample bounds, formal verification.
+
+\section{Introduction}
+Consider three components linked in a directed cycle. An episode asks each
+component to copy or flip one candidate input. If the cycle is active and the
+number of flips is odd, the three equations have no Boolean solution. Replacing
+one equation makes the episode feasible. With zero available interventions,
+the episode fails. In an acyclic world, the same task law always defines a
+solution because every chain of active predecessors ends at a constant
+equation. The feasibility difference provides likelihood information about
+a world even though both the world and the task are specified as static
+relations.
+
+The question is whether that local obstruction can change a distribution over
+whole graphs when globally ordered graphs are rare. There are
+$2^{\binom n2}$ labelled tournaments and only $n!$ transitive ones. The
+prior odds against transitivity can grow exponentially in $n^2$. Under
+uniform local sampling, a single triangle supplies a failure event with
+probability of order $n^{-3}$. The likelihoods must overcome both scales.
+Retaining the prior odds gives a finite sample guarantee and identifies
+which parts of the argument depend on the ensemble.
+
+We derive a gap from the definition of successful intervention. The
+argument applies to any finite support of irreflexive directed graphs, with
+missing edges and reciprocal pairs allowed. The graph remains fixed across
+episodes, whereas the local equations and budget are redrawn. One can accept
+the experiment after observing zero failures or after observing a bounded
+failure fraction. These acceptance rules determine the posterior directly
+from the episode law.
+
+The graph class determines the meaning of the selected order. A transitive
+tournament specifies a unique total order. In a directed acyclic graph,
+reachability fixes a strict partial order, and any topological ordering
+respects it. Both provide a common dependency order across all supported
+episodes in the selected world. An elapsed duration, an orientation of
+records, and a geometry require additional observables. The resource in
+this paper is the cost of replacing an equation, which has a direct
+operational meaning even in the absence of those observables.
+
+The proofs establish the one-episode separation, its amplification and
+its tolerance to failed episodes. We then compute exact posteriors on
+small tournament ensembles and derive empirical-prior posteriors on
+random sparse graphs. These examples illustrate the effect of counting
+all inconsistent events rather than bounding only one. Counterexamples
+identify the roles of the task law, budget, and prior.
+
+\section{Static Worlds and Intervention}
+\subsection{Worlds and episodes}
+Let $V$ be a labelled set of $n\ge1$ components. A world $G$ is an irreflexive
+relation on $V$. The edge $u\to v$ permits the equation at $v$ to use the
+value at $u$. A pair can have both edges or neither in the general ensemble.
+In a tournament each unordered pair has exactly one of its two possible
+directions. Write $\W$ for a finite support and $\mu$ for a normalized prior.
+The labels distinguish components, and the task law is invariant under
+simultaneously relabelling the graph, equations, and state.
+
+At each vertex $v$, sample $(J_v,S_v)$ uniformly from $V\times\{0,1\}$,
+independently across vertices. For a state $x$, set
+\begin{equation}
+ F_v(x;G,J,S)=
+ \begin{cases}
+   x_{J_v}\oplus S_v,&J_v\to v,\\
+   S_v,&\text{otherwise}.
+ \end{cases}
+ \label{eq:local-law}
+\end{equation}
+Sampling from all of $V$ makes every available incoming edge activate
+with probability $1/n$, regardless of the in-degree. In particular, a
+self draw is a constant boundary in every world. Sampling only from
+the actual in-neighbors would change the cycle probabilities.
+
+For a clamp set $C\subseteq V$ and chosen constants $z_v$, success requires
+\begin{equation}
+ x_v=z_v\quad(v\in C),\qquad x_v=F_v(x;G,J,S)\quad(v\notin C).
+ \label{eq:clamps}
+\end{equation}
+Let $R_G(J,S)$ be the minimum of $|C|$ over all clamp sets, constants,
+and states satisfying \eqref{eq:clamps}. The minimum exists because
+clamping all vertices works. Budget $B\in\{0,\ldots,n\}$ has distribution
+$q$ and is independent of $(J,S)$. Write $q_0=q(0)$. The operational
+success probability is
+\begin{equation}
+ p(G)=\Pp\{R_G(J,S)\le B\}
+     =\sum_{J,S}(2n)^{-n}\sum_b q(b)\,\mathbf 1\{R_G(J,S)\le b\}.
+ \label{eq:success}
+\end{equation}
+The likelihood counts each successful task and budget once, regardless of
+how many assignments and clamp choices work. This cost model charges
+only changes to equations. Solver runtime, memory, and the acquisition
+of the task description lie outside the cost in Eq.~\eqref{eq:success}.
+
+\subsection{The sampled dependency graph}
+The active graph includes $J_v\to v$ only if $G$ supports that candidate.
+Each vertex has at most one active parent. Following parents backward
+from any vertex reaches a boundary or a directed cycle. If two active
+cycles share a vertex, following its unique parent forces both cycles
+to coincide.
+
+\begin{lemma}[Repair cost for a signed parent map]\label{lem:repair}
+For a fixed episode, $R_G(J,S)$ equals the number of active directed
+cycles whose signs have odd parity.
+\end{lemma}
+\begin{proof}
+On a cycle, substituting its signed-copy equations gives
+$x_v=x_v\oplus\bigoplus_{u\in C} S_u$ at any cycle vertex. Odd parity
+makes this equality impossible, so each odd cycle needs a clamp on
+the cycle itself. The active cycles are disjoint, making these costs
+add. For the converse, clamp one vertex on each odd cycle and choose
+its constant. This supplies a boundary from which the other equations
+on the broken cycle can be evaluated. On each even cycle choose one
+vertex state, propagate around the cycle, and verify the closing
+equation by even parity. After these choices, every remaining vertex
+has a chain to an assigned value or a constant. Evaluating along the
+chains realizes the lower bound.
+\end{proof}
+
+For the running triangle, all three edges activate with probability
+$n^{-3}$, and one half of the sign assignments are odd. The proofs
+below use a single sign assignment per cycle, which gives a simple
+cylinder event and matches the formal proof. The numerical
+calculations account for the entire sign law.
+
+\subsection{Bayesian weighting}
+Draw $G$ once and let $Y_i$ indicate the success of episode $i$.
+Each episode samples a fresh task and budget. Conditional on $G$,
+the $Y_i$ are independent Bernoulli variables of parameter $p(G)$.
+Marginalizing over $G$ generally creates dependence. In exact
+conditioning, the accepted event is $S_N=\{Y_1=\cdots=Y_N=1\}$.
+For a class $A\subseteq\W$ its posterior is
+\begin{equation}
+ \Pi_N(A)=\frac{\sum_{G\in A}\mu(G)p(G)^N}
+                {\sum_{G\in\W}\mu(G)p(G)^N}.
+ \label{eq:bayes}
+\end{equation}
+The sample count $N$ indexes evidence. The graph remains fixed in this
+conditional law. If $A$ has positive prior mass and $p(G)=1$ on $A$,
+then the evidence is at least $\mu(A)$ and
+\begin{equation}
+ \frac{1-\Pi_N(A)}{\Pi_N(A)}
+ = \frac{\sum_{G\notin A}\mu(G)p(G)^N}{\mu(A)}.
+ \label{eq:odds}
+\end{equation}
+The same identity holds with any acceptance likelihood equal to one
+on $A$. It retains the full mass of competing worlds. Within $A$
+the relative weights remain those of the prior.
+
+\section{Order Selection}
+\subsection{Sparse graphs and cycles}
+Let $\D$ be the class of directed acyclic graphs in the support.
+\begin{theorem}[Cycle gap and sparse graph selection]\label{thm:cycle}
+Every $G\in\D$ has $p(G)=1$. If $G$ contains a simple directed cycle of
+length $L\ge2$, then
+\begin{equation}
+ p(G)\le1-\frac{q_0}{(2n)^L}.
+ \label{eq:cycle-gap}
+\end{equation}
+If $q_0>0$ and $\mu(\D)>0$, then $\Pi_N(\D)\to1$ at fixed $n$.
+\end{theorem}
+\begin{proof}
+Every active edge belongs to $G$. For a DAG there are no active cycles and
+Lemma~\ref{lem:repair} gives zero repair. For a simple directed cycle,
+fix the candidate at each of its $L$ distinct vertices to the preceding
+vertex on that cycle. Prescribe one flip and $L-1$ copies. The cylinder
+has probability $(2n)^{-L}$ and makes the cycle active and odd on every
+completion. Independence of $B$ gives probability $q_0(2n)^{-L}$ of the
+cylinder together with $B=0$, which forces failure.
+
+Every non-DAG contains a closed directed walk. Choose one of minimal
+length. Any internal repetition would give a shorter closed walk, and
+irreflexivity excludes length one. Thus $2\le L\le n$ and
+$\delta=q_0/(2n)^n$ gives a common gap. For
+$R=\mu(\W\setminus\D)/\mu(\D)$, Eq.~\eqref{eq:odds} gives
+$1-\Pi_N(\D)\le R(1-\delta)^N$. The right side tends to zero.
+\end{proof}
+
+A bound on the shortest cycle lengths in the support improves the common
+rate. A reciprocal pair provides a length-two witness. Conversely, an
+isolated directed ring of length $n$ has only one potential cycle.
+Activating it and drawing odd parity has probability $1/(2n^n)$.
+Any positive budget repairs the ring, so its actual gap is $q_0/(2n^n)$.
+A sparse ensemble need not admit a polynomial sample guarantee in $n$.
+
+Every finite DAG has a source, because following incoming edges
+indefinitely would produce a cycle. Repeatedly removing a source
+gives an ordering in which all edges point forward. With absent
+edges, different source choices can produce different listings.
+The task law gives likelihood one to every DAG regardless of its
+number of linear extensions.
+
+\subsection{Complete orientations}
+A tournament with no directed triangle is transitive. If $u\to v$ and
+$v\to w$, then the opposite of $u\to w$ would close a triangle.
+Completeness makes the resulting relation a strict total order. Its
+rank is the predecessor count. Each of the $n!$ vertex permutations
+gives a distinct transitive tournament. The orientation choices on all
+pairs give $2^{\binom n2}$ tournaments in total. Denote the transitive
+ones by $\T_n$.
+
+Using the same triangle witness on each cyclic term in Eq.~\eqref{eq:odds}
+gives, for a uniform tournament prior,
+\begin{equation}
+ \Pi_N(\T_n)\ge
+ \frac{n!}{n!+\left(2^{\binom n2}-n!\right)(1-q_0/(8n^3))^N}.
+ \label{eq:tournament}
+\end{equation}
+The selected rank is a function of $G$ and works across all episodes
+in that world. Under a label-symmetric prior, all individual ranks are
+equally probable conditional on transitivity.
+
+\subsection{Vertex-disjoint triangles}
+Individual triangle cylinder events on overlapping triangles need not
+be independent because a vertex cannot choose two different parents.
+Events depending on disjoint vertex sets are independent.
+
+\begin{theorem}[Graded bound]\label{thm:graded}
+Suppose $G$ contains $m$ pairwise vertex-disjoint directed triangles and
+let $a_n=1/(8n^3)$. The probability that the equations on all specified
+triangle vertices admit a common state without clamping is at most
+$(1-a_n)^m$. In particular, $p(G)\le1-\delta_m(n)$, where
+\begin{equation}
+ \delta_m(n)=q_0\bigl[1-(1-a_n)^m\bigr].
+ \label{eq:delta-m}
+\end{equation}
+\end{theorem}
+\begin{proof}
+On each triangle let its witness pin the parents to the cycle and
+prescribe three flips. Its mass is $a_n$. An occurrence makes the
+three equations inconsistent for every state on the graph. Joint
+solvability of the specified equations implies avoidance of every
+witness. Because the witnesses depend on disjoint coordinates,
+the avoidance probability is $(1-a_n)^m$. Independently drawing
+$B=0$ turns the complement event into an episode failure.
+\end{proof}
+
+The simultaneous solvability event imposes equations only at the
+listed vertices. The state can freely assign values to outside
+vertices that act as inputs. For a positive sampled budget, several
+witnesses can occur and each requires a separate clamp. A law putting
+mass on small positive budgets can therefore support additional
+bounds from the number of witnesses. The zero-budget event already
+suffices for Eq.~\eqref{eq:delta-m}.
+
+The probability of a realized odd triangle is $1/(2n^3)$ when the
+witness includes every odd sign assignment. The paper and figure use
+the more conservative single-cylinder constant for comparison to the
+formal proof. The complement-product argument applies to disjoint
+cycles of unequal lengths as well.
+
+\subsection{Joint sample scaling}
+Let $A$ be a perfect class, $R$ the prior odds of its complement, and
+$\delta>0$ a common one-task gap for competitors. From
+$1-x\le e^{-x}$ and Eq.~\eqref{eq:odds}, for $0<\eps<1$,
+\begin{equation}
+ 1-\Pi_N(A)\le R e^{-\delta N},\qquad
+ N\ge \max\left\{0,\left\lceil
+ \frac{\log(R/\eps)}{\delta}\right\rceil\right\}
+ \ \Longrightarrow\ \Pi_N(A)\ge1-\eps .
+ \label{eq:sample}
+\end{equation}
+If $R=0$ the posterior equals one for every $N$.
+A uniform tournament prior has $R\le2^{\binom n2}\le e^{n^2}$.
+The single-triangle gap gives the sufficient sample size
+\begin{equation}
+ N=\left\lceil\frac{8n^3}{q_0}
+     \bigl[n^2+\log(1/\eps)\bigr]\right\rceil.
+ \label{eq:n5}
+\end{equation}
+For fixed $q_0>0$ and $\eps$, this is $O(n^5)$. A lower bound on
+the necessary sample size would require information about prior mass
+on weakly separated worlds.
+
+For heterogeneous worlds let $m(G)$ be a certified packing size of
+disjoint triangles. Let $R_m$ be the ratio of the prior mass on
+competitors of size $m$ to the prior mass on $A$. Evaluating each
+term of Eq.~\eqref{eq:odds} with its own gap gives
+\begin{equation}
+ 1-\Pi_N(A)\le\sum_m R_m e^{-\delta_m(n)N}.
+ \label{eq:graded-sum}
+\end{equation}
+For $m=0$ this bound contributes $R_0$ and one can instead use a
+different cycle witness for such a group. If every competitor has
+packing size at least $m>0$, use $\delta_m(n)$ in Eq.~\eqref{eq:sample}.
+When $R\le e^{n^2}$, the choice
+$\lceil (n^2+\log(1/\eps))/\delta_m(n)\rceil$ suffices.
+The same choice bounds the posterior contribution of that group when
+the conditions apply only to the group.
+
+The certified exponent is strictly increasing with $m$ for fixed
+$n$ and $q_0>0$, since $0<1-a_n<1$. Actual rates can also reflect
+other cycles or different positive-budget masses. Since $m\le n/3$,
+we have $ma_n\le1$. The inequalities
+$(1-a_n)^m\le e^{-ma_n}$ and
+$1-e^{-x}\ge x/(1+x)\ge x/2$ on $[0,1]$ give
+$\delta_m(n)\ge q_0m/(16n^3)$. This yields an $O(n^5/m)$ sufficient
+bound for the uniformly packed group at fixed $q_0,\eps$.
+For varying priors and $q_0$ the finite formula retains both factors.
+
+\subsection{Noisy conditioning}
+Write $F_N=\sum_{i=1}^N(1-Y_i)$ for the failure count. The event
+$F_N\le\eta N$ permits at most $\lfloor\eta N\rfloor$ failures.
+The likelihood is the corresponding lower tail of
+$\Bin(N,1-p(G))$, or the upper tail of $\Bin(N,p(G))$ in success
+coordinates. The tolerance changes the acceptance criterion using
+the same episode law.
+
+\begin{theorem}[Noisy posterior concentration]\label{thm:noisy}
+Suppose $\mu(A)>0$, $p(G)=1$ on $A$, and $p(G)\le1-\delta$ on its
+complement. For $0\le\eta<\delta$ let $\Pi_{N,\eta}$ be the posterior
+conditional on $F_N\le\eta N$. Then
+\begin{equation}
+ 1-\Pi_{N,\eta}(A)\le
+ R\exp\!\left[-N\frac{(\delta-\eta)^2}{4\delta}\right],
+ \label{eq:noisy-bound}
+\end{equation}
+and $\Pi_{N,\eta}(A)\to1$.
+\end{theorem}
+\begin{proof}
+For a competitor put $f=1-p(G)\ge\delta$ and take $t\ge0$. Markov's
+inequality on $e^{-tF_N}$ and independence give
+\begin{equation}
+ \Pp(F_N\le\eta N)
+ \le e^{t\eta N}\E[e^{-tF_N}]
+ = [e^{t\eta}(1-f+fe^{-t})]^N.
+ \label{eq:chernoff}
+\end{equation}
+Since $e^t\ge1+t$, we have $e^{-t}\le1/(1+t)\le1-t+t^2$.
+Also $1-e^{-t}\ge0$, so
+\[
+ 1-f+fe^{-t}\le1-\delta(1-e^{-t})\le e^{-\delta t(1-t)}.
+\]
+Set $t=(\delta-\eta)/(2\delta)$. The exponent is
+$t\eta-\delta t(1-t)=-(\delta-\eta)^2/(4\delta)$.
+The perfect worlds accept with probability one. Applying
+Eq.~\eqref{eq:odds} with the new likelihood gives the bound.
+\end{proof}
+
+The same tilt yields an optimized exponent for $0<\eta<f<1$.
+Differentiating $t\eta+\log(1-f+fe^{-t})$ gives the stationary
+condition $e^{-t}=\eta(1-f)/(f(1-\eta))$. The second derivative is
+nonnegative, and substitution gives
+\begin{equation}
+ -\KL(\eta\|f)=
+ -\eta\log\frac{\eta}{f}-(1-\eta)\log\frac{1-\eta}{1-f}.
+ \label{eq:kl}
+\end{equation}
+At $\eta=0$ the likelihood is $(1-f)^N$ exactly. At $f=1$ every
+episode fails, so the likelihood vanishes for $N>0$ and $\eta<1$.
+The nonoptimized exponent in Eq.~\eqref{eq:noisy-bound} works at
+both endpoints. When $f<\eta$, the law of large numbers instead
+implies acceptance tending to one. Such cyclic worlds can therefore
+retain positive limiting mass. A fixed positive tolerance can exceed
+a diminishing common gap as $n$ grows.
+
+\section{Controls and Identifiability}
+\subsection{Task and budget controls}
+\paragraph{Full budget.} If $B=n$ almost surely, every task is solvable
+by clamping all vertices. Thus $p(G)=1$ everywhere, and both
+conditioning rules preserve the prior.
+
+\paragraph{All-copy rules.} If every $S_v=0$, the all-zero assignment
+satisfies every equation, including boundaries. This produces the
+same flat posterior with any budget distribution. The full budget
+permits repair of an odd cycle, whereas the all-copy rule removes
+odd cycles from the sampled signed equations.
+
+\paragraph{Shared budgets.} Suppose the budget is drawn once per
+experiment and reused across episodes, taking value zero with
+probability $q_0$ and $n$ otherwise. Write $a(G)$ for the episode
+success probability given budget zero. The zero-failure likelihood is
+\begin{equation}
+ (1-q_0)+q_0a(G)^N .
+ \label{eq:shared}
+\end{equation}
+Fresh budgets give $[1-q_0+q_0a(G)]^N$. For any cyclic world
+with $a(G)<1$ and $0<q_0<1$, the shared-budget likelihood tends
+to $1-q_0$, while the fresh-budget likelihood tends to zero.
+For a perfect class with competing positive prior mass, the
+shared-budget limiting mass is
+\[
+ \frac{\mu(A)}{\mu(A)+(1-q_0)\mu(\W\setminus A)}.
+\]
+The one-episode success probability is the same in both sampling
+protocols. The difference lies in dependence between episodes.
+
+\subsection{Anthropic non-identifiability}
+For finite worlds with strictly positive effective observer weights
+$w(G)$, any target distribution $\nu$ is obtained with the prior
+\begin{equation}
+ \mu_\nu(G)=\frac{\nu(G)/w(G)}{\sum_H\nu(H)/w(H)}.
+ \label{eq:inverse}
+\end{equation}
+Multiplying by $w$ and normalizing cancels the inverse weights.
+The statement applies to costs and observer-existence likelihoods
+combined in $w$. It also applies to the finite experiment because
+the event that all vertices select themselves has probability
+$n^{-n}$ per episode and forces a solution in every irreflexive
+world. A finite number of episodes has positive likelihood
+everywhere.
+
+The concentration theorems keep the prior fixed as $N$ grows and
+assume positive mass on the perfect class. If priors can vary
+arbitrarily with $N$, their odds can compensate for a fixed
+likelihood advantage. The sample bound quantifies this dependence.
+A class given prior mass zero cannot acquire positive posterior mass
+by conditioning.
+
+\subsection{Machine dependence}
+Let $U$ be a universal prefix machine and $w_*$ a finitely describable
+world. A new machine can return $w_*$ on the one-bit program $0$
+and simulate $U(p)$ on $1p$. Its domain is prefix-free because the
+two branches have distinct first bits and the simulated domain is
+prefix-free. Universality survives with one additional bit of compiler
+overhead for $U$. Universal simulation constrains the difference
+between complexities over any two fixed reference machines by a
+constant, but that constant can influence the selection of one
+particular description \cite{solomonoff}. The cost here is specified
+directly in terms of edits to equations. A coding-based analogue
+would need an explicit choice of primitives or a resource definition
+with a stronger invariance property.
+
+\subsection{Memory-capacity obstruction}
+Suppose a query family distinguishes all worlds. An encoder stores
+one of $M$ memory states and an unrestricted decoder uses that state
+and the query. Exact retrieval on $S$ requires $|S|\le M$ because
+any two worlds mapped to the same state get the same answers.
+Conversely, assign distinct states to a nonempty subset $S$ of size
+at most $M$ and store the associated answer tables in the decoder.
+Map every outside world to an assigned state. It disagrees with
+that state's associated world on some query. Thus every nonempty
+capacity-saturating subset can be the exact success set of a code.
+The empty subset satisfies the weaker condition of correctness
+on $S$ vacuously. Charging the number of states alone constrains how
+many worlds are representable and leaves their identities free.
+
+\subsection{Observer-existence insufficiency}
+A finite operational observer with inputs, records, and output actions
+has a finite transition table. A Boolean circuit computes each output
+bit by taking the disjunction of the matching input patterns. Unrolling
+a finite sequence of such operations realizes a finite protocol. Extra
+world degrees of freedom can have arbitrary dependencies and leave the
+observer circuit unchanged. A disjoint directed ring, for instance,
+preserves the circuit and makes the full graph cyclic. The existence of
+an observer subnetwork therefore does not entail acyclicity of the world.
+
+The task law used here probes all components and counts a task as
+successful only if it admits a joint solution under the budget. This
+couples the evidence to cycles away from any designated observer.
+If all probes were confined to a particular subnetwork, disconnected
+cycles would never affect that evidence. The reach of the task law
+matters for which parts of the graph the selection can identify.
+
+\section{Reproducible Numerical Experiments}
+\subsection{Exact episode likelihoods}
+Every experimental graph uses Eq.~\eqref{eq:local-law}. The nonzero
+budget is $n$, so failure requires budget zero and an inconsistent
+task. To compute the latter probability, let $E_C$ be the event that
+a simple directed cycle $C$ is active and odd. Then
+$\Pp(E_C)=1/(2n^{|C|})$. Distinct cycles sharing a vertex have
+incompatible parent assignments, whereas disjoint cycles yield
+joint mass equal to the product of their probabilities. Using
+Lemma~\ref{lem:repair} and the inclusion and exclusion principle gives
+\begin{equation}
+ a(G)=\Pp(R_G=0)=
+ \sum_{\mathcal C\ \mathrm{vertex\mbox{-}disjoint}}
+ (-1)^{|\mathcal C|}\prod_{C\in\mathcal C}\frac{1}{2n^{|C|}}.
+ \label{eq:inclusion}
+\end{equation}
+The empty family contributes one. The observed failure rate is
+$q_0[1-a(G)]$.
+
+To evaluate the sum, let $c_U$ count simple directed cycles with
+vertex set $U$. For a subset $M$ and its least-labelled vertex
+$v$, the restricted sum $H(M)$ obeys
+\begin{equation}
+ H(M)=H(M\setminus\{v\})-
+ \sum_{\substack{U\subseteq M\\v\in U}}
+ \frac{c_U}{2n^{|U|}}H(M\setminus U),\qquad H(\varnothing)=1.
+ \label{eq:cycle-dp}
+\end{equation}
+A disjoint family either avoids $v$ or contains exactly one cycle
+through it. Enumerating each simple cycle from its least-labelled
+vertex counts it once. Memoization and rational arithmetic give
+$H(V)$ exactly. Likelihoods over multiple episodes and posterior
+ratios use floating point. In the smallest tournament size, a
+separate exhaustive check searches all assignments for every
+possible signed parent map.
+
+Independent task simulations check the formula on representative
+tournaments. These samples draw parent maps, signs, and budgets,
+and detect odd cycles by following active parents. The reported
+Monte Carlo standard error is
+$\sqrt{\hat f(1-\hat f)/M}$ for an estimated failure fraction
+$\hat f$ from $M$ episodes. The enumeration itself has no
+world-sampling or task-sampling error.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Uniform tournament census and representative task simulations.
+The upper block reports the exact posterior using every labelled world
+and the bound in Eq.~\eqref{eq:tournament} at $N=1000$. The lower block
+checks failure rates using $500{,}000$ independent episodes per graph.
+The budget puts equal mass on zero and $n$.}
+\label{tab:tournaments}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Ordered / total & Prior mass & Posterior & Lower bound\\
+\midrule
+3 & $6/8$ & 0.750000 & 0.999970 & 0.968204\\
+4 & $24/64$ & 0.375000 & 0.986724 & 0.614487\\
+5 & $120/1024$ & 0.117188 & 0.861159 & 0.179578\\
+\midrule
+$n$ & Failures & MC failure rate & MC standard error & Exact failure rate\\
+\midrule
+4 & 4325 & 0.008650 & 0.000131 & 0.008789\\
+5 & 6038 & 0.012076 & 0.000154 & 0.012160\\
+6 & 5975 & 0.011950 & 0.000154 & 0.011847\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[page=1,width=\linewidth]{figures/order_selection_experiments.pdf}
+\caption{Task conditioning raises the mass of ordered and acyclic
+worlds. (a) Exact tournament posteriors (solid) and the single-triangle
+bound (dashed). (b) Mean cyclic tournament likelihood by directed
+triangle count. (c,d) Sparse graph posteriors for zero failures (solid)
+and tolerance $\eta=0.005$ (dashed). Dotted baselines give the empirical
+DAG prior masses and the two flat control posteriors.}
+\label{fig:experiments}
+\end{figure}
+
+\subsection{Complete orientations}
+The exact posteriors rise above the single-triangle guarantee for
+all enumerated sizes (Table~\ref{tab:tournaments} and
+Figure~\ref{fig:experiments}a). Two effects explain the difference.
+The exact calculation includes all odd sign assignments on an
+activated cycle, so it gives more failure mass to a given cycle.
+It also includes other cycles in the world. In each cyclic
+tournament of the smallest size, there is only one directed cycle,
+so the difference comes from the signs alone.
+
+Worlds with more directed triangles lose their likelihood faster on
+average in the census shown in Figure~\ref{fig:experiments}b.
+The group statistic weights worlds equally and counts all triangles,
+including overlapping ones. This is an empirical comparison of
+group survivals. The theorem on disjoint triangle packings uses
+a different graph statistic. Worlds in the same group can have
+different numbers of longer cycles and different failure probabilities.
+The exact histogram for each group is recorded in the results.
+
+\subsection{Sparse directed graphs}
+We draw an independent Bernoulli indicator of probability $p_e$ for
+every ordered pair of distinct vertices. The two edges between a given
+pair are independent, so cycles of length two can occur. We draw an
+independent sample of labelled graphs for each size and edge
+probability. We compute each world's likelihood with
+Eq.~\eqref{eq:inclusion}, then obtain a posterior by reweighting
+the empirical graph prior. The statistical error in the sparse
+experiment comes from graph sampling. The calculation sums binomial
+mass in log space through $\lfloor\eta N\rfloor$ failures. Strict,
+noisy, and control curves use the same graph samples.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Sparse graph posterior mass under the empirical prior from
+$2048$ graphs per row, after $8000$ episodes. The noisy threshold
+allows a failure fraction at most $0.005$. The two negative controls
+both preserve the prior.}
+\label{tab:sparse}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $p_e$ & DAG count & Prior/control & Zero failures & Noisy\\
+\midrule
+6 & 0.1 & 1720 & 0.839844 & 0.998375 & 0.964541\\
+6 & 0.2 & 907  & 0.442871 & 0.995455 & 0.820747\\
+6 & 0.3 & 281  & 0.137207 & 0.978959 & 0.567614\\
+8 & 0.1 & 1406 & 0.686523 & 0.984157 & 0.724566\\
+8 & 0.2 & 392  & 0.191406 & 0.926313 & 0.308008\\
+8 & 0.3 & 32   & 0.015625 & 0.809766 & 0.081749\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Zero-failure conditioning increases DAG posterior mass in every
+sampled sparse ensemble. Noisy conditioning accepts more cyclic
+worlds. The chosen tolerance exceeds the worst-case gap in
+Theorem~\ref{thm:cycle} for these sizes. Cyclic worlds whose
+failure rates lie below the tolerance retain their weight
+asymptotically. An increase in DAG mass over the plotted horizon
+can therefore coexist with a limiting mass below one. On the noisy
+curves, jumps can occur when the integer failure allowance changes.
+
+\subsection{Tolerance below the gap}
+A separate calculation uses half the smallest positive failure rate
+in each empirical support as the tolerance. This choice is valid for
+that empirical prior by Theorem~\ref{thm:noisy}, and the experiment
+evaluates it on a longer episode grid. The exact and noisy deficits
+in Figure~\ref{fig:certified-noisy} both decay, with slower elimination
+under the relaxed criterion. In the large-tolerance curves, the
+empirical priors at edge probability $0.3$ have limiting DAG masses
+$0.573469$ for $n=6$ and $0.081425$ for $n=8$. These limits follow by
+assigning weight one to failure rates below $0.005$, zero to rates
+above, and one half to equality by the central limit theorem.
+The two tolerance choices illustrate finite-sample increases with
+distinct asymptotic limits.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[page=2,width=\linewidth]{figures/order_selection_experiments.pdf}
+\caption{Sparse graph selection with a positive failure tolerance below
+the gap of each empirical prior. The solid curves require zero failures.
+The dashed curves allow a failure fraction equal to half the smallest
+positive failure rate in that sample. Both deficits decrease toward zero
+over the longer episode grid. Values below $10^{-12}$ are shown at
+$10^{-12}$ to keep them visible on the logarithmic axis.}
+\label{fig:certified-noisy}
+\end{figure}
+
+\subsection{Controls and reproducibility}
+Under a full budget the repair cost is always at most the number
+of vertices. Under all-copy rules the zero state solves every
+episode. In both cases the exact likelihood is one in every
+world, and reweighting reproduces the empirical DAG prior masses
+in Table~\ref{tab:sparse} and the dotted baselines in the figure.
+
+Run \path{scripts/run_order_selection_experiments.py} from the repository root.
+The driver writes \path{experiments/order_selection_results.json} and records
+the seed, sample sizes, episode grid, exact tournament histograms,
+and empirical sparse failure histograms. NumPy generates the draws
+and Matplotlib writes the vector figure. The computations are
+synthetic experiments on the specified graph and task distributions.
+
+\section{Lean Formalization}
+The companion pins matching Lean and mathlib versions.
+It defines repair via actual clamp sets, constants, and states,
+then minimizes across feasible repairs. The operational likelihood
+sums the mass of the feasibility event. The posterior uses the
+entire declared world support. Table~\ref{tab:lean} identifies the
+modules for the main calculation and its extensions.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Source modules and formalized statements.}
+\label{tab:lean}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Source module & Mathematical content\\
+\midrule
+\texttt{InterventionRepair} & Actual repair, well-founded evaluation,
+and odd-triangle inconsistency.\\
+\texttt{TemporalSelectionMain} & Exact tournament counts, success
+gap, uniform-prior bound, and common rank.\\
+\texttt{GeneralGraphSelection} & Extracts a simple cycle from a
+non-DAG, derives its witness, and proves fixed-size DAG selection.\\
+\texttt{DisjointTriangleSelection} & Complement-product law,
+simultaneous-solvability bound, and operational success gap.\\
+\texttt{OrderSelectionScaling} & Exponential envelopes, strict
+ordering of graded rates, and sufficient sample bounds.\\
+\texttt{NoisyOrderSelection} & Bernoulli-product likelihood, tilting,
+explicit uniform exponent, and posterior concentration.\\
+\texttt{CompressionObstruction} & Memory-state counting and decoder
+construction.\\
+\texttt{SharedBudgetControl} & Likelihood with a common latent budget
+and its limiting behavior.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For sparse graphs, the proof extracts a simple cycle when a path
+first revisits a vertex. The closed suffix supplies a list with
+distinct vertices and the edge constraints for the cycle. The
+witness assigns one flip and pins the parent equations around
+that list. For disjoint triangle witnesses, the product identity
+computes the probability of avoiding all their cylinders. The
+inconsistency result converts the complementary probability
+into a resource gap.
+
+The noisy proof treats the binomial count as a sum of independent
+Boolean outcomes. It expands the exponential moment into a
+product of one-episode factors and proves the explicit uniform
+exponent in Eq.~\eqref{eq:noisy-bound}. The optimized KL expression
+in Eq.~\eqref{eq:kl} and the full parity-count recurrence in
+Eq.~\eqref{eq:cycle-dp} are manuscript derivations. The numerical
+results are independently executable computations.
+
+The root import includes the proof modules, and an inventory tracks
+public theorem locations. The compiler checks the proofs and an
+axiom audit traverses the imported declarations, including private
+and generated ones. The approved logical axioms are propositional
+extensionality, classical choice, and quotient soundness. The
+noncomputable minimum-repair definition states the feasible event.
+The numerical implementation uses the one-parent structure to
+evaluate that event efficiently. Source and reproduction files are
+available in the \href{https://github.com/tongmd/tongWorld}{companion
+repository}.
+
+\section{Related Work and Conclusion}
+\paragraph{Boolean networks and intervention.}
+Kauffman studied dynamical behavior in random Boolean networks
+\cite{kauffman}. Later work used one-input structures to analyze the
+number and length of attractors \cite{drossel}. The decomposition
+into paths and cycles also matters here, where the question is the
+feasibility of simultaneous Boolean equations. Feasibility with
+bounded equation replacement becomes a likelihood over a fixed
+graph. The replacement operation is related to interventions in
+structural causal models \cite{pearl}. The posterior here conditions
+on the outcome of a specified protocol, and identification from
+passive observations requires a separate data model.
+
+\paragraph{Logical and physical order.}
+Lamport derives a partial order from communication in distributed
+systems and constructs logical clocks that respect it \cite{lamport}.
+Here the analogue of that partial order is the reachability closure
+of a selected graph. The model asks which graphs remain likely
+when the prior supports cycles. Work on causal sets connects a
+locally finite partial order to spacetime structure \cite{bombelli}.
+The present calculation supplies a criterion for selection of
+acyclic dependencies in a static graph ensemble. Metric reconstruction
+would require geometric data beyond the Boolean tasks.
+
+\paragraph{Likelihood and concentration.}
+Equation~\eqref{eq:chernoff} uses classical exponential tilting
+\cite{chernoff}. Its role is to convert an operational gap into
+a rate for a relaxed empirical criterion. The world ensemble can
+make the desired class rare. The likelihood bound is consequently
+combined with explicit prior odds, which distinguishes fixed-size
+concentration from a joint guarantee for growing world sizes.
+
+\subsection{Conclusion}
+Signed Boolean consistency and limited intervention select a
+common dependency order in a finite static graph ensemble. A
+cycle supplies an inconsistent event and the zero-budget atom
+turns that event into a likelihood gap. Independent episodes
+amplify the gap enough to overcome the prior odds in the
+tournament ensemble, and disjoint witnesses increase the
+certified rate. An empirical failure tolerance below the gap
+preserves concentration. Full-budget, all-copy, and shared-budget
+controls locate the effect in the stated task and resource law.
+Which physical observables realize a selected order is a
+separate question.
+
+
+\appendix
+\section{Explicit Small-World Calculations}
+\subsection{Three-vertex orientations}
+Figure~\ref{fig:orientation-example} compares two worlds on the
+same three labels. The arc labels on the cycle show a possible
+episode on the cycle. For its sampled parent choices and signs,
+the equation system reduces to $x_a=1-x_a$ by substitution.
+One can replace the equation at $a$ with the constant $0$.
+The other equations then give $x_b=x_c=0$. The same three
+candidate parents in the acyclic orientation give a constant
+equation at $a$ because $c\to a$ is absent. The three equations
+are feasible before any replacement. The difference in
+observed feasibility is controlled entirely by the permitted
+orientation in this example.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,
+ dot/.style={circle,draw=ink,thick,minimum size=6mm,inner sep=0pt},
+ edge/.style={->,thick,draw=ink}]
+  \node[dot] (a) at (0,1.35) {$a$};
+  \node[dot] (b) at (-1.45,0) {$b$};
+  \node[dot] (c) at (1.45,0) {$c$};
+  \draw[edge] (a) -- (b);
+  \draw[edge] (b) -- (c);
+  \draw[edge] (a) -- (c);
+  \node[below] at (0,-.4) {Acyclic world};
+  \node[dot] (x) at (5,1.35) {$a$};
+  \node[dot] (y) at (3.55,0) {$b$};
+  \node[dot] (z) at (6.45,0) {$c$};
+  \draw[edge] (x) -- node[above left] {\small copy} (y);
+  \draw[edge] (y) -- node[below] {\small copy} (z);
+  \draw[edge,orange] (z) -- node[above right] {\small flip} (x);
+  \node[below] at (5,-.4) {Cyclic world and episode};
+\end{tikzpicture}
+\caption{The same candidate parents give different feasibility outcomes because
+the cyclic world supports an odd closed chain. Replacing the flipped
+equation makes the cycle feasible. The acyclic orientation blocks
+that parent choice and yields a constant boundary.}
+\label{fig:orientation-example}
+\end{figure}
+
+There are eight tournaments on these labels. In each cyclic
+world, exactly one of the $3^3$ assignments of candidate parents
+activates its cycle. Four of the eight
+sign patterns on that cycle are odd. Thus exactly four of the
+$6^3$ signed tasks are inconsistent, and the one-task failure
+probability is $q_0/54$. Other budgets suffice because the active
+parent map has no second cycle.
+Consequently the exact uniform posterior is
+\[
+ \Pi_N(\T_3)=\frac{6}{6+2(1-q_0/54)^N}.
+\]
+The single-cylinder analysis uses failure probability at least
+$q_0/216$. This comparison holds at every sample size and
+identifies the precise source of the gap between the guarantee
+and the exact curve for the smallest tournament.
+
+\subsection{Disjoint triangles and budgets}
+Take a graph on six vertices consisting of two directed triangles
+with no edges between them. For the uniform local law, the number
+of odd active cycles is binomial with one trial per triangle and parameter
+$b=1/(2\cdot6^3)$. This follows because the potential cycles are
+exactly those two triangles, their vertex sets are disjoint, and
+each odd active cycle has probability $b$. The event of requiring
+at least one clamp has mass $2b-b^2$, and the event of requiring
+two clamps has mass $b^2$. Hence for an arbitrary independent
+budget distribution on $\{0,\ldots,6\}$,
+\[
+ 1-p(G)=q(0)(2b-b^2)+q(1)b^2.
+\]
+With only one of the triangles present and the same ambient size
+and task law, the failure mass is $q(0)b$. The disjoint construction
+makes the two failure events reinforce one another. The extra
+$q(1)$ term also illustrates what is left available when a bound
+uses only the zero-budget atom.
+
+In a tournament on the same number of vertices, cycles on the
+same or intersecting vertex sets may compete for parent choices.
+Thus raw cycle counts cannot generally be inserted into the
+disjoint complement product. The the inclusion and exclusion principle formula
+uses only disjoint collections and keeps the individual cycles
+even when their potential parent assignments conflict.
+
+\subsection{Fixed-tolerance limits}
+Write $f(G)=1-p(G)$ and take $0<\eta<1$. For a world with
+$f(G)<\eta$, the weak law applied to $F_N/N$ implies
+$\Pp(F_N\le\eta N)\to1$. For $f(G)>\eta$, that likelihood tends
+to zero. At $f(G)=\eta$, centering by $N\eta$ and rescaling by
+$\sqrt{N\eta(1-\eta)}$ gives the standard Gaussian limit. The
+rounding error in the threshold is at most one count, so the
+standardized threshold tends to zero and the likelihood tends
+to one half. For finite support and a positive mass on perfect
+worlds, these pointwise limits pass through the finite evidence
+sum. The limiting posterior is proportional to
+\[
+ \mu(G)\left(\mathbf{1}\{f(G)<\eta\}
+              +\tfrac12\mathbf{1}\{f(G)=\eta\}\right).
+\]
+This expression explains the residual selection in the large-tolerance
+experiments. It also gives a converse for concentration on
+the perfect class. Every cyclic world of positive prior mass must
+have failure probability strictly larger than the fixed tolerance.
+For such a finite support the minimum positive-weight cyclic rate
+itself gives a suitable $\delta$ in Theorem~\ref{thm:noisy}.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{bombelli}
+L. Bombelli, J. Lee, D. Meyer, and R. D. Sorkin.
+Space-time as a causal set.
+\textit{Physical Review Letters} 59, 521--524, 1987.
+\href{https://doi.org/10.1103/PhysRevLett.59.521}{DOI}.
+\bibitem{chernoff}
+H. Chernoff.
+A measure of asymptotic efficiency for tests of a hypothesis based on
+the sum of observations.
+\textit{Annals of Mathematical Statistics} 23, 493--507, 1952.
+\href{https://www.jstor.org/stable/2236576}{JSTOR}.
+\bibitem{drossel}
+B. Drossel.
+On the number of attractors in random Boolean networks.
+\textit{Physical Review E} 72, 016110, 2005.
+\href{https://doi.org/10.1103/PhysRevE.72.016110}{DOI}.
+\bibitem{kauffman}
+S. A. Kauffman.
+Metabolic stability and epigenesis in randomly constructed genetic nets.
+\textit{Journal of Theoretical Biology} 22, 437--467, 1969.
+\href{https://doi.org/10.1016/0022-5193(69)90015-0}{DOI}.
+\bibitem{lamport}
+L. Lamport.
+Time, clocks, and the ordering of events in a distributed system.
+\textit{Communications of the ACM} 21, 558--565, 1978.
+\href{https://lamport.org/pubs/time-clocks.pdf}{Author's copy}.
+\bibitem{pearl}
+J. Pearl.
+Causal diagrams for empirical research.
+\textit{Biometrika} 82, 669--688, 1995.
+\href{https://doi.org/10.1093/biomet/82.4.669}{DOI}.
+\bibitem{solomonoff}
+R. J. Solomonoff.
+A formal theory of inductive inference. Part I.
+\textit{Information and Control} 7, 1--22, 1964.
+\href{https://doi.org/10.1016/S0019-9958(64)90223-2}{DOI}.
+\end{thebibliography}
+\end{document}

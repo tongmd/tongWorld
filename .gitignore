@@ -9,3 +9,11 @@ build/
 *.olean
 *.ilean
 __pycache__/
+paper/.aris/
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.out
+paper/*.toc
+paper/*.synctex.gz

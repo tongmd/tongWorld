@@ -830,6 +830,21 @@
     "line": 43
   },
   {
+    "name": "TongWorld.TemporalSelection.disjoint_cylinders_avoid_mass",
+    "source": "TongWorld/DisjointTriangleSelection.lean",
+    "line": 93
+  },
+  {
+    "name": "TongWorld.TemporalSelection.disjoint_triangles_solvable_bound",
+    "source": "TongWorld/DisjointTriangleSelection.lean",
+    "line": 183
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_disjoint_triangles_bound",
+    "source": "TongWorld/DisjointTriangleSelection.lean",
+    "line": 192
+  },
+  {
     "name": "TongWorld.eikonal_hessian_characteristic",
     "source": "TongWorld/EikonalRays.lean",
     "line": 60
@@ -1418,6 +1433,31 @@
     "name": "TongWorld.general_four_dimensional_diamond_volume",
     "source": "TongWorld/GeneralDiamond.lean",
     "line": 125
+  },
+  {
+    "name": "TongWorld.TemporalSelection.simpleDirectedCycle_of_not_dag",
+    "source": "TongWorld/GeneralGraphSelection.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_dag",
+    "source": "TongWorld/GeneralGraphSelection.lean",
+    "line": 69
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_simple_cycle_bound",
+    "source": "TongWorld/GeneralGraphSelection.lean",
+    "line": 155
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operationalSuccess_non_dag_bound",
+    "source": "TongWorld/GeneralGraphSelection.lean",
+    "line": 183
+  },
+  {
+    "name": "TongWorld.TemporalSelection.dag_selection_tendsto_one",
+    "source": "TongWorld/GeneralGraphSelection.lean",
+    "line": 199
   },
   {
     "name": "TongWorld.killed_heat_green_integrable",
@@ -2460,6 +2500,56 @@
     "line": 115
   },
   {
+    "name": "TongWorld.TemporalSelection.noisyLikelihood_eq_binomial_sum",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyLikelihood_of_independent_trials",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 93
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyLikelihood_of_joint_trials",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 146
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyLikelihood_nonneg",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 156
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyLikelihood_perfect",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 166
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyLikelihood_chernoff",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 199
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyLikelihood_exponential",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 222
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyPosterior_deficit",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 271
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyPosterior_tendsto_one",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 287
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisyDAGPosterior_tendsto_one",
+    "source": "TongWorld/NoisyOrderSelection.lean",
+    "line": 312
+  },
+  {
     "name": "TongWorld.sqrt_cubic_remainder",
     "source": "TongWorld/NonrelativisticEnergy.lean",
     "line": 9
@@ -2583,6 +2673,61 @@
     "name": "TongWorld.dimension_three_stationary_strict_minimum",
     "source": "TongWorld/OrbitalDynamics.lean",
     "line": 96
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangleGap_strictMono",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.TemporalSelection.triangleGap_single",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.TemporalSelection.disjoint_triangle_exponential_strict",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.TemporalSelection.all_success_exponential",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operational_disjoint_triangles_exponential",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.TemporalSelection.orderSelection_sample_sufficient",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 59
+  },
+  {
+    "name": "TongWorld.TemporalSelection.orderSelection_graded_sample_bound",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 72
+  },
+  {
+    "name": "TongWorld.TemporalSelection.orderSelection_heterogeneous_deficit",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 95
+  },
+  {
+    "name": "TongWorld.TemporalSelection.operational_triangle_graded_sample_bound",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 123
+  },
+  {
+    "name": "TongWorld.TemporalSelection.uniform_tournament_sample_bound",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 153
+  },
+  {
+    "name": "TongWorld.TemporalSelection.uniform_tournament_at_explicit_sample_size",
+    "source": "TongWorld/OrderSelectionScaling.lean",
+    "line": 211
   },
   {
     "name": "TongWorld.effectForm_gram",

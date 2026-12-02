@@ -150,3 +150,7 @@ import TongWorld.UnboundedSpectralDomains
 import TongWorld.UnboundedTransfer
 import TongWorld.Variational
 import TongWorld.WeightedInterventionRepair
+import TongWorld.GeneralGraphSelection
+import TongWorld.DisjointTriangleSelection
+import TongWorld.NoisyOrderSelection
+import TongWorld.OrderSelectionScaling
