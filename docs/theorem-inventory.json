@@ -3210,6 +3210,151 @@
     "line": 79
   },
   {
+    "name": "TongWorld.TemporalSelection.burnside_transitive_avg_fixCount",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 51
+  },
+  {
+    "name": "TongWorld.TemporalSelection.jordan_derangement_lower_bound",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 65
+  },
+  {
+    "name": "TongWorld.TemporalSelection.kappa_pos_lt_one",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 82
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cycleMeasureFactor_zero",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 106
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cycleMeasureFactor_one",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 125
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cycleMeasureFactor_lt_one_of_lt_one",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 153
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cycleMeasureFactor_gt_one_of_gt_one",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 160
+  },
+  {
+    "name": "TongWorld.TemporalSelection.observer_measure_phase_transition",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 167
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cycle_monodromy_uniform_in_group",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 200
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_cycle_frustration_exact",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 212
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_cycle_fixed_point_count",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 301
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_critical_fugacity_and_poisson_limit",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 412
+  },
+  {
+    "name": "TongWorld.TemporalSelection.kappa_zmod",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 445
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zmod_cycleMeasureFactor_closed_form",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 455
+  },
+  {
+    "name": "TongWorld.TemporalSelection.kappa_sym_four",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 484
+  },
+  {
+    "name": "TongWorld.TemporalSelection.kappa_sym_two",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 488
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_parameter_free_invariant",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 497
+  },
+  {
+    "name": "TongWorld.TemporalSelection.observerAlphaScore_dag",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 555
+  },
+  {
+    "name": "TongWorld.TemporalSelection.observerAlphaScore_topology_neutral",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 597
+  },
+  {
+    "name": "TongWorld.TemporalSelection.numFixedPoints_eq_cycle_product",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 714
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_active_cycle_count",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 916
+  },
+  {
+    "name": "TongWorld.TemporalSelection.graph_alpha_measure_given_parents",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 1029
+  },
+  {
+    "name": "TongWorld.TemporalSelection.observerAlphaScore_modular",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 1237
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_modular_exact_zero_budget_success",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 1294
+  },
+  {
+    "name": "TongWorld.TemporalSelection.graph_alpha_measure_three_regimes",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 1301
+  },
+  {
+    "name": "TongWorld.TemporalSelection.graph_alpha_posterior_three_regimes",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 1351
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_excess_triangles_gap_of_events",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 1404
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_excess_triangles_gap",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 1628
+  },
+  {
+    "name": "TongWorld.TemporalSelection.group_multimodule_phase_transition",
+    "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
+    "line": 1756
+  },
+  {
     "name": "TongWorld.observer_world_marginal",
     "source": "TongWorld/ObserverSelection.lean",
     "line": 19

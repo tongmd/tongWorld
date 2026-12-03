@@ -20246,5 +20246,4575 @@
     1,
     4,
     2
-  ]
+  ],
+  "observer_measure_transition": {
+    "n": 6,
+    "episodes": 1000,
+    "tournaments": 32768,
+    "models": {
+      "Z2": [
+        {
+          "alpha": 0.0,
+          "cycle_measure_factor": 0.5,
+          "two_class_dag": 0.8838922029064016,
+          "two_class_single_trimer": 0.11610779709359842,
+          "full_dag": 0.8668355153423815,
+          "full_cyclic": 0.13316448465761854
+        },
+        {
+          "alpha": 0.02,
+          "cycle_measure_factor": 0.5069797398950145,
+          "two_class_dag": 0.8805267707464495,
+          "two_class_single_trimer": 0.11947322925355053,
+          "full_dag": 0.8623372823925579,
+          "full_cyclic": 0.1376627176074421
+        },
+        {
+          "alpha": 0.04,
+          "cycle_measure_factor": 0.5140569133280333,
+          "two_class_dag": 0.8770287190720107,
+          "two_class_single_trimer": 0.12297128092798926,
+          "full_dag": 0.8576170767373534,
+          "full_cyclic": 0.14238292326264657
+        },
+        {
+          "alpha": 0.06,
+          "cycle_measure_factor": 0.5212328804205607,
+          "two_class_dag": 0.8733924082058105,
+          "two_class_single_trimer": 0.12660759179418946,
+          "full_dag": 0.8526614026269559,
+          "full_cyclic": 0.1473385973730441
+        },
+        {
+          "alpha": 0.08,
+          "cycle_measure_factor": 0.5285090202806901,
+          "two_class_dag": 0.869611984788515,
+          "two_class_single_trimer": 0.13038801521148502,
+          "full_dag": 0.8474558111299763,
+          "full_cyclic": 0.15254418887002374
+        },
+        {
+          "alpha": 0.1,
+          "cycle_measure_factor": 0.5358867312681466,
+          "two_class_dag": 0.8656813795549891,
+          "two_class_single_trimer": 0.13431862044501086,
+          "full_dag": 0.8419848265423066,
+          "full_cyclic": 0.15801517345769345
+        },
+        {
+          "alpha": 0.12,
+          "cycle_measure_factor": 0.543367431263029,
+          "two_class_dag": 0.8615943060706279,
+          "two_class_single_trimer": 0.13840569392937208,
+          "full_dag": 0.8362318672151439,
+          "full_cyclic": 0.16376813278485614
+        },
+        {
+          "alpha": 0.14,
+          "cycle_measure_factor": 0.5509525579383053,
+          "two_class_dag": 0.8573442605944348,
+          "two_class_single_trimer": 0.1426557394055652,
+          "full_dag": 0.830179160529746,
+          "full_cyclic": 0.16982083947025395
+        },
+        {
+          "alpha": 0.16,
+          "cycle_measure_factor": 0.55864356903611,
+          "two_class_dag": 0.8529245232538174,
+          "two_class_single_trimer": 0.1470754767461826,
+          "full_dag": 0.8238076517921848,
+          "full_cyclic": 0.17619234820781515
+        },
+        {
+          "alpha": 0.18,
+          "cycle_measure_factor": 0.5664419426478993,
+          "two_class_dag": 0.8483281607354513,
+          "two_class_single_trimer": 0.15167183926454875,
+          "full_dag": 0.8170969068912537,
+          "full_cyclic": 0.1829030931087463
+        },
+        {
+          "alpha": 0.2,
+          "cycle_measure_factor": 0.5743491774985175,
+          "two_class_dag": 0.8435480307169317,
+          "two_class_single_trimer": 0.15645196928306826,
+          "full_dag": 0.8100250086688082,
+          "full_cyclic": 0.18997499133119178
+        },
+        {
+          "alpha": 0.22,
+          "cycle_measure_factor": 0.5823667932342279,
+          "two_class_dag": 0.8385767882851124,
+          "two_class_single_trimer": 0.1614232117148876,
+          "full_dag": 0.8025684471030125,
+          "full_cyclic": 0.19743155289698755
+        },
+        {
+          "alpha": 0.24,
+          "cycle_measure_factor": 0.5904963307147651,
+          "two_class_dag": 0.8334068946087806,
+          "two_class_single_trimer": 0.1665931053912194,
+          "full_dag": 0.7947020036200924,
+          "full_cyclic": 0.20529799637990764
+        },
+        {
+          "alpha": 0.26,
+          "cycle_measure_factor": 0.5987393523094643,
+          "two_class_dag": 0.8280306281553402,
+          "two_class_single_trimer": 0.17196937184465977,
+          "full_dag": 0.7863986301484461,
+          "full_cyclic": 0.21360136985155387
+        },
+        {
+          "alpha": 0.28,
+          "cycle_measure_factor": 0.6070974421975235,
+          "two_class_dag": 0.8224400987630411,
+          "two_class_single_trimer": 0.17755990123695886,
+          "full_dag": 0.7776293239389914,
+          "full_cyclic": 0.22237067606100858
+        },
+        {
+          "alpha": 0.3,
+          "cycle_measure_factor": 0.6155722066724582,
+          "two_class_dag": 0.8166272649015112,
+          "two_class_single_trimer": 0.18337273509848884,
+          "full_dag": 0.7683629997339358,
+          "full_cyclic": 0.23163700026606415
+        },
+        {
+          "alpha": 0.32,
+          "cycle_measure_factor": 0.6241652744508059,
+          "two_class_dag": 0.8105839544732651,
+          "two_class_single_trimer": 0.18941604552673486,
+          "full_dag": 0.758566361622362,
+          "full_cyclic": 0.24143363837763798
+        },
+        {
+          "alpha": 0.34,
+          "cycle_measure_factor": 0.63287829698514,
+          "two_class_dag": 0.8043018895267221,
+          "two_class_single_trimer": 0.1956981104732779,
+          "full_dag": 0.7482037779371706,
+          "full_cyclic": 0.25179622206282937
+        },
+        {
+          "alpha": 0.36,
+          "cycle_measure_factor": 0.6417129487814521,
+          "two_class_dag": 0.7977727152661219,
+          "two_class_single_trimer": 0.20222728473387808,
+          "full_dag": 0.737237163909834,
+          "full_cyclic": 0.26276283609016604
+        },
+        {
+          "alpha": 0.38,
+          "cycle_measure_factor": 0.6506709277209668,
+          "two_class_dag": 0.790988033754502,
+          "two_class_single_trimer": 0.209011966245498,
+          "full_dag": 0.7256258786152496,
+          "full_cyclic": 0.27437412138475037
+        },
+        {
+          "alpha": 0.4,
+          "cycle_measure_factor": 0.6597539553864471,
+          "two_class_dag": 0.7839394427113151,
+          "two_class_single_trimer": 0.2160605572886849,
+          "full_dag": 0.7133266451517295,
+          "full_cyclic": 0.2866733548482705
+        },
+        {
+          "alpha": 0.42,
+          "cycle_measure_factor": 0.668963777393056,
+          "two_class_dag": 0.7766185798048603,
+          "two_class_single_trimer": 0.22338142019513973,
+          "full_dag": 0.7002935061936187,
+          "full_cyclic": 0.29970649380638126
+        },
+        {
+          "alpha": 0.44,
+          "cycle_measure_factor": 0.6783021637238359,
+          "two_class_dag": 0.7690171728298388,
+          "two_class_single_trimer": 0.23098282717016116,
+          "full_dag": 0.686477831261145,
+          "full_cyclic": 0.31352216873885497
+        },
+        {
+          "alpha": 0.46,
+          "cycle_measure_factor": 0.6877709090698719,
+          "two_class_dag": 0.7611270961401855,
+          "two_class_single_trimer": 0.23887290385981452,
+          "full_dag": 0.6718283975698086,
+          "full_cyclic": 0.3281716024301914
+        },
+        {
+          "alpha": 0.48,
+          "cycle_measure_factor": 0.6973718331752027,
+          "two_class_dag": 0.7529404336748992,
+          "two_class_single_trimer": 0.24705956632510084,
+          "full_dag": 0.6562915735156036,
+          "full_cyclic": 0.34370842648439637
+        },
+        {
+          "alpha": 0.5,
+          "cycle_measure_factor": 0.7071067811865476,
+          "two_class_dag": 0.7444495488677438,
+          "two_class_single_trimer": 0.25555045113225616,
+          "full_dag": 0.6398116431657987,
+          "full_cyclic": 0.36018835683420125
+        },
+        {
+          "alpha": 0.52,
+          "cycle_measure_factor": 0.7169776240079136,
+          "two_class_dag": 0.7356471616682388,
+          "two_class_single_trimer": 0.26435283833176115,
+          "full_dag": 0.6223313220719383,
+          "full_cyclic": 0.3776686779280617
+        },
+        {
+          "alpha": 0.54,
+          "cycle_measure_factor": 0.7269862586601553,
+          "two_class_dag": 0.7265264328190231,
+          "two_class_single_trimer": 0.27347356718097693,
+          "full_dag": 0.6037925298605172,
+          "full_cyclic": 0.39620747013948276
+        },
+        {
+          "alpha": 0.56,
+          "cycle_measure_factor": 0.7371346086455506,
+          "two_class_dag": 0.7170810554313325,
+          "two_class_single_trimer": 0.2829189445686675,
+          "full_dag": 0.5841375039254023,
+          "full_cyclic": 0.4158624960745977
+        },
+        {
+          "alpha": 0.58,
+          "cycle_measure_factor": 0.7474246243174691,
+          "two_class_dag": 0.7073053537739463,
+          "two_class_single_trimer": 0.2926946462260537,
+          "full_dag": 0.5633103615195899,
+          "full_cyclic": 0.4366896384804101
+        },
+        {
+          "alpha": 0.6,
+          "cycle_measure_factor": 0.757858283255199,
+          "two_class_dag": 0.6971943890398903,
+          "two_class_single_trimer": 0.3028056109601097,
+          "full_dag": 0.5412592445600659,
+          "full_cyclic": 0.4587407554399341
+        },
+        {
+          "alpha": 0.62,
+          "cycle_measure_factor": 0.7684375906440062,
+          "two_class_dag": 0.6867440716782326,
+          "two_class_single_trimer": 0.3132559283217674,
+          "full_dag": 0.5179392115346891,
+          "full_cyclic": 0.48206078846531086
+        },
+        {
+          "alpha": 0.64,
+          "cycle_measure_factor": 0.7791645796604999,
+          "two_class_dag": 0.6759512796749968,
+          "two_class_single_trimer": 0.3240487203250032,
+          "full_dag": 0.4933160712689222,
+          "full_cyclic": 0.5066839287310778
+        },
+        {
+          "alpha": 0.66,
+          "cycle_measure_factor": 0.7900413118633772,
+          "two_class_dag": 0.664813981937939,
+          "two_class_single_trimer": 0.33518601806206105,
+          "full_dag": 0.46737137804469703,
+          "full_cyclic": 0.5326286219553029
+        },
+        {
+          "alpha": 0.68,
+          "cycle_measure_factor": 0.8010698775896221,
+          "two_class_dag": 0.6533313656862684,
+          "two_class_single_trimer": 0.3466686343137316,
+          "full_dag": 0.44010881540882196,
+          "full_cyclic": 0.559891184591178
+        },
+        {
+          "alpha": 0.7,
+          "cycle_measure_factor": 0.8122523963562355,
+          "two_class_dag": 0.6415039664712804,
+          "two_class_single_trimer": 0.3584960335287196,
+          "full_dag": 0.41156216730351264,
+          "full_cyclic": 0.5884378326964874
+        },
+        {
+          "alpha": 0.72,
+          "cycle_measure_factor": 0.8235910172675731,
+          "two_class_dag": 0.6293337991618819,
+          "two_class_single_trimer": 0.3706662008381181,
+          "full_dag": 0.3818049780357849,
+          "full_cyclic": 0.6181950219642152
+        },
+        {
+          "alpha": 0.74,
+          "cycle_measure_factor": 0.8350879194283694,
+          "two_class_dag": 0.6168244879265589,
+          "two_class_single_trimer": 0.38317551207344114,
+          "full_dag": 0.3509617896257086,
+          "full_cyclic": 0.6490382103742913
+        },
+        {
+          "alpha": 0.76,
+          "cycle_measure_factor": 0.8467453123625271,
+          "two_class_dag": 0.6039813929388662,
+          "two_class_single_trimer": 0.3960186070611338,
+          "full_dag": 0.3192204535262811,
+          "full_cyclic": 0.680779546473719
+        },
+        {
+          "alpha": 0.78,
+          "cycle_measure_factor": 0.8585654364377537,
+          "two_class_dag": 0.5908117312375214,
+          "two_class_single_trimer": 0.4091882687624786,
+          "full_dag": 0.2868443766292738,
+          "full_cyclic": 0.7131556233707261
+        },
+        {
+          "alpha": 0.8,
+          "cycle_measure_factor": 0.8705505632961241,
+          "two_class_dag": 0.5773246888972093,
+          "two_class_single_trimer": 0.42267531110279066,
+          "full_dag": 0.2541826412115386,
+          "full_cyclic": 0.7458173587884613
+        },
+        {
+          "alpha": 0.82,
+          "cycle_measure_factor": 0.8827029962906549,
+          "two_class_dag": 0.5635315214267149,
+          "two_class_single_trimer": 0.4364684785732851,
+          "full_dag": 0.22167479679031254,
+          "full_cyclic": 0.7783252032096875
+        },
+        {
+          "alpha": 0.84,
+          "cycle_measure_factor": 0.8950250709279725,
+          "two_class_dag": 0.549445639123007,
+          "two_class_single_trimer": 0.45055436087699297,
+          "full_dag": 0.18984602959200406,
+          "full_cyclic": 0.810153970407996
+        },
+        {
+          "alpha": 0.86,
+          "cycle_measure_factor": 0.9075191553171609,
+          "two_class_dag": 0.5350826739904555,
+          "two_class_single_trimer": 0.4649173260095445,
+          "full_dag": 0.15928796338568282,
+          "full_cyclic": 0.8407120366143171
+        },
+        {
+          "alpha": 0.88,
+          "cycle_measure_factor": 0.9201876506248751,
+          "two_class_dag": 0.5204605248008264,
+          "two_class_single_trimer": 0.4795394751991736,
+          "full_dag": 0.13062143740252263,
+          "full_cyclic": 0.8693785625974774
+        },
+        {
+          "alpha": 0.9,
+          "cycle_measure_factor": 0.9330329915368074,
+          "two_class_dag": 0.5055993769388174,
+          "two_class_single_trimer": 0.4944006230611826,
+          "full_dag": 0.10444113568253913,
+          "full_cyclic": 0.8955588643174609
+        },
+        {
+          "alpha": 0.92,
+          "cycle_measure_factor": 0.9460576467255959,
+          "two_class_dag": 0.4905216938646248,
+          "two_class_single_trimer": 0.5094783061353751,
+          "full_dag": 0.08124802125025779,
+          "full_cyclic": 0.9187519787497422
+        },
+        {
+          "alpha": 0.94,
+          "cycle_measure_factor": 0.9592641193252643,
+          "two_class_dag": 0.4752521773413967,
+          "two_class_single_trimer": 0.5247478226586033,
+          "full_dag": 0.061382557077096105,
+          "full_cyclic": 0.9386174429229039
+        },
+        {
+          "alpha": 0.96,
+          "cycle_measure_factor": 0.9726549474122855,
+          "two_class_dag": 0.4598176940290613,
+          "two_class_single_trimer": 0.5401823059709387,
+          "full_dag": 0.04497616968902192,
+          "full_cyclic": 0.955023830310978
+        },
+        {
+          "alpha": 0.98,
+          "cycle_measure_factor": 0.9862327044933592,
+          "two_class_dag": 0.4442471666389821,
+          "two_class_single_trimer": 0.5557528333610179,
+          "full_dag": 0.03193650713844041,
+          "full_cyclic": 0.9680634928615596
+        },
+        {
+          "alpha": 1.0,
+          "cycle_measure_factor": 1.0,
+          "two_class_dag": 0.42857142857142855,
+          "two_class_single_trimer": 0.5714285714285714,
+          "full_dag": 0.02197265625,
+          "full_cyclic": 0.97802734375
+        },
+        {
+          "alpha": 1.02,
+          "cycle_measure_factor": 1.013959479790029,
+          "two_class_dag": 0.41282304180757023,
+          "two_class_single_trimer": 0.5871769581924298,
+          "full_dag": 0.014653246751565223,
+          "full_cyclic": 0.9853467532484348
+        },
+        {
+          "alpha": 1.04,
+          "cycle_measure_factor": 1.0281138266560665,
+          "two_class_dag": 0.39703607877900604,
+          "two_class_single_trimer": 0.602963921220994,
+          "full_dag": 0.009479993236976507,
+          "full_cyclic": 0.9905200067630235
+        },
+        {
+          "alpha": 1.06,
+          "cycle_measure_factor": 1.0424657608411214,
+          "two_class_dag": 0.3812458699620701,
+          "two_class_single_trimer": 0.6187541300379299,
+          "full_dag": 0.005956831952925701,
+          "full_cyclic": 0.9940431680470743
+        },
+        {
+          "alpha": 1.08,
+          "cycle_measure_factor": 1.0570180405613805,
+          "two_class_dag": 0.3654887200051122,
+          "two_class_single_trimer": 0.6345112799948878,
+          "full_dag": 0.0036404053792674813,
+          "full_cyclic": 0.9963595946207325
+        },
+        {
+          "alpha": 1.1,
+          "cycle_measure_factor": 1.0717734625362931,
+          "two_class_dag": 0.3498015962523331,
+          "two_class_single_trimer": 0.6501984037476669,
+          "full_dag": 0.0021668841410414134,
+          "full_cyclic": 0.9978331158589586
+        },
+        {
+          "alpha": 1.12,
+          "cycle_measure_factor": 1.0867348625260582,
+          "two_class_dag": 0.33422179453097833,
+          "two_class_single_trimer": 0.6657782054690217,
+          "full_dag": 0.0012580199186563459,
+          "full_cyclic": 0.9987419800813436
+        },
+        {
+          "alpha": 1.14,
+          "cycle_measure_factor": 1.1019051158766107,
+          "two_class_dag": 0.31878658797156667,
+          "two_class_single_trimer": 0.6812134120284333,
+          "full_dag": 0.0007133170336646734,
+          "full_cyclic": 0.9992866829663353
+        },
+        {
+          "alpha": 1.16,
+          "cycle_measure_factor": 1.1172871380722198,
+          "two_class_dag": 0.3035328653862964,
+          "two_class_single_trimer": 0.6964671346137036,
+          "full_dag": 0.000395500314220284,
+          "full_cyclic": 0.9996044996857797
+        },
+        {
+          "alpha": 1.18,
+          "cycle_measure_factor": 1.1328838852957985,
+          "two_class_dag": 0.2884967662963043,
+          "two_class_single_trimer": 0.7115032337036957,
+          "full_dag": 0.0002146592681111917,
+          "full_cyclic": 0.9997853407318888
+        },
+        {
+          "alpha": 1.2,
+          "cycle_measure_factor": 1.1486983549970349,
+          "two_class_dag": 0.27371332003883775,
+          "two_class_single_trimer": 0.7262866799611623,
+          "full_dag": 0.00011415769752946083,
+          "full_cyclic": 0.9998858423024706
+        },
+        {
+          "alpha": 1.22,
+          "cycle_measure_factor": 1.1647335864684558,
+          "two_class_dag": 0.25921609647579297,
+          "two_class_single_trimer": 0.740783903524207,
+          "full_dag": 5.95356705071758e-05,
+          "full_cyclic": 0.9999404643294928
+        },
+        {
+          "alpha": 1.24,
+          "cycle_measure_factor": 1.1809926614295303,
+          "two_class_dag": 0.24503687565290486,
+          "two_class_single_trimer": 0.7549631243470951,
+          "full_dag": 3.0470911114727902e-05,
+          "full_cyclic": 0.9999695290888853
+        },
+        {
+          "alpha": 1.26,
+          "cycle_measure_factor": 1.1974787046189286,
+          "two_class_dag": 0.2312053433252915,
+          "two_class_single_trimer": 0.7687946566747085,
+          "full_dag": 1.5314817192182693e-05,
+          "full_cyclic": 0.9999846851828078
+        },
+        {
+          "alpha": 1.28,
+          "cycle_measure_factor": 1.214194884395047,
+          "two_class_dag": 0.2177488185852414,
+          "two_class_single_trimer": 0.7822511814147586,
+          "full_dag": 7.563219029845173e-06,
+          "full_cyclic": 0.9999924367809702
+        },
+        {
+          "alpha": 1.3,
+          "cycle_measure_factor": 1.2311444133449163,
+          "two_class_dag": 0.2046920189304931,
+          "two_class_single_trimer": 0.795307981069507,
+          "full_dag": 3.671922074658544e-06,
+          "full_cyclic": 0.9999963280779254
+        },
+        {
+          "alpha": 1.32,
+          "cycle_measure_factor": 1.2483305489016119,
+          "two_class_dag": 0.19205686703582064,
+          "two_class_single_trimer": 0.8079431329641793,
+          "full_dag": 1.7533658456941656e-06,
+          "full_cyclic": 0.9999982466341543
+        },
+        {
+          "alpha": 1.34,
+          "cycle_measure_factor": 1.26575659397028,
+          "two_class_dag": 0.1798623422864398,
+          "two_class_single_trimer": 0.8201376577135602,
+          "full_dag": 8.238044478466582e-07,
+          "full_cyclic": 0.9999991761955521
+        },
+        {
+          "alpha": 1.36,
+          "cycle_measure_factor": 1.2834258975629043,
+          "two_class_dag": 0.16812437885326073,
+          "two_class_single_trimer": 0.8318756211467393,
+          "full_dag": 3.8098710364615966e-07,
+          "full_cyclic": 0.9999996190128964
+        },
+        {
+          "alpha": 1.38,
+          "cycle_measure_factor": 1.3013418554419334,
+          "two_class_dag": 0.15685581079417826,
+          "two_class_single_trimer": 0.8431441892058218,
+          "full_dag": 1.7349074873940223e-07,
+          "full_cyclic": 0.9999998265092512
+        },
+        {
+          "alpha": 1.4,
+          "cycle_measure_factor": 1.3195079107728942,
+          "two_class_dag": 0.14606636340777585,
+          "two_class_single_trimer": 0.8539336365922241,
+          "full_dag": 7.781296347279381e-08,
+          "full_cyclic": 0.9999999221870365
+        },
+        {
+          "alpha": 1.42,
+          "cycle_measure_factor": 1.337927554786112,
+          "two_class_dag": 0.13576268889666013,
+          "two_class_single_trimer": 0.8642373111033399,
+          "full_dag": 3.4383649529662986e-08,
+          "full_cyclic": 0.9999999656163505
+        },
+        {
+          "alpha": 1.44,
+          "cycle_measure_factor": 1.3566043274476718,
+          "two_class_dag": 0.1259484433601802,
+          "two_class_single_trimer": 0.8740515566398198,
+          "full_dag": 1.4971899772618546e-08,
+          "full_cyclic": 0.9999999850281003
+        },
+        {
+          "alpha": 1.46,
+          "cycle_measure_factor": 1.3755418181397436,
+          "two_class_dag": 0.11662440126403605,
+          "two_class_single_trimer": 0.8833755987359639,
+          "full_dag": 6.425599496408774e-09,
+          "full_cyclic": 0.9999999935744005
+        },
+        {
+          "alpha": 1.48,
+          "cycle_measure_factor": 1.3947436663504054,
+          "two_class_dag": 0.10778860284986924,
+          "two_class_single_trimer": 0.8922113971501308,
+          "full_dag": 2.718541695453425e-09,
+          "full_cyclic": 0.9999999972814583
+        },
+        {
+          "alpha": 1.5,
+          "cycle_measure_factor": 1.4142135623730951,
+          "two_class_dag": 0.0994365294629125,
+          "two_class_single_trimer": 0.9005634705370875,
+          "full_dag": 1.1339797231699146e-09,
+          "full_cyclic": 0.9999999988660203
+        },
+        {
+          "alpha": 1.52,
+          "cycle_measure_factor": 1.4339552480158273,
+          "two_class_dag": 0.0915613014909435,
+          "two_class_single_trimer": 0.9084386985090565,
+          "full_dag": 4.664134389884915e-10,
+          "full_cyclic": 0.9999999995335865
+        },
+        {
+          "alpha": 1.54,
+          "cycle_measure_factor": 1.4539725173203106,
+          "two_class_dag": 0.08415389351438035,
+          "two_class_single_trimer": 0.9158461064856196,
+          "full_dag": 1.891784669260863e-10,
+          "full_cyclic": 0.9999999998108215
+        },
+        {
+          "alpha": 1.56,
+          "cycle_measure_factor": 1.4742692172911012,
+          "two_class_dag": 0.07720336134863234,
+          "two_class_single_trimer": 0.9227966386513676,
+          "full_dag": 7.567199945191245e-11,
+          "full_cyclic": 0.999999999924328
+        },
+        {
+          "alpha": 1.58,
+          "cycle_measure_factor": 1.4948492486349385,
+          "two_class_dag": 0.07069707589298904,
+          "two_class_single_trimer": 0.929302924107011,
+          "full_dag": 2.9852441192475105e-11,
+          "full_cyclic": 0.9999999999701475
+        },
+        {
+          "alpha": 1.6,
+          "cycle_measure_factor": 1.5157165665103982,
+          "two_class_dag": 0.06462095905863878,
+          "two_class_single_trimer": 0.9353790409413613,
+          "full_dag": 1.1614884662287317e-11,
+          "full_cyclic": 0.9999999999883851
+        },
+        {
+          "alpha": 1.62,
+          "cycle_measure_factor": 1.5368751812880124,
+          "two_class_dag": 0.058959717503066535,
+          "two_class_single_trimer": 0.9410402824969335,
+          "full_dag": 4.456986563404639e-12,
+          "full_cyclic": 0.999999999995543
+        },
+        {
+          "alpha": 1.64,
+          "cycle_measure_factor": 1.5583291593209996,
+          "two_class_dag": 0.05369707042015388,
+          "two_class_single_trimer": 0.9463029295798461,
+          "full_dag": 1.686756698073449e-12,
+          "full_cyclic": 0.9999999999983132
+        },
+        {
+          "alpha": 1.66,
+          "cycle_measure_factor": 1.5800826237267542,
+          "two_class_dag": 0.04881596819717031,
+          "two_class_single_trimer": 0.9511840318028297,
+          "full_dag": 6.295562891570263e-13,
+          "full_cyclic": 0.9999999999993704
+        },
+        {
+          "alpha": 1.68,
+          "cycle_measure_factor": 1.602139755179244,
+          "two_class_dag": 0.044298799326424075,
+          "two_class_single_trimer": 0.9557012006735759,
+          "full_dag": 2.3172216804325357e-13,
+          "full_cyclic": 0.9999999999997683
+        },
+        {
+          "alpha": 1.7,
+          "cycle_measure_factor": 1.624504792712471,
+          "two_class_dag": 0.04012758352890399,
+          "two_class_single_trimer": 0.959872416471096,
+          "full_dag": 8.410571528932614e-14,
+          "full_cyclic": 0.9999999999999158
+        },
+        {
+          "alpha": 1.72,
+          "cycle_measure_factor": 1.6471820345351462,
+          "two_class_dag": 0.036284149591896256,
+          "two_class_single_trimer": 0.9637158504081037,
+          "full_dag": 3.010072760848636e-14,
+          "full_cyclic": 0.9999999999999699
+        },
+        {
+          "alpha": 1.74,
+          "cycle_measure_factor": 1.6701758388567387,
+          "two_class_dag": 0.03275029692841084,
+          "two_class_single_trimer": 0.9672497030715892,
+          "full_dag": 1.0621498364721875e-14,
+          "full_cyclic": 0.9999999999999893
+        },
+        {
+          "alpha": 1.76,
+          "cycle_measure_factor": 1.6934906247250543,
+          "two_class_dag": 0.029507940323339955,
+          "two_class_single_trimer": 0.9704920596766601,
+          "full_dag": 3.694972039647737e-15,
+          "full_cyclic": 0.9999999999999963
+        },
+        {
+          "alpha": 1.78,
+          "cycle_measure_factor": 1.7171308728755075,
+          "two_class_dag": 0.026539237733263422,
+          "two_class_single_trimer": 0.9734607622667366,
+          "full_dag": 1.267092371704918e-15,
+          "full_cyclic": 0.9999999999999988
+        },
+        {
+          "alpha": 1.8,
+          "cycle_measure_factor": 1.7411011265922482,
+          "two_class_dag": 0.023826701350611844,
+          "two_class_single_trimer": 0.9761732986493882,
+          "full_dag": 4.282807664297365e-16,
+          "full_cyclic": 0.9999999999999996
+        },
+        {
+          "alpha": 1.82,
+          "cycle_measure_factor": 1.7654059925813097,
+          "two_class_dag": 0.02135329242810605,
+          "two_class_single_trimer": 0.978646707571894,
+          "full_dag": 1.4266585085341583e-16,
+          "full_cyclic": 0.9999999999999999
+        },
+        {
+          "alpha": 1.84,
+          "cycle_measure_factor": 1.790050141855945,
+          "two_class_dag": 0.019102500587818334,
+          "two_class_single_trimer": 0.9808974994121816,
+          "full_dag": 4.6830359666550694e-17,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.86,
+          "cycle_measure_factor": 1.8150383106343217,
+          "two_class_dag": 0.017058408514304624,
+          "two_class_single_trimer": 0.9829415914856954,
+          "full_dag": 1.514582377575511e-17,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.88,
+          "cycle_measure_factor": 1.8403753012497501,
+          "two_class_dag": 0.015205743057673205,
+          "two_class_single_trimer": 0.9847942569423268,
+          "full_dag": 4.825646704044681e-18,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.9,
+          "cycle_measure_factor": 1.8660659830736148,
+          "two_class_dag": 0.01352991385554678,
+          "two_class_single_trimer": 0.9864700861444532,
+          "full_dag": 1.5144403692902939e-18,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.92,
+          "cycle_measure_factor": 1.8921152934511918,
+          "two_class_dag": 0.012017040628369101,
+          "two_class_single_trimer": 0.9879829593716309,
+          "full_dag": 4.680771093473299e-19,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.94,
+          "cycle_measure_factor": 1.9185282386505287,
+          "two_class_dag": 0.01065397031618524,
+          "two_class_single_trimer": 0.9893460296838148,
+          "full_dag": 1.4245694709452937e-19,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.96,
+          "cycle_measure_factor": 1.945309894824571,
+          "two_class_dag": 0.009428285212497093,
+          "two_class_single_trimer": 0.9905717147875029,
+          "full_dag": 4.2685595779008466e-20,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.98,
+          "cycle_measure_factor": 1.9724654089867184,
+          "two_class_dag": 0.008328303217321838,
+          "two_class_single_trimer": 0.9916716967826782,
+          "full_dag": 1.259039074761579e-20,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 2.0,
+          "cycle_measure_factor": 2.0,
+          "two_class_dag": 0.00734307128196129,
+          "two_class_single_trimer": 0.9926569287180387,
+          "full_dag": 3.6549731080154136e-21,
+          "full_cyclic": 1.0
+        }
+      ],
+      "Z4": [
+        {
+          "alpha": 0.0,
+          "cycle_measure_factor": 0.25,
+          "two_class_dag": 0.9604783304614715,
+          "two_class_single_trimer": 0.03952166953852854,
+          "full_dag": 0.9589059964301471,
+          "full_cyclic": 0.04109400356985293
+        },
+        {
+          "alpha": 0.02,
+          "cycle_measure_factor": 0.25702845666401664,
+          "two_class_dag": 0.959220063363254,
+          "two_class_single_trimer": 0.04077993663674595,
+          "full_dag": 0.9575360941661936,
+          "full_cyclic": 0.04246390583380644
+        },
+        {
+          "alpha": 0.04,
+          "cycle_measure_factor": 0.26425451014034507,
+          "two_class_dag": 0.9578865206663842,
+          "two_class_single_trimer": 0.042113479333615755,
+          "full_dag": 0.9560796324275185,
+          "full_cyclic": 0.04392036757248152
+        },
+        {
+          "alpha": 0.06,
+          "cycle_measure_factor": 0.2716837156315145,
+          "two_class_dag": 0.9564721214364592,
+          "two_class_single_trimer": 0.04352787856354079,
+          "full_dag": 0.9545296421962443,
+          "full_cyclic": 0.045470357803755745
+        },
+        {
+          "alpha": 0.08,
+          "cycle_measure_factor": 0.279321784518055,
+          "two_class_dag": 0.9549707995671128,
+          "two_class_single_trimer": 0.04502920043288716,
+          "full_dag": 0.9528784710650052,
+          "full_cyclic": 0.04712152893499477
+        },
+        {
+          "alpha": 0.1,
+          "cycle_measure_factor": 0.2871745887492587,
+          "two_class_dag": 0.9533759569320742,
+          "two_class_single_trimer": 0.04662404306792578,
+          "full_dag": 0.9511177045056908,
+          "full_cyclic": 0.048882295494309225
+        },
+        {
+          "alpha": 0.12,
+          "cycle_measure_factor": 0.29524816535738263,
+          "two_class_dag": 0.9516804117873869,
+          "two_class_single_trimer": 0.04831958821261306,
+          "full_dag": 0.9492380767327333,
+          "full_cyclic": 0.050761923267266695
+        },
+        {
+          "alpha": 0.14,
+          "cycle_measure_factor": 0.30354872109876174,
+          "two_class_dag": 0.9498763419613487,
+          "two_class_single_trimer": 0.050123658038651264,
+          "full_dag": 0.9472293696105062,
+          "full_cyclic": 0.05277063038949381
+        },
+        {
+          "alpha": 0.16,
+          "cycle_measure_factor": 0.31208263722540297,
+          "two_class_dag": 0.9479552223369427,
+          "two_class_single_trimer": 0.05204477766305726,
+          "full_dag": 0.9450802977981723,
+          "full_cyclic": 0.054919702201827736
+        },
+        {
+          "alpha": 0.18,
+          "cycle_measure_factor": 0.32085647439072607,
+          "two_class_dag": 0.9459077561008531,
+          "two_class_single_trimer": 0.05409224389914691,
+          "full_dag": 0.9427783780226734,
+          "full_cyclic": 0.05722162197732661
+        },
+        {
+          "alpha": 0.2,
+          "cycle_measure_factor": 0.32987697769322355,
+          "two_class_dag": 0.9437237992064934,
+          "two_class_single_trimer": 0.05627620079350659,
+          "full_dag": 0.9403097800130341,
+          "full_cyclic": 0.05969021998696589
+        },
+        {
+          "alpha": 0.22,
+          "cycle_measure_factor": 0.3391510818619179,
+          "two_class_dag": 0.9413922774784016,
+          "two_class_single_trimer": 0.058607722521598404,
+          "full_dag": 0.9376591562055161,
+          "full_cyclic": 0.0623408437944839
+        },
+        {
+          "alpha": 0.24,
+          "cycle_measure_factor": 0.3486859165876013,
+          "two_class_dag": 0.938901095775314,
+          "two_class_single_trimer": 0.061098904224686,
+          "full_dag": 0.9348094468275892,
+          "full_cyclic": 0.06519055317241085
+        },
+        {
+          "alpha": 0.26,
+          "cycle_measure_factor": 0.3584888120039569,
+          "two_class_dag": 0.9362370386337436,
+          "two_class_single_trimer": 0.06376296136625637,
+          "full_dag": 0.9317416563729445,
+          "full_cyclic": 0.06825834362705552
+        },
+        {
+          "alpha": 0.28,
+          "cycle_measure_factor": 0.3685673043227753,
+          "two_class_dag": 0.9333856618388754,
+          "two_class_single_trimer": 0.06661433816112461,
+          "full_dag": 0.9284345967727736,
+          "full_cyclic": 0.07156540322722638
+        },
+        {
+          "alpha": 0.3,
+          "cycle_measure_factor": 0.3789291416275995,
+          "two_class_dag": 0.9303311744226996,
+          "two_class_single_trimer": 0.06966882557730036,
+          "full_dag": 0.9248645917281098,
+          "full_cyclic": 0.07513540827189025
+        },
+        {
+          "alpha": 0.32,
+          "cycle_measure_factor": 0.3895822898302499,
+          "two_class_dag": 0.9270563106803682,
+          "two_class_single_trimer": 0.0729436893196318,
+          "full_dag": 0.9210051356697867,
+          "full_cyclic": 0.0789948643302133
+        },
+        {
+          "alpha": 0.34,
+          "cycle_measure_factor": 0.40053493879481106,
+          "two_class_dag": 0.9235421919372623,
+          "two_class_single_trimer": 0.07645780806273772,
+          "full_dag": 0.9168264996265096,
+          "full_cyclic": 0.08317350037349036
+        },
+        {
+          "alpha": 0.36,
+          "cycle_measure_factor": 0.41179550863378656,
+          "two_class_dag": 0.9197681780070052,
+          "two_class_single_trimer": 0.08023182199299483,
+          "full_dag": 0.9122952748749257,
+          "full_cyclic": 0.08770472512507432
+        },
+        {
+          "alpha": 0.38,
+          "cycle_measure_factor": 0.42337265618126363,
+          "two_class_dag": 0.9157117085743477,
+          "two_class_single_trimer": 0.0842882914256523,
+          "full_dag": 0.9073738435801854,
+          "full_cyclic": 0.09262615641981464
+        },
+        {
+          "alpha": 0.4,
+          "cycle_measure_factor": 0.43527528164806206,
+          "two_class_dag": 0.9113481351409713,
+          "two_class_single_trimer": 0.08865186485902865,
+          "full_dag": 0.9020197636714581,
+          "full_cyclic": 0.09798023632854191
+        },
+        {
+          "alpha": 0.42,
+          "cycle_measure_factor": 0.44751253546398617,
+          "two_class_dag": 0.9066505447166922,
+          "two_class_single_trimer": 0.09334945528330785,
+          "full_dag": 0.8961850528922221,
+          "full_cyclic": 0.10381494710777794
+        },
+        {
+          "alpha": 0.44,
+          "cycle_measure_factor": 0.4600938253124376,
+          "two_class_dag": 0.9015895771595206,
+          "two_class_single_trimer": 0.0984104228404794,
+          "full_dag": 0.8898153542837475,
+          "full_cyclic": 0.11018464571625253
+        },
+        {
+          "alpha": 0.46,
+          "cycle_measure_factor": 0.47302882336279795,
+          "two_class_dag": 0.8961332390085641,
+          "two_class_single_trimer": 0.10386676099143588,
+          "full_dag": 0.8828489622774477,
+          "full_cyclic": 0.11715103772255231
+        },
+        {
+          "alpha": 0.48,
+          "cycle_measure_factor": 0.4863274737061427,
+          "two_class_dag": 0.8902467178640973,
+          "two_class_single_trimer": 0.10975328213590274,
+          "full_dag": 0.8752156850944003,
+          "full_cyclic": 0.12478431490559971
+        },
+        {
+          "alpha": 0.5,
+          "cycle_measure_factor": 0.5,
+          "two_class_dag": 0.8838922029064016,
+          "two_class_single_trimer": 0.11610779709359842,
+          "full_dag": 0.8668355153423815,
+          "full_cyclic": 0.13316448465761854
+        },
+        {
+          "alpha": 0.52,
+          "cycle_measure_factor": 0.5140569133280333,
+          "two_class_dag": 0.8770287190720107,
+          "two_class_single_trimer": 0.12297128092798926,
+          "full_dag": 0.8576170767373534,
+          "full_cyclic": 0.14238292326264657
+        },
+        {
+          "alpha": 0.54,
+          "cycle_measure_factor": 0.5285090202806902,
+          "two_class_dag": 0.869611984788515,
+          "two_class_single_trimer": 0.13038801521148502,
+          "full_dag": 0.8474558111299763,
+          "full_cyclic": 0.15254418887002374
+        },
+        {
+          "alpha": 0.56,
+          "cycle_measure_factor": 0.5433674312630291,
+          "two_class_dag": 0.8615943060706278,
+          "two_class_single_trimer": 0.1384056939293722,
+          "full_dag": 0.8362318672151439,
+          "full_cyclic": 0.16376813278485614
+        },
+        {
+          "alpha": 0.58,
+          "cycle_measure_factor": 0.5586435690361099,
+          "two_class_dag": 0.8529245232538174,
+          "two_class_single_trimer": 0.1470754767461826,
+          "full_dag": 0.8238076517921848,
+          "full_cyclic": 0.17619234820781515
+        },
+        {
+          "alpha": 0.6,
+          "cycle_measure_factor": 0.5743491774985174,
+          "two_class_dag": 0.8435480307169317,
+          "two_class_single_trimer": 0.15645196928306826,
+          "full_dag": 0.8100250086688082,
+          "full_cyclic": 0.18997499133119178
+        },
+        {
+          "alpha": 0.62,
+          "cycle_measure_factor": 0.5904963307147651,
+          "two_class_dag": 0.8334068946087806,
+          "two_class_single_trimer": 0.1665931053912194,
+          "full_dag": 0.7947020036200924,
+          "full_cyclic": 0.20529799637990764
+        },
+        {
+          "alpha": 0.64,
+          "cycle_measure_factor": 0.6070974421975235,
+          "two_class_dag": 0.8224400987630411,
+          "two_class_single_trimer": 0.17755990123695886,
+          "full_dag": 0.7776293239389914,
+          "full_cyclic": 0.22237067606100858
+        },
+        {
+          "alpha": 0.66,
+          "cycle_measure_factor": 0.6241652744508059,
+          "two_class_dag": 0.8105839544732651,
+          "two_class_single_trimer": 0.18941604552673486,
+          "full_dag": 0.758566361622362,
+          "full_cyclic": 0.24143363837763798
+        },
+        {
+          "alpha": 0.68,
+          "cycle_measure_factor": 0.6417129487814521,
+          "two_class_dag": 0.7977727152661219,
+          "two_class_single_trimer": 0.20222728473387808,
+          "full_dag": 0.737237163909834,
+          "full_cyclic": 0.26276283609016604
+        },
+        {
+          "alpha": 0.7,
+          "cycle_measure_factor": 0.6597539553864471,
+          "two_class_dag": 0.7839394427113151,
+          "two_class_single_trimer": 0.2160605572886849,
+          "full_dag": 0.7133266451517295,
+          "full_cyclic": 0.2866733548482705
+        },
+        {
+          "alpha": 0.72,
+          "cycle_measure_factor": 0.6783021637238359,
+          "two_class_dag": 0.7690171728298388,
+          "two_class_single_trimer": 0.23098282717016116,
+          "full_dag": 0.686477831261145,
+          "full_cyclic": 0.31352216873885497
+        },
+        {
+          "alpha": 0.74,
+          "cycle_measure_factor": 0.6973718331752027,
+          "two_class_dag": 0.7529404336748992,
+          "two_class_single_trimer": 0.24705956632510084,
+          "full_dag": 0.6562915735156036,
+          "full_cyclic": 0.34370842648439637
+        },
+        {
+          "alpha": 0.76,
+          "cycle_measure_factor": 0.7169776240079136,
+          "two_class_dag": 0.7356471616682388,
+          "two_class_single_trimer": 0.26435283833176115,
+          "full_dag": 0.6223313220719383,
+          "full_cyclic": 0.3776686779280617
+        },
+        {
+          "alpha": 0.78,
+          "cycle_measure_factor": 0.7371346086455506,
+          "two_class_dag": 0.7170810554313325,
+          "two_class_single_trimer": 0.2829189445686675,
+          "full_dag": 0.5841375039254023,
+          "full_cyclic": 0.4158624960745977
+        },
+        {
+          "alpha": 0.8,
+          "cycle_measure_factor": 0.7578582832551991,
+          "two_class_dag": 0.6971943890398902,
+          "two_class_single_trimer": 0.30280561096010983,
+          "full_dag": 0.5412592445600655,
+          "full_cyclic": 0.45874075543993453
+        },
+        {
+          "alpha": 0.82,
+          "cycle_measure_factor": 0.7791645796604998,
+          "two_class_dag": 0.6759512796749969,
+          "two_class_single_trimer": 0.3240487203250031,
+          "full_dag": 0.4933160712689222,
+          "full_cyclic": 0.5066839287310778
+        },
+        {
+          "alpha": 0.84,
+          "cycle_measure_factor": 0.801069877589622,
+          "two_class_dag": 0.6533313656862685,
+          "two_class_single_trimer": 0.3466686343137315,
+          "full_dag": 0.44010881540882235,
+          "full_cyclic": 0.5598911845911776
+        },
+        {
+          "alpha": 0.86,
+          "cycle_measure_factor": 0.8235910172675731,
+          "two_class_dag": 0.6293337991618819,
+          "two_class_single_trimer": 0.3706662008381181,
+          "full_dag": 0.3818049780357849,
+          "full_cyclic": 0.6181950219642152
+        },
+        {
+          "alpha": 0.88,
+          "cycle_measure_factor": 0.8467453123625271,
+          "two_class_dag": 0.6039813929388662,
+          "two_class_single_trimer": 0.3960186070611338,
+          "full_dag": 0.3192204535262811,
+          "full_cyclic": 0.680779546473719
+        },
+        {
+          "alpha": 0.9,
+          "cycle_measure_factor": 0.8705505632961241,
+          "two_class_dag": 0.5773246888972093,
+          "two_class_single_trimer": 0.42267531110279066,
+          "full_dag": 0.2541826412115386,
+          "full_cyclic": 0.7458173587884613
+        },
+        {
+          "alpha": 0.92,
+          "cycle_measure_factor": 0.8950250709279725,
+          "two_class_dag": 0.549445639123007,
+          "two_class_single_trimer": 0.45055436087699297,
+          "full_dag": 0.18984602959200406,
+          "full_cyclic": 0.810153970407996
+        },
+        {
+          "alpha": 0.94,
+          "cycle_measure_factor": 0.9201876506248751,
+          "two_class_dag": 0.5204605248008264,
+          "two_class_single_trimer": 0.4795394751991736,
+          "full_dag": 0.13062143740252263,
+          "full_cyclic": 0.8693785625974774
+        },
+        {
+          "alpha": 0.96,
+          "cycle_measure_factor": 0.9460576467255959,
+          "two_class_dag": 0.4905216938646248,
+          "two_class_single_trimer": 0.5094783061353751,
+          "full_dag": 0.08124802125025779,
+          "full_cyclic": 0.9187519787497422
+        },
+        {
+          "alpha": 0.98,
+          "cycle_measure_factor": 0.9726549474122855,
+          "two_class_dag": 0.4598176940290613,
+          "two_class_single_trimer": 0.5401823059709387,
+          "full_dag": 0.04497616968902192,
+          "full_cyclic": 0.955023830310978
+        },
+        {
+          "alpha": 1.0,
+          "cycle_measure_factor": 1.0,
+          "two_class_dag": 0.42857142857142855,
+          "two_class_single_trimer": 0.5714285714285714,
+          "full_dag": 0.02197265625,
+          "full_cyclic": 0.97802734375
+        },
+        {
+          "alpha": 1.02,
+          "cycle_measure_factor": 1.0281138266560665,
+          "two_class_dag": 0.39703607877900604,
+          "two_class_single_trimer": 0.602963921220994,
+          "full_dag": 0.009479993236976507,
+          "full_cyclic": 0.9905200067630235
+        },
+        {
+          "alpha": 1.04,
+          "cycle_measure_factor": 1.0570180405613805,
+          "two_class_dag": 0.3654887200051122,
+          "two_class_single_trimer": 0.6345112799948878,
+          "full_dag": 0.0036404053792674813,
+          "full_cyclic": 0.9963595946207325
+        },
+        {
+          "alpha": 1.06,
+          "cycle_measure_factor": 1.0867348625260582,
+          "two_class_dag": 0.33422179453097833,
+          "two_class_single_trimer": 0.6657782054690217,
+          "full_dag": 0.0012580199186563459,
+          "full_cyclic": 0.9987419800813436
+        },
+        {
+          "alpha": 1.08,
+          "cycle_measure_factor": 1.11728713807222,
+          "two_class_dag": 0.3035328653862962,
+          "two_class_single_trimer": 0.6964671346137038,
+          "full_dag": 0.00039550031422028046,
+          "full_cyclic": 0.9996044996857797
+        },
+        {
+          "alpha": 1.1,
+          "cycle_measure_factor": 1.148698354997035,
+          "two_class_dag": 0.2737133200388375,
+          "two_class_single_trimer": 0.7262866799611625,
+          "full_dag": 0.00011415769752946083,
+          "full_cyclic": 0.9998858423024706
+        },
+        {
+          "alpha": 1.12,
+          "cycle_measure_factor": 1.1809926614295305,
+          "two_class_dag": 0.24503687565290466,
+          "two_class_single_trimer": 0.7549631243470953,
+          "full_dag": 3.0470911114727794e-05,
+          "full_cyclic": 0.9999695290888853
+        },
+        {
+          "alpha": 1.14,
+          "cycle_measure_factor": 1.2141948843950467,
+          "two_class_dag": 0.21774881858524156,
+          "two_class_single_trimer": 0.7822511814147585,
+          "full_dag": 7.563219029845173e-06,
+          "full_cyclic": 0.9999924367809702
+        },
+        {
+          "alpha": 1.16,
+          "cycle_measure_factor": 1.2483305489016119,
+          "two_class_dag": 0.19205686703582064,
+          "two_class_single_trimer": 0.8079431329641793,
+          "full_dag": 1.7533658456941656e-06,
+          "full_cyclic": 0.9999982466341543
+        },
+        {
+          "alpha": 1.18,
+          "cycle_measure_factor": 1.283425897562904,
+          "two_class_dag": 0.1681243788532609,
+          "two_class_single_trimer": 0.8318756211467391,
+          "full_dag": 3.8098710364615966e-07,
+          "full_cyclic": 0.9999996190128964
+        },
+        {
+          "alpha": 1.2,
+          "cycle_measure_factor": 1.3195079107728942,
+          "two_class_dag": 0.14606636340777585,
+          "two_class_single_trimer": 0.8539336365922241,
+          "full_dag": 7.781296347279381e-08,
+          "full_cyclic": 0.9999999221870365
+        },
+        {
+          "alpha": 1.22,
+          "cycle_measure_factor": 1.3566043274476718,
+          "two_class_dag": 0.1259484433601802,
+          "two_class_single_trimer": 0.8740515566398198,
+          "full_dag": 1.4971899772618546e-08,
+          "full_cyclic": 0.9999999850281003
+        },
+        {
+          "alpha": 1.24,
+          "cycle_measure_factor": 1.3947436663504054,
+          "two_class_dag": 0.10778860284986924,
+          "two_class_single_trimer": 0.8922113971501308,
+          "full_dag": 2.718541695453425e-09,
+          "full_cyclic": 0.9999999972814583
+        },
+        {
+          "alpha": 1.26,
+          "cycle_measure_factor": 1.4339552480158273,
+          "two_class_dag": 0.0915613014909435,
+          "two_class_single_trimer": 0.9084386985090565,
+          "full_dag": 4.664134389884915e-10,
+          "full_cyclic": 0.9999999995335865
+        },
+        {
+          "alpha": 1.28,
+          "cycle_measure_factor": 1.4742692172911012,
+          "two_class_dag": 0.07720336134863234,
+          "two_class_single_trimer": 0.9227966386513676,
+          "full_dag": 7.567199945191245e-11,
+          "full_cyclic": 0.999999999924328
+        },
+        {
+          "alpha": 1.3,
+          "cycle_measure_factor": 1.5157165665103982,
+          "two_class_dag": 0.06462095905863878,
+          "two_class_single_trimer": 0.9353790409413613,
+          "full_dag": 1.1614884662287317e-11,
+          "full_cyclic": 0.9999999999883851
+        },
+        {
+          "alpha": 1.32,
+          "cycle_measure_factor": 1.5583291593209998,
+          "two_class_dag": 0.053697070420153814,
+          "two_class_single_trimer": 0.9463029295798462,
+          "full_dag": 1.686756698073449e-12,
+          "full_cyclic": 0.9999999999983132
+        },
+        {
+          "alpha": 1.34,
+          "cycle_measure_factor": 1.6021397551792442,
+          "two_class_dag": 0.04429879932642403,
+          "two_class_single_trimer": 0.955701200673576,
+          "full_dag": 2.3172216804325357e-13,
+          "full_cyclic": 0.9999999999997683
+        },
+        {
+          "alpha": 1.36,
+          "cycle_measure_factor": 1.6471820345351464,
+          "two_class_dag": 0.03628414959189622,
+          "two_class_single_trimer": 0.9637158504081038,
+          "full_dag": 3.010072760848636e-14,
+          "full_cyclic": 0.9999999999999699
+        },
+        {
+          "alpha": 1.38,
+          "cycle_measure_factor": 1.693490624725054,
+          "two_class_dag": 0.02950794032333998,
+          "two_class_single_trimer": 0.97049205967666,
+          "full_dag": 3.694972039647764e-15,
+          "full_cyclic": 0.9999999999999963
+        },
+        {
+          "alpha": 1.4,
+          "cycle_measure_factor": 1.741101126592248,
+          "two_class_dag": 0.023826701350611868,
+          "two_class_single_trimer": 0.9761732986493882,
+          "full_dag": 4.282807664297487e-16,
+          "full_cyclic": 0.9999999999999996
+        },
+        {
+          "alpha": 1.42,
+          "cycle_measure_factor": 1.7900501418559447,
+          "two_class_dag": 0.019102500587818344,
+          "two_class_single_trimer": 0.9808974994121816,
+          "full_dag": 4.6830359666550694e-17,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.44,
+          "cycle_measure_factor": 1.8403753012497501,
+          "two_class_dag": 0.015205743057673205,
+          "two_class_single_trimer": 0.9847942569423268,
+          "full_dag": 4.825646704044681e-18,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.46,
+          "cycle_measure_factor": 1.8921152934511918,
+          "two_class_dag": 0.012017040628369101,
+          "two_class_single_trimer": 0.9879829593716309,
+          "full_dag": 4.680771093473299e-19,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.48,
+          "cycle_measure_factor": 1.945309894824571,
+          "two_class_dag": 0.009428285212497093,
+          "two_class_single_trimer": 0.9905717147875029,
+          "full_dag": 4.2685595779008466e-20,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.5,
+          "cycle_measure_factor": 2.0,
+          "two_class_dag": 0.00734307128196129,
+          "two_class_single_trimer": 0.9926569287180387,
+          "full_dag": 3.6549731080154136e-21,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.52,
+          "cycle_measure_factor": 2.056227653312133,
+          "two_class_dag": 0.005676611681338085,
+          "two_class_single_trimer": 0.994323388318662,
+          "full_dag": 2.9345097126278856e-22,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.54,
+          "cycle_measure_factor": 2.114036081122761,
+          "two_class_dag": 0.004355279109613944,
+          "two_class_single_trimer": 0.995644720890386,
+          "full_dag": 2.2060801835276313e-23,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.56,
+          "cycle_measure_factor": 2.1734697250521164,
+          "two_class_dag": 0.003315888616467797,
+          "two_class_single_trimer": 0.9966841113835322,
+          "full_dag": 1.5506231670646521e-24,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.58,
+          "cycle_measure_factor": 2.23457427614444,
+          "two_class_dag": 0.0025048172785933965,
+          "two_class_single_trimer": 0.9974951827214066,
+          "full_dag": 1.0175051475843204e-25,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.6,
+          "cycle_measure_factor": 2.29739670999407,
+          "two_class_dag": 0.0018770381151392728,
+          "two_class_single_trimer": 0.9981229618848607,
+          "full_dag": 6.223599246524454e-27,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.62,
+          "cycle_measure_factor": 2.361985322859061,
+          "two_class_dag": 0.0013951276439912496,
+          "two_class_single_trimer": 0.9986048723560087,
+          "full_dag": 3.5427070059800523e-28,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.64,
+          "cycle_measure_factor": 2.4283897687900935,
+          "two_class_dag": 0.0010282909954129407,
+          "two_class_single_trimer": 0.9989717090045871,
+          "full_dag": 1.8737745354408585e-29,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.66,
+          "cycle_measure_factor": 2.4966610978032238,
+          "two_class_dag": 0.0007514354535235338,
+          "two_class_single_trimer": 0.9992485645464765,
+          "full_dag": 9.193369359987147e-31,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.68,
+          "cycle_measure_factor": 2.566851795125808,
+          "two_class_dag": 0.0005443126639213298,
+          "two_class_single_trimer": 0.9994556873360787,
+          "full_dag": 4.1771679222441896e-32,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.7,
+          "cycle_measure_factor": 2.6390158215457884,
+          "two_class_dag": 0.0003907413343743319,
+          "two_class_single_trimer": 0.9996092586656257,
+          "full_dag": 1.754696599883006e-33,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.72,
+          "cycle_measure_factor": 2.7132086548953436,
+          "two_class_dag": 0.0002779157914643984,
+          "two_class_single_trimer": 0.9997220842085356,
+          "full_dag": 6.80278999279825e-35,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.74,
+          "cycle_measure_factor": 2.7894873327008107,
+          "two_class_dag": 0.00019580094222085005,
+          "two_class_single_trimer": 0.9998041990577792,
+          "full_dag": 2.4298450645614182e-36,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.76,
+          "cycle_measure_factor": 2.8679104960316546,
+          "two_class_dag": 0.00013661073854418087,
+          "two_class_single_trimer": 0.9998633892614558,
+          "full_dag": 7.981932586088866e-38,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.78,
+          "cycle_measure_factor": 2.9485384345822023,
+          "two_class_dag": 9.436489273661495e-05,
+          "two_class_single_trimer": 0.9999056351072634,
+          "full_dag": 2.407117006319978e-39,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.8,
+          "cycle_measure_factor": 3.0314331330207964,
+          "two_class_dag": 6.451711722953358e-05,
+          "two_class_single_trimer": 0.9999354828827705,
+          "full_dag": 6.652092599476119e-41,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.82,
+          "cycle_measure_factor": 3.1166583186419996,
+          "two_class_dag": 4.364736706346564e-05,
+          "two_class_single_trimer": 0.9999563526329366,
+          "full_dag": 1.6814903856458927e-42,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.84,
+          "cycle_measure_factor": 3.2042795103584885,
+          "two_class_dag": 2.9210287656937556e-05,
+          "two_class_single_trimer": 0.9999707897123431,
+          "full_dag": 3.8806067308826683e-44,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.86,
+          "cycle_measure_factor": 3.294364069070293,
+          "two_class_dag": 1.933217836545639e-05,
+          "two_class_single_trimer": 0.9999806678216345,
+          "full_dag": 8.16130114023832e-46,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.88,
+          "cycle_measure_factor": 3.386981249450108,
+          "two_class_dag": 1.2649163545482567e-05,
+          "two_class_single_trimer": 0.9999873508364545,
+          "full_dag": 1.5611712401630836e-47,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.9,
+          "cycle_measure_factor": 3.482202253184496,
+          "two_class_dag": 8.179826912768925e-06,
+          "two_class_single_trimer": 0.9999918201730872,
+          "full_dag": 2.7110750350875837e-49,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.92,
+          "cycle_measure_factor": 3.5801002837118894,
+          "two_class_dag": 5.226238998430843e-06,
+          "two_class_single_trimer": 0.9999947737610015,
+          "full_dag": 4.26572351530862e-51,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.94,
+          "cycle_measure_factor": 3.6807506024995003,
+          "two_class_dag": 3.2980336480348737e-06,
+          "two_class_single_trimer": 0.9999967019663519,
+          "full_dag": 6.069548026780947e-53,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.96,
+          "cycle_measure_factor": 3.7842305869023836,
+          "two_class_dag": 2.0549231202628094e-06,
+          "two_class_single_trimer": 0.9999979450768798,
+          "full_dag": 7.794297479003137e-55,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.98,
+          "cycle_measure_factor": 3.890619789649142,
+          "two_class_dag": 1.2637492184690768e-06,
+          "two_class_single_trimer": 0.9999987362507815,
+          "full_dag": 9.01553337244416e-57,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 2.0,
+          "cycle_measure_factor": 4.0,
+          "two_class_dag": 7.668267266358825e-07,
+          "two_class_single_trimer": 0.9999992331732733,
+          "full_dag": 9.374089240884313e-59,
+          "full_cyclic": 1.0
+        }
+      ],
+      "S4": [
+        {
+          "alpha": 0.0,
+          "cycle_measure_factor": 0.625,
+          "two_class_dag": 0.8099888651749962,
+          "two_class_single_trimer": 0.19001113482500376,
+          "full_dag": 0.7575925966972394,
+          "full_cyclic": 0.24240740330276056
+        },
+        {
+          "alpha": 0.02,
+          "cycle_measure_factor": 0.6296612793915101,
+          "two_class_dag": 0.8066395003344273,
+          "two_class_single_trimer": 0.19336049966557267,
+          "full_dag": 0.7520812752337421,
+          "full_cyclic": 0.24791872476625787
+        },
+        {
+          "alpha": 0.04,
+          "cycle_measure_factor": 0.6344042083540741,
+          "two_class_dag": 0.803185661558889,
+          "two_class_single_trimer": 0.19681433844111096,
+          "full_dag": 0.7463431999819924,
+          "full_cyclic": 0.2536568000180076
+        },
+        {
+          "alpha": 0.06,
+          "cycle_measure_factor": 0.6392303928155327,
+          "two_class_dag": 0.7996236736935403,
+          "two_class_single_trimer": 0.20037632630645974,
+          "full_dag": 0.7403666116676179,
+          "full_cyclic": 0.25963338833238214
+        },
+        {
+          "alpha": 0.08,
+          "cycle_measure_factor": 0.6441414742266875,
+          "two_class_dag": 0.7959497407489099,
+          "two_class_single_trimer": 0.2040502592510901,
+          "full_dag": 0.7341390527222523,
+          "full_cyclic": 0.2658609472777477
+        },
+        {
+          "alpha": 0.1,
+          "cycle_measure_factor": 0.6491391304256164,
+          "two_class_dag": 0.7921599445000301,
+          "two_class_single_trimer": 0.20784005549996987,
+          "full_dag": 0.7276473262274765,
+          "full_cyclic": 0.2723526737725235
+        },
+        {
+          "alpha": 0.12,
+          "cycle_measure_factor": 0.6542250765244116,
+          "two_class_dag": 0.7882502434692419,
+          "two_class_single_trimer": 0.21174975653075812,
+          "full_dag": 0.720877453577546,
+          "full_cyclic": 0.27912254642245404
+        },
+        {
+          "alpha": 0.14,
+          "cycle_measure_factor": 0.6594010658189463,
+          "two_class_dag": 0.7842164723568162,
+          "two_class_single_trimer": 0.21578352764318376,
+          "full_dag": 0.713814631191927,
+          "full_cyclic": 0.286185368808073
+        },
+        {
+          "alpha": 0.16,
+          "cycle_measure_factor": 0.6646688907222889,
+          "two_class_dag": 0.7800543419905837,
+          "two_class_single_trimer": 0.21994565800941634,
+          "full_dag": 0.7064431867399447,
+          "full_cyclic": 0.29355681326005534
+        },
+        {
+          "alpha": 0.18,
+          "cycle_measure_factor": 0.6700303837224041,
+          "two_class_dag": 0.7757594398733484,
+          "two_class_single_trimer": 0.2242405601266516,
+          "full_dag": 0.6987465355081417,
+          "full_cyclic": 0.3012534644918583
+        },
+        {
+          "alpha": 0.2,
+          "cycle_measure_factor": 0.6754874183647961,
+          "two_class_dag": 0.7713272314149924,
+          "two_class_single_trimer": 0.22867276858500762,
+          "full_dag": 0.6907071377545034,
+          "full_cyclic": 0.30929286224549657
+        },
+        {
+          "alpha": 0.22,
+          "cycle_measure_factor": 0.6810419102607669,
+          "two_class_dag": 0.7667530619448364,
+          "two_class_single_trimer": 0.2332469380551636,
+          "full_dag": 0.6823064581649687,
+          "full_cyclic": 0.3176935418350313
+        },
+        {
+          "alpha": 0.24,
+          "cycle_measure_factor": 0.6866958181219828,
+          "two_class_dag": 0.7620321596090055,
+          "two_class_single_trimer": 0.2379678403909945,
+          "full_dag": 0.6735249288714885,
+          "full_cyclic": 0.3264750711285115
+        },
+        {
+          "alpha": 0.26,
+          "cycle_measure_factor": 0.6924511448220582,
+          "two_class_dag": 0.7571596392672143,
+          "two_class_single_trimer": 0.2428403607327857,
+          "full_dag": 0.6643419179230591,
+          "full_cyclic": 0.3356580820769409
+        },
+        {
+          "alpha": 0.28,
+          "cycle_measure_factor": 0.698309938485891,
+          "two_class_dag": 0.7521305075134713,
+          "two_class_single_trimer": 0.24786949248652868,
+          "full_dag": 0.6547357056473515,
+          "full_cyclic": 0.3452642943526485
+        },
+        {
+          "alpha": 0.3,
+          "cycle_measure_factor": 0.7042742936074956,
+          "two_class_dag": 0.7469396689556675,
+          "two_class_single_trimer": 0.25306033104433245,
+          "full_dag": 0.6446834720242074,
+          "full_cyclic": 0.3553165279757926
+        },
+        {
+          "alpha": 0.32,
+          "cycle_measure_factor": 0.7103463521971113,
+          "two_class_dag": 0.7415819338997043,
+          "two_class_single_trimer": 0.2584180661002957,
+          "full_dag": 0.634161299049066,
+          "full_cyclic": 0.36583870095093396
+        },
+        {
+          "alpha": 0.34,
+          "cycle_measure_factor": 0.7165283049583718,
+          "two_class_dag": 0.7360520275946589,
+          "two_class_single_trimer": 0.26394797240534107,
+          "full_dag": 0.6231441931336982,
+          "full_cyclic": 0.3768558068663018
+        },
+        {
+          "alpha": 0.36,
+          "cycle_measure_factor": 0.7228223924963572,
+          "two_class_dag": 0.7303446012062544,
+          "two_class_single_trimer": 0.26965539879374556,
+          "full_dag": 0.6116061339201344,
+          "full_cyclic": 0.3883938660798656
+        },
+        {
+          "alpha": 0.38,
+          "cycle_measure_factor": 0.7292309065573607,
+          "two_class_dag": 0.7244542446964264,
+          "two_class_single_trimer": 0.2755457553035736,
+          "full_dag": 0.599520157529283,
+          "full_cyclic": 0.400479842470717
+        },
+        {
+          "alpha": 0.4,
+          "cycle_measure_factor": 0.7357561913012338,
+          "two_class_dag": 0.7183755017967749,
+          "two_class_single_trimer": 0.2816244982032251,
+          "full_dag": 0.586858484291087,
+          "full_cyclic": 0.413141515708913
+        },
+        {
+          "alpha": 0.42,
+          "cycle_measure_factor": 0.7424006446071925,
+          "two_class_dag": 0.7121028872728415,
+          "two_class_single_trimer": 0.28789711272715846,
+          "full_dag": 0.5735927034807109,
+          "full_cyclic": 0.4264072965192891
+        },
+        {
+          "alpha": 0.44,
+          "cycle_measure_factor": 0.7491667194139908,
+          "two_class_dag": 0.7056309066840918,
+          "two_class_single_trimer": 0.2943690933159082,
+          "full_dag": 0.5596940305881991,
+          "full_cyclic": 0.4403059694118009
+        },
+        {
+          "alpha": 0.46,
+          "cycle_measure_factor": 0.7560569250954022,
+          "two_class_dag": 0.698954078850734,
+          "two_class_single_trimer": 0.301045921149266,
+          "full_dag": 0.5451336562503116,
+          "full_cyclic": 0.4548663437496884
+        },
+        {
+          "alpha": 0.48,
+          "cycle_measure_factor": 0.7630738288719585,
+          "two_class_dag": 0.6920669612425888,
+          "two_class_single_trimer": 0.3079330387574112,
+          "full_dag": 0.5298832102237606,
+          "full_cyclic": 0.4701167897762394
+        },
+        {
+          "alpha": 0.5,
+          "cycle_measure_factor": 0.7702200572599405,
+          "two_class_dag": 0.6849641785064656,
+          "two_class_single_trimer": 0.3150358214935344,
+          "full_dag": 0.5139153686955238,
+          "full_cyclic": 0.4860846313044762
+        },
+        {
+          "alpha": 0.52,
+          "cycle_measure_factor": 0.777498297558629,
+          "two_class_dag": 0.6776404543462867,
+          "two_class_single_trimer": 0.3223595456537133,
+          "full_dag": 0.49720463874171794,
+          "full_cyclic": 0.5027953612582821
+        },
+        {
+          "alpha": 0.54,
+          "cycle_measure_factor": 0.7849112993768594,
+          "two_class_dag": 0.6700906469636864,
+          "two_class_single_trimer": 0.32990935303631364,
+          "full_dag": 0.4797283596625463,
+          "full_cyclic": 0.5202716403374537
+        },
+        {
+          "alpha": 0.56,
+          "cycle_measure_factor": 0.7924618761999468,
+          "two_class_dag": 0.6623097882551726,
+          "two_class_single_trimer": 0.3376902117448274,
+          "full_dag": 0.46146796680417373,
+          "full_cyclic": 0.5385320331958263
+        },
+        {
+          "alpha": 0.58,
+          "cycle_measure_factor": 0.8001529069980862,
+          "two_class_dag": 0.6542931269442043,
+          "two_class_single_trimer": 0.3457068730557957,
+          "full_dag": 0.4424105685312316,
+          "full_cyclic": 0.5575894314687684
+        },
+        {
+          "alpha": 0.6,
+          "cycle_measure_factor": 0.8079873378773524,
+          "two_class_dag": 0.6460361758017075,
+          "two_class_single_trimer": 0.35396382419829253,
+          "full_dag": 0.42255088987680445,
+          "full_cyclic": 0.5774491101231956
+        },
+        {
+          "alpha": 0.62,
+          "cycle_measure_factor": 0.8159681837744639,
+          "two_class_dag": 0.6375347630755234,
+          "two_class_single_trimer": 0.36246523692447663,
+          "full_dag": 0.40189363488192753,
+          "full_cyclic": 0.5981063651180725
+        },
+        {
+          "alpha": 0.64,
+          "cycle_measure_factor": 0.8240985301965038,
+          "two_class_dag": 0.6287850882069516,
+          "two_class_single_trimer": 0.37121491179304844,
+          "full_dag": 0.3804563104072758,
+          "full_cyclic": 0.6195436895927242
+        },
+        {
+          "alpha": 0.66,
+          "cycle_measure_factor": 0.832381535006823,
+          "two_class_dag": 0.6197837818598033,
+          "two_class_single_trimer": 0.3802162181401967,
+          "full_dag": 0.3582725324150698,
+          "full_cyclic": 0.6417274675849303
+        },
+        {
+          "alpha": 0.68,
+          "cycle_measure_factor": 0.8408204302583865,
+          "two_class_dag": 0.6105279702231085,
+          "two_class_single_trimer": 0.38947202977689155,
+          "full_dag": 0.33539579477441456,
+          "full_cyclic": 0.6646042052255854
+        },
+        {
+          "alpha": 0.7,
+          "cycle_measure_factor": 0.8494185240758588,
+          "two_class_dag": 0.6010153434718429,
+          "two_class_single_trimer": 0.39898465652815707,
+          "full_dag": 0.31190361224515795,
+          "full_cyclic": 0.688096387754842
+        },
+        {
+          "alpha": 0.72,
+          "cycle_measure_factor": 0.8581792025877593,
+          "two_class_dag": 0.5912442281799095,
+          "two_class_single_trimer": 0.4087557718200905,
+          "full_dag": 0.28790184430816035,
+          "full_cyclic": 0.7120981556918397
+        },
+        {
+          "alpha": 0.74,
+          "cycle_measure_factor": 0.8671059319100518,
+          "two_class_dag": 0.5812136633754927,
+          "two_class_single_trimer": 0.41878633662450726,
+          "full_dag": 0.2635288572878705,
+          "full_cyclic": 0.7364711427121295
+        },
+        {
+          "alpha": 0.76,
+          "cycle_measure_factor": 0.8762022601825824,
+          "two_class_dag": 0.5709234798105152,
+          "two_class_single_trimer": 0.42907652018948483,
+          "full_dag": 0.23895898731490106,
+          "full_cyclic": 0.7610410126850989
+        },
+        {
+          "alpha": 0.78,
+          "cycle_measure_factor": 0.8854718196598018,
+          "two_class_dag": 0.5603743818833902,
+          "two_class_single_trimer": 0.43962561811660983,
+          "full_dag": 0.21440453873310844,
+          "full_cyclic": 0.7855954612668916
+        },
+        {
+          "alpha": 0.8,
+          "cycle_measure_factor": 0.894918328857262,
+          "two_class_dag": 0.5495680315082273,
+          "two_class_single_trimer": 0.4504319684917727,
+          "full_dag": 0.19011532906306317,
+          "full_cyclic": 0.8098846709369368
+        },
+        {
+          "alpha": 0.82,
+          "cycle_measure_factor": 0.9045455947554107,
+          "two_class_dag": 0.5385071330654303,
+          "two_class_single_trimer": 0.4614928669345697,
+          "full_dag": 0.16637464581703096,
+          "full_cyclic": 0.833625354182969
+        },
+        {
+          "alpha": 0.84,
+          "cycle_measure_factor": 0.9143575150622566,
+          "two_class_dag": 0.5271955184003084,
+          "two_class_single_trimer": 0.4728044815996916,
+          "full_dag": 0.14349052486612576,
+          "full_cyclic": 0.8565094751338742
+        },
+        {
+          "alpha": 0.86,
+          "cycle_measure_factor": 0.9243580805365094,
+          "two_class_dag": 0.5156382306608932,
+          "two_class_single_trimer": 0.4843617693391068,
+          "full_dag": 0.12178163031061429,
+          "full_cyclic": 0.8782183696893857
+        },
+        {
+          "alpha": 0.88,
+          "cycle_measure_factor": 0.9345513773728586,
+          "two_class_dag": 0.503841605587553,
+          "two_class_single_trimer": 0.496158394412447,
+          "full_dag": 0.10155782086465427,
+          "full_cyclic": 0.8984421791353457
+        },
+        {
+          "alpha": 0.9,
+          "cycle_measure_factor": 0.9449415896510911,
+          "two_class_dag": 0.4918133486902905,
+          "two_class_single_trimer": 0.5081866513097095,
+          "full_dag": 0.08309672423094086,
+          "full_cyclic": 0.9169032757690592
+        },
+        {
+          "alpha": 0.92,
+          "cycle_measure_factor": 0.9555330018507934,
+          "two_class_dag": 0.4795626065809215,
+          "two_class_single_trimer": 0.5204373934190785,
+          "full_dag": 0.0666190987237764,
+          "full_cyclic": 0.9333809012762236
+        },
+        {
+          "alpha": 0.94,
+          "cycle_measure_factor": 0.9663300014334446,
+          "two_class_dag": 0.4671000305738831,
+          "two_class_single_trimer": 0.532899969426117,
+          "full_dag": 0.05226698815089318,
+          "full_cyclic": 0.9477330118491069
+        },
+        {
+          "alpha": 0.96,
+          "cycle_measure_factor": 0.9773370814937422,
+          "two_class_dag": 0.45443783053947107,
+          "two_class_single_trimer": 0.5455621694605289,
+          "full_dag": 0.04008908223875593,
+          "full_cyclic": 0.959910917761244
+        },
+        {
+          "alpha": 0.98,
+          "cycle_measure_factor": 0.9885588434820606,
+          "two_class_dag": 0.4415898168959044,
+          "two_class_single_trimer": 0.5584101831040956,
+          "full_dag": 0.03003682393112315,
+          "full_cyclic": 0.9699631760688768
+        },
+        {
+          "alpha": 1.0,
+          "cycle_measure_factor": 1.0,
+          "two_class_dag": 0.42857142857142855,
+          "two_class_single_trimer": 0.5714285714285714,
+          "full_dag": 0.02197265625,
+          "full_cyclic": 0.97802734375
+        },
+        {
+          "alpha": 1.02,
+          "cycle_measure_factor": 1.0116653776710256,
+          "two_class_dag": 0.4153997447645936,
+          "two_class_single_trimer": 0.5846002552354064,
+          "full_dag": 0.015688980624960835,
+          "full_cyclic": 0.9843110193750392
+        },
+        {
+          "alpha": 1.04,
+          "cycle_measure_factor": 1.0235599200882632,
+          "two_class_dag": 0.4020934783894594,
+          "two_class_single_trimer": 0.5979065216105406,
+          "full_dag": 0.010933912548140657,
+          "full_cyclic": 0.9890660874518593
+        },
+        {
+          "alpha": 1.06,
+          "cycle_measure_factor": 1.0356886908415703,
+          "two_class_dag": 0.38867294922164924,
+          "two_class_single_trimer": 0.6113270507783508,
+          "full_dag": 0.007438681326275384,
+          "full_cyclic": 0.9925613186737247
+        },
+        {
+          "alpha": 1.08,
+          "cycle_measure_factor": 1.0480568766260603,
+          "two_class_dag": 0.37516003496819345,
+          "two_class_single_trimer": 0.6248399650318066,
+          "full_dag": 0.004941873667299798,
+          "full_cyclic": 0.9950581263327002
+        },
+        {
+          "alpha": 1.1,
+          "cycle_measure_factor": 1.060669790434319,
+          "two_class_dag": 0.361578098774173,
+          "two_class_single_trimer": 0.638421901225827,
+          "full_dag": 0.003207316119942869,
+          "full_cyclic": 0.9967926838800572
+        },
+        {
+          "alpha": 1.12,
+          "cycle_measure_factor": 1.0735328748346176,
+          "two_class_dag": 0.34795189205453647,
+          "two_class_single_trimer": 0.6520481079454635,
+          "full_dag": 0.0020344566349819143,
+          "full_cyclic": 0.9979655433650181
+        },
+        {
+          "alpha": 1.14,
+          "cycle_measure_factor": 1.0866517053374798,
+          "two_class_dag": 0.33430743199883306,
+          "two_class_single_trimer": 0.6656925680011669,
+          "full_dag": 0.001261884807645254,
+          "full_cyclic": 0.9987381151923548
+        },
+        {
+          "alpha": 1.16,
+          "cycle_measure_factor": 1.1000319938530454,
+          "two_class_dag": 0.32067185363445605,
+          "two_class_single_trimer": 0.679328146365544,
+          "full_dag": 0.0007656966184175383,
+          "full_cyclic": 0.9992343033815825
+        },
+        {
+          "alpha": 1.18,
+          "cycle_measure_factor": 1.1136795922417166,
+          "two_class_dag": 0.307073236940304,
+          "two_class_single_trimer": 0.692926763059696,
+          "full_dag": 0.00045472100696143875,
+          "full_cyclic": 0.9995452789930386
+        },
+        {
+          "alpha": 1.2,
+          "cycle_measure_factor": 1.1276004959606665,
+          "two_class_dag": 0.29354041016260257,
+          "two_class_single_trimer": 0.7064595898373974,
+          "full_dag": 0.00026439274549498894,
+          "full_cyclic": 0.999735607254505
+        },
+        {
+          "alpha": 1.22,
+          "cycle_measure_factor": 1.1418008478088397,
+          "two_class_dag": 0.2801027311785296,
+          "two_class_single_trimer": 0.7198972688214704,
+          "full_dag": 0.00015056105855706543,
+          "full_cyclic": 0.999849438941443
+        },
+        {
+          "alpha": 1.24,
+          "cycle_measure_factor": 1.156286941773166,
+          "two_class_dag": 0.2667898494573941,
+          "two_class_single_trimer": 0.7332101505426059,
+          "full_dag": 8.399516953615985e-05,
+          "full_cyclic": 0.9999160048304638
+        },
+        {
+          "alpha": 1.26,
+          "cycle_measure_factor": 1.171065226978769,
+          "two_class_dag": 0.2536314518563141,
+          "two_class_single_trimer": 0.7463685481436859,
+          "full_dag": 4.591698834501638e-05,
+          "full_cyclic": 0.999954083011655
+        },
+        {
+          "alpha": 1.28,
+          "cycle_measure_factor": 1.1861423117460403,
+          "two_class_dag": 0.24065699612810382,
+          "two_class_single_trimer": 0.7593430038718962,
+          "full_dag": 2.4600840383846522e-05,
+          "full_cyclic": 0.9999753991596162
+        },
+        {
+          "alpha": 1.3,
+          "cycle_measure_factor": 1.2015249677575246,
+          "two_class_dag": 0.22789543658324835,
+          "two_class_single_trimer": 0.7721045634167516,
+          "full_dag": 1.2919551694416733e-05,
+          "full_cyclic": 0.9999870804483055
+        },
+        {
+          "alpha": 1.32,
+          "cycle_measure_factor": 1.2172201343376392,
+          "two_class_dag": 0.21537494680610167,
+          "two_class_single_trimer": 0.7846250531938983,
+          "full_dag": 6.651430258230901e-06,
+          "full_cyclic": 0.9999933485697418
+        },
+        {
+          "alpha": 1.34,
+          "cycle_measure_factor": 1.2332349228483475,
+          "two_class_dag": 0.20312264465134292,
+          "two_class_single_trimer": 0.7968773553486571,
+          "full_dag": 3.3572941369690683e-06,
+          "full_cyclic": 0.9999966427058631
+        },
+        {
+          "alpha": 1.36,
+          "cycle_measure_factor": 1.2495766212039765,
+          "two_class_dag": 0.19116432491841429,
+          "two_class_single_trimer": 0.8088356750815857,
+          "full_dag": 1.6614837054433343e-06,
+          "full_cyclic": 0.9999983385162946
+        },
+        {
+          "alpha": 1.38,
+          "cycle_measure_factor": 1.2662526985084757,
+          "two_class_dag": 0.17952420510359127,
+          "two_class_single_trimer": 0.8204757948964088,
+          "full_dag": 8.06214549807867e-07,
+          "full_cyclic": 0.9999991937854502
+        },
+        {
+          "alpha": 1.4,
+          "cycle_measure_factor": 1.2832708098184884,
+          "two_class_dag": 0.16822468945363137,
+          "two_class_single_trimer": 0.8317753105463687,
+          "full_dag": 3.835827105716719e-07,
+          "full_cyclic": 0.9999996164172894
+        },
+        {
+          "alpha": 1.42,
+          "cycle_measure_factor": 1.3006388010357135,
+          "two_class_dag": 0.15728615619222974,
+          "two_class_single_trimer": 0.8427138438077703,
+          "full_dag": 1.7894434986117005e-07,
+          "full_cyclic": 0.9999998210556501
+        },
+        {
+          "alpha": 1.44,
+          "cycle_measure_factor": 1.3183647139321277,
+          "two_class_dag": 0.14672677227032513,
+          "two_class_single_trimer": 0.8532732277296748,
+          "full_dag": 8.184930299380669e-08,
+          "full_cyclic": 0.999999918150697
+        },
+        {
+          "alpha": 1.46,
+          "cycle_measure_factor": 1.3364567913117371,
+          "two_class_dag": 0.13656233932176437,
+          "two_class_single_trimer": 0.8634376606782357,
+          "full_dag": 3.6705236551938586e-08,
+          "full_cyclic": 0.9999999632947635
+        },
+        {
+          "alpha": 1.48,
+          "cycle_measure_factor": 1.3549234823126313,
+          "two_class_dag": 0.12680617371276756,
+          "two_class_single_trimer": 0.8731938262872324,
+          "full_dag": 1.6137098501837348e-08,
+          "full_cyclic": 0.9999999838629015
+        },
+        {
+          "alpha": 1.5,
+          "cycle_measure_factor": 1.3737734478532142,
+          "two_class_dag": 0.117469022689121,
+          "two_class_single_trimer": 0.882530977310879,
+          "full_dag": 6.95449561797621e-09,
+          "full_cyclic": 0.9999999930455044
+        },
+        {
+          "alpha": 1.52,
+          "cycle_measure_factor": 1.3930155662266024,
+          "two_class_dag": 0.10855901768548366,
+          "two_class_single_trimer": 0.8914409823145163,
+          "full_dag": 2.9376279095441705e-09,
+          "full_cyclic": 0.9999999970623721
+        },
+        {
+          "alpha": 1.54,
+          "cycle_measure_factor": 1.412658938847282,
+          "two_class_dag": 0.10008166490523482,
+          "two_class_single_trimer": 0.8999183350947652,
+          "full_dag": 1.216064796931906e-09,
+          "full_cyclic": 0.9999999987839352
+        },
+        {
+          "alpha": 1.56,
+          "cycle_measure_factor": 1.4327128961542366,
+          "two_class_dag": 0.09203987234535922,
+          "two_class_single_trimer": 0.9079601276546407,
+          "full_dag": 4.932564503861759e-10,
+          "full_cyclic": 0.9999999995067436
+        },
+        {
+          "alpha": 1.58,
+          "cycle_measure_factor": 1.453187003674876,
+          "two_class_dag": 0.08443401156508216,
+          "two_class_single_trimer": 0.9155659884349179,
+          "full_dag": 1.9600258019491458e-10,
+          "full_cyclic": 0.9999999998039975
+        },
+        {
+          "alpha": 1.6,
+          "cycle_measure_factor": 1.4740910682542108,
+          "two_class_dag": 0.07726201171109622,
+          "two_class_single_trimer": 0.9227379882889037,
+          "full_dag": 7.62834155198137e-11,
+          "full_cyclic": 0.9999999999237166
+        },
+        {
+          "alpha": 1.62,
+          "cycle_measure_factor": 1.4954351444538496,
+          "two_class_dag": 0.07051948264211214,
+          "two_class_single_trimer": 0.9294805173578878,
+          "full_dag": 2.907192652688772e-11,
+          "full_cyclic": 0.999999999970928
+        },
+        {
+          "alpha": 1.64,
+          "cycle_measure_factor": 1.5172295411255154,
+          "two_class_dag": 0.06419986345997955,
+          "two_class_single_trimer": 0.9358001365400205,
+          "full_dag": 1.0846226343317062e-11,
+          "full_cyclic": 0.9999999999891538
+        },
+        {
+          "alpha": 1.66,
+          "cycle_measure_factor": 1.5394848281639142,
+          "two_class_dag": 0.05829459236503493,
+          "two_class_single_trimer": 0.941705407634965,
+          "full_dag": 3.960231095500313e-12,
+          "full_cyclic": 0.9999999999960397
+        },
+        {
+          "alpha": 1.68,
+          "cycle_measure_factor": 1.5622118434439234,
+          "two_class_dag": 0.052793293513369054,
+          "two_class_single_trimer": 0.947206706486631,
+          "full_dag": 1.4147037760688569e-12,
+          "full_cyclic": 0.9999999999985852
+        },
+        {
+          "alpha": 1.7,
+          "cycle_measure_factor": 1.5854216999472002,
+          "two_class_dag": 0.04768397645999429,
+          "two_class_single_trimer": 0.9523160235400057,
+          "full_dag": 4.942767928489404e-13,
+          "full_cyclic": 0.9999999999995057
+        },
+        {
+          "alpha": 1.72,
+          "cycle_measure_factor": 1.6091257930834637,
+          "two_class_dag": 0.04295324381483316,
+          "two_class_single_trimer": 0.9570467561851669,
+          "full_dag": 1.6884259630094453e-13,
+          "full_cyclic": 0.9999999999998311
+        },
+        {
+          "alpha": 1.74,
+          "cycle_measure_factor": 1.6333358082118377,
+          "two_class_dag": 0.03858650290343608,
+          "two_class_single_trimer": 0.9614134970965639,
+          "full_dag": 5.6368867091814245e-14,
+          "full_cyclic": 0.9999999999999436
+        },
+        {
+          "alpha": 1.76,
+          "cycle_measure_factor": 1.6580637283678028,
+          "two_class_dag": 0.034568177493028714,
+          "two_class_single_trimer": 0.9654318225069712,
+          "full_dag": 1.8385342673382833e-14,
+          "full_cyclic": 0.9999999999999816
+        },
+        {
+          "alpha": 1.78,
+          "cycle_measure_factor": 1.683321842201454,
+          "two_class_dag": 0.03088191599628823,
+          "two_class_single_trimer": 0.9691180840037118,
+          "full_dag": 5.855991589205216e-15,
+          "full_cyclic": 0.9999999999999941
+        },
+        {
+          "alpha": 1.8,
+          "cycle_measure_factor": 1.7091227521329235,
+          "two_class_dag": 0.027510792978579585,
+          "two_class_single_trimer": 0.9724892070214204,
+          "full_dag": 1.8206997300660516e-15,
+          "full_cyclic": 0.9999999999999982
+        },
+        {
+          "alpha": 1.82,
+          "cycle_measure_factor": 1.735479382730988,
+          "two_class_dag": 0.024437501247952815,
+          "two_class_single_trimer": 0.9755624987520471,
+          "full_dag": 5.523192450277424e-16,
+          "full_cyclic": 0.9999999999999994
+        },
+        {
+          "alpha": 1.84,
+          "cycle_measure_factor": 1.7624049893210538,
+          "two_class_dag": 0.02164453228097139,
+          "two_class_single_trimer": 0.9783554677190286,
+          "full_dag": 1.6340031552688535e-16,
+          "full_cyclic": 0.9999999999999999
+        },
+        {
+          "alpha": 1.86,
+          "cycle_measure_factor": 1.7899131668288764,
+          "two_class_dag": 0.019114343213434123,
+          "two_class_single_trimer": 0.9808856567865659,
+          "full_dag": 4.7121124365816244e-17,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.88,
+          "cycle_measure_factor": 1.8180178588665596,
+          "two_class_dag": 0.01682950908785399,
+          "two_class_single_trimer": 0.983170490912146,
+          "full_dag": 1.3239147743775163e-17,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.9,
+          "cycle_measure_factor": 1.846733367067557,
+          "two_class_dag": 0.014772859486648568,
+          "two_class_single_trimer": 0.9852271405133515,
+          "full_dag": 3.622097892724379e-18,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.92,
+          "cycle_measure_factor": 1.8760743606775776,
+          "two_class_dag": 0.012927599081804464,
+          "two_class_single_trimer": 0.9870724009181955,
+          "full_dag": 9.644570994077238e-19,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.94,
+          "cycle_measure_factor": 1.9060558864085142,
+          "two_class_dag": 0.011277411991611547,
+          "two_class_single_trimer": 0.9887225880083884,
+          "full_dag": 2.4979732912289584e-19,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.96,
+          "cycle_measure_factor": 1.9366933785626828,
+          "two_class_dag": 0.009806550148881554,
+          "two_class_single_trimer": 0.9901934498511185,
+          "full_dag": 6.289660920629518e-20,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 1.98,
+          "cycle_measure_factor": 1.968002669434883,
+          "two_class_dag": 0.008499906151150287,
+          "two_class_single_trimer": 0.9915000938488497,
+          "full_dag": 1.5386739009839925e-20,
+          "full_cyclic": 1.0
+        },
+        {
+          "alpha": 2.0,
+          "cycle_measure_factor": 2.0,
+          "two_class_dag": 0.00734307128196129,
+          "two_class_single_trimer": 0.9926569287180387,
+          "full_dag": 3.6549731080154136e-21,
+          "full_cyclic": 1.0
+        }
+      ]
+    }
+  },
+  "permutation_group_universality": {
+    "n": 6,
+    "alphabet": [
+      {
+        "q": 2,
+        "cyclic_kappa": "1/2",
+        "symmetric_kappa": "1/2"
+      },
+      {
+        "q": 3,
+        "cyclic_kappa": "2/3",
+        "symmetric_kappa": "1/3"
+      },
+      {
+        "q": 4,
+        "cyclic_kappa": "3/4",
+        "symmetric_kappa": "3/8"
+      },
+      {
+        "q": 5,
+        "cyclic_kappa": "4/5",
+        "symmetric_kappa": "11/30"
+      },
+      {
+        "q": 6,
+        "cyclic_kappa": "5/6",
+        "symmetric_kappa": "53/144"
+      },
+      {
+        "q": 7,
+        "cyclic_kappa": "6/7",
+        "symmetric_kappa": "103/280"
+      },
+      {
+        "q": 8,
+        "cyclic_kappa": "7/8",
+        "symmetric_kappa": "2119/5760"
+      },
+      {
+        "q": 9,
+        "cyclic_kappa": "8/9",
+        "symmetric_kappa": "16687/45360"
+      },
+      {
+        "q": 10,
+        "cyclic_kappa": "9/10",
+        "symmetric_kappa": "16481/44800"
+      },
+      {
+        "q": 11,
+        "cyclic_kappa": "10/11",
+        "symmetric_kappa": "1468457/3991680"
+      },
+      {
+        "q": 12,
+        "cyclic_kappa": "11/12",
+        "symmetric_kappa": "16019531/43545600"
+      },
+      {
+        "q": 13,
+        "cyclic_kappa": "12/13",
+        "symmetric_kappa": "63633137/172972800"
+      },
+      {
+        "q": 14,
+        "cyclic_kappa": "13/14",
+        "symmetric_kappa": "2467007773/6706022400"
+      },
+      {
+        "q": 15,
+        "cyclic_kappa": "14/15",
+        "symmetric_kappa": "34361893981/93405312000"
+      },
+      {
+        "q": 16,
+        "cyclic_kappa": "15/16",
+        "symmetric_kappa": "15549624751/42268262400"
+      },
+      {
+        "q": 17,
+        "cyclic_kappa": "16/17",
+        "symmetric_kappa": "8178130767479/22230464256000"
+      },
+      {
+        "q": 18,
+        "cyclic_kappa": "17/18",
+        "symmetric_kappa": "138547156531409/376610217984000"
+      },
+      {
+        "q": 19,
+        "cyclic_kappa": "18/19",
+        "symmetric_kappa": "92079694567171/250298560512000"
+      },
+      {
+        "q": 20,
+        "cyclic_kappa": "19/20",
+        "symmetric_kappa": "4282366656425369/11640679464960000"
+      }
+    ],
+    "thresholds": {
+      "Z2": {
+        "fixed_point_histogram": {
+          "0": 1,
+          "2": 1
+        },
+        "kappa": "1/2",
+        "lambda_c": "1/432",
+        "lambda_c_decimal": 0.0023148148148148147
+      },
+      "Z4": {
+        "fixed_point_histogram": {
+          "0": 3,
+          "4": 1
+        },
+        "kappa": "3/4",
+        "lambda_c": "1/288",
+        "lambda_c_decimal": 0.003472222222222222
+      },
+      "S4": {
+        "fixed_point_histogram": {
+          "0": 9,
+          "1": 8,
+          "2": 6,
+          "4": 1
+        },
+        "kappa": "3/8",
+        "lambda_c": "1/576",
+        "lambda_c_decimal": 0.001736111111111111
+      }
+    },
+    "windows": {
+      "Z2": [
+        {
+          "t": -1.7500928025613882,
+          "episodes": 18,
+          "full_dag": 0.02819418966875084,
+          "poisson_dag": 0.14684481733191537
+        },
+        {
+          "t": -1.7014816914502773,
+          "episodes": 39,
+          "full_dag": 0.037159142056240324,
+          "poisson_dag": 0.16083847129465922
+        },
+        {
+          "t": -1.6505557655243512,
+          "episodes": 61,
+          "full_dag": 0.048755853377050025,
+          "poisson_dag": 0.17611381259786882
+        },
+        {
+          "t": -1.60194465441324,
+          "episodes": 82,
+          "full_dag": 0.06211063919123917,
+          "poisson_dag": 0.19124029026728953
+        },
+        {
+          "t": -1.5510187284873143,
+          "episodes": 104,
+          "full_dag": 0.07860435131737663,
+          "poisson_dag": 0.20761066025397468
+        },
+        {
+          "t": -1.5000928025613882,
+          "episodes": 126,
+          "full_dag": 0.09766750505793909,
+          "poisson_dag": 0.22446510894128557
+        },
+        {
+          "t": -1.4514816914502773,
+          "episodes": 147,
+          "full_dag": 0.11816838667970143,
+          "poisson_dag": 0.24095495480511364
+        },
+        {
+          "t": -1.4005557655243512,
+          "episodes": 169,
+          "full_dag": 0.1418629562215499,
+          "poisson_dag": 0.25859690581442224
+        },
+        {
+          "t": -1.35194465441324,
+          "episodes": 190,
+          "full_dag": 0.16633641599407914,
+          "poisson_dag": 0.2757359990352582
+        },
+        {
+          "t": -1.3010187284873143,
+          "episodes": 212,
+          "full_dag": 0.1935854117022115,
+          "poisson_dag": 0.29395001891859496
+        },
+        {
+          "t": -1.2500928025613884,
+          "episodes": 234,
+          "full_dag": 0.22210878866838962,
+          "poisson_dag": 0.31237351978564487
+        },
+        {
+          "t": -1.2014816914502773,
+          "episodes": 255,
+          "full_dag": 0.25017121010285953,
+          "poisson_dag": 0.3301042871977604
+        },
+        {
+          "t": -1.1505557655243512,
+          "episodes": 277,
+          "full_dag": 0.2800904536791102,
+          "poisson_dag": 0.34877920616134184
+        },
+        {
+          "t": -1.10194465441324,
+          "episodes": 298,
+          "full_dag": 0.3088410980690562,
+          "poisson_dag": 0.36665353459411637
+        },
+        {
+          "t": -1.0510187284873143,
+          "episodes": 320,
+          "full_dag": 0.3388750512728747,
+          "poisson_dag": 0.385381603625952
+        },
+        {
+          "t": -1.0000928025613884,
+          "episodes": 342,
+          "full_dag": 0.36857267069868577,
+          "poisson_dag": 0.4040656013756897
+        },
+        {
+          "t": -0.9514816914502772,
+          "episodes": 363,
+          "full_dag": 0.396415917132998,
+          "poisson_dag": 0.421818040751161
+        },
+        {
+          "t": -0.9005557655243512,
+          "episodes": 385,
+          "full_dag": 0.4248979712587107,
+          "poisson_dag": 0.44028920470516203
+        },
+        {
+          "t": -0.8519446544132402,
+          "episodes": 406,
+          "full_dag": 0.4513152279343971,
+          "poisson_dag": 0.45776452662351913
+        },
+        {
+          "t": -0.8010187284873143,
+          "episodes": 428,
+          "full_dag": 0.4780942672838332,
+          "poisson_dag": 0.4758735544792786
+        },
+        {
+          "t": -0.7500928025613882,
+          "episodes": 450,
+          "full_dag": 0.5038933189185593,
+          "poisson_dag": 0.49374693868498726
+        },
+        {
+          "t": -0.7014816914502773,
+          "episodes": 471,
+          "full_dag": 0.5275686113883284,
+          "poisson_dag": 0.5105604544187471
+        },
+        {
+          "t": -0.6505557655243512,
+          "episodes": 493,
+          "full_dag": 0.551355172425359,
+          "poisson_dag": 0.5278893550045495
+        },
+        {
+          "t": -0.6019446544132401,
+          "episodes": 514,
+          "full_dag": 0.5730860633193232,
+          "poisson_dag": 0.5441364626582842
+        },
+        {
+          "t": -0.5510187284873143,
+          "episodes": 536,
+          "full_dag": 0.5948378294915695,
+          "poisson_dag": 0.5608286385432122
+        },
+        {
+          "t": -0.5000928025613882,
+          "episodes": 558,
+          "full_dag": 0.6155685606399913,
+          "poisson_dag": 0.5771663450053034
+        },
+        {
+          "t": -0.4514816914502773,
+          "episodes": 579,
+          "full_dag": 0.6344263926739785,
+          "poisson_dag": 0.5924161780970574
+        },
+        {
+          "t": -0.40055576552435124,
+          "episodes": 601,
+          "full_dag": 0.6532352881219146,
+          "poisson_dag": 0.6080176643254993
+        },
+        {
+          "t": -0.3519446544132401,
+          "episodes": 622,
+          "full_dag": 0.6703149533876084,
+          "poisson_dag": 0.6225425643521173
+        },
+        {
+          "t": -0.30101872848731426,
+          "episodes": 644,
+          "full_dag": 0.6873258672471497,
+          "poisson_dag": 0.6373657901971711
+        },
+        {
+          "t": -0.2500928025613882,
+          "episodes": 666,
+          "full_dag": 0.703470292555772,
+          "poisson_dag": 0.6517800019250503
+        },
+        {
+          "t": -0.20148169145027728,
+          "episodes": 687,
+          "full_dag": 0.7181068981866611,
+          "poisson_dag": 0.665153161237163
+        },
+        {
+          "t": -0.15055576552435124,
+          "episodes": 709,
+          "full_dag": 0.732665726296953,
+          "poisson_dag": 0.6787561299529535
+        },
+        {
+          "t": -0.10194465441324008,
+          "episodes": 730,
+          "full_dag": 0.7458568667476916,
+          "poisson_dag": 0.691351158889454
+        },
+        {
+          "t": -0.05101872848731426,
+          "episodes": 752,
+          "full_dag": 0.7589717583627695,
+          "poisson_dag": 0.7041380366237633
+        },
+        {
+          "t": -9.280256138821663e-05,
+          "episodes": 774,
+          "full_dag": 0.771400928459885,
+          "poisson_dag": 0.7165091445744743
+        },
+        {
+          "t": 0.04851830854972272,
+          "episodes": 795,
+          "full_dag": 0.7826571733683251,
+          "poisson_dag": 0.7279327346131705
+        },
+        {
+          "t": 0.09944423447564876,
+          "episodes": 817,
+          "full_dag": 0.7938445717853398,
+          "poisson_dag": 0.7395006298691311
+        },
+        {
+          "t": 0.14805534558675992,
+          "episodes": 838,
+          "full_dag": 0.8039750591563144,
+          "poisson_dag": 0.7501657265196261
+        },
+        {
+          "t": 0.19898127151268574,
+          "episodes": 860,
+          "full_dag": 0.8140429965549365,
+          "poisson_dag": 0.7609494004978389
+        },
+        {
+          "t": 0.24990719743861156,
+          "episodes": 882,
+          "full_dag": 0.8235822103941285,
+          "poisson_dag": 0.7713412828789056
+        },
+        {
+          "t": 0.2985183085497227,
+          "episodes": 903,
+          "full_dag": 0.8322203350644228,
+          "poisson_dag": 0.780902039878371
+        },
+        {
+          "t": 0.34944423447564876,
+          "episodes": 925,
+          "full_dag": 0.8408057170190907,
+          "poisson_dag": 0.7905498102055708
+        },
+        {
+          "t": 0.3980553455867599,
+          "episodes": 946,
+          "full_dag": 0.8485808177983768,
+          "poisson_dag": 0.7994150936013882
+        },
+        {
+          "t": 0.44898127151268596,
+          "episodes": 968,
+          "full_dag": 0.8563093278392843,
+          "poisson_dag": 0.8083506427029917
+        },
+        {
+          "t": 0.49990719743861156,
+          "episodes": 990,
+          "full_dag": 0.8636338380056531,
+          "poisson_dag": 0.8169350789782044
+        },
+        {
+          "t": 0.5485183085497227,
+          "episodes": 1011,
+          "full_dag": 0.8702684781056035,
+          "poisson_dag": 0.8248103741859966
+        },
+        {
+          "t": 0.5994442344756488,
+          "episodes": 1033,
+          "full_dag": 0.8768649023353503,
+          "poisson_dag": 0.8327357529550502
+        },
+        {
+          "t": 0.6480553455867599,
+          "episodes": 1054,
+          "full_dag": 0.8828410520961781,
+          "poisson_dag": 0.8399994955253312
+        },
+        {
+          "t": 0.698981271512686,
+          "episodes": 1076,
+          "full_dag": 0.8887838351433373,
+          "poisson_dag": 0.8473028017938079
+        },
+        {
+          "t": 0.7499071974386116,
+          "episodes": 1098,
+          "full_dag": 0.8944184631349569,
+          "poisson_dag": 0.8543023307820444
+        },
+        {
+          "t": 0.7985183085497227,
+          "episodes": 1119,
+          "full_dag": 0.8995246806118536,
+          "poisson_dag": 0.8607093465366921
+        },
+        {
+          "t": 0.8494442344756488,
+          "episodes": 1141,
+          "full_dag": 0.9046038241439935,
+          "poisson_dag": 0.8671434616855939
+        },
+        {
+          "t": 0.8980553455867599,
+          "episodes": 1162,
+          "full_dag": 0.9092075182822773,
+          "poisson_dag": 0.8730285484243554
+        },
+        {
+          "t": 0.948981271512686,
+          "episodes": 1184,
+          "full_dag": 0.9137876626651454,
+          "poisson_dag": 0.8789343515791858
+        },
+        {
+          "t": 0.9999071974386116,
+          "episodes": 1206,
+          "full_dag": 0.9181324012496196,
+          "poisson_dag": 0.884583946936063
+        },
+        {
+          "t": 1.0485183085497227,
+          "episodes": 1227,
+          "full_dag": 0.9220715366889237,
+          "poisson_dag": 0.8897463314423343
+        },
+        {
+          "t": 1.0994442344756488,
+          "episodes": 1249,
+          "full_dag": 0.9259915979116662,
+          "poisson_dag": 0.8949220037710724
+        },
+        {
+          "t": 1.14805534558676,
+          "episodes": 1270,
+          "full_dag": 0.9295463279533634,
+          "poisson_dag": 0.8996485974416246
+        },
+        {
+          "t": 1.198981271512686,
+          "episodes": 1292,
+          "full_dag": 0.933084452008182,
+          "poisson_dag": 0.9043847496398522
+        },
+        {
+          "t": 1.2499071974386116,
+          "episodes": 1314,
+          "full_dag": 0.9364422239089601,
+          "poisson_dag": 0.9089088524562204
+        },
+        {
+          "t": 1.2985183085497227,
+          "episodes": 1335,
+          "full_dag": 0.9394878227923277,
+          "poisson_dag": 0.9130372191404836
+        },
+        {
+          "t": 1.3494442344756488,
+          "episodes": 1357,
+          "full_dag": 0.9425199209032847,
+          "poisson_dag": 0.9171708966375132
+        },
+        {
+          "t": 1.39805534558676,
+          "episodes": 1378,
+          "full_dag": 0.9452705373073148,
+          "poisson_dag": 0.9209412886699638
+        },
+        {
+          "t": 1.448981271512686,
+          "episodes": 1400,
+          "full_dag": 0.9480093557166253,
+          "poisson_dag": 0.9247149130365061
+        },
+        {
+          "t": 1.4999071974386116,
+          "episodes": 1422,
+          "full_dag": 0.9506095492209341,
+          "poisson_dag": 0.928315502606102
+        },
+        {
+          "t": 1.5485183085497227,
+          "episodes": 1443,
+          "full_dag": 0.9529688395871672,
+          "poisson_dag": 0.9315976803127469
+        },
+        {
+          "t": 1.5994442344756488,
+          "episodes": 1465,
+          "full_dag": 0.9553184699535074,
+          "poisson_dag": 0.934880792848064
+        },
+        {
+          "t": 1.64805534558676,
+          "episodes": 1486,
+          "full_dag": 0.9574506684543796,
+          "poisson_dag": 0.9378725179653619
+        },
+        {
+          "t": 1.698981271512686,
+          "episodes": 1508,
+          "full_dag": 0.9595743800883371,
+          "poisson_dag": 0.9408640962916875
+        },
+        {
+          "t": 1.7499071974386116,
+          "episodes": 1530,
+          "full_dag": 0.9615912099923362,
+          "poisson_dag": 0.9437159829527125
+        },
+        {
+          "t": 1.7985183085497227,
+          "episodes": 1551,
+          "full_dag": 0.9634216984356375,
+          "poisson_dag": 0.9463135368217405
+        },
+        {
+          "t": 1.8494442344756488,
+          "episodes": 1573,
+          "full_dag": 0.9652451775354304,
+          "poisson_dag": 0.9489098061128323
+        },
+        {
+          "t": 1.89805534558676,
+          "episodes": 1594,
+          "full_dag": 0.9669003322018026,
+          "poisson_dag": 0.9512738918718339
+        },
+        {
+          "t": 1.948981271512686,
+          "episodes": 1616,
+          "full_dag": 0.9685492922877654,
+          "poisson_dag": 0.9536361942332439
+        },
+        {
+          "t": 1.9999071974386116,
+          "episodes": 1638,
+          "full_dag": 0.9701156250364431,
+          "poisson_dag": 0.9558866424923194
+        },
+        {
+          "t": 2.0485183085497227,
+          "episodes": 1659,
+          "full_dag": 0.9715375413427702,
+          "poisson_dag": 0.9579350857746257
+        },
+        {
+          "t": 2.0994442344756488,
+          "episodes": 1681,
+          "full_dag": 0.9729542958715245,
+          "poisson_dag": 0.9599812735686757
+        },
+        {
+          "t": 2.14805534558676,
+          "episodes": 1702,
+          "full_dag": 0.9742405123757566,
+          "poisson_dag": 0.9618433944501775
+        },
+        {
+          "t": 2.198981271512686,
+          "episodes": 1724,
+          "full_dag": 0.975522141018269,
+          "poisson_dag": 0.9637030883944889
+        },
+        {
+          "t": 2.249907197438612,
+          "episodes": 1746,
+          "full_dag": 0.9767397546786497,
+          "poisson_dag": 0.9654737789874651
+        },
+        {
+          "t": 2.2985183085497227,
+          "episodes": 1767,
+          "full_dag": 0.9778452748162815,
+          "poisson_dag": 0.967084727121094
+        },
+        {
+          "t": 2.3494442344756483,
+          "episodes": 1789,
+          "full_dag": 0.9789469406718392,
+          "poisson_dag": 0.9686931409211582
+        },
+        {
+          "t": 2.39805534558676,
+          "episodes": 1810,
+          "full_dag": 0.9799472352085588,
+          "poisson_dag": 0.9701562092361563
+        },
+        {
+          "t": 2.4489812715126855,
+          "episodes": 1832,
+          "full_dag": 0.9809440867620804,
+          "poisson_dag": 0.9716167455196607
+        },
+        {
+          "t": 2.499907197438612,
+          "episodes": 1854,
+          "full_dag": 0.9818912604715165,
+          "poisson_dag": 0.9730068024979934
+        },
+        {
+          "t": 2.5485183085497227,
+          "episodes": 1875,
+          "full_dag": 0.9827513305189766,
+          "poisson_dag": 0.974270965955334
+        },
+        {
+          "t": 2.5994442344756483,
+          "episodes": 1897,
+          "full_dag": 0.9836084879977978,
+          "poisson_dag": 0.9755326760174139
+        },
+        {
+          "t": 2.64805534558676,
+          "episodes": 1918,
+          "full_dag": 0.9843868453176946,
+          "poisson_dag": 0.9766799683018662
+        },
+        {
+          "t": 2.6989812715126855,
+          "episodes": 1940,
+          "full_dag": 0.9851625901386546,
+          "poisson_dag": 0.9778248933831749
+        },
+        {
+          "t": 2.749907197438612,
+          "episodes": 1962,
+          "full_dag": 0.9858997356359293,
+          "poisson_dag": 0.9789142156867336
+        },
+        {
+          "t": 2.7985183085497227,
+          "episodes": 1983,
+          "full_dag": 0.9865691408131562,
+          "poisson_dag": 0.9799045823045137
+        },
+        {
+          "t": 2.8494442344756483,
+          "episodes": 2005,
+          "full_dag": 0.9872363237411693,
+          "poisson_dag": 0.9808927435073103
+        },
+        {
+          "t": 2.89805534558676,
+          "episodes": 2026,
+          "full_dag": 0.987842208490122,
+          "poisson_dag": 0.9817910482380601
+        },
+        {
+          "t": 2.9489812715126855,
+          "episodes": 2048,
+          "full_dag": 0.9884460935698957,
+          "poisson_dag": 0.9826872668372819
+        },
+        {
+          "t": 2.999907197438612,
+          "episodes": 2070,
+          "full_dag": 0.9890199608169019,
+          "poisson_dag": 0.9835397455163946
+        }
+      ],
+      "Z4": [
+        {
+          "t": -1.7500928025613882,
+          "episodes": 12,
+          "full_dag": 0.02822152606867223,
+          "poisson_dag": 0.14684481733191537
+        },
+        {
+          "t": -1.7014816914502773,
+          "episodes": 26,
+          "full_dag": 0.03723046170358258,
+          "poisson_dag": 0.16083847129465922
+        },
+        {
+          "t": -1.6528705803391661,
+          "episodes": 40,
+          "full_dag": 0.04830569479648984,
+          "poisson_dag": 0.17540644560840263
+        },
+        {
+          "t": -1.6007872470058326,
+          "episodes": 55,
+          "full_dag": 0.06266189122575572,
+          "poisson_dag": 0.191606579704996
+        },
+        {
+          "t": -1.5521761358947217,
+          "episodes": 69,
+          "full_dag": 0.07848811108476786,
+          "poisson_dag": 0.20723302754792422
+        },
+        {
+          "t": -1.5000928025613882,
+          "episodes": 84,
+          "full_dag": 0.09805099870777934,
+          "poisson_dag": 0.22446510894128557
+        },
+        {
+          "t": -1.4514816914502773,
+          "episodes": 98,
+          "full_dag": 0.11864459196024149,
+          "poisson_dag": 0.24095495480511364
+        },
+        {
+          "t": -1.4028705803391661,
+          "episodes": 112,
+          "full_dag": 0.14130754924095618,
+          "poisson_dag": 0.25778763426635254
+        },
+        {
+          "t": -1.3507872470058326,
+          "episodes": 127,
+          "full_dag": 0.16759648289026569,
+          "poisson_dag": 0.2761472177898761
+        },
+        {
+          "t": -1.3021761358947217,
+          "episodes": 141,
+          "full_dag": 0.19368290229674784,
+          "poisson_dag": 0.2935335263582999
+        },
+        {
+          "t": -1.2500928025613884,
+          "episodes": 156,
+          "full_dag": 0.22290790717627926,
+          "poisson_dag": 0.31237351978564487
+        },
+        {
+          "t": -1.2014816914502773,
+          "episodes": 170,
+          "full_dag": 0.2510189878626098,
+          "poisson_dag": 0.3301042871977604
+        },
+        {
+          "t": -1.1528705803391661,
+          "episodes": 184,
+          "full_dag": 0.27960687992585403,
+          "poisson_dag": 0.3479288548314576
+        },
+        {
+          "t": -1.1007872470058326,
+          "episodes": 199,
+          "full_dag": 0.3104327078366542,
+          "poisson_dag": 0.36707931934475474
+        },
+        {
+          "t": -1.0521761358947215,
+          "episodes": 213,
+          "full_dag": 0.3391128598238125,
+          "poisson_dag": 0.3849562802959186
+        },
+        {
+          "t": -1.0000928025613884,
+          "episodes": 228,
+          "full_dag": 0.369490490453468,
+          "poisson_dag": 0.4040656013756897
+        },
+        {
+          "t": -0.9514816914502772,
+          "episodes": 242,
+          "full_dag": 0.39732546361306603,
+          "poisson_dag": 0.421818040751161
+        },
+        {
+          "t": -0.9028705803391661,
+          "episodes": 256,
+          "full_dag": 0.42451507112200976,
+          "poisson_dag": 0.4394529675970211
+        },
+        {
+          "t": -0.8507872470058327,
+          "episodes": 271,
+          "full_dag": 0.4528071665430546,
+          "poisson_dag": 0.45817847576419257
+        },
+        {
+          "t": -0.8021761358947216,
+          "episodes": 285,
+          "full_dag": 0.4783448672573429,
+          "poisson_dag": 0.4754644829939734
+        },
+        {
+          "t": -0.7500928025613882,
+          "episodes": 300,
+          "full_dag": 0.5047127167318249,
+          "poisson_dag": 0.49374693868498726
+        },
+        {
+          "t": -0.7014816914502773,
+          "episodes": 314,
+          "full_dag": 0.5283589306857926,
+          "poisson_dag": 0.5105604544187471
+        },
+        {
+          "t": -0.6528705803391661,
+          "episodes": 328,
+          "full_dag": 0.5510568066241501,
+          "poisson_dag": 0.5271083533184512
+        },
+        {
+          "t": -0.6007872470058326,
+          "episodes": 343,
+          "full_dag": 0.5743192385009103,
+          "poisson_dag": 0.5445196363095495
+        },
+        {
+          "t": -0.5521761358947217,
+          "episodes": 357,
+          "full_dag": 0.5950515874765827,
+          "poisson_dag": 0.5604531423817284
+        },
+        {
+          "t": -0.5000928025613882,
+          "episodes": 372,
+          "full_dag": 0.6162328360571105,
+          "poisson_dag": 0.5771663450053034
+        },
+        {
+          "t": -0.4514816914502773,
+          "episodes": 386,
+          "full_dag": 0.6350610607506345,
+          "poisson_dag": 0.5924161780970574
+        },
+        {
+          "t": -0.4028705803391661,
+          "episodes": 400,
+          "full_dag": 0.6530068031994625,
+          "poisson_dag": 0.6073169794489933
+        },
+        {
+          "t": -0.35078724700583264,
+          "episodes": 415,
+          "full_dag": 0.6712875693021986,
+          "poisson_dag": 0.6228839532727531
+        },
+        {
+          "t": -0.3021761358947217,
+          "episodes": 429,
+          "full_dag": 0.6874984224657271,
+          "poisson_dag": 0.6370334195860718
+        },
+        {
+          "t": -0.2500928025613882,
+          "episodes": 444,
+          "full_dag": 0.703992296711931,
+          "poisson_dag": 0.6517800019250503
+        },
+        {
+          "t": -0.20148169145027728,
+          "episodes": 458,
+          "full_dag": 0.7186044864458939,
+          "poisson_dag": 0.665153161237163
+        },
+        {
+          "t": -0.15287058033916612,
+          "episodes": 472,
+          "full_dag": 0.732494934938003,
+          "poisson_dag": 0.6781468707930421
+        },
+        {
+          "t": -0.10078724700583264,
+          "episodes": 487,
+          "full_dag": 0.7466133568712169,
+          "poisson_dag": 0.6916464015510794
+        },
+        {
+          "t": -0.0521761358947217,
+          "episodes": 501,
+          "full_dag": 0.7591109484794886,
+          "poisson_dag": 0.7038520517237206
+        },
+        {
+          "t": -9.280256138821663e-05,
+          "episodes": 516,
+          "full_dag": 0.7718090450873227,
+          "poisson_dag": 0.7165091445744743
+        },
+        {
+          "t": 0.04851830854972272,
+          "episodes": 530,
+          "full_dag": 0.783046361380029,
+          "poisson_dag": 0.7279327346131705
+        },
+        {
+          "t": 0.09712941966083388,
+          "episodes": 544,
+          "full_dag": 0.7937202512048681,
+          "poisson_dag": 0.7389836229459948
+        },
+        {
+          "t": 0.14921275299416736,
+          "episodes": 559,
+          "full_dag": 0.8045629362081254,
+          "poisson_dag": 0.7504152109829592
+        },
+        {
+          "t": 0.1978238641052783,
+          "episodes": 573,
+          "full_dag": 0.8141570106436992,
+          "poisson_dag": 0.760708694468933
+        },
+        {
+          "t": 0.24990719743861156,
+          "episodes": 588,
+          "full_dag": 0.823902696096594,
+          "poisson_dag": 0.7713412828789056
+        },
+        {
+          "t": 0.2985183085497227,
+          "episodes": 602,
+          "full_dag": 0.8325263533219276,
+          "poisson_dag": 0.780902039878371
+        },
+        {
+          "t": 0.3471294196608339,
+          "episodes": 616,
+          "full_dag": 0.8407177066175521,
+          "poisson_dag": 0.7901193361140842
+        },
+        {
+          "t": 0.39921275299416736,
+          "episodes": 631,
+          "full_dag": 0.8490394640597387,
+          "poisson_dag": 0.7996221406468922
+        },
+        {
+          "t": 0.4478238641052785,
+          "episodes": 645,
+          "full_dag": 0.8564042659578395,
+          "poisson_dag": 0.8081514962608459
+        },
+        {
+          "t": 0.49990719743861156,
+          "episodes": 660,
+          "full_dag": 0.8638873270613255,
+          "poisson_dag": 0.8169350789782044
+        },
+        {
+          "t": 0.5485183085497227,
+          "episodes": 674,
+          "full_dag": 0.8705108800342202,
+          "poisson_dag": 0.8248103741859966
+        },
+        {
+          "t": 0.5971294196608339,
+          "episodes": 688,
+          "full_dag": 0.8768045185508806,
+          "poisson_dag": 0.832382588058011
+        },
+        {
+          "t": 0.6492127529941674,
+          "episodes": 703,
+          "full_dag": 0.8832008131276643,
+          "poisson_dag": 0.8401689252711462
+        },
+        {
+          "t": 0.6978238641052785,
+          "episodes": 717,
+          "full_dag": 0.8888639135605397,
+          "poisson_dag": 0.8471402283444148
+        },
+        {
+          "t": 0.7499071974386116,
+          "episodes": 732,
+          "full_dag": 0.8946204563780872,
+          "poisson_dag": 0.8543023307820444
+        },
+        {
+          "t": 0.7985183085497227,
+          "episodes": 746,
+          "full_dag": 0.8997181054805354,
+          "poisson_dag": 0.8607093465366921
+        },
+        {
+          "t": 0.8471294196608339,
+          "episodes": 760,
+          "full_dag": 0.9045640116803634,
+          "poisson_dag": 0.8668570385952731
+        },
+        {
+          "t": 0.8992127529941674,
+          "episodes": 775,
+          "full_dag": 0.9094912747579109,
+          "poisson_dag": 0.8731656857801879
+        },
+        {
+          "t": 0.9478238641052785,
+          "episodes": 789,
+          "full_dag": 0.9138558026406985,
+          "poisson_dag": 0.87880300976443
+        },
+        {
+          "t": 0.9999071974386116,
+          "episodes": 804,
+          "full_dag": 0.9182944452603632,
+          "poisson_dag": 0.884583946936063
+        },
+        {
+          "t": 1.0485183085497227,
+          "episodes": 818,
+          "full_dag": 0.9222268915255091,
+          "poisson_dag": 0.8897463314423343
+        },
+        {
+          "t": 1.0971294196608339,
+          "episodes": 832,
+          "full_dag": 0.9259668166126722,
+          "poisson_dag": 0.8946917829992177
+        },
+        {
+          "t": 1.1492127529941674,
+          "episodes": 847,
+          "full_dag": 0.9297712707320573,
+          "poisson_dag": 0.899758654795807
+        },
+        {
+          "t": 1.1978238641052785,
+          "episodes": 861,
+          "full_dag": 0.9331427374349507,
+          "poisson_dag": 0.9042794969115526
+        },
+        {
+          "t": 1.2499071974386116,
+          "episodes": 876,
+          "full_dag": 0.9365729566653869,
+          "poisson_dag": 0.9089088524562204
+        },
+        {
+          "t": 1.2985183085497227,
+          "episodes": 890,
+          "full_dag": 0.9396132796222785,
+          "poisson_dag": 0.9130372191404836
+        },
+        {
+          "t": 1.3471294196608339,
+          "episodes": 904,
+          "full_dag": 0.9425059118935124,
+          "poisson_dag": 0.9169871377631623
+        },
+        {
+          "t": 1.3992127529941674,
+          "episodes": 919,
+          "full_dag": 0.9454496306352874,
+          "poisson_dag": 0.9210290288676781
+        },
+        {
+          "t": 1.4478238641052785,
+          "episodes": 933,
+          "full_dag": 0.9480593305165583,
+          "poisson_dag": 0.9246310983812012
+        },
+        {
+          "t": 1.4999071974386116,
+          "episodes": 948,
+          "full_dag": 0.9507154930941011,
+          "poisson_dag": 0.928315502606102
+        },
+        {
+          "t": 1.5485183085497227,
+          "episodes": 962,
+          "full_dag": 0.953070582163915,
+          "poisson_dag": 0.9315976803127469
+        },
+        {
+          "t": 1.5971294196608339,
+          "episodes": 976,
+          "full_dag": 0.9553120059600939,
+          "poisson_dag": 0.9347349146811118
+        },
+        {
+          "t": 1.6492127529941674,
+          "episodes": 991,
+          "full_dag": 0.9575937593216847,
+          "poisson_dag": 0.937942105632614
+        },
+        {
+          "t": 1.6978238641052785,
+          "episodes": 1005,
+          "full_dag": 0.9596172361601627,
+          "poisson_dag": 0.9407976807481909
+        },
+        {
+          "t": 1.7499071974386116,
+          "episodes": 1020,
+          "full_dag": 0.9616773482283923,
+          "poisson_dag": 0.9437159829527125
+        },
+        {
+          "t": 1.7985183085497227,
+          "episodes": 1034,
+          "full_dag": 0.963504462974866,
+          "poisson_dag": 0.9463135368217405
+        },
+        {
+          "t": 1.8471294196608339,
+          "episodes": 1048,
+          "full_dag": 0.9652438427661691,
+          "poisson_dag": 0.9487944892364958
+        },
+        {
+          "t": 1.8992127529941674,
+          "episodes": 1063,
+          "full_dag": 0.9670149664918971,
+          "poisson_dag": 0.9513288607484159
+        },
+        {
+          "t": 1.9478238641052785,
+          "episodes": 1077,
+          "full_dag": 0.96858598877057,
+          "poisson_dag": 0.9535837671941294
+        },
+        {
+          "t": 1.9999071974386116,
+          "episodes": 1092,
+          "full_dag": 0.9701858149186242,
+          "poisson_dag": 0.9558866424923194
+        },
+        {
+          "t": 2.0485183085497227,
+          "episodes": 1106,
+          "full_dag": 0.9716050034248441,
+          "poisson_dag": 0.9579350857746257
+        },
+        {
+          "t": 2.097129419660834,
+          "episodes": 1120,
+          "full_dag": 0.9729563056960225,
+          "poisson_dag": 0.9598904156229179
+        },
+        {
+          "t": 2.1492127529941674,
+          "episodes": 1135,
+          "full_dag": 0.9743325277495367,
+          "poisson_dag": 0.9618866796328357
+        },
+        {
+          "t": 2.1978238641052785,
+          "episodes": 1149,
+          "full_dag": 0.9755534795700799,
+          "poisson_dag": 0.9636618269073984
+        },
+        {
+          "t": 2.249907197438612,
+          "episodes": 1164,
+          "full_dag": 0.9767970217041643,
+          "poisson_dag": 0.9654737789874651
+        },
+        {
+          "t": 2.2985183085497227,
+          "episodes": 1178,
+          "full_dag": 0.9779003246506484,
+          "poisson_dag": 0.967084727121094
+        },
+        {
+          "t": 2.3471294196608343,
+          "episodes": 1192,
+          "full_dag": 0.9789509976062639,
+          "poisson_dag": 0.9686217377824812
+        },
+        {
+          "t": 2.3992127529941674,
+          "episodes": 1207,
+          "full_dag": 0.9800211898883673,
+          "poisson_dag": 0.9701902109472826
+        },
+        {
+          "t": 2.447823864105278,
+          "episodes": 1221,
+          "full_dag": 0.9809707580119199,
+          "poisson_dag": 0.9715843470085366
+        },
+        {
+          "t": 2.499907197438612,
+          "episodes": 1236,
+          "full_dag": 0.98193800733336,
+          "poisson_dag": 0.9730068024979934
+        },
+        {
+          "t": 2.5485183085497227,
+          "episodes": 1250,
+          "full_dag": 0.982796268511756,
+          "poisson_dag": 0.974270965955334
+        },
+        {
+          "t": 2.5971294196608343,
+          "episodes": 1264,
+          "full_dag": 0.9836136674142583,
+          "poisson_dag": 0.9754766741100332
+        },
+        {
+          "t": 2.6492127529941674,
+          "episodes": 1279,
+          "full_dag": 0.9844463286389813,
+          "poisson_dag": 0.9767066268247652
+        },
+        {
+          "t": 2.697823864105278,
+          "episodes": 1293,
+          "full_dag": 0.9851852014048872,
+          "poisson_dag": 0.9777995000838484
+        },
+        {
+          "t": 2.749907197438612,
+          "episodes": 1308,
+          "full_dag": 0.9859378910993505,
+          "poisson_dag": 0.9789142156867336
+        },
+        {
+          "t": 2.7985183085497227,
+          "episodes": 1322,
+          "full_dag": 0.9866058170590992,
+          "poisson_dag": 0.9799045823045137
+        },
+        {
+          "t": 2.8471294196608343,
+          "episodes": 1336,
+          "full_dag": 0.9872419833456678,
+          "poisson_dag": 0.9808488892604719
+        },
+        {
+          "t": 2.8992127529941674,
+          "episodes": 1351,
+          "full_dag": 0.9878900672798171,
+          "poisson_dag": 0.981811918501846
+        },
+        {
+          "t": 2.947823864105278,
+          "episodes": 1365,
+          "full_dag": 0.9884651848799825,
+          "poisson_dag": 0.9826673921182246
+        },
+        {
+          "t": 2.999907197438612,
+          "episodes": 1380,
+          "full_dag": 0.989051086719981,
+          "poisson_dag": 0.9835397455163946
+        }
+      ],
+      "S4": [
+        {
+          "t": -1.7500928025613882,
+          "episodes": 24,
+          "full_dag": 0.028180645725299634,
+          "poisson_dag": 0.14684481733191537
+        },
+        {
+          "t": -1.7014816914502773,
+          "episodes": 52,
+          "full_dag": 0.037123807852783616,
+          "poisson_dag": 0.16083847129465922
+        },
+        {
+          "t": -1.651134469228055,
+          "episodes": 81,
+          "full_dag": 0.04854556973764452,
+          "poisson_dag": 0.1759368574989652
+        },
+        {
+          "t": -1.6007872470058326,
+          "episodes": 110,
+          "full_dag": 0.06235517544454091,
+          "poisson_dag": 0.191606579704996
+        },
+        {
+          "t": -1.5504400247836105,
+          "episodes": 139,
+          "full_dag": 0.07866260108100256,
+          "poisson_dag": 0.2077995704448803
+        },
+        {
+          "t": -1.5000928025613882,
+          "episodes": 168,
+          "full_dag": 0.09747719276244662,
+          "poisson_dag": 0.22446510894128557
+        },
+        {
+          "t": -1.4514816914502773,
+          "episodes": 196,
+          "full_dag": 0.11793189860222009,
+          "poisson_dag": 0.24095495480511364
+        },
+        {
+          "t": -1.401134469228055,
+          "episodes": 225,
+          "full_dag": 0.14129851607448668,
+          "poisson_dag": 0.2583945257894465
+        },
+        {
+          "t": -1.3507872470058326,
+          "episodes": 254,
+          "full_dag": 0.16661159075733853,
+          "poisson_dag": 0.2761472177898761
+        },
+        {
+          "t": -1.3004400247836105,
+          "episodes": 283,
+          "full_dag": 0.19353730511090536,
+          "poisson_dag": 0.29415830579976265
+        },
+        {
+          "t": -1.2500928025613884,
+          "episodes": 312,
+          "full_dag": 0.2217106872700744,
+          "poisson_dag": 0.31237351978564487
+        },
+        {
+          "t": -1.2014816914502773,
+          "episodes": 340,
+          "full_dag": 0.2497485774838963,
+          "poisson_dag": 0.3301042871977604
+        },
+        {
+          "t": -1.151134469228055,
+          "episodes": 369,
+          "full_dag": 0.2793076687756355,
+          "poisson_dag": 0.348566608302307
+        },
+        {
+          "t": -1.1007872470058326,
+          "episodes": 398,
+          "full_dag": 0.30907292021404614,
+          "poisson_dag": 0.36707931934475474
+        },
+        {
+          "t": -1.0504400247836105,
+          "episodes": 427,
+          "full_dag": 0.3387565509239946,
+          "poisson_dag": 0.38559425674501613
+        },
+        {
+          "t": -1.0000928025613884,
+          "episodes": 456,
+          "full_dag": 0.3681141173922028,
+          "poisson_dag": 0.4040656013756897
+        },
+        {
+          "t": -0.9514816914502772,
+          "episodes": 484,
+          "full_dag": 0.3959613291230993,
+          "poisson_dag": 0.421818040751161
+        },
+        {
+          "t": -0.901134469228055,
+          "episodes": 513,
+          "full_dag": 0.4241317995250185,
+          "poisson_dag": 0.44008017789013937
+        },
+        {
+          "t": -0.8507872470058327,
+          "episodes": 542,
+          "full_dag": 0.4514977916011033,
+          "poisson_dag": 0.45817847576419257
+        },
+        {
+          "t": -0.8004400247836105,
+          "episodes": 571,
+          "full_dag": 0.4779690610252021,
+          "poisson_dag": 0.4760780445515069
+        },
+        {
+          "t": -0.7500928025613882,
+          "episodes": 600,
+          "full_dag": 0.5034833689196586,
+          "poisson_dag": 0.49374693868498726
+        },
+        {
+          "t": -0.7014816914502773,
+          "episodes": 628,
+          "full_dag": 0.5271731498749052,
+          "poisson_dag": 0.5105604544187471
+        },
+        {
+          "t": -0.651134469228055,
+          "episodes": 657,
+          "full_dag": 0.5507108633269733,
+          "poisson_dag": 0.5276941656817897
+        },
+        {
+          "t": -0.6007872470058326,
+          "episodes": 686,
+          "full_dag": 0.5732278666337591,
+          "poisson_dag": 0.5445196363095495
+        },
+        {
+          "t": -0.5504400247836105,
+          "episodes": 715,
+          "full_dag": 0.5947309229481067,
+          "poisson_dag": 0.5610163179329379
+        },
+        {
+          "t": -0.5000928025613882,
+          "episodes": 744,
+          "full_dag": 0.6152360441428419,
+          "poisson_dag": 0.5771663450053034
+        },
+        {
+          "t": -0.4514816914502773,
+          "episodes": 772,
+          "full_dag": 0.6341086816331505,
+          "poisson_dag": 0.5924161780970574
+        },
+        {
+          "t": -0.40113446922805496,
+          "episodes": 801,
+          "full_dag": 0.6527240690316803,
+          "poisson_dag": 0.6078425694274734
+        },
+        {
+          "t": -0.35078724700583264,
+          "episodes": 830,
+          "full_dag": 0.6704230420141715,
+          "poisson_dag": 0.6228839532727531
+        },
+        {
+          "t": -0.30044002478361054,
+          "episodes": 859,
+          "full_dag": 0.6872395407425897,
+          "poisson_dag": 0.637531896249492
+        },
+        {
+          "t": -0.2500928025613882,
+          "episodes": 888,
+          "full_dag": 0.7032089566819695,
+          "poisson_dag": 0.6517800019250503
+        },
+        {
+          "t": -0.20148169145027728,
+          "episodes": 916,
+          "full_dag": 0.7178577848262769,
+          "poisson_dag": 0.665153161237163
+        },
+        {
+          "t": -0.15113446922805496,
+          "episodes": 945,
+          "full_dag": 0.7322675597528456,
+          "poisson_dag": 0.6786038960881842
+        },
+        {
+          "t": -0.10078724700583264,
+          "episodes": 974,
+          "full_dag": 0.7459372431908152,
+          "poisson_dag": 0.6916464015510794
+        },
+        {
+          "t": -0.05044002478361054,
+          "episodes": 1003,
+          "full_dag": 0.7589021240146241,
+          "poisson_dag": 0.7042809485177878
+        },
+        {
+          "t": -9.280256138821663e-05,
+          "episodes": 1032,
+          "full_dag": 0.7711966127915584,
+          "poisson_dag": 0.7165091445744743
+        },
+        {
+          "t": 0.04851830854972272,
+          "episodes": 1060,
+          "full_dag": 0.7824623361193477,
+          "poisson_dag": 0.7279327346131705
+        },
+        {
+          "t": 0.09886553077194504,
+          "episodes": 1089,
+          "full_dag": 0.7935352756783397,
+          "poisson_dag": 0.7393714564337714
+        },
+        {
+          "t": 0.14921275299416736,
+          "episodes": 1118,
+          "full_dag": 0.8040332559102304,
+          "poisson_dag": 0.7504152109829592
+        },
+        {
+          "t": 0.19955997521638946,
+          "episodes": 1147,
+          "full_dag": 0.8139859640402248,
+          "poisson_dag": 0.761069677606825
+        },
+        {
+          "t": 0.24990719743861156,
+          "episodes": 1176,
+          "full_dag": 0.8234217761800126,
+          "poisson_dag": 0.7713412828789056
+        },
+        {
+          "t": 0.2985183085497227,
+          "episodes": 1204,
+          "full_dag": 0.8320671453992176,
+          "poisson_dag": 0.780902039878371
+        },
+        {
+          "t": 0.34886553077194504,
+          "episodes": 1233,
+          "full_dag": 0.840564655041236,
+          "poisson_dag": 0.7904422631139042
+        },
+        {
+          "t": 0.39921275299416736,
+          "episodes": 1262,
+          "full_dag": 0.8486217841507888,
+          "poisson_dag": 0.7996221406468922
+        },
+        {
+          "t": 0.4495599752163897,
+          "episodes": 1291,
+          "full_dag": 0.8562618439925025,
+          "poisson_dag": 0.8084501479030608
+        },
+        {
+          "t": 0.49990719743861156,
+          "episodes": 1320,
+          "full_dag": 0.8635069511944347,
+          "poisson_dag": 0.8169350789782044
+        },
+        {
+          "t": 0.5485183085497227,
+          "episodes": 1348,
+          "full_dag": 0.8701471426469878,
+          "poisson_dag": 0.8248103741859966
+        },
+        {
+          "t": 0.598865530771945,
+          "episodes": 1377,
+          "full_dag": 0.876676030843489,
+          "poisson_dag": 0.8326475243206604
+        },
+        {
+          "t": 0.6492127529941674,
+          "episodes": 1406,
+          "full_dag": 0.8828689687421016,
+          "poisson_dag": 0.8401689252711462
+        },
+        {
+          "t": 0.6995599752163897,
+          "episodes": 1435,
+          "full_dag": 0.8887437881225784,
+          "poisson_dag": 0.8473840296701339
+        },
+        {
+          "t": 0.7499071974386116,
+          "episodes": 1464,
+          "full_dag": 0.8943173593276272,
+          "poisson_dag": 0.8543023307820444
+        },
+        {
+          "t": 0.7985183085497227,
+          "episodes": 1492,
+          "full_dag": 0.8994278665411212,
+          "poisson_dag": 0.8607093465366921
+        },
+        {
+          "t": 0.848865530771945,
+          "episodes": 1521,
+          "full_dag": 0.9044550182243277,
+          "poisson_dag": 0.8670719091927888
+        },
+        {
+          "t": 0.8992127529941674,
+          "episodes": 1550,
+          "full_dag": 0.9092257545538011,
+          "poisson_dag": 0.8731656857801879
+        },
+        {
+          "t": 0.9495599752163897,
+          "episodes": 1579,
+          "full_dag": 0.9137535891298232,
+          "poisson_dag": 0.8789999728550094
+        },
+        {
+          "t": 0.9999071974386116,
+          "episodes": 1608,
+          "full_dag": 0.9180512971249325,
+          "poisson_dag": 0.884583946936063
+        },
+        {
+          "t": 1.0485183085497227,
+          "episodes": 1636,
+          "full_dag": 0.9219937811373533,
+          "poisson_dag": 0.8897463314423343
+        },
+        {
+          "t": 1.098865530771945,
+          "episodes": 1665,
+          "full_dag": 0.9258737491282959,
+          "poisson_dag": 0.8948644929796251
+        },
+        {
+          "t": 1.1492127529941674,
+          "episodes": 1694,
+          "full_dag": 0.9295575163916544,
+          "poisson_dag": 0.899758654795807
+        },
+        {
+          "t": 1.1995599752163897,
+          "episodes": 1723,
+          "full_dag": 0.93305530823303,
+          "poisson_dag": 0.9044373349276574
+        },
+        {
+          "t": 1.2499071974386116,
+          "episodes": 1752,
+          "full_dag": 0.9363767934955056,
+          "poisson_dag": 0.9089088524562204
+        },
+        {
+          "t": 1.2985183085497227,
+          "episodes": 1780,
+          "full_dag": 0.939425033239093,
+          "poisson_dag": 0.9130372191404836
+        },
+        {
+          "t": 1.348865530771945,
+          "episodes": 1809,
+          "full_dag": 0.9424261683438716,
+          "poisson_dag": 0.9171249933394744
+        },
+        {
+          "t": 1.3992127529941674,
+          "episodes": 1838,
+          "full_dag": 0.9452766951999693,
+          "poisson_dag": 0.9210290288676781
+        },
+        {
+          "t": 1.4495599752163897,
+          "episodes": 1867,
+          "full_dag": 0.9479843685734353,
+          "poisson_dag": 0.9247567868460302
+        },
+        {
+          "t": 1.4999071974386116,
+          "episodes": 1896,
+          "full_dag": 0.9505565264509502,
+          "poisson_dag": 0.928315502606102
+        },
+        {
+          "t": 1.5485183085497227,
+          "episodes": 1924,
+          "full_dag": 0.9529179195959342,
+          "poisson_dag": 0.9315976803127469
+        },
+        {
+          "t": 1.598865530771945,
+          "episodes": 1953,
+          "full_dag": 0.9552436111633108,
+          "poisson_dag": 0.9348443528248399
+        },
+        {
+          "t": 1.6492127529941674,
+          "episodes": 1982,
+          "full_dag": 0.9574533207127088,
+          "poisson_dag": 0.937942105632614
+        },
+        {
+          "t": 1.6995599752163897,
+          "episodes": 2011,
+          "full_dag": 0.9595529528472817,
+          "poisson_dag": 0.9408972770045346
+        },
+        {
+          "t": 1.7499071974386116,
+          "episodes": 2040,
+          "full_dag": 0.9615480997962487,
+          "poisson_dag": 0.9437159829527125
+        },
+        {
+          "t": 1.7985183085497227,
+          "episodes": 2068,
+          "full_dag": 0.9633802766753635,
+          "poisson_dag": 0.9463135368217405
+        },
+        {
+          "t": 1.848865530771945,
+          "episodes": 2097,
+          "full_dag": 0.9651852334455989,
+          "poisson_dag": 0.9488810006011412
+        },
+        {
+          "t": 1.8992127529941674,
+          "episodes": 2126,
+          "full_dag": 0.9669006175209698,
+          "poisson_dag": 0.9513288607484159
+        },
+        {
+          "t": 1.9495599752163897,
+          "episodes": 2155,
+          "full_dag": 0.9685309448652019,
+          "poisson_dag": 0.9536623860864206
+        },
+        {
+          "t": 1.9999071974386116,
+          "episodes": 2184,
+          "full_dag": 0.970080496328195,
+          "poisson_dag": 0.9558866424923194
+        },
+        {
+          "t": 2.0485183085497227,
+          "episodes": 2212,
+          "full_dag": 0.9715037777365594,
+          "poisson_dag": 0.9579350857746257
+        },
+        {
+          "t": 2.098865530771945,
+          "episodes": 2241,
+          "full_dag": 0.972906194241694,
+          "poisson_dag": 0.9599585779901051
+        },
+        {
+          "t": 2.1492127529941674,
+          "episodes": 2270,
+          "full_dag": 0.9742392695595646,
+          "poisson_dag": 0.9618866796328357
+        },
+        {
+          "t": 2.1995599752163897,
+          "episodes": 2299,
+          "full_dag": 0.9755064722707936,
+          "poisson_dag": 0.9637237018980552
+        },
+        {
+          "t": 2.249907197438612,
+          "episodes": 2328,
+          "full_dag": 0.9767110929757025,
+          "poisson_dag": 0.9654737789874651
+        },
+        {
+          "t": 2.2985183085497227,
+          "episodes": 2356,
+          "full_dag": 0.9778177226376777,
+          "poisson_dag": 0.967084727121094
+        },
+        {
+          "t": 2.348865530771945,
+          "episodes": 2385,
+          "full_dag": 0.9789082870794321,
+          "poisson_dag": 0.9686753051358125
+        },
+        {
+          "t": 2.3992127529941674,
+          "episodes": 2414,
+          "full_dag": 0.9799450719664845,
+          "poisson_dag": 0.9701902109472826
+        },
+        {
+          "t": 2.4495599752163897,
+          "episodes": 2443,
+          "full_dag": 0.9809307512135208,
+          "poisson_dag": 0.971632931123458
+        },
+        {
+          "t": 2.499907197438612,
+          "episodes": 2472,
+          "full_dag": 0.9818678631980507,
+          "poisson_dag": 0.9730068024979934
+        },
+        {
+          "t": 2.5485183085497227,
+          "episodes": 2500,
+          "full_dag": 0.9827288384148912,
+          "poisson_dag": 0.974270965955334
+        },
+        {
+          "t": 2.598865530771945,
+          "episodes": 2529,
+          "full_dag": 0.9835774000962124,
+          "poisson_dag": 0.9755186873901851
+        },
+        {
+          "t": 2.6492127529941674,
+          "episodes": 2558,
+          "full_dag": 0.9843841928291478,
+          "poisson_dag": 0.9767066268247652
+        },
+        {
+          "t": 2.6995599752163897,
+          "episodes": 2587,
+          "full_dag": 0.9851512840804544,
+          "poisson_dag": 0.9778375792627023
+        },
+        {
+          "t": 2.749907197438612,
+          "episodes": 2616,
+          "full_dag": 0.9858806375348691,
+          "poisson_dag": 0.9789142156867336
+        },
+        {
+          "t": 2.7985183085497227,
+          "episodes": 2644,
+          "full_dag": 0.9865507829169969,
+          "poisson_dag": 0.9799045823045137
+        },
+        {
+          "t": 2.848865530771945,
+          "episodes": 2673,
+          "full_dag": 0.9872113106419477,
+          "poisson_dag": 0.9808817892770346
+        },
+        {
+          "t": 2.8992127529941674,
+          "episodes": 2702,
+          "full_dag": 0.9878393645891539,
+          "poisson_dag": 0.981811918501846
+        },
+        {
+          "t": 2.9495599752163897,
+          "episodes": 2731,
+          "full_dag": 0.9884365470150973,
+          "poisson_dag": 0.9826971957245222
+        },
+        {
+          "t": 2.999907197438612,
+          "episodes": 2760,
+          "full_dag": 0.9890043803403641,
+          "poisson_dag": 0.9835397455163946
+        }
+      ]
+    },
+    "cycle_census_columns": [
+      "length_3",
+      "length_4",
+      "length_5",
+      "length_6",
+      "disjoint_triangle_pairs",
+      "tournaments"
+    ],
+    "cycle_census": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        720
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        960
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        1,
+        80
+      ],
+      [
+        2,
+        1,
+        0,
+        0,
+        0,
+        2160
+      ],
+      [
+        3,
+        2,
+        1,
+        0,
+        0,
+        1440
+      ],
+      [
+        3,
+        3,
+        1,
+        0,
+        0,
+        1440
+      ],
+      [
+        4,
+        3,
+        2,
+        0,
+        0,
+        1440
+      ],
+      [
+        4,
+        3,
+        2,
+        1,
+        1,
+        720
+      ],
+      [
+        4,
+        3,
+        3,
+        0,
+        0,
+        480
+      ],
+      [
+        4,
+        4,
+        1,
+        0,
+        0,
+        1440
+      ],
+      [
+        4,
+        4,
+        3,
+        1,
+        0,
+        1440
+      ],
+      [
+        4,
+        6,
+        4,
+        1,
+        0,
+        720
+      ],
+      [
+        5,
+        5,
+        2,
+        0,
+        0,
+        288
+      ],
+      [
+        5,
+        5,
+        4,
+        2,
+        1,
+        1440
+      ],
+      [
+        5,
+        6,
+        4,
+        1,
+        0,
+        1440
+      ],
+      [
+        5,
+        6,
+        6,
+        3,
+        1,
+        480
+      ],
+      [
+        6,
+        6,
+        6,
+        2,
+        1,
+        720
+      ],
+      [
+        6,
+        6,
+        7,
+        3,
+        1,
+        1440
+      ],
+      [
+        6,
+        7,
+        4,
+        3,
+        2,
+        720
+      ],
+      [
+        6,
+        7,
+        6,
+        2,
+        0,
+        1440
+      ],
+      [
+        6,
+        7,
+        6,
+        3,
+        1,
+        1440
+      ],
+      [
+        6,
+        7,
+        6,
+        4,
+        2,
+        720
+      ],
+      [
+        6,
+        7,
+        8,
+        5,
+        2,
+        720
+      ],
+      [
+        6,
+        9,
+        5,
+        1,
+        0,
+        1440
+      ],
+      [
+        7,
+        8,
+        9,
+        4,
+        1,
+        1440
+      ],
+      [
+        7,
+        9,
+        7,
+        3,
+        1,
+        1440
+      ],
+      [
+        7,
+        9,
+        7,
+        4,
+        2,
+        1440
+      ],
+      [
+        7,
+        9,
+        9,
+        3,
+        0,
+        480
+      ],
+      [
+        8,
+        9,
+        12,
+        5,
+        1,
+        240
+      ],
+      [
+        8,
+        10,
+        11,
+        5,
+        1,
+        1440
+      ],
+      [
+        8,
+        12,
+        6,
+        5,
+        4,
+        240
+      ],
+      [
+        8,
+        12,
+        8,
+        4,
+        2,
+        720
+      ]
+    ]
+  }
 }

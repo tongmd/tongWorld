@@ -76,9 +76,9 @@ jobs:
           sha256sum experiments/modular_hierarchy_results.json paper/figures/modular_hierarchy_phase_transition.pdf > /tmp/modular.sha256
           python scripts/run_modular_hierarchy_experiments.py
           sha256sum --check /tmp/modular.sha256
-      - name: Reproduce the crystallization figures and full tournament critical-window census
+      - name: Reproduce the crystallization figures and permutation-group tournament census
         run: |
           python scripts/run_crystallization_experiments.py
-          sha256sum experiments/crystallization_results.json paper/figures/fig[1-4]*.pdf > /tmp/crystallization.sha256
+          sha256sum experiments/crystallization_results.json paper/figures/fig[1-5]*.pdf > /tmp/crystallization.sha256
           python scripts/run_crystallization_experiments.py
           sha256sum --check /tmp/crystallization.sha256

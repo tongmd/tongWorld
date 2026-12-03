@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the crystallization data and four vector figures from the task laws."""
+"""Generate the crystallization data and five vector figures from the task laws."""
 
 from collections import Counter
 from datetime import datetime, timezone
@@ -181,6 +181,107 @@ def exact_critical_window(tournament):
                      "full": full, "modular": modular})
     return {"episode_rule": "max(0, round(2*n**3*(log(n)+t)))",
             "census": {n: audit for n, (_, _, audit) in censuses.items()}, "rows": rows}
+
+
+def group_cycle_census():
+    """Collect the exact active-cycle product coefficients for all six-vertex tournaments."""
+    n = 6
+    pairs = tuple(combinations(range(n), 2))
+    edge_index = {edge: i for i, edge in enumerate(pairs)}
+    catalog = []
+    for length in range(3, n + 1):
+        for vertices in combinations(range(n), length):
+            for tail in permutations(vertices[1:]):
+                cycle = (vertices[0], *tail)
+                forward = backward = 0
+                for u, v in zip(cycle, cycle[1:] + cycle[:1]):
+                    if u < v:
+                        forward |= 1 << edge_index[u, v]
+                    else:
+                        backward |= 1 << edge_index[v, u]
+                catalog.append((length, sum(1 << v for v in cycle), forward, backward))
+
+    census = Counter()
+    for world in range(1 << len(pairs)):
+        counts = Counter(length for length, _, forward, backward in catalog
+                         if world & (forward | backward) == forward)
+        triangles = [mask for length, mask, forward, backward in catalog
+                     if length == 3 and world & (forward | backward) == forward]
+        disjoint = sum(not (a & b) for a, b in combinations(triangles, 2))
+        census[tuple(counts[length] for length in range(3, n + 1)) + (disjoint,)] += 1
+    assert sum(census.values()) == 32768
+    assert census[(0, 0, 0, 0, 0)] == factorial(n)
+    assert census[(1, 0, 0, 0, 0)] == factorial(n) * 4 // 3
+    return census
+
+
+def observer_and_group_experiments():
+    n, episodes = 6, 1000
+    census = group_cycle_census()
+    models = {
+        "Z2": Counter({0: 1, 2: 1}),
+        "Z4": Counter({0: 3, 4: 1}),
+        "S4": Counter(sum(i == x for i, x in enumerate(p)) for p in permutations(range(4))),
+    }
+
+    def scores(d):
+        # Expand the product of (1 + d * cycle-active indicator). On six
+        # vertices, only two disjoint triangles can contribute a quadratic term.
+        return [1 + sum(c * d / n**length for length, c in enumerate(row[:4], 3))
+                + row[4] * d**2 / n**6 for row in census]
+
+    def dag_mass(log_scores, count):
+        logs = [log(multiplicity) + count * score
+                for score, multiplicity in zip(log_scores, census.values())]
+        return exp(log(factorial(n)) - float(np.logaddexp.reduce(logs)))
+
+    measures, thresholds, windows = {}, {}, {}
+    for label, histogram in models.items():
+        order = sum(histogram.values())
+        assert sum(k * count for k, count in histogram.items()) == order
+        kappa = Fraction(histogram[0], order)
+        threshold = kappa / n**3
+        thresholds[label] = {"fixed_point_histogram": dict(sorted(histogram.items())),
+                             "kappa": str(kappa), "lambda_c": str(threshold),
+                             "lambda_c_decimal": float(threshold)}
+        rows = []
+        assert all(value > 0 for value in scores(-kappa))
+        for step in range(101):
+            alpha = step / 50
+            d = (sum(count * k**alpha for k, count in histogram.items() if k) / order - 1
+                 if step not in (0, 50) else (-kappa if step == 0 else 0))
+            two_dag = logistic(-log(4/3) - episodes * log1p(float(d / n**3)))
+            full_dag = dag_mass([log(score) for score in scores(d)], episodes)
+            if step == 50:
+                two_dag, full_dag = 3/7, factorial(n) / sum(census.values())
+            rows.append({"alpha": alpha, "cycle_measure_factor": float(1+d),
+                         "two_class_dag": two_dag, "two_class_single_trimer": 1-two_dag,
+                         "full_dag": full_dag, "full_cyclic": 1-full_dag})
+        assert rows[0]["full_dag"] > rows[50]["full_dag"] > rows[-1]["full_dag"]
+        measures[label] = rows
+        log_scores = [log(float(score)) for score in scores(-kappa)]
+        rows = []
+        for step in range(-35, 61):
+            target = step / 20
+            count = int((log(n) + target) / float(threshold))
+            t = float(threshold * count) - log(n)
+            rows.append({"t": t, "episodes": count, "full_dag": dag_mass(log_scores, count),
+                         "poisson_dag": exp(-exp(-t)/3)})
+        windows[label] = rows
+    assert round(100 * measures["Z2"][0]["two_class_dag"], 2) == 88.39
+    alphabet = []
+    previous, derangement = 1, 0
+    for q in range(2, 21):
+        previous, derangement = derangement, (q - 1) * (previous + derangement)
+        alphabet.append({"q": q, "cyclic_kappa": str(Fraction(q-1, q)),
+                         "symmetric_kappa": str(Fraction(derangement, factorial(q)))})
+    return (
+        {"n": n, "episodes": episodes, "tournaments": sum(census.values()), "models": measures},
+        {"n": n, "alphabet": alphabet, "thresholds": thresholds, "windows": windows,
+         "cycle_census_columns": ["length_3", "length_4", "length_5", "length_6",
+                                  "disjoint_triangle_pairs", "tournaments"],
+         "cycle_census": [(*key, count) for key, count in sorted(census.items())]},
+    )
 
 
 def tournament_failures(edge, rng, draws):
@@ -534,6 +635,42 @@ def plot_hierarchy(data):
     save(fig, "fig4_multiscale_dendrogram.pdf")
 
 
+def plot_observer_universality(data):
+    fig, ((a, b), (c, d)) = figure()
+    transition = data["observer_measure_transition"]["models"]
+    universality = data["permutation_group_universality"]
+    labels = {"Z2": r"$\mathbb{Z}_2$", "Z4": r"$\mathbb{Z}_4$", "S4": r"$S_4$"}
+    for color, (label, rows) in zip(COLORS, transition.items()):
+        alpha = [r["alpha"] for r in rows]
+        a.plot(alpha, [r["two_class_dag"] for r in rows], color=color, label=labels[label])
+        b.plot(alpha, [r["full_dag"] for r in rows], color=color)
+    for ax, prior in ((a, 3/7), (b, factorial(6) / 32768)):
+        ax.axvline(1, color=".35", ls="--", lw=.8)
+        ax.axhline(prior, color=".55", ls=":", lw=.8)
+        ax.set(ylim=(-.03, 1.03), xticks=[0, .5, 1, 1.5, 2])
+    a.legend(loc="upper right")
+    panel(a, "a", "DAG versus single trimer", r"Observer exponent $\alpha$", "DAG posterior")
+    panel(b, "b", "All six-vertex tournaments", r"Observer exponent $\alpha$", "DAG posterior")
+    alphabet = universality["alphabet"]
+    q = [r["q"] for r in alphabet]
+    for color, key, label in zip(COLORS, ("cyclic_kappa", "symmetric_kappa"),
+                                 (r"$\mathbb{Z}_q$", r"$S_q$")):
+        c.plot(q, [float(Fraction(r[key])) for r in alphabet], "o-", ms=2.5,
+               color=color, label=label)
+    c.axhline(exp(-1), color=".55", ls=":", lw=.8)
+    c.set(xticks=[2, 5, 10, 15, 20], ylim=(.29, 1.01))
+    c.legend(loc="center right")
+    panel(c, "c", "Derangements set the threshold", "Alphabet size", r"$\kappa_\Gamma = n^3 \lambda_c$")
+    for color, (label, rows) in zip(COLORS, universality["windows"].items()):
+        d.plot([r["t"] for r in rows], [r["full_dag"] for r in rows], color=color,
+               alpha=.8, lw=1.2, label=labels[label])
+    t = np.linspace(-1.75, 3, 150)
+    d.plot(t, np.exp(-np.exp(-t)/3), "k--", lw=1, label="Poisson limit")
+    d.legend(loc="lower right")
+    panel(d, "d", "Rescaled critical window", r"$t=\kappa_\Gamma N/n^3-\log n$", "DAG posterior")
+    save(fig, "fig5_observer_measure_universality.pdf")
+
+
 def main():
     rng = [np.random.default_rng(s) for s in np.random.SeedSequence(SEED).spawn(2)]
     tournament = modular_census()
@@ -572,6 +709,8 @@ def main():
               "exact_critical_window": exact_critical_window(tournament),
               "shift_posteriors": shift_posteriors, "kauffman": kauffman(rng[1]), "sparse": sparse(),
               "hierarchy": hierarchy(), "frontier": frontier, "rigidity_depths": [min(hardness), *(s["depths"][0] for s in tournament["summaries"][1:3])]}
+    result["observer_measure_transition"], result["permutation_group_universality"] = (
+        observer_and_group_experiments())
     (ROOT / "experiments/crystallization_results.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n")
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42,
@@ -581,6 +720,7 @@ def main():
     plot_statmech(result)
     plot_universality(result)
     plot_hierarchy(result)
+    plot_observer_universality(result)
 
 
 if __name__ == "__main__":
