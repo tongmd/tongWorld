@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p build/latex-intermediates
-      - name: Build both independent manuscripts and the monograph
+      - name: Build three independent manuscripts and the monograph
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: paper
@@ -50,6 +50,7 @@ jobs:
           root_file: |
             OrderSelection.tex
             MultiscaleVariational.tex
+            LawSelection.tex
             TongWorld.tex
       - uses: actions/upload-artifact@v4
         with:
@@ -58,6 +59,7 @@ jobs:
           path: |
             build/latex-intermediates/OrderSelection.pdf
             build/latex-intermediates/MultiscaleVariational.pdf
+            build/latex-intermediates/LawSelection.pdf
             build/latex-intermediates/TongWorld.pdf
   hierarchical-experiments:
     runs-on: ubuntu-latest

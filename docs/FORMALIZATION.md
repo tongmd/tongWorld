@@ -1,8 +1,8 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [96-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1,294 public theorems in 168 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the operational results, the full-ensemble critical-window argument and their numerical checks. The monograph also develops conditional mathematical physics constructions. The [independent multiscale manuscript](../paper/MultiscaleVariational.pdf) lists the exact 54 companion declarations and separates imported results from new derivations and numerical checks.
+The library contains **1,350 public theorems in 171 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the operational results, the full-ensemble critical-window argument and their numerical checks. The kernel audit covers **3,580 theorem declarations** and **4,522 safe declarations**, with zero `sorry` and zero custom axioms. The monograph also develops conditional mathematical physics constructions. The [law-selection manuscript](../paper/LawSelection.pdf) completes the set of four manuscripts. The [independent multiscale manuscript](../paper/MultiscaleVariational.pdf) lists the exact 54 companion declarations and separates imported results from new derivations and numerical checks.
 
 ## Mathematical chains
 
@@ -126,3 +126,13 @@ The source inventory is a coverage guard, not a replacement for Lean's kernel. P
 | [MultiscaleVariationalRG](../TongWorld/MultiscaleVariationalRG.lean) | 23 | Scalar Gaussian mode optimum, exact semigroup and continuous interpolation, power-law pruning depth, exchangeable spectrum, finite conditional Gibbs tower, additive defects, counterexamples, generator classification |
 
 The large-deviation transfer to the tilted ensemble, Gaussian bottleneck channel reduction, and Kolmogorov–Nagumo representation are imported. The product-circle extension, general Potts coexistence equation, and spectral and thermodynamic branch calculations are manuscript results or numerical evidence, as marked in the ledger.
+
+## Foundational law selection
+
+| Module | Checked scope |
+|---|---|
+| [FoundationalIdentifiability](../TongWorld/FoundationalIdentifiability.lean) | Projectively consistent Haar-marginal countermodels, exact nematic expectations and their limits, finite posterior odds under prior perturbation, and an extensive phase flip. |
+| [ConfigurationLawSelection](../TongWorld/ConfigurationLawSelection.lean) | Fourier identities and entropy extremizers, global simplex equality cases, finite pure-mode degeneracy, normalized law marginal, anti-alignment, Gaussian attenuation, scalar critical values and strict lowest-mode preference, partition derivatives and the finite-space three-regime limit under uniform convergence. |
+| [ObserverReflectionPositivity](../TongWorld/ObserverReflectionPositivity.lean) | Finite tree and cycle formulas, high Fourier mode annihilation, Gram and Schur product preservation, normalized probabilistic conditioning, necessity over all RP bases, and a finite non-PSD witness. |
+
+The [independent manuscript](../paper/LawSelection.pdf) maps every named public and private theorem in these modules to its section. It derives the continuous uniform-concentration input, the critical radial theorem with moment convergence, growing-cutoff bounds, and the strict matched Jensen example analytically. The finite graph ordering, hierarchy and record controls are [numerical observations](../experiments/law_selection_results.json). Continuum locality and Lorentzian reconstruction from selection remain open.

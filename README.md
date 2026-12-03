@@ -6,8 +6,11 @@ Tong Zhang studies order, effective scales, and variational structure in static 
 
 - **Focused paper.** [The Emergence of Order and Complexity from Computational Constraints](paper/OrderSelection.pdf) is the entry point for mathematics, computer science, and physics readers. It develops the finite intervention model, proofs, negative controls, and reproducible experiments. [LaTeX source](paper/OrderSelection.tex).
 - **Multiscale variational paper.** [The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection](paper/MultiscaleVariational.pdf) develops the continuous circle transition, Gaussian spectral renormalization, and exact conditional Gibbs reduction. [LaTeX source](paper/MultiscaleVariational.tex) · [Results](experiments/multiscale_variational_results.json) · [Experiment driver](scripts/run_multiscale_variational_experiments.py).
+- **Law-selection paper.** [The Statistical Emergence of Physical Laws from Configuration Space](paper/LawSelection.pdf) develops prior identifiability, Fourier law selection, the critical fluctuation theorem, and finite geometry and reflection controls. [LaTeX source](paper/LawSelection.tex) · [Results](experiments/law_selection_results.json) · [Experiment driver](scripts/run_law_selection_experiments.py).
 - **Working monograph.** [TongWorld: A Computational and Anthropic Framework for Emergent Physics](paper/TongWorld.pdf) develops the wider research program on observer selection, clocks, causal geometry, and conditional quantum and gravitational reconstruction. [LaTeX source](paper/TongWorld.tex).
 - **Lean 4 library.** The [Lean sources](TongWorld/) cover order selection and the monograph's mathematical physics. [Formalization coverage](docs/FORMALIZATION.md) · [Axiom audit](Audit.lean).
+
+The [foundational assumptions audit](docs/FOUNDATIONAL_ASSUMPTIONS.md), [novelty audit](docs/NOVELTY_AUDIT.md), and [research roadmap](docs/RESEARCH_ROADMAP.md) trace the premises, literature, and open problems across the four manuscripts.
 
 ## Computational Crystallization Theorem
 
@@ -38,7 +41,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1,294 public theorems across 168 modules.** The kernel audit covers **3,435 theorem declarations** within **4,318 safe declarations**, with zero proof placeholders and zero custom axioms.
+**1,350 public theorems across 171 modules.** The kernel audit covers **3,580 theorem declarations** within **4,522 safe declarations**, with zero proof placeholders and zero custom axioms.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -59,7 +62,7 @@ cyclic quotient requires reciprocal edges.
 The [exact census](experiments/modular_hierarchy_results.json) covers all
 32,768 six-vertex tournaments. [Four-panel figure](paper/figures/modular_hierarchy_phase_transition.pdf).
 
-The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [96-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
+The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
 
 The major continuous chains now include the ergodic clock limit, Gaussian normalizers and moments, heat resolvents, spectral logarithm and strong evolution, actual recursive random-access channels, mixed-state storage bounds, field stationarity, and the Einstein–Hilbert equation with the stated matter-action convention. The [coverage document](docs/FORMALIZATION.md) links these constructions to their source modules.
 
@@ -76,9 +79,9 @@ lake exe cache get
 make check
 ```
 
-Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all three manuscripts in `build/latex-intermediates/` and publishes the multiscale paper and monograph to `paper/`. It compiles the focused paper for verification while preserving the released PDF in the checkout. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
+Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all four manuscripts in `build/latex-intermediates/`. It copies the law-selection paper and monograph to `paper/` and preserves the released order-selection and multiscale PDFs when present. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 
-The CI workflow checks Lean and both papers and uploads the PDFs, both axiom reports and source hashes. Do not infer proof validity from the presence of a file or a CI configuration.
+The CI workflow checks Lean and all four manuscripts and uploads the PDFs, both axiom reports and source hashes. Do not infer proof validity from the presence of a file or a CI configuration.
 
 Reproduce the [numerical results](experiments/order_selection_results.json) and [vector figures](paper/figures/order_selection_experiments.pdf) with Python 3, NumPy, and Matplotlib.
 

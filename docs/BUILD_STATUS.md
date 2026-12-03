@@ -1,35 +1,31 @@
 # Build status
 
-The workspace pins Lean and mathlib **v4.19.0**. The inventory records
-**1,294 public theorems across 168 modules**, including 31 in
-[ConfigurationSpaceCrystallization](../TongWorld/ConfigurationSpaceCrystallization.lean)
-and 23 in [MultiscaleVariationalRG](../TongWorld/MultiscaleVariationalRG.lean).
-All 168 module sources match the Round A baseline at `69b5a97`. The audited
-library supports the [order-selection paper](../paper/OrderSelection.pdf),
-the [multiscale variational paper](../paper/MultiscaleVariational.pdf), and
-the [monograph](../paper/TongWorld.pdf).
+The workspace pins Lean and mathlib **v4.19.0**. The Phase 3 baseline has
+**1,350 public theorems across 171 Lean 4 modules**, **3,580 kernel theorem
+declarations**, and **4,522 safe declarations**. The library supports
+four manuscripts. The Lean inputs and the two previously released independent
+manuscripts match the protected baseline at `04f99dc`.
 
 | Check | Result |
 |---|---|
-| Complete `make check` | Exit 0 using the pinned toolchain. All three manuscripts compile and both Lean axiom audits pass |
-| Public axiom audit | 1,294 entries. The only observed axioms are `propext`, `Classical.choice` and `Quot.sound` |
-| Kernel audit | 3,435 theorem declarations within 4,318 safe project declarations. Zero custom axioms |
-| Source and dependency integrity | All 178 proof-input SHA-256 values agree before and after the audit. Nine dependency checkouts match their pins and are clean |
-| Source policy | Zero proof placeholders, authored axioms, unsafe declarations or disabled kernel checks |
-| Order-selection paper | 24 pages. The released source and PDF are byte-identical to the baseline |
-| Multiscale variational paper | 23 pages, including four vector figures and the theorem inventory for both companion modules |
-| Monograph | 99 pages, with a new multiscale subsection, reference, and formalization entries |
-| LaTeX and visual checks | Zero final errors, warnings, undefined references and citations, overfull boxes, or blank pages |
-| Working files | No LaTeX intermediates or `paper/.aris/` files. Build logs and output intermediates are under `build/` |
-| Numerical reproducibility | Two fresh multiscale runs produce byte-identical JSON and four vector PDFs under Python 3.14.7, NumPy 2.4.4, SciPy 1.18.0, and Matplotlib 3.10.9 |
+| Verification commands | `bash scripts/check-lean.sh` and `make paper` both exited 0. |
+| Public axioms | All 1,350 public entries passed. The only observed axioms were `propext`, `Classical.choice`, and `Quot.sound`. |
+| Kernel and source policy | Zero `sorry` and zero custom axioms. The source check also rejects unsafe declarations and disabled kernel checks. |
+| Source and dependency integrity | All 181 proof-input SHA-256 hashes matched before and after the audit. All nine dependency checkouts were clean and matched their pins. |
+| [Order-selection paper](../paper/OrderSelection.pdf) | 24 pages. Released source and PDF match the baseline. |
+| [Multiscale variational paper](../paper/MultiscaleVariational.pdf) | 23 pages. Released source and PDF match the baseline. |
+| [Law-selection paper](../paper/LawSelection.pdf) | 25 pages. Includes the analytic critical law and the three-module theorem map. |
+| [Monograph](../paper/TongWorld.pdf) | 99 pages. Includes the law-selection companion and updated foundational and verification summaries. |
+| LaTeX and visual checks | The law-selection paper and monograph have zero LaTeX errors, undefined references or citations, overfull hboxes, and blank pages. |
+| Working files | Intermediate files live under `build/latex-intermediates/`. No LaTeX intermediates or `.aris/` exist under `paper/`. |
+| Law-selection reproduction | A scratch run reproduced the archived JSON and all five vector PDFs byte for byte. |
 
-The [96-item claim ledger](../paper/PROOF_SKELETON.md) links the manuscript
-claims to the proofs and data. The [formalization guide](FORMALIZATION.md) and
+The [claim ledger](../paper/PROOF_SKELETON.md) links the manuscript claims to
+proofs and evidence. The [formalization guide](FORMALIZATION.md) and
 [declaration inventory](theorem-inventory.json) describe the checked library.
-The typical-tournament curves use measured conditional failure rates to
-evaluate a representative-score proxy. The uniform deficit certificate is
-a separate analytic bound. The exact Gibbs and shift-network panels use the
-specified finite task and edge laws.
+The [foundational audit](FOUNDATIONAL_ASSUMPTIONS.md) records premises and
+third-party provenance. The [novelty audit](NOVELTY_AUDIT.md) and
+[roadmap](RESEARCH_ROADMAP.md) distinguish established results and open problems.
 
 ## Reproduce the checks
 
@@ -38,6 +34,15 @@ reports are written to `build/axioms.log` and `build/kernel-audit.log`.
 Source and dependency snapshots are in `build/proof-source-hashes.json`
 and `build/dependency-integrity.json`. The continuous integration workflow
 repeats the builds and numerical hash checks. Run `python3 scripts/run_multiscale_variational_experiments.py` with NumPy, SciPy and Matplotlib for the continuous and multiscale datasets. [Verification workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml)
+
+For the [law-selection results](../experiments/law_selection_results.json),
+run the [law-selection driver](../scripts/run_law_selection_experiments.py)
+with NumPy, SciPy, and Matplotlib in a scratch checkout. It regenerates the
+JSON and the five vector figures at their fixed relative paths. The data
+distinguish the direct Haar ESS check from the exact moment polynomial,
+numerical quadrature and importance sampling. In the finite graph results
+the reported with-replacement gaps use a different sampler from the quenched
+graphs. The matched Jensen estimates have separate fields.
 
 Run `python3 scripts/run_crystallization_experiments.py` with NumPy and
 Matplotlib to regenerate the census, simulation results and figures. The

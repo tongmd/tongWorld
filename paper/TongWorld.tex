@@ -60,6 +60,13 @@ The dashed link marks the hypothesis that observer selection favors the structur
 \label{fig:framework}
 \end{figure}
 
+The research program has three independent companion manuscripts. The
+\href{https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf}{order-selection paper}
+treats graph interventions and the full tournament window.
+The \href{https://github.com/tongmd/tongWorld/blob/main/paper/MultiscaleVariational.pdf}{multiscale variational paper}
+treats continuous crystallization and coarse Gibbs reduction.
+The \href{https://github.com/tongmd/tongWorld/blob/main/paper/LawSelection.pdf}{law-selection paper}
+treats identifiability, Fourier compatibility, critical fluctuations, and the limits of observer conditioning.
 The finite theorem provides a starting point for the broader inverse problem. Section~\ref{sec:temporal-selection} derives common-order selection under the stated task law. The later clock and geometry constructions ask which additional response laws turn that order into measurable duration and spacetime intervals. Quantum and gravitational reconstructions impose their own operator and geometric premises. The common question is which of those premises can themselves be selected by a specified observer task.
 
 \section{Relational foundations}
@@ -764,6 +771,39 @@ A continuous product ensemble can select nematic order using compatibility alone
 
 On a fixed tower of coarse maps, conditional Gibbs marginalization decomposes the microscopic free energy into a terminal optimum and conditional relative-entropy gaps when the terminal law is optimal. Approximate actions contribute a sum of local errors. Choosing coarse maps by immediate performance can lose terminal relevance. These results address positive-measure free-energy minimization and its Bellman limit. Lorentzian stationary action requires additional assumptions. The independent treatment, numerical checks, and exact theorem inventory appear in \cite{multiscalevariational}.
 
+\subsection{Foundational law selection}
+A product Haar prior and a projective mixture over a latent nematic director
+share rotational symmetry, exchangeability, and a Haar one-coordinate
+marginal. Their limiting squared order differs. Symmetry and projectivity
+therefore leave independence unidentified. Uniformly subextensive log-density
+perturbations preserve exponential posterior rates. Extensive changes can
+reverse phase preferences.
+
+Optimization over nonnegative Fourier coefficients selects pure laws above
+the noiseless order threshold. Product Haar gives all pure harmonics equal
+partition functions at every finite size. Gaussian phase jitter favors the
+lowest harmonic above its threshold. At fixed ordered coupling, the joint
+size and noise limit separates degeneracy, finite log odds, and strict
+pairwise selection according to $n\sigma_n^2$. A growing law set also
+requires control of the total competing mass. Normalizing the configuration
+weight within each law erases marginal law evidence after integration over
+configurations. Observing a particular configuration can still distinguish the
+laws. At the order threshold $\gamma_n=1+u/\sqrt n$, the analytically proved
+radial limit is proportional to $r\exp(ur^2-3r^4/4)$.
+
+In quenched controls, a constant row mass gives tree neutrality and cycles
+detect changes in the transfer spectrum. Jensen gives strict annealed
+dominance of log-partitions within the matched fixed-edge law at the tested
+high edge counts. The sampled quenched graphs have higher squared order
+than the annealed with-replacement comparator throughout the tested grid.
+Fixed finite Fourier rank excludes local heat flow on all angular modes.
+A PSD observer weight preserves every finite reflection-positive kernel by
+entrywise multiplication, and the uniform base proves necessity. Positive
+mass and nonnegative entries support probabilistic normalization. Continuum
+locality, the full Osterwalder--Schrader hypotheses, Lorentzian stationary
+action, and induced gravity remain open in the selection framework.
+The exact statements and tests appear in \cite{lawselection}.
+
 \subsection{Testing universality}
 The next stage is to compare ensembles by their effective response operators. On a graph, the return kernel $P(s)=|V|^{-1}\tr(e^{-sL_G})$ defines a scale-dependent spectral dimension $d_s(s)=-2\,d\log P(s)/d\log s$. A regime $P(s)\propto s^{-D/2}$ indicates effective spectral dimension $D$; it does not establish a Lorentzian manifold. One should separately measure causal-order structure, reflection positivity of candidate transfer kernels, common limiting velocities, and approximate geometric locality. A test of Eq.~\eqref{eq:universality} requires demonstrating robustness across base ensembles, resource definitions and regulator choices, rather than tuning a single generator until it reproduces the desired laws.
 
@@ -822,7 +862,10 @@ A common logical order is one component of physical time. The remaining construc
 
 \clearpage
 \section{Formal proof companion}\label{app:lean}
-The companion library is pinned to Lean and mathlib v4.19.0. Its declarations
+The companion library is pinned to Lean and mathlib v4.19.0. The audited baseline
+contains 1,350 public theorems across 171 Lean~4 modules, 3,580 kernel theorem
+declarations, and 4,522 safe declarations with zero proof placeholders and zero
+custom axioms. Its declarations
 cover probability laws and integrals, finite and continuous clocks, causal
 geometry, spectral operators with explicit domains, and differential field
 actions. Each theorem states its quantifiers, regularity, positivity and
@@ -858,7 +901,7 @@ Geometry and effective action & Lattice return laws and radial stability; actual
 \end{tabularx}
 \end{table}
 
-From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. Source hashes before and after the run must agree. A second audit enumerates the imported kernel environment, including private and generated theorems and unused proof-valued definitions, and rejects every axiom outside the standard logical foundations. \texttt{make paper} compiles both independent manuscripts and this monograph. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
+From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. Source hashes before and after the run must agree. A second audit enumerates the imported kernel environment, including private and generated theorems and unused proof-valued definitions, and rejects every axiom outside the standard logical foundations. \texttt{make paper} compiles the three independent manuscripts and this monograph. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
 
 The finite intervention theorem establishes selection of common dependency order in its specified ensemble. The open physical obligations are extending that mechanism to physical clock responses, a common Lorentzian continuum limit, the operational interpretation of reconstructed quantum structure, the event-cone identification, and dominance of a gravitational effective action. They enter the research program as explicit hypotheses or conjectures. Mathematical deductions from those premises and evidence for the premises remain separate obligations.
 
@@ -897,5 +940,6 @@ The finite intervention theorem establishes selection of common dependency order
 \bibitem{bongers2021} S. Bongers, P. Forr\'e, J. Peters, and J. M. Mooij. Foundations of structural causal models with cycles and latent variables. \emph{The Annals of Statistics} 49(5), 2885--2915 (2021). \href{https://doi.org/10.1214/21-AOS2064}{doi:10.1214/21-AOS2064}.
 \bibitem{muller2020} M. P. M\"uller. Law without law: from observer states to physics via algorithmic information theory. \emph{Quantum} 4, 301 (2020). \href{https://doi.org/10.22331/q-2020-07-20-301}{doi:10.22331/q-2020-07-20-301}.
 \bibitem{multiscalevariational} T. Zhang. \emph{The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection}. \href{https://github.com/tongmd/tongWorld/blob/main/paper/MultiscaleVariational.pdf}{Independent manuscript}.
+\bibitem{lawselection} T. Zhang. \emph{The Statistical Emergence of Physical Laws from Configuration Space}. \href{https://github.com/tongmd/tongWorld/blob/main/paper/LawSelection.pdf}{Independent manuscript}.
 \end{thebibliography}
 \end{document}

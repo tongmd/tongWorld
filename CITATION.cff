@@ -7,6 +7,10 @@ authors:
     given-names: Tong
 repository-code: https://github.com/tongmd/tongWorld
 license: Apache-2.0
+abstract: >-
+  TongWorld contains four manuscripts and a Lean 4 library with
+  1,350 public theorems across 171 modules, 3,580 kernel theorem declarations,
+  and 4,522 safe declarations. The audited baseline has zero sorry and zero custom axioms.
 preferred-citation:
   type: article
   title: The Emergence of Order and Complexity from Computational Constraints
@@ -21,6 +25,12 @@ references:
       - family-names: Zhang
         given-names: Tong
     url: https://github.com/tongmd/tongWorld/blob/main/paper/MultiscaleVariational.pdf
+  - type: article
+    title: The Statistical Emergence of Physical Laws from Configuration Space
+    authors:
+      - family-names: Zhang
+        given-names: Tong
+    url: https://github.com/tongmd/tongWorld/blob/main/paper/LawSelection.pdf
   - type: book
     title: 'TongWorld: A Computational and Anthropic Framework for Emergent Physics'
     authors:
