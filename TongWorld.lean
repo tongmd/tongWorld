@@ -170,3 +170,7 @@ import TongWorld.UnifiedCriticalWindow
 
 import TongWorld.ConfigurationSpaceCrystallization
 import TongWorld.MultiscaleVariationalRG
+
+import TongWorld.FoundationalIdentifiability
+import TongWorld.ConfigurationLawSelection
+import TongWorld.ObserverReflectionPositivity

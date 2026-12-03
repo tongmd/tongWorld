@@ -710,6 +710,151 @@
     "line": 1489
   },
   {
+    "name": "TongWorld.circle_cos_weight_integrable",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 43
+  },
+  {
+    "name": "TongWorld.circle_sin_weight_integrable",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 48
+  },
+  {
+    "name": "TongWorld.fourierOperator_eq_modes",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.circle_uniform_trig_modes",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 87
+  },
+  {
+    "name": "TongWorld.fourierKernel_row_integral_half",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 100
+  },
+  {
+    "name": "TongWorld.fourier_compatibility_exact_identity",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 109
+  },
+  {
+    "name": "TongWorld.simplex_weighted_sum_le_max",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 139
+  },
+  {
+    "name": "TongWorld.conditional_normalization_eliminates_law_selection",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 167
+  },
+  {
+    "name": "TongWorld.conditionally_normalized_continuous_law_posterior_eq_prior",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 173
+  },
+  {
+    "name": "TongWorld.circle_harmonic_kl_lower_bound",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 235
+  },
+  {
+    "name": "TongWorld.circle_harmonic_cramer_lower_bound",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 269
+  },
+  {
+    "name": "TongWorld.circle_trigonometric_orthogonality",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 300
+  },
+  {
+    "name": "TongWorld.harmonicDensity_periodic",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 343
+  },
+  {
+    "name": "TongWorld.distinct_harmonics_cannot_co_maximize",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 351
+  },
+  {
+    "name": "TongWorld.circle_harmonic_cramer_equality",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 433
+  },
+  {
+    "name": "TongWorld.fourier_joint_law_selection_theorem",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 480
+  },
+  {
+    "name": "TongWorld.attenuated_circle_global_phase_transition",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 661
+  },
+  {
+    "name": "TongWorld.attenuated_free_energy_strictMono_in_b",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 778
+  },
+  {
+    "name": "TongWorld.conditionally_normalized_law_posterior_eq_prior",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 797
+  },
+  {
+    "name": "TongWorld.nonpositive_fourier_counterexample",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 807
+  },
+  {
+    "name": "TongWorld.antialignment_variational_value_nonpos",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 817
+  },
+  {
+    "name": "TongWorld.attenuation_posterior_eq_gibbsDist",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 850
+  },
+  {
+    "name": "TongWorld.log_partition_attenuation_derivative",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 875
+  },
+  {
+    "name": "TongWorld.log_partition_attenuation_integral_comparison",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 897
+  },
+  {
+    "name": "TongWorld.wrapped_gaussian_cosine_attenuation",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 920
+  },
+  {
+    "name": "TongWorld.joint_noise_size_three_regimes",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 973
+  },
+  {
+    "name": "TongWorld.pure_harmonic_partition_function_degeneracy",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 1158
+  },
+  {
+    "name": "TongWorld.attenuation_critical_value",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 1189
+  },
+  {
+    "name": "TongWorld.lowest_harmonic_strict_selection",
+    "source": "TongWorld/ConfigurationLawSelection.lean",
+    "line": 1207
+  },
+  {
     "name": "TongWorld.overlap_compatibility_identity",
     "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
     "line": 31
@@ -1738,6 +1883,91 @@
     "name": "TongWorld.amplitudeFisher_first_variation",
     "source": "TongWorld/FisherVariation.lean",
     "line": 85
+  },
+  {
+    "name": "TongWorld.circle_integral_eq_interval",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.harmonic_scaling_preserves_circle_integral",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.harmonicDensity_integral",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 56
+  },
+  {
+    "name": "TongWorld.modelB_permutation_invariant",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 75
+  },
+  {
+    "name": "TongWorld.modelB_rotational_invariant",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.harmonicDensity_pos",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 108
+  },
+  {
+    "name": "TongWorld.harmonicDensity_le",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 112
+  },
+  {
+    "name": "TongWorld.modelB_nonneg_and_normalized",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 143
+  },
+  {
+    "name": "TongWorld.modelB_projective_consistent",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 168
+  },
+  {
+    "name": "TongWorld.modelB_one_coord_marginal_haar",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 186
+  },
+  {
+    "name": "TongWorld.harmonicDensity_centered_moments",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 200
+  },
+  {
+    "name": "TongWorld.modelB_nematic_order_sq_expectation",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 311
+  },
+  {
+    "name": "TongWorld.modelA_nematic_order_sq_expectation",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 344
+  },
+  {
+    "name": "TongWorld.model_nematic_order_sq_limits",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 352
+  },
+  {
+    "name": "TongWorld.posterior_ratio_perturbation_bounds",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 408
+  },
+  {
+    "name": "TongWorld.subextensive_prior_perturbation_rate_invariant",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 439
+  },
+  {
+    "name": "TongWorld.exponential_prior_perturbation_flips_phase",
+    "source": "TongWorld/FoundationalIdentifiability.lean",
+    "line": 485
   },
   {
     "name": "TongWorld.free_mode_fourier",
@@ -3623,6 +3853,56 @@
     "name": "TongWorld.TemporalSelection.group_multimodule_phase_transition",
     "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
     "line": 1756
+  },
+  {
+    "name": "TongWorld.quenched_tree_integral_neutral",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.quenched_cycle_integral_eq_trace",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 57
+  },
+  {
+    "name": "TongWorld.cycle_integral_detects_kernel",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 72
+  },
+  {
+    "name": "TongWorld.fourier_kernel_annihilates_high_modes",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.fourier_operator_finite_rank",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 113
+  },
+  {
+    "name": "TongWorld.gram_observer_weight_psd",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 145
+  },
+  {
+    "name": "TongWorld.psd_weight_preserves_reflection_positivity",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 155
+  },
+  {
+    "name": "TongWorld.normalized_psd_weight_preserves_reflection_positivity",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 175
+  },
+  {
+    "name": "TongWorld.psd_weight_necessary_for_all_rp",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 195
+  },
+  {
+    "name": "TongWorld.non_psd_weight_breaks_reflection_positivity",
+    "source": "TongWorld/ObserverReflectionPositivity.lean",
+    "line": 205
   },
   {
     "name": "TongWorld.observer_world_marginal",
