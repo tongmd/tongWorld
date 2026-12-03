@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from fractions import Fraction
 from functools import cache
-from itertools import combinations, product
+from itertools import combinations, permutations, product
 from math import comb, exp, factorial, log, log1p, sqrt
 import json
 import os
@@ -79,6 +79,108 @@ def two_phase():
                 assert abs(mass - logistic(x)) < 1e-12
                 rows.append([n, episodes, float(lam), x, mass])
     return rows
+
+
+def critical_census(n):
+    """Exact rational failure histogram and integer score-identity audit."""
+    if not 4 <= n <= 6:
+        raise ValueError("The critical-window census supports 4 to 6 vertices")
+    pairs = tuple(combinations(range(n), 2))
+    indices = {edge: index for index, edge in enumerate(pairs)}
+    catalog = []
+    for length in range(3, n + 1):
+        for vertices in combinations(range(n), length):
+            for rest in permutations(vertices[1:]):
+                cycle = (vertices[0], *rest)
+                mask = sum(1 << v for v in vertices)
+                forward = backward = 0
+                for u, v in zip(cycle, cycle[1:] + cycle[:1]):
+                    if u < v:
+                        forward |= 1 << indices[u, v]
+                    else:
+                        backward |= 1 << indices[v, u]
+                catalog.append((length, mask, forward, backward))
+
+    counts = Counter()
+    minimum = None
+    maximum = max_strong = Fraction(0)
+    strong_count = 0
+    denominator = 4 * n**n
+    for world in range(1 << len(pairs)):
+        cycles = [(length, mask) for length, mask, forward, backward in catalog
+                  if world & (forward | backward) == forward]
+        triangles = [mask for length, mask in cycles if length == 3]
+        disjoint_pairs = sum(not (a & b) for a, b in combinations(triangles, 2))
+        failure = 2 * sum(n**(n - length) for length, _ in cycles) - disjoint_pairs
+        nonmodular = disjoint_pairs != comb(len(triangles), 2)
+
+        edges = {pair if world & (1 << i) else pair[::-1] for i, pair in enumerate(pairs)}
+        blocks = strongly_connected_components(n, edges)
+        assert nonmodular == any(len(block) >= 4 for block in blocks)
+        modules = sum(len(block) == 3 for block in blocks)
+        assert modules == (0 if nonmodular else len(triangles))
+        counts["nonmodular" if nonmodular else modules, failure] += 1
+        degree = Counter(u for u, _ in edges)
+        order = sorted(range(n), key=degree.__getitem__)
+        scores = [degree[v] for v in order]
+        backward = [(i, j) for i, j in pairs if (order[i], order[j]) in edges]
+        span = sum(j - i for i, j in backward)
+        excess = [sum(scores[:k]) - comb(k, 2) for k in range(1, n)]
+        assert excess == [sum(i < k <= j for i, j in backward) for k in range(1, n)]
+        assert span == sum(excess)
+        triangle_count = len(triangles)
+        assert triangle_count == comb(n, 3) - sum(comb(d, 2) for d in scores)
+        gap = 2 * triangle_count - span
+        assert gap == sum(excess[k-1] * (scores[k] - scores[k-1]) for k in range(1, n)) >= 0
+        minimum = gap if minimum is None else min(minimum, gap)
+        if triangle_count:
+            maximum = max(maximum, Fraction(span, triangle_count))
+        assert all(excess) == (len(blocks) == 1)
+        if len(blocks) == 1:
+            strong_count += 1
+            max_strong = max(max_strong, Fraction(span, triangle_count))
+    assert sum(counts.values()) == 1 << len(pairs)
+    for m in range(n//3 + 1):
+        assert sum(count for (group, _), count in counts.items() if group == m) == (
+            factorial(n) * comb(n - 2*m, m) // 3**m)
+    return counts, denominator, {"orientations": sum(counts.values()),
+                                 "strongly_connected": strong_count,
+                                 "min_twice_triangles_minus_span": minimum,
+                                 "max_span_per_triangle": str(maximum),
+                                 "max_span_per_triangle_strong": str(max_strong)}
+
+
+def exact_critical_window(tournament):
+    censuses = {n: critical_census(n) for n in (4, 5, 6)}
+    assert censuses[6][2]["max_span_per_triangle_strong"] == "13/8"
+    assert censuses[5][2]["max_span_per_triangle_strong"] == "2"
+    assert censuses[6][1] == tournament["denominator"]
+    earlier = Counter()
+    for group, _, _, failure, _, _, count in tournament["census_rows"]:
+        earlier[group if group < 3 else "nonmodular", failure] += count
+    assert earlier == censuses[6][0]
+    rows = []
+    for step in range(-40, 61):
+        t = step / 20
+        mu = exp(-t) / 3
+        full, modular = {}, {}
+        for n, (counts, denominator, _) in censuses.items():
+            episodes = max(0, round(2 * n**3 * (log(n) + t)))
+            masses = Counter()
+            for (group, failure), count in counts.items():
+                masses[group] += count * (denominator - failure)**episodes
+            total = sum(masses.values())
+            full[n] = {"episodes": episodes, "nonmodular": masses["nonmodular"] / total,
+                       "modules": [masses[m] / total for m in range(3)]}
+        for n in (6, 12, 24, 48, 120):
+            episodes = max(0, round(2 * n**3 * (log(n) + t)))
+            z = exp(episodes * log1p(-1 / (2 * n**3))) / 3
+            weights = [comb(n - 2*m, m) * z**m for m in range(n//3 + 1)]
+            modular[n] = {"episodes": episodes, "dag": 1 / sum(weights)}
+        rows.append({"t": t, "poisson": [exp(-mu) * mu**m / factorial(m) for m in range(3)],
+                     "full": full, "modular": modular})
+    return {"episode_rule": "max(0, round(2*n**3*(log(n)+t)))",
+            "census": {n: audit for n, (_, _, audit) in censuses.items()}, "rows": rows}
 
 
 def tournament_failures(edge, rng, draws):
@@ -342,20 +444,23 @@ def plot_statmech(data):
     for i, row in enumerate(data["melting"]):
         c.plot(row["N_over_n2"], row["typical_proxy"], color=COLORS[i], label=row["n"])
     c.legend(title="$n$", ncol=2)
-    panel(d, "d", "Joint limit", "Vertices $n$", "Modules or depth")
-    scale = data["tournament"]["scaling"]
-    for key, ls, label in (("linear", "-", "Linear"), ("power", "--", "Power law")):
-        for metric, color in (("depth", COLORS[0]), ("modules", COLORS[1])):
-            d.plot(scale["n"], scale[f"{key}_{metric}"], c=color, ls=ls,
-                   label=f"{label} {metric}")
-    d.legend(loc="upper left", fontsize=6)
-    inset = d.inset_axes([.66, .31, .31, .24])
-    joint = data["tournament"]["joint_limit"][:3]
-    log10_bound = [r["multimodule"]["certified_upper_bound_power_of_two"]*np.log10(2) for r in joint]
-    inset.plot([r["n"] for r in joint], log10_bound, ".-", color=COLORS[3], lw=.8)
-    inset.set(xticks=[])
-    inset.set_title("$\\log_{10}$ deficit bound", fontsize=6, pad=2)
-    inset.tick_params(labelsize=6)
+    panel(d, "d", "Exact Poisson window", "$t$ in $N=2n^3(\\log n+t)$", "$P(\\mathrm{DAG})$")
+    rows = data["exact_critical_window"]["rows"]
+    grid = [row["t"] for row in rows]
+    d.plot(grid, [row["poisson"][0] for row in rows], color="#222222", label="Limit", lw=1.15)
+    for i, n in enumerate((5, 6)):
+        d.plot(grid, [r["full"][n]["modules"][0] for r in rows], color=COLORS[i],
+               ls="--", label=f"Full {n}")
+    for i, n in enumerate((12, 48, 120)):
+        d.plot(grid, [r["modular"][n]["dag"] for r in rows], color=COLORS[i+2],
+               ls=":", lw=1, label=f"Mod. {n}")
+    d.legend(loc="upper left", fontsize=6, ncol=2, columnspacing=.7, handlelength=1.6)
+    inset = d.inset_axes([.68, .12, .29, .28])
+    for i, n in enumerate((5, 6)):
+        inset.plot(grid, [r["full"][n]["nonmodular"] for r in rows], color=COLORS[i], lw=.8)
+    inset.set(xticks=[-2, 3], yticks=[0, .5, 1], ylim=(0, 1))
+    inset.set_title("Non-modular mass", fontsize=6, pad=2)
+    inset.tick_params(labelsize=6, length=2, pad=1)
     save(fig, "fig2_statmech_eos_scaling.pdf")
 
 
@@ -464,6 +569,7 @@ def main():
                          "scaled_depth": depths})
     result = {"seed": SEED, "tournament": tournament, "hard_trimer": hard_trimers(),
               "two_phase": two_phase(), "melting": melting(rng[0]), "shift_census": shift_rings(),
+              "exact_critical_window": exact_critical_window(tournament),
               "shift_posteriors": shift_posteriors, "kauffman": kauffman(rng[1]), "sparse": sparse(),
               "hierarchy": hierarchy(), "frontier": frontier, "rigidity_depths": [min(hardness), *(s["depths"][0] for s in tournament["summaries"][1:3])]}
     (ROOT / "experiments/crystallization_results.json").write_text(

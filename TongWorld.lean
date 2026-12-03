@@ -163,3 +163,4 @@ import TongWorld.ModularHierarchySelection
 import TongWorld.JointLimitAndStratifiedHierarchy
 
 import TongWorld.ComputationalCrystallization
+import TongWorld.ExactCriticalWindow

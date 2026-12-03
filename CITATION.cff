@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: Cite the article for the order-selection results and the repository for the software and formalization.
+type: software
+title: TongWorld
+authors:
+  - family-names: Zhang
+    given-names: Tong
+repository-code: https://github.com/tongmd/tongWorld
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: The Emergence of Order and Complexity from Computational Constraints
+  authors:
+    - family-names: Zhang
+      given-names: Tong
+  url: https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf
+references:
+  - type: book
+    title: 'TongWorld: A Computational and Anthropic Framework for Emergent Physics'
+    authors:
+      - family-names: Zhang
+        given-names: Tong
+    url: https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.pdf

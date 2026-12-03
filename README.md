@@ -14,6 +14,12 @@ Finite-alphabet fixed-point memory is bounded by the feedback vertex number. A p
 
 [Lean theorem module](TongWorld/ComputationalCrystallization.lean) · [Crystallization results](experiments/crystallization_results.json) · [Experiment driver](scripts/run_crystallization_experiments.py).
 
+## Full tournament critical window
+
+With zero repair budget and zero memory weight, the companion paper proves that the full tournament posterior has a sharp DAG threshold at $2n^3\log n$. At offset $2n^3t$, the non-modular posterior vanishes, the trimer count converges to $\operatorname{Poisson}(e^{-t}/3)$, and the DAG probability tends to $\exp(-e^{-t}/3)$. [ExactCriticalWindow](TongWorld/ExactCriticalWindow.lean) checks the Landau span identity, the finite span estimates and the modular partition-function limit. The renewal over all tournaments and its application to the full posterior are proved in the manuscript, not in Lean.
+
+The [critical-window figure](paper/figures/fig2_statmech_eos_scaling.pdf) distinguishes full censuses from larger modular-only curves. The exact census checks the score identity on every six-vertex tournament; the largest ratio of span to cyclic triangles is $2$ overall and $13/8$ among strongly connected tournaments.
+
 ## Order selection theorem
 
 The focused paper and Section 5 of the monograph prove a finite mechanism for common dependency order. The ensemble contains every tournament on n vertices. Independent local Boolean tasks must be satisfied with a freshly sampled intervention budget. Ordered worlds need no repair; every cyclic world has failure probability at least q₀/(8n³), where q₀ is the chance of zero budget. Conditioning on N successful tasks gives
@@ -29,7 +35,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1,172 public theorems across 163 modules.** The focused paper has 19 pages and the monograph has 98. The kernel scan also checks private and generated proofs.
+**1,189 public theorems across 164 modules.** The focused paper has 21 pages and the monograph has 98. The kernel scan also checks private and generated proofs.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -50,7 +56,7 @@ cyclic quotient requires reciprocal edges.
 The [exact census](experiments/modular_hierarchy_results.json) covers all
 32,768 six-vertex tournaments. [Four-panel figure](paper/figures/modular_hierarchy_phase_transition.pdf).
 
-The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [76-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
+The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [77-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
 
 The major continuous chains now include the ergodic clock limit, Gaussian normalizers and moments, heat resolvents, spectral logarithm and strong evolution, actual recursive random-access channels, mixed-state storage bounds, field stationarity, and the Einstein–Hilbert equation with the stated matter-action convention. The [coverage document](docs/FORMALIZATION.md) links these constructions to their source modules.
 
@@ -83,3 +89,5 @@ python3 scripts/run_modular_hierarchy_experiments.py
 ## Scope
 
 The library certifies mathematical consequences of explicit hypotheses. Extension of the finite intervention result to physical clocks, continuum emergence, operational interpretation and gravitational dominance remain physical research questions. Named external background results, including full quantum-field reconstruction and curved-manifold heat coefficients, are identified separately from the proofs supplied here. Local action stationarity and its Einstein equation are checked under the ledger’s precise regularity and boundary assumptions.
+
+See [CITATION.cff](CITATION.cff) for citation metadata and [LICENSE](LICENSE) for Apache-2.0 terms. [NOTICE](NOTICE) points to the retained third-party attributions.

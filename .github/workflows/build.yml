@@ -40,19 +40,22 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - run: mkdir -p build/latex-intermediates
       - name: Build The Emergence of Order and Complexity from Computational Constraints and the monograph
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: paper
+          args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -outdir=../build/latex-intermediates
           root_file: |
             OrderSelection.tex
             TongWorld.tex
       - uses: actions/upload-artifact@v4
         with:
           name: TongWorld-papers
+          if-no-files-found: error
           path: |
-            paper/OrderSelection.pdf
-            paper/TongWorld.pdf
+            build/latex-intermediates/OrderSelection.pdf
+            build/latex-intermediates/TongWorld.pdf
   hierarchical-experiments:
     runs-on: ubuntu-latest
     steps:
@@ -73,7 +76,7 @@ jobs:
           sha256sum experiments/modular_hierarchy_results.json paper/figures/modular_hierarchy_phase_transition.pdf > /tmp/modular.sha256
           python scripts/run_modular_hierarchy_experiments.py
           sha256sum --check /tmp/modular.sha256
-      - name: Reproduce The Emergence of Order and Complexity from Computational Constraints figures
+      - name: Reproduce the crystallization figures and full tournament critical-window census
         run: |
           python scripts/run_crystallization_experiments.py
           sha256sum experiments/crystallization_results.json paper/figures/fig[1-4]*.pdf > /tmp/crystallization.sha256

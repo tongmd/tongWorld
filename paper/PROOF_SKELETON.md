@@ -1,6 +1,6 @@
 # Mathematical dependency and coverage ledger
 
-This 76-item claim ledger covers *The Emergence of Order and Complexity from Computational Constraints* and the monograph and refers to the exact public declarations
+This 77-item claim ledger covers *The Emergence of Order and Complexity from Computational Constraints* and the monograph and refers to the exact public declarations
 in `../docs/theorem-inventory.json`. A proved implication does not verify its
 physical hypotheses. `FORMAL` means a Lean theorem covers the specified scope;
 `DERIVED` means a manuscript calculation; `IMPORTED` means a named mathematical
@@ -160,6 +160,7 @@ clock reconstruction does not feed back as a proof of its own selection advantag
 | P74 | Focused §5, Methods | Nested local-first ternary layers give cyclic triple quotients with zero reciprocal pairs and exact SCC counts and sizes. They minimize quotient wiring among candidate graphs with spanning triangles. | FORMAL in `local_fast_stratified_multiscale_selection`, `local_fast_coarse_disjoint_triangles`, `local_fast_stratified_scc_count`, `local_fast_stratified_scc_size`, `local_fast_quotient_wiring_minimum`, and `local_fast_top_tournament`. The independent defect posterior limit is FORMAL in `local_fast_defect_posterior_limit`. |
 | P75 | Focused §3, Methods | A typical-score tournament proxy crosses on the n² episode scale in the sampled range. The n⁵ scale is a sufficient worst-case bound. | MEASURED with clustered task draws and DERIVED using triangle counts and uniform prior odds. The proxy does not evaluate the full tournament posterior. |
 | P76 | Focused §4–5, Methods | Random Boolean block DAGs with solvable draws retain more conditional memory and have lower solvability than the random cyclic baseline. Exact one-symbol sparse ensembles and decorated ternary filtrations show the predicted Gibbs concentration. | MEASURED and DERIVED by the deterministic `scripts/run_crystallization_experiments.py` driver. |
+| P77 | Focused §3, Methods | At zero budget and zero memory weight, every labelled tournament contributes to the partition sum. At $N=\lfloor 2n^3(\log n+t)\rfloor$ the non-modular mass vanishes, trimer counts are asymptotically $\operatorname{Poisson}(e^{-t}/3)$, and the DAG crossover is sharp on the $n^3$ scale. | DERIVED by SCC factorization, the large-block weight estimates and the partition limit. FORMAL ingredients in `landau_span_identity`, `strongly_connected_backSpan_ge`, `span_tail_chernoff_bound` and `hardTrimerZ_poisson_limit`. Exact finite censuses and modular curves are in `experiments/crystallization_results.json`. |
 
 ## Boundary and counterexample obligations
 

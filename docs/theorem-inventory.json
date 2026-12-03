@@ -1255,6 +1255,91 @@
     "line": 40
   },
   {
+    "name": "TongWorld.TemporalSelection.tournament_triangle_count_score_formula",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 147
+  },
+  {
+    "name": "TongWorld.TemporalSelection.landau_excess_eq_cut_backEdges",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 222
+  },
+  {
+    "name": "TongWorld.TemporalSelection.spanSum_eq_sum_cuts",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 229
+  },
+  {
+    "name": "TongWorld.TemporalSelection.strongly_connected_cut_backEdges_pos",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 246
+  },
+  {
+    "name": "TongWorld.TemporalSelection.strongly_connected_backSpan_ge",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 272
+  },
+  {
+    "name": "TongWorld.TemporalSelection.backSpan_eq_sum_landau",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 280
+  },
+  {
+    "name": "TongWorld.TemporalSelection.strongly_connected_landau_pos",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 287
+  },
+  {
+    "name": "TongWorld.TemporalSelection.score_span_summation_by_parts",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 293
+  },
+  {
+    "name": "TongWorld.TemporalSelection.score_sort_exists",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 344
+  },
+  {
+    "name": "TongWorld.TemporalSelection.landau_span_identity",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 348
+  },
+  {
+    "name": "TongWorld.TemporalSelection.landau_span_le_two_triangles",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 425
+  },
+  {
+    "name": "TongWorld.TemporalSelection.span_generating_product",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 444
+  },
+  {
+    "name": "TongWorld.TemporalSelection.span_generating_half_bound",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 463
+  },
+  {
+    "name": "TongWorld.TemporalSelection.span_tail_chernoff_bound",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 503
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimer_coefficient_poisson_limit",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 526
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimerZ_poisson_limit",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 565
+  },
+  {
+    "name": "TongWorld.TemporalSelection.critical_fugacity_limit",
+    "source": "TongWorld/ExactCriticalWindow.lean",
+    "line": 600
+  },
+  {
     "name": "TongWorld.exact_classical_memory_bound",
     "source": "TongWorld/ExactRetrieval.lean",
     "line": 11

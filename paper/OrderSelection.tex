@@ -19,14 +19,14 @@
 \newcommand{\Prob}{\mathbb P}
 \newcommand{\Expect}{\mathbb E}
 \newcommand{\paperfig}[3]{\begin{figure}[!htp]\centering
-  \includegraphics[width=\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure}\FloatBarrier}
+  \includegraphics[width=.94\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure}\FloatBarrier}
 \title{\bfseries The Emergence of Order and Complexity\\ from Computational Constraints}
 \author{Tong Zhang}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-Feedback lets a network store information, yet the same feedback can make its local equations impossible to satisfy. We show how this conflict selects small cyclic modules within an ordered macroscopic structure in ensembles of static directed graphs. The Computational Crystallization Theorem bounds autonomous memory by the feedback vertex number for arbitrary finite alphabets and multi-input rules. Disjoint cycles supply the constructive lower bound. In tournaments, consistency under random interventions selects cyclic triples, while a positive per-edge cost on loopless graphs selects isolated two-vertex latches at fixed memory. The tournament modules form a one-dimensional hard-trimer ensemble with equation of state $r^3-r^2=z$ and an exact logistic relation for two-class posterior mass. An exhaustive tournament census, cyclic shift models, random Boolean rules and sparse graph ensembles distinguish the shared memory constraint from the model-dependent likelihoods. Nested sparse couplings produce cyclic coarse graphs on successive partitions of a single graph. Lean~4 verifies the graph bounds and the exact partition-function results. The resulting order is a relation between components induced by simultaneous computational constraints, without a prescribed evolutionary or physical time.
+Feedback lets a network store information, yet the same feedback can make its local equations impossible to satisfy. We show how this conflict selects small cyclic modules within an ordered macroscopic structure in ensembles of static directed graphs. The Computational Crystallization Theorem bounds autonomous memory by the feedback vertex number for arbitrary finite alphabets and multi-input rules. Disjoint cycles supply the constructive lower bound. In tournaments, consistency under random interventions selects cyclic triples, while a positive per-edge cost on loopless graphs selects isolated two-vertex latches at fixed memory. At zero budget and zero memory weight, the full tournament posterior has a sharp threshold at $2n^3\log n$. At offset $2n^3t$, larger strongly connected components disappear and the number of cyclic triples converges to $\operatorname{Poisson}(e^{-t}/3)$. The exact modular partition function also yields a hard-trimer equation of state and a two-class logistic collapse. Cyclic shift models, random Boolean rules and sparse graph ensembles distinguish the shared memory constraint from the model-dependent likelihoods. Lean~4 verifies finite graph bounds and partition-function identities. The resulting order is induced by simultaneous computational constraints, without a prescribed evolutionary or physical time.
 \end{abstract}
 
 \section{Introduction}
@@ -37,6 +37,8 @@ This tension connects questions normally asked in different settings. A directed
 The argument uses two distinct notions of a local rule. A structural memory constraint asks whether any compatible rule can encode independent symbols in fixed points. A consistency experiment draws a rule at random and asks whether its equations can be solved within a budget. The first notion gives an alphabet-independent graph bound related to feedback-set bounds for regulatory Boolean networks \cite{aracena,aracena2017}. The second sets a relative likelihood over graphs. A graph can have generous capacity under a deliberately chosen copy rule and poor consistency under random sign choices.
 
 Two selection mechanisms turn the tension into an exact ground state. In a complete orientation, a memory constraint forces directed triangles. Signed tasks distinguish the tournament with the fewest such triangles from competing tournaments, even though all have the same edge count. In a sparse graph, a per-edge cost minimizes the number of edges that sustain the prescribed memory. The selected cycles then have length two. In both settings the components contract to an acyclic dependency graph. Complete orientations additionally order all components in a chain.
+
+Without a memory reward, the pure DAG phase emerges only after the last cyclic triples disappear. We locate that crossover in the full tournament ensemble, rather than conditioning away the larger components. Its width is of order $n^3$, and its limiting shape comes from a Poisson law for the surviving triples.
 
 \section{Computational Crystallization Theorem}
 Let $G=(V,E)$ have $n$ vertices. For an alphabet $A$ with $q\ge2$ symbols, the rule $F_v$ reads an arbitrary function of the incoming neighbors of $v$. A fixed point is a joint assignment satisfying $x_v=F_v(x)$ at every vertex. We measure maximal autonomous memory by
@@ -109,7 +111,21 @@ At zero budget, a random tournament has many signed cycles available to the pare
 
 A single forced directed triangle gives a failure probability of order $n^{-3}$. Combining such a uniform score gap with the count of all labelled tournaments yields a sufficient strict episode scale of order $n^5$ for a fixed deficit target. This bound treats all losing orientations as if they were the closest competitor and need not give the actual last crossover. With independent episodes and a failure tolerance below the certified gap, a binomial tail yields a separate noisy bound. Strict schedules proportional to $n^6$ and the previously verified noisy schedule proportional to $n^9$ drive the posterior deficit to zero while the graph grows. The memory demand can grow linearly in $n$ or with a graded power law, leaving both the number of cyclic modules and the ordered quotient unbounded.
 
-\paperfig{fig2_statmech_eos_scaling}{The exact modular ensemble and the two episode scales. \textbf{a}, Finite chains of length $12,30,60,120$ (thin curves) approach the thermodynamic density and normalized depth (solid curves). \textbf{b}, The class-mass formula collapses data for $n=6,12,24,48,96$ using three episode counts per size. \textbf{c}, The entropy-weighted typical-world proxy uses the median of $64$ conditional failure estimates per size, with $4{,}096$ independent signed parent maps per graph. A separate uniform defect bound gives the $n^5$ sufficient scale. \textbf{d}, Linear and power-law memory schedules grow alongside SCC depth. The inset shows the certified strict deficit upper bounds for the linear schedule at $N=3n^6$, from left to right for $n=6,12,18$.}{fig:statmech}
+For the linear memory schedule, the certified strict deficit bounds at $N=3n^6$ are $2^{-444}$, $2^{-3604}$ and $2^{-12234}$ for $n=6,12,18$, respectively. These certificates concern an increasing memory demand, not the zero-memory-weight crossover below.
+
+\subsection{Exact Poisson critical window at \texorpdfstring{$2n^3\log n$}{2n cubed log n}}
+\label{sec:critical-window}
+At zero budget and zero memory weight, put $N_n(t)=\lfloor 2n^3(\log n+t)\rfloor$ for fixed $t\in\mathbb R$ and sufficiently large $n$. Under the posterior on all $2^{\binom n2}$ labelled tournaments,
+\begin{equation}
+ \Pr(\HC_{n,m})\longrightarrow e^{-\mu}\frac{\mu^m}{m!},\qquad
+ \Pr(\DAG)\longrightarrow e^{-\mu},\qquad \mu=e^{-t}/3.
+ \label{eq:full-critical-window}
+\end{equation}
+The total posterior of tournaments outside the modular classes tends to zero. In particular, the number of trimer SCCs converges in distribution to $\operatorname{Poisson}(\mu)$ even when measured without conditioning on modularity. For offsets tending to $+\infty$ or $-\infty$ in the same units, the DAG probability tends to one or zero, respectively.
+
+The ordered SCC decomposition factors the full partition function into a renewal sum. Within each SCC, sorting by outdegree bounds the sum of backward-edge spans by twice the directed triangle count. Strong connectivity forces a backward edge across every cut in that order. Together these facts bound the total weight of large components without paying the entropy of all orientations at each small triangle count. The only nontrivial component with surviving total weight is the cyclic trimer. Appendix~\ref{sec:critical-proof} gives the full argument.
+
+\paperfig{fig2_statmech_eos_scaling}{Modular thermodynamics and full-ensemble selection. \textbf{a}, Finite chains of length $12,30,60,120$ (thin curves) approach the limiting density and normalized depth (solid curves). \textbf{b}, The class-mass formula collapses data for $n=6,12,24,48,96$ using three episode counts per size. \textbf{c}, The typical-world proxy uses the median of $64$ conditional failure estimates per size, with $4{,}096$ independent signed parent maps per graph. \textbf{d}, Exact full censuses at $n=5,6$ and modular-only partition functions at $n=12,48,120$ are compared with the full-ensemble asymptotic curve from Eq.~\eqref{eq:full-critical-window}. The inset shows the non-modular posterior in the full censuses. Finite episode counts are rounded and clipped at zero.}{fig:statmech}
 
 \section{Universality Across Models}
 \subsection{Cyclic shift networks}
@@ -143,7 +159,41 @@ The order derived here organizes strongly connected components of the stipulated
 
 \clearpage
 \appendix
+\linespread{1.00}\selectfont
 \section{Methods and Derivations}
+\subsection{Full-ensemble critical-window proof}
+\label{sec:critical-proof}
+\paragraph{Score and span.}
+For a tournament $C$ on $s$ vertices, order the outdegrees $d_0\le\cdots\le d_{s-1}$. A backward edge goes from an earlier index $i$ to a later index $j$ and has span $j-i$. Write $L$ for their total span and $D_k=\sum_{i<k}d_i-\binom{k}{2}$. Each internal edge of the first $k$ vertices contributes once to the sum of scores, so $D_k$ counts backward edges across that cut. Thus $D_0=D_s=0$, $L=\sum_{k=1}^{s-1}D_k$, and $L\ge s-1$ in a strong component since a path must leave every proper nonempty prefix. The triangle count is $c_3=\binom{s}{3}-\sum_i\binom{d_i}{2}$: only transitive triples have a vertex beating both others \cite{moon}. Setting $\delta_i=d_i-i=D_{i+1}-D_i$ gives $\sum_i\delta_i=0$, $-\sum_i i\delta_i=L$, and $2c_3=2L-\sum_i\delta_i^2$. Summation by parts gives
+\begin{equation}
+  2c_3-L=-\sum_i d_i\delta_i=\sum_{k=1}^{s-1}D_k(d_k-d_{k-1})\ge0.
+  \label{eq:landau-span}
+\end{equation}
+
+\paragraph{Renewal over all orientations.}
+Take an ambient size $n$ and write $a_k$ for the sum of strict success probabilities raised to $N$, over tournaments on $k$ labelled vertices, divided by $k!$. In this definition each parent coordinate can choose any of the $n$ ambient vertices; a choice outside the given tournament is inactive for its internal cycle test. Define $w_s$ by the same normalized sum restricted to strongly connected tournaments of size $s$. All between-SCC edges point uniformly in one direction for each pair of components: otherwise the two components would be mutually reachable. The quotient is acyclic by maximality of the SCCs and hence is a total order. Every active cycle lies in one SCC. Its parity test uses only the independently sampled parent and sign coordinates of that SCC. The event of no active odd cycle therefore factors across SCCs, including when a coordinate chooses a parent outside its own component. Peeling off the first SCC gives $a_0=1$ and $a_k=\sum_{s=1}^k w_s a_{k-s}$: the label choice contributes $\binom{k}{s}$, cancelled by the factorial normalizations.
+
+Here $w_1=1$, $w_2=0$, and $z=w_3=(1-p)^N/3$ with $p=1/(2n^3)$, since two labelled directed triangles contribute and a triangle's parent choices activate the cycle with probability $n^{-3}$, half with odd parity. Restricting the recurrence to sizes one and three gives $Z_k(z)$. Let $S=\sum_{s=4}^n w_s$ and $R=1+z+S$. Nonnegative weights and the singleton term give monotonicity in $k$; by induction $a_k\le R^k$. Marking every occurrence of a large block counts every non-modular term at least once, and gives
+\[
+ 0\le a_k-Z_k(z)\le \sum_{s=4}^k w_s\sum_{i=0}^{k-s}a_i a_{k-s-i}
+ \le kS e^{k(z+S)}.
+\]
+
+\paragraph{Uniform control of large components.}
+Distinct intersecting cycles cannot be simultaneously active in a single-parent map; disjoint cycles use independent coordinates. Consequently $h$ distinct triangle events have union probability at least $hp-\binom{h}{2}p^2$. A strong tournament on four vertices has two overlapping triangles: if it has only one triangle, the fourth vertex must be mixed on that triangle by strong connectivity, and a change of its adjacency along the directed triangle gives another triangle. Thus $w_4\le (8/3)e^{-2Np}$. For $5\le s\le n$, split the strong tournaments by $c_3\ge s^2$. For the high part choose $s^2$ triangle events; their union probability is at least $s^2p/2$. Bounding the normalized count by $2^{s^2/2}$ gives weight at most $\exp[-s^2(Np/2-\log 2/2)]$.
+
+In the low part $c_3<s^2$, the same union estimate gives failure at least $(7/8)c_3p$, since $c_3p/2\le1/(4n)$. By Eq.~\eqref{eq:landau-span}, the likelihood is at most $q^L$ with $q=e^{-7Np/16}$ and $L\ge s-1$. Each isomorphism class contributes its likelihood divided by its automorphism count, at most its likelihood. Choose one score-sorted representative per class; its set of backward edges determines the full orientation, so distinct chosen classes give distinct subsets. For a subset $B$ of upper pairs, write $L(B)=\sum_{(i,j)\in B}(j-i)$. If $2q\le1$, then
+\[
+ \sum_{B:L(B)\ge s-1}q^{L(B)}
+ \le (2q)^{s-1}\prod_{0\le i<j<s}(1+2^{-(j-i)})
+ \le (2q)^{s-1}e^s.
+\]
+The product expands over all subsets and its log is at most $\sum_{d=1}^{s-1}(s-d)2^{-d}\le s$.
+At $N=N_n(t)$, $Np=\log n+t+O(n^{-3})$. The size-four contribution to $nS$ is $O(n^{-1})$. The high part is at most $n^2\exp[-25(Np/2-\log 2/2)]$ for all sufficiently large $n$, hence tends to zero. In the low part $q=O(n^{-7/16})$, so the geometric sum is $O(nq^4)=O(n^{-3/4})$. All constants may depend on fixed $t$. This proves $nS\to0$.
+
+\paragraph{Poisson limit and sharpness.}
+The expansion $\log(1-p)=-p+O(p^2)$ and $Np^2=o(1)$ give $nz\to\mu$. For fixed $m$, the coefficient $\binom{n-2m}{m}z^m$ tends to $\mu^m/m!$ by the falling product for the binomial. It is bounded by $(nz)^m/m!$ on its support and vanishes outside it. Since $nz$ is bounded, the summable exponential series gives $Z_n(z)\to e^\mu$. The marked-block bound then gives $a_n-Z_n(z)\to0$. Normalizing by $a_n$ proves Eq.~\eqref{eq:full-critical-window} and shows that the non-modular mass vanishes. The corresponding point probabilities for the trimer count differ by at most that mass, and the limiting Poisson probabilities sum to one, giving convergence in distribution. At fixed $n$ the DAG posterior is nondecreasing in $N$, because its normalized numerator is one and every term of $a_n$ is nonincreasing. Compare any diverging offset sequence with each fixed $t$, then let $t\to+\infty$ or $-\infty$. This proves the two sharp-threshold assertions (with negative episode counts clipped at zero).
+
 \subsection{Feedback sets}
 The finite acyclic relation $E$ is well founded. Choose a default alphabet value. At each vertex in the well-founded recursion, complete its already determined predecessor values with that default off the predecessor set and apply $F_v$. Compatibility ensures the output is independent of how the other coordinates were filled. In comparing two fixed points, equality of every predecessor value implies equality at the vertex. A second induction proves uniqueness.
 
@@ -195,7 +245,7 @@ To compute multi-input memory up to two bits, represent states as bit masks. Two
 The three schedules in Fig.~\ref{fig:mechanism}c use weight pairs $(p/2,p/4)$, $(2p,p/2)$ and $(3p,2p)$. The census computes every class score as a rational number, checks the winning class and runner-up and evaluates the posterior in log space. The certified target deficits at $N=100{,}000$ are below $10^{-3}$ under all three schedules. The reversed endpoint graph has failure probability $\sum_{j=1}^{n-2}\binom{n-2}{j}/(2n^{j+2})$ at zero budget. Every cycle shares both endpoints, so these odd-activation events are mutually exclusive. Its one-budget failure probability is zero.
 
 \subsection{Episode bounds and controls}
-For independent episodes with success probability $s(G)$, accepting zero failures gives likelihood $s(G)^N$. If the winners have score $s_*>0$ and all other scores are at most $s_*-\delta$, the posterior deficit is at most the prior odds against the winners times $(1-\delta/s_*)^N$. Using $s_*\le1$ and the uniform tournament prior gives a further upper bound $2^{\binom n2}e^{-N\delta}$. The strict schedule in Fig.~\ref{fig:statmech}d uses $\lambda=1$, $m=\lfloor n/6\rfloor$ and $\delta=53/(108 n^3)$. At $n=12$ the dyadic certificate is $2^{-3604}$, below $10^{-20}$. The plotted dyadic exponents are computed using rational upper bounds on $\log 2$ and $\log(1-\delta)$. The graded power example uses weights $\lambda_j=c/j^4$. The ratio of adjacent modular scores switches at $\lambda_j=p$, giving a module count of order $n^{3/4}$ with a linear-order quotient size. The driver chooses the larger count at a tie. The strict joint limit treats the resulting schedule as a hard memory demand with a fixed selection weight.
+For independent episodes with success probability $s(G)$, accepting zero failures gives likelihood $s(G)^N$. If the winners have score $s_*>0$ and all other scores are at most $s_*-\delta$, the posterior deficit is at most the prior odds against the winners times $(1-\delta/s_*)^N$. Using $s_*\le1$ and the uniform tournament prior gives a further upper bound $2^{\binom n2}e^{-N\delta}$. The strict schedule in Section~3 uses $\lambda=1$, $m=\lfloor n/6\rfloor$ and $\delta=53/(108 n^3)$. At $n=12$ the dyadic certificate is $2^{-3604}$, below $10^{-20}$. The reported dyadic exponents are computed using rational upper bounds on $\log 2$ and $\log(1-\delta)$. The graded power example uses weights $\lambda_j=c/j^4$. The ratio of adjacent modular scores switches at $\lambda_j=p$, giving a module count of order $n^{3/4}$ with a linear-order quotient size. The driver chooses the larger count at a tie. The strict joint limit treats the resulting schedule as a hard memory demand with a fixed selection weight.
 
 A noisy observation accepts at most $\eta N$ failures. For a binomial count with failure probability $p$, exponential tilting gives \cite{chernoff}
 \[
@@ -268,11 +318,10 @@ Index vertices by ternary words of length $L$. Connect blocks within each parent
 For the plotted scale posterior, every quotient starts with a prescribed set of disjoint triples. Give each cyclic orientation equal prior mass. At that layer, allow one optional reverse edge per directed triple. Take these additions to be independent. Each reverse edge lies wholly inside a new SCC, and it cannot connect separate parent blocks. It is inherited in the underlying graph but is internal to a contracted SCC by the next level. Therefore each defect increases the total quotient energy by exactly one edge cost across the whole filtration, and the clean and decorated worlds have the same SCC partitions. The defect-free probability at scale $\ell$ is $(1+e^{-\beta\gamma})^{-3^{L-1-\ell}}$. The joint curve is the product of the scale masses. The exact SCC census checks the clean nested graphs directly through $L=5$.
 
 \subsection{Formal verification}
-The companion repository contains Lean~4 proofs of the finite graph and posterior results in Table~\ref{tab:lean}. The source inventory links public theorem names to files and line numbers. A separate kernel scan includes private and generated declarations and checks transitive axiom dependencies. The experimental architecture sampling, numerical plots, and interpretation of the physical models are separate from the kernel proof.
+Table~\ref{tab:lean} lists results checked in Lean~4. The source inventory locates public theorems, and a separate kernel scan checks the transitive axiom dependencies of public, private and generated declarations. The full-ensemble renewal and resulting sharp threshold are proved in Appendix~\ref{sec:critical-proof}, not in Lean. The numerical experiments are separate from both proofs.
 
-\begin{table}[!htp]
-\centering\small
-\caption{Lean modules supporting the results. The full inventory covers the monograph library as well.}
+\begin{center}\small\captionsetup{hypcap=false}
+\captionof{table}{Lean modules supporting the results. The full inventory covers the monograph library as well.}
 \label{tab:lean}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.43\linewidth}X@{}}
 \toprule
@@ -288,10 +337,11 @@ Module & Coverage \\
 \texttt{HierarchicalPatternSelection} & Feedback sets, disjoint cycles and thresholds \\
 \texttt{ModularHierarchySelection} & Graded memory and cyclic tournament modules \\
 \texttt{JointLimitAndStratifiedHierarchy} & Strict and noisy joint limits and dense-filtration no-go \\
+\texttt{ExactCriticalWindow} & Landau span identity, finite span bound and modular Poisson limit \\
 \texttt{ComputationalCrystallization} & Finite-alphabet memory, minimum wiring, shift frustration, hard trimers and sparse SCC growth \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{center}
 
 \subsection*{Code and data availability}
 \begin{sloppypar}
@@ -302,7 +352,8 @@ build instructions are available in the
 \href{https://github.com/tongmd/tongWorld}{TongWorld repository}.
 \end{sloppypar}
 
-\clearpage
+\paragraph{AI assistance.} AI tools assisted with the proof write-up, Lean development, census code and figure revision.
+
 \begin{thebibliography}{10}
 \bibitem{lamport} Lamport, L. Time, clocks, and the ordering of events in a distributed system. Commun. ACM \textbf{21}, 558--565 (1978).
 \bibitem{bombelli} Bombelli, L., Lee, J., Meyer, D. \& Sorkin, R. D. Space-time as a causal set. Phys. Rev. Lett. \textbf{59}, 521--524 (1987).
@@ -312,5 +363,6 @@ build instructions are available in the
 \bibitem{aracena2017} Aracena, J., Richard, A. \& Salinas, L. Number of fixed points and disjoint cycles in monotone Boolean networks. SIAM J. Discrete Math. \textbf{31}, 1702--1725 (2017).
 \bibitem{pearl} Pearl, J. Causality: Models, Reasoning, and Inference. 2nd edn (Cambridge University Press, 2009).
 \bibitem{chernoff} Chernoff, H. A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations. Ann. Math. Statist. \textbf{23}, 493--507 (1952).
+\bibitem{moon} Moon, J. W. \emph{Topics on Tournaments} (Holt, Rinehart and Winston, 1968).
 \end{thebibliography}
 \end{document}

@@ -1,8 +1,8 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [76-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [77-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1,172 public theorems in 163 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
+The library contains **1,189 public theorems in 164 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the operational results, the full-ensemble critical-window argument and their numerical checks. The monograph also develops conditional mathematical physics constructions.
 
 ## Mathematical chains
 
@@ -29,6 +29,8 @@ The library contains **1,172 public theorems in 163 modules**. [*The Emergence o
 | Countermodels | Actual partially recursive tagged prefix interpreter and compiler overhead, arbitrary rational law as a finite sampling table, universal finite Boolean gate construction, actual lattice Bloch mode with quadratic dispersion. | [DescriptionMachines](../TongWorld/DescriptionMachines.lean), [BooleanCircuits](../TongWorld/BooleanCircuits.lean), [LatticeDispersion](../TongWorld/LatticeDispersion.lean) |
 
 ## Computational crystallization
+
+[ExactCriticalWindow](../TongWorld/ExactCriticalWindow.lean) checks the score formula for cyclic triangles, Landau's cut excess, the strong-connectivity span lower bound and the exact span–triangle identity. It also checks the finite generating product and Chernoff bound (for $0\le q\le 1/2$), the exact-window trimer fugacity limit and the modular partition limit when $nz_n\to\mu$. The manuscript separately proves the full SCC renewal, that large SCCs have vanishing posterior weight, and the sharp threshold; these are not kernel-checked conclusions.
 
 [ComputationalCrystallization](../TongWorld/ComputationalCrystallization.lean) covers
 finite-alphabet fixed-point uniqueness, feedback-set restriction, disjoint
