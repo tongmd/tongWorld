@@ -5970,6 +5970,116 @@
     "line": 73
   },
   {
+    "name": "TongWorld.TemporalSelection.kappaEff_zero",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.TemporalSelection.kappaEff_pos_lt_one_of_lt_one",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.TemporalSelection.burnsideEntropyAmplitude_pos",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 52
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cycleMeasureFactor_hasDerivAt_one",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 69
+  },
+  {
+    "name": "TongWorld.TemporalSelection.kappaEff_critical_asymptotic",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.TemporalSelection.critScaleCoeff_critical_asymptotic",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 95
+  },
+  {
+    "name": "TongWorld.TemporalSelection.burnsideEntropyAmplitude_eq_kl",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 103
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zmod_burnsideEntropyAmplitude",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 122
+  },
+  {
+    "name": "TongWorld.TemporalSelection.tournament_unique_source_scc",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 137
+  },
+  {
+    "name": "TongWorld.TemporalSelection.source_scc_active_component_stays_on_one_side",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 180
+  },
+  {
+    "name": "TongWorld.TemporalSelection.full_ensemble_critical_threshold_sharp",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 194
+  },
+  {
+    "name": "TongWorld.TemporalSelection.renewal_excess_bound",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 209
+  },
+  {
+    "name": "TongWorld.TemporalSelection.renewal_poisson_limits",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 287
+  },
+  {
+    "name": "TongWorld.TemporalSelection.observerAlphaScore_eq_parent_cycle_moment",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 473
+  },
+  {
+    "name": "TongWorld.TemporalSelection.ambientAlphaScore_eq_observerAlphaScore",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 495
+  },
+  {
+    "name": "TongWorld.TemporalSelection.ambientAlphaScore_triangle_bonferroni_bound",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 734
+  },
+  {
+    "name": "TongWorld.TemporalSelection.ambientAlphaScore_supercritical_triangle_lower",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 764
+  },
+  {
+    "name": "TongWorld.TemporalSelection.cycleMoment_hasDerivAt_one",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 799
+  },
+  {
+    "name": "TongWorld.TemporalSelection.observerAlphaScore_hasDerivAt_one",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 812
+  },
+  {
+    "name": "TongWorld.TemporalSelection.observerAlphaScore_eventually_lt_of_expectedActiveCycles_lt",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 824
+  },
+  {
+    "name": "TongWorld.TemporalSelection.supercritical_modular_score_upper_bound",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 846
+  },
+  {
+    "name": "TongWorld.TemporalSelection.supercritical_triangle_score_lower_bound",
+    "source": "TongWorld/UnifiedCriticalWindow.lean",
+    "line": 859
+  },
+  {
     "name": "TongWorld.kl_term_lower_bound",
     "source": "TongWorld/Variational.lean",
     "line": 14

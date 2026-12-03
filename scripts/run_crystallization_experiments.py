@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from fractions import Fraction
 from functools import cache
 from itertools import combinations, permutations, product
-from math import comb, exp, factorial, log, log1p, sqrt
+from math import comb, exp, expm1, factorial, log, log1p, sqrt
 import json
 import os
 from pathlib import Path
@@ -183,9 +183,11 @@ def exact_critical_window(tournament):
             "census": {n: audit for n, (_, _, audit) in censuses.items()}, "rows": rows}
 
 
-def group_cycle_census():
-    """Collect the exact active-cycle product coefficients for all six-vertex tournaments."""
-    n = 6
+@cache
+def group_cycle_census(n):
+    """Count cycle signatures, and classify their orientations by SCC and degrees."""
+    if not 4 <= n <= 6:
+        raise ValueError("The group cycle census supports 4 to 6 vertices")
     pairs = tuple(combinations(range(n), 2))
     edge_index = {edge: i for i, edge in enumerate(pairs)}
     catalog = []
@@ -202,22 +204,94 @@ def group_cycle_census():
                 catalog.append((length, sum(1 << v for v in cycle), forward, backward))
 
     census = Counter()
+    near_regular_strong = Counter()
     for world in range(1 << len(pairs)):
         counts = Counter(length for length, _, forward, backward in catalog
                          if world & (forward | backward) == forward)
         triangles = [mask for length, mask, forward, backward in catalog
                      if length == 3 and world & (forward | backward) == forward]
         disjoint = sum(not (a & b) for a, b in combinations(triangles, 2))
-        census[tuple(counts[length] for length in range(3, n + 1)) + (disjoint,)] += 1
-    assert sum(census.values()) == 32768
-    assert census[(0, 0, 0, 0, 0)] == factorial(n)
-    assert census[(1, 0, 0, 0, 0)] == factorial(n) * 4 // 3
-    return census
+        signature = tuple(counts[length] for length in range(3, n + 1)) + (disjoint,)
+        census[signature] += 1
+        edges = {pair if world & (1 << i) else pair[::-1] for i, pair in enumerate(pairs)}
+        degree = Counter(u for u, _ in edges)
+        degrees = [degree[v] for v in range(n)]
+        if max(degrees) - min(degrees) <= 1 and len(strongly_connected_components(n, edges)) == 1:
+            near_regular_strong[signature] += 1
+    assert sum(census.values()) == 1 << len(pairs)
+    assert census[(0,) * (n - 1)] == factorial(n)
+    assert census[(1,) + (0,) * (n - 2)] == factorial(n) * (n - 2) // 3
+    return census, near_regular_strong
+
+
+def supercritical_census():
+    """Certify the upper envelope for every B > 1 using exact rational comparisons."""
+    result = {}
+    for n in (4, 5, 6):
+        census, near_regular_strong = group_cycle_census(n)
+        coefficients = Counter()
+        classified = Counter()
+        for signature, count in census.items():
+            key = (sum(c * n**(n - length) for length, c in enumerate(signature[:-1], 3)),
+                   signature[-1])
+            coefficients[key] += count
+            classified[key] += near_regular_strong[signature]
+        # With d = B - 1 > 0, maximizing 1 + (a*d + b*d²)/n^n
+        # is equivalent to maximizing the line a + b*d.
+        near = max(coefficients)
+        far = max(coefficients, key=lambda key: (key[1], key[0]))
+        winners = (near,) if near == far else (near, far)
+        crossing = None
+        if near != far:
+            crossing = Fraction(near[0] - far[0], far[1] - near[1])
+            assert crossing > 0
+            height = near[0] + near[1] * crossing
+            # Endpoint domination on each linear segment. At infinity compare slopes.
+            assert all(a + b * crossing < height
+                       for a, b in coefficients if (a, b) not in winners)
+            assert 1 + crossing == Fraction(13, 2)
+            assert winners == ((2212, 2), (2201, 4))
+        assert [coefficients[key] for key in winners] == {4: [24], 5: [24], 6: [720, 240]}[n]
+        assert all(classified[key] == coefficients[key] for key in winners)
+        result[n] = {
+            "tournaments": sum(coefficients.values()),
+            "score_denominator": n**n,
+            "winners_by_increasing_B": [
+                {"linear": a, "quadratic": b, "signed_failure_numerator": 2*a-b,
+                 "depth": 1, "near_regular": True,
+                 "tournaments": coefficients[a, b]} for a, b in winners],
+            "B_switch": None if crossing is None else str(1 + crossing),
+            "Z2_alpha_switch": None if crossing is None else 1 + log(1 + crossing, 2),
+        }
+    return result
+
+
+def critical_divergence(thresholds):
+    result = {}
+    expected = {"Z2": {2: Fraction(1)}, "Z4": {4: Fraction(1)},
+                "S4": {2: Fraction(1, 2), 4: Fraction(1, 6)}}
+    for label, model in thresholds.items():
+        histogram = model["fixed_point_histogram"]
+        order = sum(histogram.values())
+        coefficients = {k: Fraction(count * k, order) for k, count in histogram.items() if k > 1}
+        assert coefficients == expected[label]
+        amplitude = sum(float(c) * log(k) for k, c in coefficients.items())
+        rows = []
+        for step in range(61):
+            delta = 10**(-3 + step / 20)
+            kappa_eff = -sum(float(c) * expm1(-delta * log(k)) for k, c in coefficients.items())
+            rows.append({"delta": delta, "exact": 1 / kappa_eff,
+                         "asymptotic": 1 / (delta * amplitude)})
+        slope = log(rows[1]["exact"] / rows[0]["exact"]) / log(rows[1]["delta"] / rows[0]["delta"])
+        assert abs(slope + 1) < .001
+        result[label] = {"log_coefficients": {k: str(c) for k, c in coefficients.items()},
+                         "amplitude": amplitude, "first_interval_log_slope": slope, "rows": rows}
+    return result
 
 
 def observer_and_group_experiments():
     n, episodes = 6, 1000
-    census = group_cycle_census()
+    census, _ = group_cycle_census(n)
     models = {
         "Z2": Counter({0: 1, 2: 1}),
         "Z4": Counter({0: 3, 4: 1}),
@@ -235,7 +309,7 @@ def observer_and_group_experiments():
                 for score, multiplicity in zip(log_scores, census.values())]
         return exp(log(factorial(n)) - float(np.logaddexp.reduce(logs)))
 
-    measures, thresholds, windows = {}, {}, {}
+    measures, thresholds, windows, unified = {}, {}, {}, {}
     for label, histogram in models.items():
         order = sum(histogram.values())
         assert sum(k * count for k, count in histogram.items()) == order
@@ -268,6 +342,19 @@ def observer_and_group_experiments():
             rows.append({"t": t, "episodes": count, "full_dag": dag_mass(log_scores, count),
                          "poisson_dag": exp(-exp(-t)/3)})
         windows[label] = rows
+        unified[label] = {"0": rows}
+        for alpha in (.5, .8):
+            effective = -sum(count * k * expm1((alpha - 1) * log(k))
+                             for k, count in histogram.items() if k) / order
+            p = effective / n**3
+            log_scores = [log(score) for score in scores(-effective)]
+            alpha_rows = []
+            for step in range(-35, 61):
+                count = int((log(n) + step / 20) / p)
+                t = p * count - log(n)
+                alpha_rows.append({"t": t, "episodes": count, "full_dag": dag_mass(log_scores, count),
+                                   "poisson_dag": exp(-exp(-t) / 3)})
+            unified[label][str(alpha)] = alpha_rows
     assert round(100 * measures["Z2"][0]["two_class_dag"], 2) == 88.39
     alphabet = []
     previous, derangement = 1, 0
@@ -278,6 +365,7 @@ def observer_and_group_experiments():
     return (
         {"n": n, "episodes": episodes, "tournaments": sum(census.values()), "models": measures},
         {"n": n, "alphabet": alphabet, "thresholds": thresholds, "windows": windows,
+         "unified_windows": unified,
          "cycle_census_columns": ["length_3", "length_4", "length_5", "length_6",
                                   "disjoint_triangle_pairs", "tournaments"],
          "cycle_census": [(*key, count) for key, count in sorted(census.items())]},
@@ -642,15 +730,21 @@ def plot_observer_universality(data):
     labels = {"Z2": r"$\mathbb{Z}_2$", "Z4": r"$\mathbb{Z}_4$", "S4": r"$S_4$"}
     for color, (label, rows) in zip(COLORS, transition.items()):
         alpha = [r["alpha"] for r in rows]
-        a.plot(alpha, [r["two_class_dag"] for r in rows], color=color, label=labels[label])
-        b.plot(alpha, [r["full_dag"] for r in rows], color=color)
-    for ax, prior in ((a, 3/7), (b, factorial(6) / 32768)):
-        ax.axvline(1, color=".35", ls="--", lw=.8)
-        ax.axhline(prior, color=".55", ls=":", lw=.8)
-        ax.set(ylim=(-.03, 1.03), xticks=[0, .5, 1, 1.5, 2])
-    a.legend(loc="upper right")
-    panel(a, "a", "DAG versus single trimer", r"Observer exponent $\alpha$", "DAG posterior")
-    panel(b, "b", "All six-vertex tournaments", r"Observer exponent $\alpha$", "DAG posterior")
+        a.plot(alpha, [r["full_dag"] for r in rows], color=color, label=labels[label])
+        a.plot(alpha, [r["two_class_dag"] for r in rows], color=color, ls="--", lw=1)
+        divergence = data["critical_divergence_alpha_to_one"][label]["rows"]
+        delta = [r["delta"] for r in divergence]
+        b.loglog(delta, [r["exact"] for r in divergence], color=color)
+        b.loglog(delta, [r["asymptotic"] for r in divergence], color=color, ls="--", lw=1)
+    a.axvline(1, color=".35", ls=":", lw=.8)
+    a.set(ylim=(-.03, 1.03), xticks=[0, .5, 1, 1.5, 2])
+    a.legend(loc="upper right", ncols=3)
+    a.text(1.05, .53, "Neutral at $\\alpha=1$\n"
+           "Giant-SCC switch at $B=13/2$\n"
+           "(outside plotted range)", fontsize=7)
+    panel(a, "a", "Observer-measure transition", r"Observer exponent $\alpha$", "DAG posterior")
+    panel(b, "b", "Critical divergence", r"$1-\alpha$", r"$N_c/(n^3\log n)$")
+    b.text(.047, 900, r"Dashed asymptotes" "\n" r"Slope $-1$", fontsize=7)
     alphabet = universality["alphabet"]
     q = [r["q"] for r in alphabet]
     for color, key, label in zip(COLORS, ("cyclic_kappa", "symmetric_kappa"),
@@ -661,13 +755,14 @@ def plot_observer_universality(data):
     c.set(xticks=[2, 5, 10, 15, 20], ylim=(.29, 1.01))
     c.legend(loc="center right")
     panel(c, "c", "Derangements set the threshold", "Alphabet size", r"$\kappa_\Gamma = n^3 \lambda_c$")
-    for color, (label, rows) in zip(COLORS, universality["windows"].items()):
-        d.plot([r["t"] for r in rows], [r["full_dag"] for r in rows], color=color,
-               alpha=.8, lw=1.2, label=labels[label])
+    for color, (label, alphas) in zip(COLORS, universality["unified_windows"].items()):
+        for (alpha, rows), style in zip(alphas.items(), ("-", "--", ":")):
+            d.plot([r["t"] for r in rows], [r["full_dag"] for r in rows], color=color,
+                   alpha=.8, lw=1.2, ls=style, label=labels[label] if alpha == "0" else None)
     t = np.linspace(-1.75, 3, 150)
     d.plot(t, np.exp(-np.exp(-t)/3), "k--", lw=1, label="Poisson limit")
     d.legend(loc="lower right")
-    panel(d, "d", "Rescaled critical window", r"$t=\kappa_\Gamma N/n^3-\log n$", "DAG posterior")
+    panel(d, "d", "Rescaled critical window", r"$t=(1-B_\alpha) N/n^3-\log n$", "DAG posterior")
     save(fig, "fig5_observer_measure_universality.pdf")
 
 
@@ -711,6 +806,9 @@ def main():
               "hierarchy": hierarchy(), "frontier": frontier, "rigidity_depths": [min(hardness), *(s["depths"][0] for s in tournament["summaries"][1:3])]}
     result["observer_measure_transition"], result["permutation_group_universality"] = (
         observer_and_group_experiments())
+    result["critical_divergence_alpha_to_one"] = critical_divergence(
+        result["permutation_group_universality"]["thresholds"])
+    result["supercritical_alpha_gt_one_census"] = supercritical_census()
     (ROOT / "experiments/crystallization_results.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n")
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42,

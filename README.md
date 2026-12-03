@@ -18,7 +18,7 @@ Finite-alphabet fixed-point memory is bounded by the feedback vertex number. A p
 
 With zero repair budget and zero memory weight, the companion paper proves that the full tournament posterior has a sharp DAG threshold at $2n^3\log n$. At offset $2n^3t$, the non-modular posterior vanishes, the trimer count converges to $\operatorname{Poisson}(e^{-t}/3)$, and the DAG probability tends to $\exp(-e^{-t}/3)$. [ExactCriticalWindow](TongWorld/ExactCriticalWindow.lean) checks the Landau span identity, the finite span estimates and the modular partition-function limit. The renewal over all tournaments and its application to the full posterior are proved in the manuscript, not in Lean.
 
-The standalone paper develops two principles. **Operational Observer Selection** counts feasible tasks once and gives way to exact topology neutrality at solution counting. **Computational Universality** sets the single-trimer threshold by $n^3\lambda_c=\kappa_\Gamma$ and the full-ensemble Poisson window by $N=\lfloor n^3(\log n+t)/\kappa_\Gamma\rfloor$ for a fixed finite transitive permutation action. The [group formalization](TongWorld/ObserverMeasureAndGroupUniversality.lean) checks active-cycle factorization, the observer and modular transitions, and the modular partition limit. [Figure 5](paper/figures/fig5_observer_measure_universality.pdf) compares the exact six-vertex censuses.
+The standalone paper connects **Operational Observer Selection** and **Computational Universality** through the effective cycle penalty $1-B_\alpha$. For a fixed finite transitive action and observer exponent $\alpha<1$, the full-tournament Poisson window is centered at $N_c=n^3\log n/(1-B_\alpha)$, which diverges as $(1-\alpha)^{-1}$ with coefficient set by the Burnside relative entropy. The [Lean module](TongWorld/UnifiedCriticalWindow.lean) checks the divergence, the neutral-score derivative and conditional renewal estimates. The paper proves the tournament-specific renewal and large-component estimates. [Figure 5](paper/figures/fig5_observer_measure_universality.pdf) compares the exact six-vertex curves with the limiting law.
 
 The [critical-window figure](paper/figures/fig2_statmech_eos_scaling.pdf) distinguishes full censuses from larger modular-only curves. The exact census checks the score identity on every six-vertex tournament; the largest ratio of span to cyclic triangles is $2$ overall and $13/8$ among strongly connected tournaments.
 
@@ -37,7 +37,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1,218 public theorems across 165 modules.** The focused paper has 23 pages and the monograph has 99. The kernel scan also checks private and generated proofs.
+**1,240 public theorems across 166 modules.** The focused paper has 24 pages and the monograph has 99. The kernel scan also checks private and generated proofs.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -58,7 +58,7 @@ cyclic quotient requires reciprocal edges.
 The [exact census](experiments/modular_hierarchy_results.json) covers all
 32,768 six-vertex tournaments. [Four-panel figure](paper/figures/modular_hierarchy_phase_transition.pdf).
 
-The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [82-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
+The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [84-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
 
 The major continuous chains now include the ergodic clock limit, Gaussian normalizers and moments, heat resolvents, spectral logarithm and strong evolution, actual recursive random-access channels, mixed-state storage bounds, field stationarity, and the Einstein–Hilbert equation with the stated matter-action convention. The [coverage document](docs/FORMALIZATION.md) links these constructions to their source modules.
 

@@ -1,8 +1,8 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [82-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [84-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1,218 public theorems in 165 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the operational results, the full-ensemble critical-window argument and their numerical checks. The monograph also develops conditional mathematical physics constructions.
+The library contains **1,240 public theorems in 166 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the operational results, the full-ensemble critical-window argument and their numerical checks. The monograph also develops conditional mathematical physics constructions.
 
 ## Mathematical chains
 
@@ -30,7 +30,7 @@ The library contains **1,218 public theorems in 165 modules**. [*The Emergence o
 
 ## Computational crystallization
 
-[ExactCriticalWindow](../TongWorld/ExactCriticalWindow.lean) checks the score formula for cyclic triangles, Landau's cut excess, the strong-connectivity span lower bound and the exact span–triangle identity. It also checks the finite generating product and Chernoff bound (for $0\le q\le 1/2$), the exact-window trimer fugacity limit and the modular partition limit when $nz_n\to\mu$. The manuscript separately proves the full SCC renewal, that large SCCs have vanishing posterior weight, and the sharp threshold; these are not kernel-checked conclusions.
+[ExactCriticalWindow](../TongWorld/ExactCriticalWindow.lean) checks the score formula for cyclic triangles, Landau's cut excess, the strong-connectivity span lower bound and the exact span–triangle identity. It also checks the finite generating product and Chernoff bound (for $0\le q\le 1/2$), the exact-window trimer fugacity limit and the modular partition limit when $nz_n\to\mu$. The manuscript proves the full SCC renewal and the estimate that large SCCs have vanishing posterior weight.
 
 [ObserverMeasureAndGroupUniversality](../TongWorld/ObserverMeasureAndGroupUniversality.lean)
 checks Burnside--Jordan bounds, uniform monodromy and exact example fractions.
@@ -40,6 +40,17 @@ posterior regimes. The module checks the modular likelihood, the Bonferroni
 excess-triangle deficit, the finite tournament posterior transition and the
 rescaled modular partition limit. The manuscript extends the critical limit
 to the full tournament ensemble via SCC renewal.
+
+[UnifiedCriticalWindow](../TongWorld/UnifiedCriticalWindow.lean) checks the entropy
+amplitude as an exact relative-entropy sum, the derivative at neutrality,
+both forms of the critical divergence, the cyclic amplitude, the ambient
+score at equal sizes, the triangle Bonferroni bound and uniqueness of the source SCC.
+It proves that active SCCs stay on one side of the source cut and checks the abstract
+renewal excess estimate and transfers the three Poisson limits under the
+vanishing-excess hypotheses. It also checks the observer-score derivative,
+strict near-neutral comparisons and the supercritical modular and triangle bounds. The tournament-specific renewal
+identity, large-SCC asymptotics, and application to the full tournament
+posterior remain at manuscript level.
 
 [ComputationalCrystallization](../TongWorld/ComputationalCrystallization.lean) covers
 finite-alphabet fixed-point uniqueness, feedback-set restriction, disjoint

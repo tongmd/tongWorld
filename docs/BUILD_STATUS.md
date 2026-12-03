@@ -1,28 +1,27 @@
 # Build status
 
-The December 3, 2026 local verification used Lean and mathlib **v4.19.0**.
-The inventory records **1,218 public theorems in 165 modules** for
+The workspace pins Lean and mathlib **v4.19.0**.
+The inventory records **1,240 public theorems in 166 modules** for
 [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf)
-and the TongWorld monograph. ObserverMeasureAndGroupUniversality adds 29 public theorems.
-All 164 pre-existing Lean module sources are byte-identical to the baseline.
-The full-ensemble renewal, large-SCC negligibility and sharp threshold are
-manuscript results; see the [Lean coverage notes](FORMALIZATION.md) for the
-critical-window ingredients checked by the kernel.
+and the TongWorld monograph. UnifiedCriticalWindow adds 22 public theorems.
+All 165 pre-existing Lean module sources are byte-identical to the baseline.
+The tournament-specific renewal identity, large-SCC negligibility and full
+posterior conclusion remain manuscript results. See the [Lean coverage notes](FORMALIZATION.md) for the checked implications.
 
 | Check | Result |
 |---|---|
 | Complete `make check` | Exit 0. All modules and the root import built, both axiom audits passed, and both PDFs compiled |
-| Public axiom audit | 1,218 entries. The only observed axioms are `propext`, `Classical.choice` and `Quot.sound` |
-| Kernel audit | 3,150 theorem declarations within 3,944 safe project declarations. Zero custom axioms |
-| Source and dependency integrity | 175 proof-input SHA-256 values matched before and after the run. Nine dependency checkouts were clean and matched their pins |
+| Public axiom audit | 1,240 entries. The only observed axioms are `propext`, `Classical.choice` and `Quot.sound` |
+| Kernel audit | 3,225 theorem declarations within 4,046 safe project declarations. Zero custom axioms. The only dependencies are the approved foundational axioms |
+| Source and dependency integrity | 176 proof-input SHA-256 values matched before and after the run. Nine dependency checkouts were clean and matched their pins |
 | Source policy | Zero proof placeholders, authored axioms, unsafe declarations or disabled kernel checks |
-| Standalone paper | 23 pages with seven main sections, Methods and five embedded vector figures |
+| Standalone paper | 24 pages with seven main sections, Methods and five embedded vector figures |
 | Monograph | 99 pages. The new formalization row and two-sentence cross-reference are on page 96 |
-| LaTeX and visual checks | Zero final LaTeX errors, warnings, undefined references or citations, overfull or underfull boxes, or blank pages. Figure 5, all standalone pages and the revised monograph pages were inspected |
+| LaTeX and visual checks | Zero final LaTeX errors, warnings, undefined references or citations, overfull or underfull boxes, or blank pages. Figure 5 and the revised standalone and monograph pages were inspected |
 | Working files | Zero LaTeX intermediates and zero `.aris/` files under `paper/`. Build logs and intermediates are under `build/` |
 | Numerical reproducibility | Two runs produced byte-identical JSON and five vector PDFs using Python 3.14.7, NumPy 2.4.4 and Matplotlib 3.10.9 |
 
-The [82-item claim ledger](../paper/PROOF_SKELETON.md) links manuscript claims
+The [84-item claim ledger](../paper/PROOF_SKELETON.md) links manuscript claims
 to proofs and data. The [formalization guide](FORMALIZATION.md) and [public
 declaration inventory](theorem-inventory.json) describe the checked library.
 The typical-tournament curves use measured conditional failure rates to
