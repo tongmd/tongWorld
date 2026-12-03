@@ -710,6 +710,161 @@
     "line": 1489
   },
   {
+    "name": "TongWorld.overlap_compatibility_identity",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.orderParam_bounds",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.avgCompatibility_bounds",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 71
+  },
+  {
+    "name": "TongWorld.nematic_z2_invariance",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 80
+  },
+  {
+    "name": "TongWorld.microscopic_conditional_entropy_exact",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 96
+  },
+  {
+    "name": "TongWorld.besselI0_hasSum",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 121
+  },
+  {
+    "name": "TongWorld.besselI1_hasSum",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 125
+  },
+  {
+    "name": "TongWorld.besselI0_ge_one",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 136
+  },
+  {
+    "name": "TongWorld.besselI0_zero",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 139
+  },
+  {
+    "name": "TongWorld.besselI0_hasDerivAt",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 147
+  },
+  {
+    "name": "TongWorld.besselI0_eq_circle_integral",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 274
+  },
+  {
+    "name": "TongWorld.besselI1_eq_circle_integral",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 291
+  },
+  {
+    "name": "TongWorld.besselRatio_positive_derivative",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 379
+  },
+  {
+    "name": "TongWorld.besselRatio_strictMono_range",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 422
+  },
+  {
+    "name": "TongWorld.bessel_ratio_div_h_strictAnti",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 470
+  },
+  {
+    "name": "TongWorld.cramerRate_zero",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 537
+  },
+  {
+    "name": "TongWorld.besselRatio_tendsto_one",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 600
+  },
+  {
+    "name": "TongWorld.bessel_inverse_ratio_strictMono",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 630
+  },
+  {
+    "name": "TongWorld.bessel_inverse_ratio_tendsto_atTop",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 656
+  },
+  {
+    "name": "TongWorld.circlePhi_subcritical_unique",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 667
+  },
+  {
+    "name": "TongWorld.bessel_inverse_ratio_tendsto_two",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 715
+  },
+  {
+    "name": "TongWorld.configuration_space_global_phase_transition",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 807
+  },
+  {
+    "name": "TongWorld.critical_order_parameter_asymptotic",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1009
+  },
+  {
+    "name": "TongWorld.exchangeable_constant_kernel_no_multiscale",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1070
+  },
+  {
+    "name": "TongWorld.uniform_is_stationary",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1200
+  },
+  {
+    "name": "TongWorld.general_variational_second_variation",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1207
+  },
+  {
+    "name": "TongWorld.spectral_instability_threshold",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1219
+  },
+  {
+    "name": "TongWorld.spectral_threshold_directional_local_extrema",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1339
+  },
+  {
+    "name": "TongWorld.spectral_threshold_strict_local_stability",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1416
+  },
+  {
+    "name": "TongWorld.circle_overlap_spectral_match",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1536
+  },
+  {
+    "name": "TongWorld.potts_first_order_before_spinodal",
+    "source": "TongWorld/ConfigurationSpaceCrystallization.lean",
+    "line": 1576
+  },
+  {
     "name": "TongWorld.connected_consensus_gap",
     "source": "TongWorld/ConsensusDecay.lean",
     "line": 36
@@ -3133,6 +3288,121 @@
     "name": "TongWorld.energyAction_continuous",
     "source": "TongWorld/MultiplicationDynamics.lean",
     "line": 115
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.ibMode_unique_global_maximizer",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.rgFlowMap_semigroup_closure",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 107
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.rgFlowMap_fixed_points_and_stability",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 146
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.rg_continuum_flow_limit",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 163
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.rgFlowMap_iterated_cutoffs",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 181
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.rg_continuum_active_derivative",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 209
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.exchangeable_spectrum_at_most_one_scale",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 224
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.exchangeable_spectrum_strict_drop_unique",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 230
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.rg_emergent_depth_log_bound",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 291
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.rg_emergent_depth_unbounded",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 394
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.gibbs_variational_exact_identity",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 414
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.gibbs_variational_unique_minimizer",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 437
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.coarseAction_nonexpansive",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 518
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.one_step_free_energy_decomposition",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 624
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.condGap_nonneg_and_eq_zero",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 640
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.coarseAction_temperature_limits",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 680
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.multiscale_free_energy_telescoping",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 767
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.greedy_to_global_iff_exact_marginalization",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 811
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.multiscale_error_accumulation_bound",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 883
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.myopic_mean_field_greedy_fails_counterexample",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 955
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.myopic_mean_field_greedy_strict_loss",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 999
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.greedy_coarse_graining_map_fails_counterexample",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 1024
+  },
+  {
+    "name": "TongWorld.MultiscaleVariationalRG.shift_equivariant_associative_uniqueness",
+    "source": "TongWorld/MultiscaleVariationalRG.lean",
+    "line": 1058
   },
   {
     "name": "TongWorld.TemporalSelection.noisyLikelihood_eq_binomial_sum",
