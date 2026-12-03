@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: Cite the article for the order-selection results and the repository for the software and formalization.
+message: Cite the relevant independent article for its results and the repository for the software and formalization.
 type: software
 title: TongWorld
 authors:
@@ -15,6 +15,12 @@ preferred-citation:
       given-names: Tong
   url: https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf
 references:
+  - type: article
+    title: The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection
+    authors:
+      - family-names: Zhang
+        given-names: Tong
+    url: https://github.com/tongmd/tongWorld/blob/main/paper/MultiscaleVariational.pdf
   - type: book
     title: 'TongWorld: A Computational and Anthropic Framework for Emergent Physics'
     authors:

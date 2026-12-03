@@ -1,8 +1,8 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [84-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [96-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1,240 public theorems in 166 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the operational results, the full-ensemble critical-window argument and their numerical checks. The monograph also develops conditional mathematical physics constructions.
+The library contains **1,294 public theorems in 168 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the operational results, the full-ensemble critical-window argument and their numerical checks. The monograph also develops conditional mathematical physics constructions. The [independent multiscale manuscript](../paper/MultiscaleVariational.pdf) lists the exact 54 companion declarations and separates imported results from new derivations and numerical checks.
 
 ## Mathematical chains
 
@@ -117,3 +117,12 @@ The intervention model derives order selection in an ensemble of all tournaments
 The source inventory is a coverage guard, not a replacement for Lean's kernel. Public theorem counts include intermediate lemmas and are not counts of scientific contributions. The kernel audit independently enumerates the compiled environment.
 
 [Third-party provenance](../TongWorld/ThirdParty/README.md) records the adapted Birkhoff, spectral and lattice-walk proofs, their original source revisions, copyright notices and complete supplied licenses. These source adaptations are compiled by the same pinned Lean/mathlib toolchain as the rest of the project.
+
+## Continuous configurations and multiscale variation
+
+| Module | Public theorems | Checked scope |
+|---|---:|---|
+| [ConfigurationSpaceCrystallization](../TongWorld/ConfigurationSpaceCrystallization.lean) | 31 | Circle overlap, sign invariant and entropy, Bessel identities and exact global onset, critical exponent, finite spectral threshold, exchangeable kernel and explicit four-state Potts witness |
+| [MultiscaleVariationalRG](../TongWorld/MultiscaleVariationalRG.lean) | 23 | Scalar Gaussian mode optimum, exact semigroup and continuous interpolation, power-law pruning depth, exchangeable spectrum, finite conditional Gibbs tower, additive defects, counterexamples, generator classification |
+
+The large-deviation transfer to the tilted ensemble, Gaussian bottleneck channel reduction, and Kolmogorov–Nagumo representation are imported. The product-circle extension, general Potts coexistence equation, and spectral and thermodynamic branch calculations are manuscript results or numerical evidence, as marked in the ledger.

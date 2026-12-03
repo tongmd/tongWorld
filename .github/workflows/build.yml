@@ -42,13 +42,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p build/latex-intermediates
-      - name: Build The Emergence of Order and Complexity from Computational Constraints and the monograph
+      - name: Build both independent manuscripts and the monograph
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: paper
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -outdir=../build/latex-intermediates
           root_file: |
             OrderSelection.tex
+            MultiscaleVariational.tex
             TongWorld.tex
       - uses: actions/upload-artifact@v4
         with:
@@ -56,6 +57,7 @@ jobs:
           if-no-files-found: error
           path: |
             build/latex-intermediates/OrderSelection.pdf
+            build/latex-intermediates/MultiscaleVariational.pdf
             build/latex-intermediates/TongWorld.pdf
   hierarchical-experiments:
     runs-on: ubuntu-latest
@@ -64,7 +66,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install numpy matplotlib
+      - run: python -m pip install numpy scipy matplotlib
       - name: Reproduce hierarchical census and phase diagram
         run: |
           python scripts/run_hierarchical_selection_experiments.py
@@ -83,3 +85,10 @@ jobs:
           sha256sum experiments/crystallization_results.json paper/figures/fig[1-5]*.pdf > /tmp/crystallization.sha256
           python scripts/run_crystallization_experiments.py
           sha256sum --check /tmp/crystallization.sha256
+
+      - name: Reproduce multiscale variational results and vector figures
+        run: |
+          python scripts/run_multiscale_variational_experiments.py
+          sha256sum experiments/multiscale_variational_results.json paper/figures/mv_fig*.pdf > /tmp/multiscale-variational.sha256
+          python scripts/run_multiscale_variational_experiments.py
+          sha256sum --check /tmp/multiscale-variational.sha256

@@ -1,0 +1,547 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{newtxtext,newtxmath}
+\usepackage{ragged2e}
+\usepackage{graphicx,booktabs,tabularx,array,longtable,placeins}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection},
+  pdfauthor={Tong Zhang}}
+\linespread{1.12}
+\newtheorem{proposition}{Proposition}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\mvfigure}[3]{%
+  \begin{figure}[p]\centering
+  \includegraphics[width=\linewidth]{figures/#1.pdf}
+  \caption{#2}\label{#3}
+  \end{figure}}
+\title{The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection}
+\author{Tong Zhang}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Compatibility-weighted volume selects nematic order in a continuous product configuration space without a graph. The circle model has an exact global critical point and a square-root onset, while independent sign flips preserve extensive microscopic entropy. Optimizing a Gaussian trade-off between relevance and compression gives a clipped M\"obius flow for squared canonical correlations. A smooth spectrum with a closing edge gap generates logarithmically many distinct pruning scales without a planted tree. An exchangeable spectrum removes all modes together. For finite hierarchies with fixed surjections, exact conditional Gibbs marginalization makes the microscopic free energy telescope into a terminal free energy and nonnegative conditional gaps. This identity characterizes global optimality and bounds the cost of approximate coarse actions by a sum of local errors. Two counterexamples separate exact marginalization from myopic choice of a branch or a coarse map. Shift-equivariant Kolmogorov\textendash Nagumo means select the arithmetic and log-partition family. These positive-measure results give Euclidean free-energy minimization and its zero-temperature Bellman limit. Lorentzian stationary action requires an additional structure. Lean~4 verifies the discrete variational identities, the circle transition and the stated spectral flow, and deterministic experiments test the scope of each result.
+\end{abstract}
+
+\section{Introduction and minimal assumptions}
+A configuration ensemble can assign unequal weights to ordered and disordered states even when its coordinates carry no adjacency relation. This raises three questions. Can a continuous product ensemble select an ordered phase? Can optimizing a representation generate many scales when the model supplies no tree? When does a sequence of locally optimal reductions recover a global extremum? These questions concern an empirical measure, a channel, and a law on a fixed tower, respectively. Treating the objects separately lets the counterexamples identify exactly which conclusions depend on which premises.
+
+The circle is a local state space and supplies a reference symmetry. Its site labels have no physical distances, temporal ordering, or interaction graph. The Gaussian model specifies a joint law with a relevance variable. It supplies mode strengths through that law and begins without nested blocks. The finite Gibbs construction takes the tower as input and asks when marginalization on it is exact. Thus the three models address structure selection with different inputs. They do not assert that a single unstructured ensemble generates all three outcomes.
+
+\subsection{Model assumptions}
+\begin{enumerate}
+\item A configuration space $\mathcal X$ and reference probability $\mu$ determine volume. In the crystallization model, configurations are sampled from $\mu^{\otimes n}$ before selection. On a finite tower the reference pushes forward and is positive on every allowed fine state.
+\item A compatibility kernel $K$ or joint law of inputs and relevance determines which distinctions have value. A constant kernel yields no selection, and a constant canonical spectrum yields no intermediate pruning resolutions. A hierarchy of distinct dropout events needs spectral variation, and unbounded depth needs a closing upper-edge gap as dimension grows.
+\item The selection density $\gamma$ or resource penalty $\lambda$ controls the trade-off. A positive inverse temperature $\beta$ in the action problem sets the units of the divergence penalty. These parameters act on different objectives.
+\item A characterization of log-partition aggregation requires refinement consistency and shift equivariance, together with the regularity and strict monotonicity of a quasi-arithmetic mean. An orientation toward low action chooses the positive-temperature branch of this family.
+\end{enumerate}
+The reference law and the compatibility statistic define the ensemble before any extremum is taken. One interpretation is repeated independent compatibility tests with passing probability $\C$. Conditioning on all successes multiplies volume by $\C^N$. The density limit $N/n\to\gamma$ gives the same exponent as the real-valued tilt. There is no assumption that the test index corresponds to physical time. Conditioning specifies a probability law on configurations.
+
+\subsection{Relation to prior work}
+Mean-field large deviations describe concentration through the competition between entropy and interaction. Gaussian information bottleneck identifies canonical directions and compresses them mode by mode. Exact free-energy minimization and Bellman recursion each have a classical variational basis. Table~\ref{tab:precedents} identifies the model-specific claims built on these results. The log-partition calculation uses a classical mean characterization, and Gaussian bottleneck composition has an explicit precedent. The present conclusions concern the count of distinct pruning events, their negative controls, and the conditions under which variational reductions are exact.
+
+\begin{table}[htbp]\centering\small
+\caption{Established inputs and claims of the present models.}
+\label{tab:precedents}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}YY@{}}
+\toprule
+Topic & Established input & Result here \\ \midrule
+Configuration volume &
+Large deviations \cite{ellis,dembo} and mean-field spins \cite{kirkpatrick}. &
+Global circle transition for a logarithmic compatibility tilt and a product-tilt example with two thresholds. \\
+Spectral coarse-graining &
+Wilsonian RG \cite{wilson}, Gaussian bottleneck composition \cite{chechik,kline}, and operational relevance \cite{beny,koch,gordon}. &
+Finite-dimensional depth count with a uniform logarithmic bound for a closing-gap spectrum, and exchangeable and bounded-edge controls. \\
+Monotonicity &
+The two-dimensional field-theoretic $c$-theorem \cite{zamo}. &
+An explicitly computable information monotone whose derivative counts surviving modes. \\
+Variational reduction &
+Entropy variational duality and dynamic programming \cite{dupuis,bellman}. &
+A conditional-gap criterion and additive perturbation bound on fixed towers, with two failures of myopic choices. \\
+Aggregation &
+Quasi-arithmetic means \cite{kolmogorov,nagumo,aczel}. &
+Lean verification of the shift-equivariant generator calculation and its application to action aggregation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Crystallization from configuration volume}
+\label{sec:crystal}
+\subsection{Continuous configuration ensemble}
+Let $\mu(\dd\theta)=\dd\theta/(2\pi)$ on $S^1$ and let $\rho_n$ be the empirical law of $X=(\theta_1,\ldots,\theta_n)$. Compatibility is averaged over ordered pairs including the diagonal. For $K(\theta,\vartheta)=\cos^2(\theta-\vartheta)$,
+\begin{equation}
+ m(X)=\left|\frac1n\sum_{j=1}^{n}e^{2i\theta_j}\right|,
+ \qquad p(X)=\iint K\dd\rho_n\dd\rho_n=\frac{1+m(X)^2}{2}.
+ \label{eq:compat}
+\end{equation}
+The identity follows by adding the complex phases in $\cos 2(\theta-\vartheta)$. The tilted law has density proportional to $p(X)^{\gamma n}$. Sanov's theorem and the bounded continuous tilt give the limiting log normalizer per site and concentration on the maximizing measures of
+\begin{equation}
+ \Phi[\rho]=\gamma\log\C[\rho]-\KL(\rho\|\mu),
+ \qquad \C[\rho]=\iint K(x,y)\rho(\dd x)\rho(\dd y).
+ \label{eq:measure}
+\end{equation}
+For a continuous kernel on a compact metric space this argument applies directly when $\C$ has a positive lower bound on probability measures. Strict positivity of all entries of $K$ suffices but is stronger than needed. In the circle model $\C\geq 1/2$. A shift $-\gamma\log 2$ is common to all circle configurations and may be dropped from the free-energy comparison.
+
+Below onset the equilibrium is uniform. Above onset the selected empirical order has a modulus and an arbitrary director angle. A finite-volume rotationally invariant law remains symmetric, because the director is integrated out. Concentration may be expressed as convergence of $m(X)$ in probability and of the empirical law in distance to the orbit of extremizers. It does not imply convergence of the expected complex magnetization to a nonzero vector.
+
+\subsection{Global critical point}
+Write $I_j(h)$ for modified Bessel functions, and let $r(h)=I_1(h)/I_0(h)$. At a fixed vector nematic moment, exponential tilting yields the unique entropy minimizer
+\begin{equation}
+ \rho_{h,\psi}(\theta)=\frac{\exp\{h\cos 2(\theta-\psi)\}}{2\pi I_0(h)},
+ \qquad m=r(h),\qquad I(m)=hm-\log I_0(h).
+ \label{eq:density}
+\end{equation}
+Indeed, subtracting the relative entropy with respect to this tilt leaves exactly $hm-\log I_0(h)$, by the moment constraint. The logarithmic derivative of $I_0$ is $r$, whose derivative is a strictly positive variance. Its range for nonnegative $h$ is $[0,1)$. For $h\to\infty$ the tilted measure concentrates at the maximizers of the cosine, giving $r(h)\to1$. At $m=1$ all phases align modulo $\pi$ and the entropy cost is infinite.
+
+The reduced objective is $\Phi_\gamma(m)=\gamma\log(1+m^2)-I(m)$. Its positive stationary points satisfy
+\begin{equation}
+ \gamma=G(h):=\frac{h}{2r(h)}(1+r(h)^2), \qquad m=r(h).
+ \label{eq:circle-root}
+\end{equation}
+The series for $r(h)/(h/2)$ is the weighted mean of $1/(j+1)$ with weights proportional to $(h^2/4)^j/(j!)^2$. Increasing $h>0$ shifts this distribution toward larger $j$ by a strictly increasing likelihood ratio. Its weighted mean therefore decreases strictly. In consequence $h/r(h)$ and $G(h)$ increase strictly, with $G(0^+)=1$ and $G(\infty)=\infty$. On $0<m<1$ the sign of $\Phi'_\gamma(m)$ is the sign of $\gamma-G(h(m))$. This proves the global statement, including uniqueness at the critical value.
+
+The expansion $\log I_0(h)=h^2/4-h^4/64+O(h^6)$ gives $I(m)=m^2+m^4/4+O(m^6)$. With $\delta=\gamma-1$,
+\begin{equation}
+ \Phi_\gamma(m)=\delta m^2-\tfrac34 m^4+O(\delta m^4+m^6),\quad
+ m_\gamma\sim\sqrt{\tfrac23\delta},\quad
+ \Phi_\gamma(m_\gamma)\sim\tfrac13\delta^2 .
+ \label{eq:critical}
+\end{equation}
+The pitchfork of a signed coordinate is a section through a full orbit of maximizers. The two peaks of the oriented equilibrium density are a different symmetry. The quotient map $\theta_j\mapsto e^{2i\theta_j}$ has two equiprobable lifts under Haar measure. The compatibility weight depends only on the quotient, so each of the $2^n$ lifts has conditional probability $2^{-n}$. Consequently $S_{\rm micro}=n\log2$ is a conditional discrete entropy, even in the ordered phase.
+
+\mvfigure{mv_fig1_config_crystallization}{Continuous crystallization and two contrasts. (a) Circle order and compatibility with finite-size importance estimates. Symbols show means with two Monte Carlo standard errors and are slightly offset horizontally by size. The asymptotic critical law is drawn near onset. (b) Signed free-energy sections and the nematic density at $\gamma=1.80$. (c) The Potts branches jump before their common local spinodal. The inset resolves the three coexistence values. (d) Product compatibility gives separate marginal ordering thresholds.}{fig:crystal}
+
+\subsection{Spectral instability}
+Let $K$ be symmetric, let $K1=p_0>0$ in $L^2(\mu)$, and define $Kf(x)=\int K(x,y)f(y)\mu(\dd y)$. For a bounded real mean-zero test function $f$, take $\rho_t=(1+tf)\mu$ with $|t|$ sufficiently small. The first compatibility derivative vanishes and the second compatibility coefficient is $\langle f,Kf\rangle$. Expansion of the entropy gives
+\begin{equation}
+ \left.\frac{\dd^2}{\dd t^2}\Phi[\rho_t]\right|_{t=0}
+ =\frac{2\gamma}{p_0}\langle f,Kf\rangle-\|f\|_{L^2(\mu)}^2 .
+ \label{eq:hessian}
+\end{equation}
+When the top centered eigenvalue $\lambda_{\max}$ is positive and attained on an admissible direction, the local threshold is $p_0/(2\lambda_{\max})$. In a finite simplex the strict negative sign below threshold yields a strict local maximum by compactness of unit mean-zero directions and a uniform Taylor bound. In a continuous space the same expansion proves directional statements. A choice of neighborhood topology and uniform remainder control is needed for a neighborhood claim. For the circle, $p_0=1/2$ and the eigenvalues of the two nematic modes are $1/4$, giving the exact global threshold already obtained from Eq.~\eqref{eq:circle-root}.
+
+An everywhere constant kernel has no centered modes. More generally, a finite permutation-invariant kernel with one common diagonal value and one common off-diagonal value acts as a scalar on the mean-zero subspace under the uniform reference. It admits no spectral ordering among centered directions. The scalar can be positive, so this narrower spectral statement is compatible with a symmetry-breaking transition such as Potts crystallization. Degenerate centered spectra remove distinguishable pruning scales, whereas a completely constant kernel removes even the incentive to order.
+
+\subsection{First-order Potts transition}
+With $q\ge3$ and the equality kernel on a uniform alphabet, $\C(p)=\sum_i p_i^2$. The centered eigenvalue and row sum both equal $1/q$, so the uniform spinodal is $1/2$. An optimizing probability vector has all coordinates positive at finite $\gamma$. Adding a vanishingly small weight to an empty coordinate gives an entropy gain of order $-t\log t$ and a compatibility change of order $t$.
+
+At any interior stationary point the values $p_i$ satisfy $\log p_i-(2\gamma/\C)p_i=\mathrm{const}$. The function of $p_i$ is strictly concave and can take a given value at most twice. If two distinct values $r<p$ occur, the ratio $(\log p-\log r)/(p-r)=2\gamma/\C$ exceeds $1/p$. A variation that splits two equal high probabilities, preserving their sum, lies in a Hessian direction with curvature proportional to $2\gamma/\C-1/p>0$. Thus any nonuniform maximizer has one high coordinate and $q-1$ equal low coordinates.
+
+Set $p=(1+(q-1)m)/q$ and $r=(1-m)/q$. Relative to uniform, the entropy cost is $D_q(m)=p\log(qp)+(q-1)r\log(qr)$ and the log compatibility gain is $\log(1+(q-1)m^2)$. The onset is
+\begin{equation}
+ \gamma_{\rm 1st}=\min_{0<m\le1}
+       \frac{D_q(m)}{\log(1+(q-1)m^2)} .
+ \label{eq:potts}
+\end{equation}
+The quotient tends to $1/2$ from below because
+$D_q(m)=(q-1)m^2/2-(q-1)(q-2)m^3/6+O(m^4)$. Its minimum therefore occurs away from zero. A nonzero order parameter coexists with the stable uniform solution at the global transition. The Lean statement supplies an explicit four-state witness of a nonuniform advantage below the spinodal. Equation~\eqref{eq:potts} and the numerical branches address general $q$ independently of that certificate.
+
+\subsection{Sequential product transitions}
+Consider a joint empirical law on $S^1\times S^1$ with independent reference marginals. Apply two sectors of compatibility tests, with densities $\gamma w_1$ and $\gamma w_2$. The overall likelihood is a product of powers of marginal compatibilities, giving $\gamma\sum_j w_j\log\C[\rho_j]$ in the exponent. This defines a geometric product of the collective compatibilities. A pairwise product kernel inside a single logarithm would generally couple the sectors and does not justify the following factorization.
+
+The joint KL cost is the sum of the two marginal KL costs plus the mutual information between the coordinates of a site. Thus independent marginals are optimal for every fixed pair of marginal laws. Equation~\eqref{eq:circle-root} applies with $\gamma w_j$ separately. For weights $(0.7,0.3)$, the first marginal orders at $1/0.7$ and the second at $1/0.3$. The first sector is called coarse because it orders earlier in this comparison. No map from one circle to the other is required.
+\FloatBarrier
+
+\section{Variational emergence of renormalization}
+\label{sec:rg}
+\subsection{Variational coarse-graining}
+Let $X$ and $E$ have a nonsingular jointly Gaussian law. The representation $Y$ obeys $E-X-Y$ and the objective is
+\begin{equation}
+ \max_{P_{Y|X}}\{I(Y;E)-\lambda I(Y;X)\}, \qquad 0<\lambda<1 .
+ \label{eq:ib}
+\end{equation}
+The Gaussian bottleneck theorem supplies a linear Gaussian maximizer in canonical coordinates \cite{chechik}. We use that result for reduction to independent modes. The scalar variational proof, spectral composition, and distinct-depth count below concern this family. No coordinates are assigned sites or nested blocks. Maximal-correlation directions are obtained from the covariance of the joint law and are only unique up to symmetry inside degenerate eigenspaces.
+
+In one canonical mode $X$ and $E$ have unit variance and squared correlation $s\in[0,1)$. Write $Y=\sqrt{u}X+\sqrt{1-u}\,Z$ for independent standard Gaussian noise $Z$, with $0\le u<1$. The squared output relevance is $su$ and the objective is
+\begin{equation}
+ f_s(u)=\tfrac12[-\log(1-su)+\lambda\log(1-u)] .
+\end{equation}
+Its derivative has sign $s-\lambda-s(1-\lambda)u$, because the common denominator $2(1-su)(1-u)$ is positive. If $s\le\lambda$ the unique maximum is at zero, including a vanishing one-sided derivative at equality. For $s>\lambda$ the affine numerator crosses zero exactly once, giving
+\begin{equation}
+ u^*(s,\lambda)=\frac{s-\lambda}{s(1-\lambda)}, \qquad
+ T_\lambda(s)=su^*=\max\left(0,\frac{s-\lambda}{1-\lambda}\right).
+ \label{eq:mobius}
+\end{equation}
+The first formula is for the active branch. Below cutoff the fidelity is zero and the independent representation can be omitted. Units of information are nats. In contrast to a hard rank cutoff, even modes above threshold are gradually degraded.
+
+\subsection{Semigroup and fixed points}
+On the active portion the map multiplies $1-s$ by $1/(1-\lambda)$. Clipping replaces a gap of at least one by the absorbing gap one. Multiplication by a factor greater than one commutes with this one-sided saturation. Hence
+\begin{equation}
+ T_{\lambda_2}\circ T_{\lambda_1}
+ =T_{1-(1-\lambda_1)(1-\lambda_2)} .
+ \label{eq:semigroup}
+\end{equation}
+The scope is larger than agreement of two objective values. In standard Gaussian coordinates the composition of independent-noise channels has fidelity equal to the product of the conditional fidelities. For a surviving mode this product is the final squared relevance divided by the original $s$. It therefore agrees with the one-step optimum at the effective penalty in Eq.~\eqref{eq:semigroup}. Dropped modes transmit no relevance. This is a canonical-coordinate version of Gaussian bottleneck composition \cite{kline}.
+
+The only fixed points on the closed spectral interval are zero and one. Zero absorbs all input at or below cutoff. One is an unstable boundary point with one-sided derivative $1/(1-\lambda)>1$. Finite mutual information requires $s<1$. The unit endpoint describes the limiting highly correlated mode, and an exact unit correlation is excluded from the nonsingular Gaussian objective.
+
+\subsection{Distinct pruning scales}
+At fixed cutoff let $a=-\log(1-\lambda)$ and $g_k=1-s_k$. At step $\ell$ the surviving modes have $g_k e^{a\ell}<1$. Define $L^*$ as the number of integer steps with a strict decrease in the survivor count and with some survivors after that step. One can also include the final extinction event, which adds one when initially there are active modes. The Lean definition uses the former convention.
+
+For $s_k=1-1/(k+2)$, $k=0,\ldots,d-1$, the last survival time is controlled by $\log(d+1)/a$. This alone only bounds the number of potential scales. To get a matching lower bound observe that step $\ell$ removes integers $k+2$ in $(e^{a(\ell-1)},e^{a\ell}]$. These intervals eventually exceed unit width, independently of $d$. From that point until the last surviving mode, every eligible step removes at least one mode. Thus
+\begin{equation}
+ \left|L^*(d)-\frac{\log(d+1)}{a}\right|\le C_\lambda .
+ \label{eq:depth}
+\end{equation}
+This is a statement about spectral gap statistics. More generally, if $-\log g_k=b\log(k+2)+O(1)$ and ties or irregularities do not leave arbitrarily large gaps in the occupied exit bins, the last exit is proportional to $\log d$. To conclude the same for distinct steps one must bound the missing bins, as Eq.~\eqref{eq:depth} does in its specified example. A concrete sufficient lower-bound condition is a monotone sequence of logarithmic gaps with successive increments eventually at most $a$.
+
+With a constant $s_k\in(0,1)$ all modes exit on the same step, so $L^*(d)=0$ for every $d$, or one when the final extinction is included. Waiting for a mode to hit cutoff does not count as forming an intermediate resolution. For $s_k=1/(1+0.2 k^\alpha)$ indexed from $k=1$, the maximal $s_k$ is dimension independent. All its exit times are uniformly bounded and adding weak modes can only fill boundedly many bins. These controls isolate the upper-edge requirement in a way that a broad spectrum alone cannot.
+
+\subsection{Continuous spectral flow}
+A step of size $t/L$ in the additive coordinate $a$ means $\lambda_L=1-e^{-t/L}$. The semigroup identity yields for every positive integer $L$
+\begin{equation}
+ T_{\lambda_L}^L(s_0)=\max\{0,1-(1-s_0)e^t\}.
+ \label{eq:continuum}
+\end{equation}
+This is an exact time sampling, with finite precision responsible for differences in the numerical iteration. On the active branch $\dot s=s-1$. At its hitting time the mode stays at zero. For a finite spectrum and $t\ge0$, the relevant information is
+\begin{equation}
+ C(t)=\frac12\sum_k[-\log(1-s_k(0))-t]_+ .
+ \label{eq:c}
+\end{equation}
+It is continuous, piecewise linear and monotone. Away from hitting times $C'(t)=-N(t)/2$ for $N(t)$ active modes. The amount of information lost per logarithmic scale therefore measures the current number of represented canonical directions. If one passes to infinitely many modes, a normalized density or a summability condition is needed before taking the sum in Eq.~\eqref{eq:c}.
+
+For $Y_0=X$, input information at step zero is infinite in a continuous deterministic channel. At step $\ell>0$ it is finite. Each surviving canonical coordinate carries input information $-\tfrac12\log(1-s_k(\ell)/s_k(0))$, from the composed fidelity. Relevant information is $-\tfrac12\log(1-s_k(\ell))$ per coordinate. At a given resolution a mode with smaller original gap remains active longer, even though its relevance decreases. This is the precise sense in which the procedure preserves stronger modes.
+
+\mvfigure{mv_fig2_emergent_rg}{Variational spectral flow at fixed cutoff and in continuous time. (a) The maps and power-law trajectories. (b) The logarithmic depth prediction uses nonterminal drops. The flat control displays its one drop only when extinction is included. Inverse-power spectra use bounded-edge indexing. (c) Information relative to the original Gaussian source and the relevance variable at each step, with the surviving mode count inset. (d) Continuous trajectories with the sixteen-step iterates at sampled times and the information monotone.}{fig:rg}
+\FloatBarrier
+
+\section{Hierarchical global optimization}
+\label{sec:variational}
+\subsection{The conditional Gibbs identity}
+Let $\pi:X\to Y$ be a surjection of finite sets, $\mu(x)>0$ a reference probability, $A:X\to\R$ an action, and $\beta>0$. Write $q_Y=\pi_\#q$, $\mu_Y=\pi_\#\mu$, and define the conditional partition function and coarse action by
+\begin{equation}
+ Z(y)=\sum_{x:\pi x=y}\mu(x|y)e^{-\beta A(x)},\qquad
+ \T_{\pi,\mu}^{\beta}A(y)=-\beta^{-1}\log Z(y).
+ \label{eq:softmin}
+\end{equation}
+The conditionals $G(x|y)=\mu(x|y)e^{-\beta A(x)}/Z(y)$ are positive on every fiber. With $\F_{\mu,A}(q)=\E_q A+\beta^{-1}\KL(q\|\mu)$, the split of the log density ratio gives
+\begin{equation}
+ \F_{\mu,A}(q)=\F_{\mu_Y,\T^\beta A}(q_Y)
+   +\beta^{-1}\sum_y q_Y(y)\KL(q(\cdot|y)\|G(\cdot|y)).
+ \label{eq:one-step}
+\end{equation}
+A fiber of zero candidate mass contributes zero. For a direct verification expand the last KL using $\log G=\log\mu(\cdot|y)-\beta A-\log Z(y)$. The term with $\log Z$ cancels the coarse-action expectation and the remaining conditional and marginal entropy terms form the full KL. The same calculation with a singleton $Y$ is the Gibbs variational identity.
+
+Define $X_0\to\cdots\to X_L$ by surjections and push forward the reference and candidate laws at each step. Form $A_{\ell+1}=\T_{\pi_\ell,\mu_\ell}^\beta A_\ell$. Write $\Delta_\ell$ for the conditional KL term in Eq.~\eqref{eq:one-step} and $\F_\ell$ for the corresponding scale objective. Iteration gives
+\begin{equation}
+ \F_0(q_0)=\F_L(q_L)+\sum_{\ell=0}^{L-1}\Delta_\ell(q_\ell),
+ \qquad \Delta_\ell\ge0 .
+ \label{eq:telescope}
+\end{equation}
+Each coarse marginal can be lifted by the Gibbs conditional and incurs zero gap. Therefore the microscopic minimum equals the terminal minimum. A candidate is globally optimal if and only if $q_L$ minimizes $\F_L$ and all occupied conditional laws are the prescribed Gibbs laws. At the optimum, positivity of the terminal Gibbs distribution and of each fiber Gibbs distribution gives full support. The characterization provides a global guarantee for specific local operations, even when there is more than one possible tower.
+
+\subsection{Stability of coarse actions}
+The conditional soft minimum preserves pointwise inequalities and commutes with constant shifts. If $\|A-B\|_\infty\le e$, sandwiching $A$ between $B-e$ and $B+e$ gives $\|\T^\beta A-\T^\beta B\|_\infty\le e$. The operator is $1$-Lipschitz at every positive temperature. A second consequence of conditioning is that consecutive exact reductions agree with direct reduction through the composite map. Indeed, exponentiating Eq.~\eqref{eq:softmin} and conditioning a second time invokes the tower law for the same underlying reference measure.
+
+Now use approximate actions $\widetilde A_\ell$ with $\widetilde A_0=A_0$ and local defects $\|\widetilde A_{\ell+1}-\T^\beta\widetilde A_\ell\|_\infty\le e_\ell$. The free energy under a normalized law changes by at most $e_\ell$ when one replaces the exact update of $\widetilde A_\ell$ by $\widetilde A_{\ell+1}$. Compare a candidate tower and a globally optimal reference tower on the same maps and priors, evaluating both with the approximate actions. Assume the candidate's terminal free energy is no larger than the reference's under $\widetilde A_L$. This holds when the terminal candidate is optimized for $\widetilde A_L$. At each transition, one error $e_\ell$ can increase the candidate cost and one can decrease the reference cost. If the candidate conditional gap is at most $\eta_\ell$, the reference gap can be dropped by positivity. Summing gives
+\begin{equation}
+ \F_0(q_0)-\min\F_0\le
+ 2\sum_{\ell=0}^{L-1} e_\ell+\sum_{\ell=0}^{L-1}\eta_\ell .
+ \label{eq:bound}
+\end{equation}
+An additional terminal regret is added if terminal optimization is inexact. The hypotheses imply a linear upper envelope in depth when per-step errors are uniformly bounded. The observed regret in one family can be smaller. In particular a constant action defect has no effect on the fiber Gibbs law and partly cancels in comparing candidates.
+
+\subsection{The temperature bridge}
+For fixed finite fibers, cumulant expansion and dominance by minimizing states give the two limits
+\begin{align}
+ \T^\beta A(y)
+ &=\E_{\mu|y}A-\frac\beta2\operatorname{Var}_{\mu|y}A+O(\beta^2),
+ &&\beta\downarrow0,\label{eq:hot}\\
+ \T^\beta A(y)
+ &=\min_{\pi x=y}A(x)-\frac1\beta\log\mu(M_y|y)+o(\beta^{-1}),
+ &&\beta\to\infty,\label{eq:cold}
+\end{align}
+where $M_y$ contains the minimizing points. The cold limit gives the min recursion of deterministic dynamic programming. In sequential problems the effective cost-to-go must include the downstream choices in Bellman's principle \cite{bellman}. The hot mean is the action averaged against the reference conditional. Choosing a single branch from these means discards downstream conditional selection. The finite-temperature marginal Gibbs law can allocate nonzero mass to several branches with unequal effective actions.
+
+\subsection{Myopic counterexamples}
+For a uniform four-state reference, choose actions $(1,1)$ in fiber zero and $(0,10)$ in fiber one. The reference means are $1$ and $5$, so mean-action selection restricts the fine distribution to fiber zero. The exact effective action of fiber one is
+\begin{equation}
+ A_1^{(\beta)}(1)=\frac{\log2-\log(1+e^{-10\beta})}{\beta},
+ \qquad A_1^{(\beta)}(0)=1 .
+ \label{eq:four}
+\end{equation}
+The action of fiber one decreases strictly with $\beta$. Its derivative is $-\KL(G_\beta\|\mu)/\beta^2$ for the fixed fiber. It crosses once. At $\beta=1$, its value is less than one, and the unrestricted Gibbs distribution assigns positive mass to both fibers. Every law constrained to fiber zero has strictly larger free energy than the unrestricted minimizer. Equation~\eqref{eq:four} therefore diagnoses both a reversal in branch preference and a loss from hard restriction.
+
+A separate map-selection example transmits one coordinate of an independent uniform bit pair $(B_0,B_1)$. Stage one rewards decoding $B_0$, while the terminal objective is accuracy for $B_1$. A myopic encoder retains $B_0$. Any decoder of that single bit achieves only chance accuracy for $B_1$. Keeping $B_1$ gives perfect terminal accuracy. This example changes the target across stages and compares terminal performance. It demonstrates that exact marginalization on each fixed map does not solve the optimization over maps.
+
+The numerical Gaussian comparison also exhibits a loss with a fixed target when admissible maps are restricted to nested coordinate subsets. Stage one chooses two raw coordinates for maximal target information and stage two keeps one of those coordinates. A different pair can be optimal for committing to a later singleton. In the experiment the covariances between the target and the two weaker marginal coordinates have the same sign, whereas those coordinates are negatively correlated with one another. This drives the advantage of the pair without improving either of its singleton scores. A full canonical bottleneck is a different admissible family. Its Gaussian composition identity concerns the product penalty in Eq.~\eqref{eq:semigroup}, and gives equality of sequential and direct bottleneck channels up to Gaussian noise representations.
+
+\subsection{Scale-consistent aggregation}
+A finite probability list and its action values can be grouped into fibers with their correct total weights. Refinement consistency says the mean of the full list equals the mean of the fiber means with those weights. Under the strict monotonicity, continuity, and mean axioms of the Kolmogorov\textendash Nagumo representation, this gives a quasi-arithmetic mean
+\begin{equation}
+ M_p(A)=\varphi^{-1}\left(\sum_i p_i\varphi(A_i)\right).
+ \label{eq:kn}
+\end{equation}
+The weighted form follows by replication for rational weights and continuity in weights. Inside Eq.~\eqref{eq:kn}, the generator is identified up to a nonzero affine rescaling. Nagumo already derived the arithmetic and exponential family from shift equivariance \cite[Sec.~6]{nagumo}. The Lean theorem begins with a strictly monotone generator and assumes differentiability of the generator and its derivative. It proves the shift-equivariance classification under those hypotheses.
+
+To see the classification, let $g_c(z)=\varphi(\varphi^{-1}(z)+c)$. Shift equivariance implies $g_c$ preserves every binary convex combination on the generator's range, so $g_c(z)=a(c)z+b(c)$, $a(c)>0$. Composition of translations gives $a(c+d)=a(c)a(d)$ and continuity gives $a(c)=e^{-\beta c}$ for real $\beta$. Differentiating in the action gives $\varphi'(x)=\varphi'(0)e^{-\beta x}$. Strict monotonicity excludes the identically zero derivative. The affine case gives the arithmetic mean. Otherwise Eq.~\eqref{eq:kn} gives Eq.~\eqref{eq:softmin}. Conversely, each member of this family respects both shift equivariance and weighted refinement by linearity in generator coordinates. Positive $\beta$ yields soft minima, negative $\beta$ soft maxima. Shift equivariance alone fixes neither sign nor magnitude.
+
+\mvfigure{mv_fig3_greedy_vs_global}{Finite-tower identities, approximation errors, and myopic failures. (a) Bars are referenced to a common zoomed baseline. The top optimum and individual conditional gaps sum to the directly evaluated free energy. (b) Observed suboptimality and the additive upper bound. (c) Exact fiber actions with the positive crossover and the $\beta=1$ evaluation. (d) Terminal information for nested coordinate subsets in a correlated Gaussian channel. Inset shows the distinct two-bit accuracy counterexample. The diagonal comparison reports direct versus composed bottleneck maps.}{fig:greedy}
+\FloatBarrier
+
+\section{Numerical experiments}
+\label{sec:numerics}
+\subsection{Finite-size crystallization}
+Figure~\ref{fig:crystal} compares the thermodynamic optimum, finite-size expectations, and two ways the circle result changes with the model. The exact circle relation gives the nematic moment and pair-averaged compatibility at the calibration point in Table~\ref{tab:numerics}. The importance-sampled finite-size expectations approach these values with increasing $n$. The residual differences include finite-size rounding and Monte Carlo uncertainty. Below the transition a finite product sample has a positive expected modulus even when the limiting magnetization vanishes. Fig.~\ref{fig:crystal}a uses the modulus and the finite-system compatibility as separate observables. In general $\E[m^2]\ne(\E m)^2$.
+
+The displayed Potts branches use log compatibility, so their transition strengths correspond to Eq.~\eqref{eq:potts}, rather than the usual action linear in compatibility. The small cubic entropy contribution moves coexistence below the local spinodal. The product circle preserves a continuous onset and adds a phase in which only the sector with higher test density is ordered.
+
+\subsection{Kernel dependence}
+For the periodic kernels let $\varphi=2\theta$ and expand
+$K(\theta,\vartheta)/p_0=1+\sum_{j\ge1}a_j\cos(2j(\theta-\vartheta))$. If $m_j=\int e^{ij\varphi}\dd\rho$, the normalized compatibility is $1+\sum_j a_j|m_j|^2$. We use these three circle kernels.
+\begin{align*}
+ K_{\rm circ}/p_0 &= 1+\cos(2(\theta-\vartheta)),\
+ K_{\rm VM}(\theta,\vartheta) &= \exp\{0.4\cos(2(\theta-\vartheta))\},\\
+ K_{\rm poly}(\theta,\vartheta) &= [1+\cos(2(\theta-\vartheta))]^2.
+\end{align*}
+For the von Mises kernel $a_j=2I_j(0.4)/I_0(0.4)$. The numerical branch retains the first eight Fourier harmonics. For the polynomial kernel $(a_1,a_2)=(4/3,1/3)$ exactly. These kernels have the spinodal $\gamma_c=1/a_1$.
+
+The critical exponents can agree even when rescaling $\gamma$ leaves different amplitudes. Fix the phase of $m_1=m$ to be real. On the aligned branch set $n_2=m_2$ real. The log normalizer for the first two fields, $h_1$ and $h_2$, begins with
+\[
+ \frac{h_1^2+h_2^2}{4}+\frac{h_1^2h_2}{8}-\frac{h_1^4}{64}
+\]
+when $h_2=O(h_1^2)$. The higher harmonics do not contribute at fourth order on the branch, because the third harmonic first appears at cubic order and its own linear response is subcritical. Legendre transforming gives the entropy cost through fourth order as
+$m^2+n_2^2-m^2n_2+m^4/2$. The leading $n_2$ optimum has
+$n_2=m^2/[2(1-a_2/a_1)]$. With $\epsilon=\gamma a_1-1$, substitution yields
+\begin{equation}
+ \Phi_\gamma-\Phi_\gamma(0)=\epsilon m^2-Bm^4+o(m^4)+O(\epsilon m^4),
+ \qquad B=\frac{1+a_1}{2}-\frac{1}{4(1-a_2/a_1)}.
+ \label{eq:landau}
+\end{equation}
+The coefficients give $B>0$ for the three illustrated circle kernels. Thus on the continuous branch $m\sim\sqrt{\epsilon/(2B)}$ and the gain is $\epsilon^2/(4B)$ to leading order. An amplitude rescaling by $\sqrt{2B}$ collapses the leading order parameter. The curves plotted with only horizontal rescaling retain their actual amplitudes. Except for the exact cosine-squared result, the Euler branches and free-energy comparison provide numerical evidence about the studied stationary family rather than a global classification of all periodic densities.
+
+For unit vectors in $S^2$ under uniform surface measure, $K(\mathbf u,\mathbf v)=(\mathbf u\cdot\mathbf v)^2$ yields $\C=\mathrm{tr}(Q^2)$, where $Q=\E[\mathbf u\mathbf u^\top]$ is the second moment matrix. Let $m=\E P_2(\mathbf u\cdot\mathbf n)$ in the uniaxial sector, where $P_2(z)=(3z^2-1)/2$. Then $\C=(1+2m^2)/3$ and
+\[
+ \Phi_\gamma(m)-\Phi_\gamma(0)=\gamma\log(1+2m^2)-
+   \sup_h\left[hm-\log\int_{-1}^{1}e^{hP_2(z)}\frac{\dd z}{2}\right].
+\]
+This uses Maier\textendash Saupe symmetry and a logarithmic compatibility tilt, with different control parameters from the conventional Maier\textendash Saupe action \cite{maier}. The uniform spinodal is $5/4$. The cubic entropy term is $-25m^3/21$, obtained from the second and third moments $1/5$ and $2/35$ of $P_2$ under surface measure. Consequently a prolate trial law beats uniform below the spinodal. The uniaxial coexistence in Fig.~\ref{fig:robust} uses the lowest coexistence quotient found by searching the signed field branches. Every positive stationary density is a Maier\textendash Saupe stationary density with coupling rescaled by the positive factor $\gamma/\C[\rho]$. The axisymmetry theorem of Fatkullin and Slastikov thus reduces the continuum equilibrium search to signed uniaxial densities \cite{fatkullin}. The coexistence values are floating-point estimates within that reduction.
+
+At any smooth ordered branch crossing with $\C_* > \C[\mu]$, the envelope derivative of the gain is $\log(\C_*/\C[\mu])>0$. This explains the linear free-energy crossing for the uniaxial nematic. In contrast, compatibility at a continuous onset differs from the uniform value quadratically in order, and the gain has zero slope there. Fitted slopes in Table~\ref{tab:numerics} are finite-window summaries. The exact circle law and the local normal forms supply the limiting exponents.
+
+\subsection{Spectral robustness}
+We compare spectra by their upper-edge gaps $g_k$. The closing-gap power law and its deterministic oscillatory perturbation keep the same leading logarithmic lifetime. The perturbation multiplies each gap by a bounded factor, so its effect on logarithmic exit times is uniformly bounded. Any occupied bin for the original spectrum moves by at most a fixed number of bins, preserving a logarithmic lower bound for the number of distinct events. The finite lattice Laplacian example uses $s_k=[1+0.8\sin^2(\pi k/(2d))]^{-1}$ for $1\le k\le d$. Its strongest mode has gap of order $d^{-2}$. The spacing in $-\log g_k$ is bounded above by a constant, by the ratio of adjacent wavenumbers, and the last exit is of order $\log d$. These two facts imply logarithmically many distinct events up to multiplicative constants. This Laplacian model explicitly supplies a microscopic spatial covariance, unlike the main Gaussian example.
+
+For the stretched-exponential edge gap $g_k=\exp(-0.52 k^{0.35})$, the last exit is of order $d^{0.35}$. The logarithmic gaps have eventually vanishing adjacent increments, so the number of distinct exit bins has the same order. Its finite-range depth can appear close to that of a power-law gap even when the asymptotics differ. The inverse-power correlation curves of Fig.~\ref{fig:rg}b instead have a uniform upper bound on depth. Thus the robust feature is pruning driven by spectral gaps. The logarithmic law has a specified class of gap profiles.
+
+Figure~\ref{fig:rg}c shows that total relevant information and information about the original data both decline. The order of removal separates high and low canonical correlations. This distinction is indexed by covariance, without requiring that the stronger coordinates have large physical wavelengths. In Fig.~\ref{fig:robust}c the spectral families also differ in the amount of information they carry initially. The inset uses absolute nats throughout.
+
+\subsection{Finite-tower checks}
+For every depth the exact run constructs a uniform binary projection tower with two terminal states, optimizes the terminal law, and lifts it with tilted reference conditionals. Since those conditionals differ from the Gibbs lifts, the gaps are positive. The direct microscopic free energy matches the stacked identity to floating-point precision. In the approximate run the same type of lift is combined with bounded action perturbations. The upper bound grows additively, and the actual regret grows across the displayed depths. Neither the plots nor the theorem assert a linear lower bound for arbitrary approximate maps.
+
+At fixed positive temperature one has
+$\min A\le -\beta^{-1}\log\E_\mu e^{-\beta A}\le\E_\mu A$.
+The first inequality is the zero-temperature Bellman lower bound, and the second evaluates the free energy at the reference law. Their differences from the finite-temperature result compare two approximations of a fixed objective. Fig.~\ref{fig:robust}d shows the values and the reference-law excess. The tower example uses a uniform, unoptimized mean-field law, with the term mean field referring to its use of conditional reference means.
+
+\begin{table}[htbp]\centering\small
+\caption{Numerical results from the deterministic experiment driver. Order and compatibility estimates at $\gamma=1.80$ are means with one Monte Carlo standard error shown for $m$. Depth excludes the terminal extinction except where stated.}
+\label{tab:numerics}
+\begin{tabularx}{\linewidth}{@{}p{.40\linewidth}Y@{}}
+\toprule
+Observable & Result \\ \midrule
+Circle at $\gamma=1.80$ & $m=0.62361968$, $p=69.44508\%$ \\
+Circle finite-size $m$ at $\gamma=1.80$ &
+$0.63962\pm0.00044$ ($n=20$), $0.62918\pm0.00069$ ($n=60$), $0.62453\pm0.00060$ ($n=200$) \\
+Potts coexistence ($q=3,4,6$) & $0.490157$, $0.475877$, $0.450493$, respectively \\
+Spherical uniaxial coexistence & $\gamma_c=1.207839$, jump $m=0.148852$ \\
+Gap slopes on logarithmic axes & $1.9991$ (circle), $1.9996$ (von Mises), $1.9990$ (polynomial), $1.0382$ (sphere) \\
+Pruning depth at $d=2048$ & Power law $19$, perturbed $19$, stretched exponential $20$, lattice Laplacian $33$, constant $0$ ($1$ including extinction) \\
+Relevant information, $d=256$ & $540.749$ nats after step one and $71.005$ after step twelve \\
+Maximum continuum iteration residual & $1.61\times10^{-14}$ in squared correlation \\
+Maximum exact tower residual & $6.66\times10^{-16}$ in free energy \\
+Approximate tower at $L=10$ & Actual error $0.308637$ with bound $0.644508$ \\
+Four-state crossover & $\beta=0.692161$, with $A_1^{(1)}(1)=0.693102$ \\
+Map selection & Bit accuracies $0.50$ (myopic) and $1.00$ (joint), with maximum Gaussian coordinate loss $0.145167$ nats \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\mvfigure{mv_fig4_universality_robustness}{Kernel and spectral comparisons. (a) Order under horizontal rescaling by transition strength, using coexistence for the spherical uniaxial branch. (b) Free-energy gain against absolute excess strength. (c) Nonterminal pruning depth and absolute retained information at dimension $256$. (d) Exact Gibbs optimum between its Bellman and reference-mean bounds. The inset shows the excess of the latter.}{fig:robust}
+\FloatBarrier
+
+\section{Physical connections and scope}
+\subsection{Wilsonian connections}
+Wilsonian coarse-graining reduces the description of a physical system while preserving specified large-scale effects \cite{wilson}. Information-based approaches identify relevant observations or distinguishable perturbations and compare coarse descriptions by their retained information \cite{beny,koch,gordon}. Here the retained directions are linear canonical modes of a Gaussian relevance channel. Their squared correlations determine survival time and their common cutoff defines a semigroup in resolution. The model supplies a relevance variable, and changing it changes the spectrum. Relating the modes to scaling operators of a particular field theory requires a matching between covariance, physical observables, and the field-theoretic flow.
+
+Information decay gives a resolution ordering without a microscopic Hamiltonian. Equation~\eqref{eq:c} is a $c$-function in the limited sense of a monotone along a coarse-graining flow. Its definition uses finite-dimensional mutual information, while Zamolodchikov's theorem concerns a local two-dimensional field theory and a function with fixed-point values tied to conformal central charge \cite{zamo}. No central charge appears in the Gaussian expression. An effective theory becomes economical here when weakly relevant modes can be removed at low cost in predictable information. Neither the resulting scale index nor its additive continuum parameter is elapsed physical time.
+
+\subsection{Variational operations}
+\begin{enumerate}
+\item Exact conditional marginalization pushes an exponential weight through a specified map with its reference measure. It is an equality of partition weights and yields the conditional KL remainder.
+\item Bellman minimization retains minima or cost-to-go values under composition of maps. It is the cold limit of the finite conditional soft minimum.
+\item Myopic greedy optimization picks a locally attractive branch or map using an intermediate score. Global validity requires information about continuation values or a geometric structure such as the canonical Gaussian composition. The two counterexamples expose different failures.
+\item Euclidean free-energy minimization treats the law as a variational variable and minimizes a real action expectation plus relative entropy. With a positive reference and finite positive temperature it is strictly convex in the law. A cold limit can concentrate on real action minimizers under the stated support conditions. The action as a function of configurations can itself be nonconvex.
+\item Lorentzian stationary action requires $\delta S=0$ under admissible variations. A stationary point can be a saddle, and a formal quantum path integral weights paths by phases $e^{iS/\hbar}$. Positive conditional weights use sums of nonnegative terms and give KL gaps with a fixed sign. Lorentzian phases may cancel and cannot supply that argument. A complex-amplitude principle or a justified Wick continuation with appropriate reconstruction assumptions would be an additional postulate.
+\end{enumerate}
+
+\subsection{Evidence and open questions}
+The Lean modules check real-valued scalar and finite-law statements under their explicit hypotheses. The passage from the product probability to the thermodynamic variational principle invokes classical large deviations. The Gaussian existence and modal reduction theorem and the quasi-arithmetic representation theorem are imported. The derivations here combine those results with the model-specific identities. The numerical results test concrete branches, finite-system expectations, and approximate-action examples. They provide neither a proof of global uniqueness for arbitrary kernels nor a guarantee about every microscopic spectrum.
+
+The existence of a relevance variable for a physical system, the selection of its reference law, and the relation between the resulting spectrum and locality are separate modeling questions. It is open whether broader ensembles favor spectra with many distinguishable cutoff events or whether other divergences give useful scale-consistent coarse actions. A Lorentzian extension would have to supply a complex or reconstruction structure and independently justify its physical semantics. This work establishes no derivation of quantum mechanics or general relativity.
+
+\appendix
+\section{Methods and reproducibility}
+\subsection{Finite-size reweighting}
+The deterministic curve uses a bracketed root of $G(h)-\gamma$. Scaled modified Bessel functions evaluate both $I_1/I_0$ and $\log I_0$ without cancellation of the leading exponential factors. For the free-energy sections the inverse map $h(m)$ is found separately at every sampled signed moment. The behavior at $h=0$ is assigned by the analytic expression. All residual tests are in double precision, with root tolerances at a few units of machine precision.
+
+For the finite sizes, draw independent product von Mises samples conditional on a field $h$ and a common uniformly random director. Rotational invariance permits fixing that director at zero for the modulus and compatibility estimates. Integrating over it gives the radial likelihood ratio of the proposal to the product uniform law,
+\[
+ R_h(r)=\frac{I_0(nhr)}{I_0(h)^n}.
+\]
+The proposal mixes the distinct fields selected by the driver with equal weights. It combines the uniform reference and the thermodynamic field with finite-size fields proportional to $n^{-1/4}$. The largest field adds $n^{-1/4}$ to the thermodynamic field. Using
+$w(r)=(1+r^2)^{n\gamma}/\mathrm{mean}_h R_h(r)$
+gives the self-normalized estimator $\sum_i w_i f_i/\sum_i w_i$. The common omitted factor $2^{-n\gamma}$ cancels. The finite-system expectations include diagonal pairs. The same estimator applies on both sides of the onset.
+
+The independent batches approximate the standard errors by linearizing the ratio at the pooled estimate, with the batch numerator centered by the pooled estimate times the batch denominator. The JSON stores both standard errors and the weight effective sample size $(\sum w_i)^2/\sum w_i^2$. These summarize Monte Carlo precision and reference overlap. They do not estimate bias due to finite configuration size. The driver records the seed, batch size and number of batches.
+
+\subsection{Stationary branch solvers}
+The Potts calculation brackets a minimum of the coexistence quotient and then solves the stationary equation on the high-order branch. For periodic kernels the objective is evaluated in an aligned real Fourier exponential family. Periodic quadrature evaluates the moment vector $M(h)$ and the stationarity residual
+$2\gamma a_j M_j(h)/(1+\sum_i a_i M_i(h)^2)-h_j$.
+The driver searches from multiple field strengths and keeps the highest converged value encountered. For the spherical sector it integrates the signed uniaxial family by Gauss\textendash Legendre quadrature and brackets the coexistence root in the field. Slopes on logarithmic axes are fitted against the same stored grid of positive excess strengths near coexistence.
+
+Distinct exit bins are obtained directly from $\lceil-\log g_k/a\rceil$. The finite-precision continuum check instead uses repeated application of the step map and compares to the closed form. The tower fixes a binary projection at each level and uses the log-sum-exp operation for each conditional free energy. Its base action combines bounded binary contributions with a bounded oscillatory term. The candidate lifting adds a signed bias to each fiber and the approximate coarse action adds a depth- and state-dependent defect. The sup norms of these actual defects and the candidate conditional divergences are computed before the bound is evaluated. The Gaussian coordinate experiment enumerates all pairs and compares their terminal singletons, rejecting covariance matrices outside the positive definite cone.
+
+\subsection{Reproducibility and disclosure}
+From the repository root run
+\begin{quote}
+\small\ttfamily python3 scripts/run\_multiscale\_variational\_experiments.py
+\end{quote}
+with NumPy, SciPy and Matplotlib installed. The driver writes four vector PDFs and the following data file.
+\begin{quote}\small\ttfamily experiments/multiscale\_variational\_results.json\end{quote}
+It stores the numerical series, model parameters and checks used in the figures.
+We compare fresh runs in the same environment by SHA-256 for all data and figure files. Floating-point and font-library differences can change the bytes across environments. The code records no wall-clock timestamp in the figure files.
+
+\texttt{make check} runs source, dependency and kernel audits and builds the manuscripts. The statement inventory links theorem names to the pinned sources. AI coding and writing assistance was used to implement the experiments, draft and revise the exposition, and check integration with the existing Lean modules. The reproducible data, proofs, and compilation logs provide the evidence for the stated results.
+
+\clearpage
+\section{Lean 4 companion}
+\label{app:lean}
+Tables~\ref{tab:lean} and \ref{tab:lean-rg} list the public theorems of the two companion modules in source order. Within the circle module, the finite simplexes and the exact scalar Bessel development have separate statements. In the RG module the statement named as a continuum limit proves equality at every positive discretization depth. The finite-tower results quantify over normalized laws and compatible surjections. The shift-equivariance result starts from a smooth strictly monotone generator.
+
+\small
+\begin{longtable}{@{}p{.80\linewidth}r@{}}
+\caption{Configuration-space declarations and source lines in the pinned baseline.}\label{tab:lean}\\
+\toprule
+Theorem declaration & Line \\ \midrule
+\endfirsthead
+\toprule
+Theorem declaration & Line \\ \midrule
+\endhead
+\midrule
+\multicolumn{2}{r@{}}{Continued on the next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{2}{@{}l@{}}{\textbf{ConfigurationSpaceCrystallization} (\href{https://github.com/tongmd/tongWorld/blob/69b5a97/TongWorld/ConfigurationSpaceCrystallization.lean}{31 public theorems})} \\
+\texttt{overlap\_\allowbreak compatibility\_\allowbreak identity} & 31 \\
+\texttt{orderParam\_\allowbreak bounds} & 47 \\
+\texttt{avgCompatibility\_\allowbreak bounds} & 71 \\
+\texttt{nematic\_\allowbreak z2\_\allowbreak invariance} & 80 \\
+\texttt{microscopic\_\allowbreak conditional\_\allowbreak entropy\_\allowbreak exact} & 96 \\
+\texttt{besselI0\_\allowbreak hasSum} & 121 \\
+\texttt{besselI1\_\allowbreak hasSum} & 125 \\
+\texttt{besselI0\_\allowbreak ge\_\allowbreak one} & 136 \\
+\texttt{besselI0\_\allowbreak zero} & 139 \\
+\texttt{besselI0\_\allowbreak hasDerivAt} & 147 \\
+\texttt{besselI0\_\allowbreak eq\_\allowbreak circle\_\allowbreak integral} & 274 \\
+\texttt{besselI1\_\allowbreak eq\_\allowbreak circle\_\allowbreak integral} & 291 \\
+\texttt{besselRatio\_\allowbreak positive\_\allowbreak derivative} & 379 \\
+\texttt{besselRatio\_\allowbreak strictMono\_\allowbreak range} & 422 \\
+\texttt{bessel\_\allowbreak ratio\_\allowbreak div\_\allowbreak h\_\allowbreak strictAnti} & 470 \\
+\texttt{cramerRate\_\allowbreak zero} & 537 \\
+\texttt{besselRatio\_\allowbreak tendsto\_\allowbreak one} & 600 \\
+\texttt{bessel\_\allowbreak inverse\_\allowbreak ratio\_\allowbreak strictMono} & 630 \\
+\texttt{bessel\_\allowbreak inverse\_\allowbreak ratio\_\allowbreak tendsto\_\allowbreak atTop} & 656 \\
+\texttt{circlePhi\_\allowbreak subcritical\_\allowbreak unique} & 667 \\
+\texttt{bessel\_\allowbreak inverse\_\allowbreak ratio\_\allowbreak tendsto\_\allowbreak two} & 715 \\
+\texttt{configuration\_\allowbreak space\_\allowbreak global\_\allowbreak phase\_\allowbreak transition} & 807 \\
+\texttt{critical\_\allowbreak order\_\allowbreak parameter\_\allowbreak asymptotic} & 1009 \\
+\texttt{exchangeable\_\allowbreak constant\_\allowbreak kernel\_\allowbreak no\_\allowbreak multiscale} & 1070 \\
+\texttt{uniform\_\allowbreak is\_\allowbreak stationary} & 1200 \\
+\texttt{general\_\allowbreak variational\_\allowbreak second\_\allowbreak variation} & 1207 \\
+\texttt{spectral\_\allowbreak instability\_\allowbreak threshold} & 1219 \\
+\texttt{spectral\_\allowbreak threshold\_\allowbreak directional\_\allowbreak local\_\allowbreak extrema} & 1339 \\
+\texttt{spectral\_\allowbreak threshold\_\allowbreak strict\_\allowbreak local\_\allowbreak stability} & 1416 \\
+\texttt{circle\_\allowbreak overlap\_\allowbreak spectral\_\allowbreak match} & 1536 \\
+\texttt{potts\_\allowbreak first\_\allowbreak order\_\allowbreak before\_\allowbreak spinodal} & 1576 \\
+\end{longtable}
+\clearpage
+\begin{longtable}{@{}p{.80\linewidth}r@{}}
+\caption{Variational RG declarations and source lines in the pinned baseline.}
+\label{tab:lean-rg}\\
+\toprule
+Theorem declaration & Line \\ \midrule
+\endfirsthead
+\toprule
+Theorem declaration & Line \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{2}{@{}l@{}}{\textbf{MultiscaleVariationalRG} (\href{https://github.com/tongmd/tongWorld/blob/69b5a97/TongWorld/MultiscaleVariationalRG.lean}{23 public theorems})} \\
+\texttt{ibMode\_\allowbreak unique\_\allowbreak global\_\allowbreak maximizer} & 34 \\
+\texttt{rgFlowMap\_\allowbreak semigroup\_\allowbreak closure} & 107 \\
+\texttt{rgFlowMap\_\allowbreak fixed\_\allowbreak points\_\allowbreak and\_\allowbreak stability} & 146 \\
+\texttt{rg\_\allowbreak continuum\_\allowbreak flow\_\allowbreak limit} & 163 \\
+\texttt{rgFlowMap\_\allowbreak iterated\_\allowbreak cutoffs} & 181 \\
+\texttt{rg\_\allowbreak continuum\_\allowbreak active\_\allowbreak derivative} & 209 \\
+\texttt{exchangeable\_\allowbreak spectrum\_\allowbreak at\_\allowbreak most\_\allowbreak one\_\allowbreak scale} & 224 \\
+\texttt{exchangeable\_\allowbreak spectrum\_\allowbreak strict\_\allowbreak drop\_\allowbreak unique} & 230 \\
+\texttt{rg\_\allowbreak emergent\_\allowbreak depth\_\allowbreak log\_\allowbreak bound} & 291 \\
+\texttt{rg\_\allowbreak emergent\_\allowbreak depth\_\allowbreak unbounded} & 394 \\
+\texttt{gibbs\_\allowbreak variational\_\allowbreak exact\_\allowbreak identity} & 414 \\
+\texttt{gibbs\_\allowbreak variational\_\allowbreak unique\_\allowbreak minimizer} & 437 \\
+\texttt{coarseAction\_\allowbreak nonexpansive} & 518 \\
+\texttt{one\_\allowbreak step\_\allowbreak free\_\allowbreak energy\_\allowbreak decomposition} & 624 \\
+\texttt{condGap\_\allowbreak nonneg\_\allowbreak and\_\allowbreak eq\_\allowbreak zero} & 640 \\
+\texttt{coarseAction\_\allowbreak temperature\_\allowbreak limits} & 680 \\
+\texttt{multiscale\_\allowbreak free\_\allowbreak energy\_\allowbreak telescoping} & 767 \\
+\texttt{greedy\_\allowbreak to\_\allowbreak global\_\allowbreak iff\_\allowbreak exact\_\allowbreak marginalization} & 811 \\
+\texttt{multiscale\_\allowbreak error\_\allowbreak accumulation\_\allowbreak bound} & 883 \\
+\texttt{myopic\_\allowbreak mean\_\allowbreak field\_\allowbreak greedy\_\allowbreak fails\_\allowbreak counterexample} & 955 \\
+\texttt{myopic\_\allowbreak mean\_\allowbreak field\_\allowbreak greedy\_\allowbreak strict\_\allowbreak loss} & 999 \\
+\texttt{greedy\_\allowbreak coarse\_\allowbreak graining\_\allowbreak map\_\allowbreak fails\_\allowbreak counterexample} & 1024 \\
+\texttt{shift\_\allowbreak equivariant\_\allowbreak associative\_\allowbreak uniqueness} & 1058 \\
+\end{longtable}
+\normalsize
+
+\paragraph{Verification boundary.}
+The public inventory locates each theorem at its source line. The kernel audit checks a broader environment that also contains private declarations and proof-valued definitions. It traverses the axiom dependencies of the project declarations in the imported environment. Its foundation set is Lean's standard propositional extensionality, classical choice, and quotient soundness. The source check separately rejects proof placeholders and project-defined axioms. Both checks run against the pinned dependency versions.
+
+The circle declarations establish the global scalar variational statement, including the critical asymptotic. The entropy and empirical-measure argument in Sec.~\ref{sec:crystal} supplies the link to the product ensemble. The Gaussian declarations prove the mode-level maximization and the stated pruning properties. The normalization and variational statements about an entire Gaussian channel use the literature's canonical reduction. The finite-tower and generator statements check the explicit conditions under which the telescoping and classification arguments are valid.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\RaggedRight
+\setlength{\itemsep}{2pt}
+\bibitem{ellis} R. S. Ellis, \emph{Entropy, Large Deviations, and Statistical Mechanics} (Springer, 1985). \href{https://doi.org/10.1007/978-1-4613-8533-2}{doi:10.1007/978-1-4613-8533-2}.
+\bibitem{dembo} A. Dembo and O. Zeitouni, \emph{Large Deviations Techniques and Applications}, 2nd ed. (Springer, 1998). \href{https://doi.org/10.1007/978-1-4612-5320-4}{doi:10.1007/978-1-4612-5320-4}.
+\bibitem{kirkpatrick} K. Kirkpatrick and T. Nawaz, Asymptotics of mean-field $O(N)$ models. \emph{J. Stat. Phys.} \textbf{165}, 1114--1140 (2016). \href{https://doi.org/10.1007/s10955-016-1667-9}{doi:10.1007/s10955-016-1667-9}.
+\bibitem{wilson} K. G. Wilson and J. Kogut, The renormalization group and the $\epsilon$ expansion. \emph{Phys. Rep.} \textbf{12}, 75--200 (1974). \href{https://doi.org/10.1016/0370-1573(74)90023-4}{doi:10.1016/0370-1573(74)90023-4}.
+\bibitem{chechik} G. Chechik, A. Globerson, N. Tishby, and Y. Weiss, Information bottleneck for Gaussian variables. \emph{J. Mach. Learn. Res.} \textbf{6}, 165--188 (2005). \href{https://www.jmlr.org/papers/v6/chechik05a.html}{Journal record}.
+\bibitem{kline} A. G. Kline and S. E. Palmer, Gaussian information bottleneck and the non-perturbative renormalization group. \emph{New J. Phys.} \textbf{24}, 033007 (2022). \href{https://doi.org/10.1088/1367-2630/ac395d}{doi:10.1088/1367-2630/ac395d}.
+\bibitem{beny} C. B\'eny and T. J. Osborne, Information-geometric approach to the renormalization group. \emph{Phys. Rev. A} \textbf{92}, 022330 (2015). \href{https://doi.org/10.1103/PhysRevA.92.022330}{doi:10.1103/PhysRevA.92.022330}.
+\bibitem{koch} M. Koch-Janusz and Z. Ringel, Mutual information, neural networks and the renormalization group. \emph{Nat. Phys.} \textbf{14}, 578--582 (2018). \href{https://doi.org/10.1038/s41567-018-0081-4}{doi:10.1038/s41567-018-0081-4}.
+\bibitem{gordon} A. Gordon, A. Banerjee, M. Koch-Janusz, and Z. Ringel, Relevance in the renormalization group and in information theory. \emph{Phys. Rev. Lett.} \textbf{126}, 240601 (2021). \href{https://doi.org/10.1103/PhysRevLett.126.240601}{doi:10.1103/PhysRevLett.126.240601}.
+\bibitem{zamo} A. B. Zamolodchikov, Irreversibility of the flux of the renormalization group in a 2D field theory. \emph{JETP Lett.} \textbf{43}, 730--732 (1986).
+\bibitem{dupuis} P. Dupuis and R. S. Ellis, \emph{A Weak Convergence Approach to the Theory of Large Deviations} (Wiley, 1997). \href{https://doi.org/10.1002/9781118165904}{doi:10.1002/9781118165904}.
+\bibitem{bellman} R. Bellman, \emph{Dynamic Programming} (Princeton University Press, 1957).
+\bibitem{kolmogorov} A. Kolmogoroff, Sur la notion de la moyenne. \emph{Atti Accad. Naz. Lincei, Rend. Cl. Sci. Fis. Mat. Natur.} (6) \textbf{12}, 388--391 (1930).
+\bibitem{nagumo} M. Nagumo, \"Uber eine Klasse der Mittelwerte. \emph{Jpn. J. Math.} \textbf{7}, 71--79 (1930). \href{https://doi.org/10.4099/jjm1924.7.0_71}{Journal record}.
+\bibitem{aczel} J. Acz\'el, \emph{Lectures on Functional Equations and Their Applications} (Academic Press, 1966).
+\bibitem{maier} W. Maier and A. Saupe, Eine einfache molekular-statistische Theorie der nematischen kristallinfl\"ussigen Phase. Teil I. \emph{Z. Naturforsch. A} \textbf{14}, 882--889 (1959). \href{https://doi.org/10.1515/zna-1959-1005}{doi:10.1515/zna-1959-1005}.
+\bibitem{fatkullin} I. Fatkullin and V. Slastikov, Critical points of the Onsager functional on a sphere. \emph{Nonlinearity} \textbf{18}, 2565--2580 (2005). \href{https://doi.org/10.1088/0951-7715/18/6/008}{doi:10.1088/0951-7715/18/6/008}.
+\end{thebibliography}
+\end{document}

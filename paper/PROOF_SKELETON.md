@@ -1,10 +1,10 @@
 # Mathematical dependency and coverage ledger
 
-This 84-item claim ledger covers *The Emergence of Order and Complexity from Computational Constraints* and the monograph and refers to the exact public declarations
+This 96-item claim ledger covers both independent manuscripts and the monograph and refers to the exact public declarations
 in `../docs/theorem-inventory.json`. A proved implication does not verify its
 physical hypotheses. `FORMAL` means a Lean theorem covers the specified scope;
 `DERIVED` means a manuscript calculation; `IMPORTED` means a named mathematical
-input; `OPEN` means an explanatory or physical obligation.
+input; `NUMERICAL` means a result from the reproducible driver; `CONJECTURE` means an unproved research claim. Earlier `OPEN` entries record explanatory or physical obligations.
 
 ## Objects, quantifiers, and limits
 
@@ -193,3 +193,20 @@ our universe cannot be obtained by adding it as an unproved Lean axiom.
 - Ordered worlds are always feasible. Every cyclic tournament contains a triangle whose fixed local draws force odd Boolean parity. Positive cost and a zero budget then rule out every repair.
 - Uniform conditioning retains the full n! versus 2^(n choose 2) world multiplicity. Any fixed prior with positive ordered mass also concentrates. Zero initial ordered mass cannot be repaired by conditioning.
 - The theorem constructs a common logical order within each selected world. It does not force all worlds to share one label order, a metric time scale, or Lorentzian geometry.
+
+## Multiscale configuration selection
+
+| ID | Location | Claim | Evidence |
+|---|---|---|---|
+| P85 | Multiscale §2.1–2.2 | Ordered-pair compatibility is (1 + m²)/2, sitewise sign flips preserve it, and conditional sign entropy is n log 2. The scalar circle free energy has global onset at γ = 1 with the square-root critical law. | FORMAL in ConfigurationSpaceCrystallization. |
+| P86 | Multiscale §2.1 | Product-reference volumes tilted by compatibility have the entropy–compatibility limiting variational principle. | IMPORTED Sanov and Varadhan theorems, with the continuous positive compatibility application DERIVED. |
+| P87 | Multiscale §2.3–2.5 | The centered spectral criterion gives local simplex stability and a four-state Potts witness precedes its spinodal. | FORMAL in ConfigurationSpaceCrystallization. General q coexistence formula and product-torus marginal transition are DERIVED. |
+| P88 | Multiscale §3.1–3.2 | Scalar Gaussian bottleneck optimum composes by the clipped Möbius law, with exact continuous-time sampling. | FORMAL in MultiscaleVariationalRG. Gaussian channel reduction and prior composition formulation are IMPORTED. |
+| P89 | Multiscale §3.3–3.4 | A closing power-law gap gives logarithmic nonterminal depth and a constant spectrum has no nonterminal drop. Information decays with derivative minus half the active count off the cutoff times. | FORMAL depth and exchangeable controls. Information formula and derivative are DERIVED. |
+| P90 | Multiscale §4.1–4.3 | Conditional Gibbs identities telescope with nonnegative gaps. Exact lifts plus the terminal optimum characterize global optimality. Approximate actions satisfy an additive bound and soft minima interpolate between means and minima. | FORMAL on the finite towers and surjections in MultiscaleVariationalRG. |
+| P91 | Multiscale §4.4 | A four-state mean-action choice selects the worse fiber; myopic selection of a one-bit encoder can lose terminal accuracy. | FORMAL counterexamples. Same-target Gaussian coordinate-subset loss is NUMERICAL with an explicit covariance and exhaustive pair comparison. |
+| P92 | Multiscale §4.5 | Shift-equivariant quasi-arithmetic generators give arithmetic and exponential means. | FORMAL classification from a smooth generator. IMPORTED Kolmogorov–Nagumo representation and prior shift-equivariant classification. |
+| P93 | Multiscale §5.1–5.2 and Figs. 1, 4 | Importance estimates, finite Potts thresholds, kernel branch amplitudes, and gap exponents. | NUMERICAL in the multiscale JSON. Circle coefficients and local kernel normal forms are DERIVED. Spherical axisymmetry is IMPORTED. |
+| P94 | Multiscale §5.3 and Figs. 2, 4 | Distinct spectral gap profiles yield different pruning depths and retained information. | NUMERICAL comparisons. Bounded-edge, perturbed power-law, lattice and stretched-exponential growth orders are DERIVED. |
+| P95 | Multiscale §5.4 and Figs. 3, 4 | Direct free energies match the finite-tower decomposition to floating-point precision. Gibbs values sit between the Bellman and reference-mean values. | NUMERICAL residual and gap checks under the stated action and projection law. |
+| P96 | Multiscale §6 | Extending spectral relevance to physical locality or selecting an admissible complex reconstruction would require additional structure. | CONJECTURE for broader physical ensembles. The positive-measure results establish finite Gibbs optimization under their stated hypotheses. |
