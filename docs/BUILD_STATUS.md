@@ -1,59 +1,55 @@
 # Build status
 
-The December 3, 2026 local run used Lean and mathlib **v4.19.0**.
-The source inventory contains **1134 public theorems in 162 modules**.
-JointLimitAndStratifiedHierarchy adds 19 public theorems. All 161
-source modules from commit `896575c` are unchanged.
+The December 3, 2026 local verification used Lean and mathlib **v4.19.0**.
+The inventory records **1,172 public theorems in 163 modules** for
+[*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf)
+and the TongWorld monograph. ComputationalCrystallization adds 38 public
+theorems. The 162 pre-existing Lean module sources match commit `121b5ac`
+byte for byte.
 
 | Check | Result |
 |---|---|
-| Complete `make check` | Exit 0. The 162 modules and root import built, both axiom audits passed, and both papers compiled |
-| Public axiom audit | All 1134 inventory entries printed. The observed axioms are `propext`, `Classical.choice`, and `Quot.sound` |
-| Kernel audit | 2755 theorem declarations within 3466 safe project declarations, including private and generated proofs. Zero custom axioms |
-| Source and dependency integrity | 172 proof-input SHA-256 values matched before and after the run. The nine dependency checkouts were clean and matched their pins |
-| Source policy | Zero proof placeholders, authored axioms, unsafe declarations, or disabled kernel checks |
-| Focused paper | 26 pages. The new results and experiments appear in Section 7, with the formalization references in Table 4 |
-| Monograph | 98 pages. The new results appear in Section 5 and the experiments in Section 12 |
-| LaTeX and visual checks | Zero errors, warnings, undefined references or citations, overfull boxes, or blank pages. The vector figure and updated pages were inspected |
-| Working files | LaTeX intermediates are in `build/latex-intermediates/`. There are no LaTeX intermediates or `.aris/` files under `paper/` |
-| Numerical reproducibility | Two runs produced byte-identical JSON and vector PDF. All existing fields match the prior result. Exact joint-limit and stratified quotient checks are included |
+| Complete `make check` | Exit 0. All modules and the root import built, both axiom audits passed, and both PDFs compiled |
+| Public axiom audit | 1,172 entries. The only observed axioms are `propext`, `Classical.choice` and `Quot.sound` |
+| Kernel audit | 2,894 theorem declarations within 3,626 safe project declarations. Zero custom axioms |
+| Source and dependency integrity | 173 proof-input SHA-256 values matched before and after the run. Nine dependency checkouts were clean and matched their pins |
+| Source policy | Zero proof placeholders, authored axioms, unsafe declarations or disabled kernel checks |
+| Standalone paper | 19 pages with six main sections, Methods and four embedded vector figures |
+| Monograph | 98 pages. The updated standalone title appears on page 31 and the new formalization entry appears on page 96 |
+| LaTeX and visual checks | Zero final LaTeX errors, warnings, undefined references or citations, overfull or underfull boxes, or blank pages. All four figures and both papers were inspected |
+| Working files | Zero LaTeX intermediates and zero `.aris/` files under `paper/`. Build logs and intermediates are under `build/` |
+| Numerical reproducibility | Two runs produced byte-identical JSON and four vector PDFs using Python 3.14.7, NumPy 2.4.4 and Matplotlib 3.10.9 |
 
-A separate enumeration of parent maps and bias signs reproduced the failure
-laws for the canonical modular tournaments and the giant SCCs on four, five,
-and six vertices. The graded experiment certified at least 99.9% target
-posterior mass by 100,000 episodes with integer arithmetic.
+The [76-item claim ledger](../paper/PROOF_SKELETON.md) links manuscript claims
+to proofs and data. The [formalization guide](FORMALIZATION.md) and [public
+declaration inventory](theorem-inventory.json) describe the checked library.
+The typical-tournament curves use measured conditional failure rates to
+evaluate a representative-score proxy. The uniform deficit certificate is
+a separate analytic bound. The exact Gibbs and shift-network panels use the
+specified finite task and edge laws.
 
-| Reproduced artifact | SHA-256 |
+## Reproduce the checks
+
+Run `make check` from the repository root. The public and kernel axiom
+reports are written to `build/axioms.log` and `build/kernel-audit.log`.
+Source and dependency snapshots are in `build/proof-source-hashes.json`
+and `build/dependency-integrity.json`. The continuous integration workflow
+repeats the builds and numerical hash checks. [Verification workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml)
+
+Run `python3 scripts/run_crystallization_experiments.py` with NumPy and
+Matplotlib to regenerate the census, simulation results and figures. The
+driver checks the six-vertex census against the earlier hierarchical
+data and verifies the sparse filtration by explicit edge and SCC equality.
+The earlier experiment drivers are retained for reproduction.
+[Crystallization driver](../scripts/run_crystallization_experiments.py) ·
+[Modular hierarchy driver](../scripts/run_modular_hierarchy_experiments.py) ·
+[Hierarchical driver](../scripts/run_hierarchical_selection_experiments.py) ·
+[Order selection driver](../scripts/run_order_selection_experiments.py)
+
+| Artifact | SHA-256 |
 |---|---|
-| [Modular census and posterior data](../experiments/modular_hierarchy_results.json) | `afffc9468b2720ee09bec894f88360a8d219803e417e195a7879f9e4464f5806` |
-| [Four-panel vector figure](../paper/figures/modular_hierarchy_phase_transition.pdf) | `cd28a737e9cb87c434f65cbad0cbbac53ff76fe089e37ee89584b264083a2dd7` |
-
-The [67-item claim ledger](../paper/PROOF_SKELETON.md) identifies the assumptions
-and scope of each result. The [formalization guide](FORMALIZATION.md) links those
-claims to the checked declarations. The labelled modular-tournament count and the
-leading growth orders for the schedules are manuscript derivations. The kernel
-checks the joint posterior limits and the obstruction to a second cyclic
-tournament quotient. For the reciprocal-edge construction, the driver checks
-every scale through `L = 5` by comparing the actual quotient edges and SCCs.
-At `n = 12` the strict geometric envelopes are bounded by `2^-3604` for
-multi-module and `2^-2427` for graded selection.
-
-## Reproduce the evidence
-
-Run `make check` from the repository root. Its Lean step writes the public
-axiom output to `build/axioms.log` and the kernel report to
-`build/kernel-audit.log`. The proof-input and dependency snapshots are in
-`build/proof-source-hashes.json` and `build/dependency-integrity.json`.
-The [GitHub workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml)
-runs the checks and uploads both PDFs and the Lean reports for its revision.
-
-Run the [modular hierarchy driver](../scripts/run_modular_hierarchy_experiments.py)
-with Python, NumPy, and Matplotlib to re-create the new census and figure.
-It checks the [original six-vertex data](../experiments/hierarchical_selection_results.json)
-produced by the [hierarchical driver](../scripts/run_hierarchical_selection_experiments.py).
-The [order-selection driver](../scripts/run_order_selection_experiments.py)
-reproduces the [earlier numerical results](../experiments/order_selection_results.json)
-and [vector figure](../paper/figures/order_selection_experiments.pdf).
-
-The [historical build summary](verification/verification-summary.json) records
-the earlier tournament and continuous-physics verification separately.
+| [Crystallization dataset](../experiments/crystallization_results.json) | `47cf2da636b9f596ecb86a53080e6f6925db30812d313bf3df2bd1bb4161f552` |
+| [Figure 1 · Mechanism and phases](../paper/figures/fig1_crystallization_mechanism.pdf) | `8e15587c28689377a857f4713dface8a83e94890ecc550724cf4ea695e309c7a` |
+| [Figure 2 · Equation of state and scaling](../paper/figures/fig2_statmech_eos_scaling.pdf) | `6589df6ab3c888502d2590f2aa278b2bafbe06135d5b1249e31f45d026b05a9f` |
+| [Figure 3 · Cross-model comparisons](../paper/figures/fig3_cross_model_universality.pdf) | `261c0701aaeb7560918e675ed494323eb18114d209e029f4aac379f89a466750` |
+| [Figure 4 · Multiscale filtration](../paper/figures/fig4_multiscale_dendrogram.pdf) | `01c596332786fc78a3f5fd4cc2523b33f9513914c925be52fc01c5f2d1a34051` |

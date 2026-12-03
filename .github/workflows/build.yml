@@ -40,7 +40,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: xu-cheng/latex-action@v3
+      - name: Build The Emergence of Order and Complexity from Computational Constraints and the monograph
+        uses: xu-cheng/latex-action@v3
         with:
           working_directory: paper
           root_file: |
@@ -72,3 +73,9 @@ jobs:
           sha256sum experiments/modular_hierarchy_results.json paper/figures/modular_hierarchy_phase_transition.pdf > /tmp/modular.sha256
           python scripts/run_modular_hierarchy_experiments.py
           sha256sum --check /tmp/modular.sha256
+      - name: Reproduce The Emergence of Order and Complexity from Computational Constraints figures
+        run: |
+          python scripts/run_crystallization_experiments.py
+          sha256sum experiments/crystallization_results.json paper/figures/fig[1-4]*.pdf > /tmp/crystallization.sha256
+          python scripts/run_crystallization_experiments.py
+          sha256sum --check /tmp/crystallization.sha256

@@ -1,0 +1,481 @@
+#!/usr/bin/env python3
+"""Generate the crystallization data and four vector figures from the task laws."""
+
+from collections import Counter
+from datetime import datetime, timezone
+from fractions import Fraction
+from functools import cache
+from itertools import combinations, product
+from math import comb, exp, factorial, log, log1p, sqrt
+import json
+import os
+from pathlib import Path
+import tempfile
+
+if "MPLCONFIGDIR" not in os.environ:
+    os.environ["MPLCONFIGDIR"] = str(Path(tempfile.gettempdir()) / "tongworld-mpl")
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+from run_modular_hierarchy_experiments import (
+    ROOT, evaluate as modular_census, strongly_connected_components,
+)
+from run_order_selection_experiments import cycle_counts
+
+SEED = 20261203
+COLORS = ("#0072B2", "#009E73", "#D55E00", "#825480", "#777777")
+FIGURES = ROOT / "paper/figures"
+
+
+def logistic(x):
+    return exp(-float(np.logaddexp(0, -x)))
+
+
+def hard_trimers():
+    fugacity = [Fraction(str(round(float(z), 12))) for z in np.logspace(-3, 3, 121)]
+    sizes = (12, 30, 60, 120)
+    coefficients = {n: [comb(n - 2*m, m) for m in range(n//3 + 1)] for n in sizes}
+    rows = []
+    for z in fugacity:
+        lo, hi = 1.0, 1.0 + float(z)**(1/3)
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            if mid**2 * (mid - 1) < z:
+                lo = mid
+            else:
+                hi = mid
+        r = (lo + hi) / 2
+        individual = {}
+        for n, counts in coefficients.items():
+            weights = [c*z**m for m, c in enumerate(counts)]
+            density = sum(m*w for m, w in enumerate(weights)) / (n * sum(weights))
+            zprev = [Fraction(1)] * 3
+            for _ in range(3, n + 1):
+                zprev = [zprev[1], zprev[2], zprev[2] + z*zprev[0]]
+            assert sum(weights) == zprev[-1]
+            individual[n] = [float(density), float(1 - 2*density)]
+        density = (r - 1) / (3*r - 2)
+        rows.append({"z": float(z), "root": r, "limit": [density, 1 - 2*density],
+                     "finite": individual})
+    return rows
+
+
+def two_phase():
+    rows = []
+    for n in (6, 12, 24, 48, 96):
+        critical = Fraction(1, 2*n**3)
+        for multiple in (2, 4, 10):
+            episodes = multiple*n**3
+            for factor in range(17):
+                lam = critical * Fraction(factor, 8)
+                # Stable evaluation of unnormalised class masses.
+                dag = log(factorial(n)) + episodes*log1p(-float(lam))
+                trimer = log((n-2)*factorial(n)//3) + episodes*log1p(-float(critical))
+                mass = exp(trimer - float(np.logaddexp(dag, trimer)))
+                x = log((n - 2)/3) + episodes*(log1p(-float(critical)) - log1p(-float(lam)))
+                assert abs(mass - logistic(x)) < 1e-12
+                rows.append([n, episodes, float(lam), x, mass])
+    return rows
+
+
+def tournament_failures(edge, rng, draws):
+    """Sample independent signed parent maps for one fixed tournament."""
+    n = len(edge)
+    vertices = np.arange(n)
+    candidate = rng.integers(n, size=(draws, n))
+    parent = np.where(edge[candidate, vertices], candidate, n)
+    signs = rng.integers(2, size=parent.shape, dtype=np.int8)
+    parent = np.column_stack((parent, np.full(draws, n)))
+    signs = np.column_stack((signs, np.zeros(draws, dtype=np.int8)))
+    trial = np.arange(draws)[:, None]
+    current = np.broadcast_to(vertices, (draws, n)).copy()
+    odd = np.zeros_like(current, dtype=np.int8)
+    fails = np.zeros(draws, dtype=bool)
+    active = np.ones_like(current, dtype=bool)
+    for _ in range(n):
+        odd ^= signs[trial, current]
+        current = parent[trial, current]
+        returns = current == vertices
+        fails |= np.any(active & returns & (odd == 1), axis=1)
+        active &= ~returns & (current != n)
+        if not active.any():
+            break
+    return int(fails.sum())
+
+
+def melting(rng):
+    rows = []
+    graph_count, tasks = 64, 4096
+    grid = np.linspace(0, 16, 129)
+    for n in (8, 12, 16, 20, 24):
+        pairs = np.triu_indices(n, 1)
+        failures = []
+        for _ in range(graph_count):
+            edge = np.zeros((n, n), dtype=bool)
+            edge[pairs] = rng.integers(2, size=len(pairs[0]))
+            edge.T[pairs] = ~edge[pairs]
+            failures.append(tournament_failures(edge, rng, tasks))
+        rates = np.array(failures) / tasks
+        rates_uncertainty = rates.std(ddof=1) / sqrt(graph_count)
+        median = float(np.median(rates))
+        log_entropy = comb(n, 2)*log(2) - log(factorial(n))
+        crossing = log_entropy / (-n*n*log1p(-median))
+        rows.append({"n": n, "graphs": graph_count, "tasks_per_graph": tasks,
+                     "failures": failures, "mean_failure": float(rates.mean()),
+                     "cluster_standard_error": float(rates_uncertainty),
+                     "median_failure": median, "typical_crossing_N_over_n2": crossing,
+                     "N_over_n2": grid.tolist(),
+                     "typical_proxy": [logistic(log_entropy + x*n*n*log1p(-median))
+                                       for x in grid]})
+    return rows
+
+
+def shift_rings():
+    rows = []
+    for q in range(2, 6):
+        frustration = Fraction(q-1, q)
+        for length in range(1, 7):
+            frustrated = sum(sum(b) % q != 0 for b in product(range(q), repeat=length))
+            assert Fraction(frustrated, q**length) == frustration
+            rows.append([q, length, frustrated, q**length])
+    return rows
+
+
+def fixed_point_count(inputs, rule_masks, states):
+    matches = np.ones(len(states), dtype=bool)
+    for v, parents in enumerate(inputs):
+        address = sum((states[:, p] << k for k, p in enumerate(parents)),
+                      np.zeros(len(states), dtype=np.uint16))
+        matches &= (rule_masks[v] >> address) & 1 == states[:, v]
+    return int(matches.sum())
+
+
+def kauffman(rng):
+    draws = 1000
+    rows = []
+    for n in (6, 8, 10):
+        states = (np.arange(2**n, dtype=np.uint16)[:, None] >> np.arange(n, dtype=np.uint16)) & 1
+        for architecture in ("DAG", "Block DAG", "Random cyclic"):
+            histogram = Counter()
+            for _ in range(draws):
+                inputs = []
+                for v in range(n):
+                    if architecture == "DAG":
+                        pool = list(range(v))
+                    elif architecture == "Block DAG":
+                        pool = list(range(2*(v//2)))
+                        pool = [u for u in pool if u != v ^ 1]
+                    else:
+                        pool = [u for u in range(n) if v != u]
+                    if architecture == "Block DAG":
+                        parents = [v ^ 1]
+                        if pool:
+                            parents.append(int(rng.choice(pool)))
+                    else:
+                        parents = rng.choice(pool, size=min(2, len(pool)), replace=False).tolist()
+                    inputs.append(parents)
+                rules = [int(rng.integers(1 << (1 << len(p)))) for p in inputs]
+                histogram[fixed_point_count(inputs, rules, states)] += 1
+            p = 1 - histogram[0]/draws
+            memory = sum(count*np.log2(f) for f, count in histogram.items() if f) / (draws*p)
+            memory_se = sqrt(sum(c*(np.log2(f) - memory)**2 for f, c in histogram.items() if f)
+                             / (draws*p*(draws*p - 1)))
+            rows.append({"n": n, "architecture": architecture, "draws": draws,
+                         "histogram": dict(sorted(histogram.items())), "consistency": p,
+                         "consistency_se": sqrt(p*(1-p)/draws), "conditional_memory": memory,
+                         "conditional_memory_se": memory_se})
+    return rows
+
+
+@cache
+def dag_counts(n):
+    """Count labelled DAGs by edge count by inclusion–exclusion over sources."""
+    if n == 0:
+        return (1,)
+    counts = [0] * (comb(n, 2) + 1)
+    for s in range(1, n + 1):
+        multiplicity = (-1)**(s+1)*comb(n, s)
+        for internal, number in enumerate(dag_counts(n-s)):
+            for edges in range(s*(n-s)+1):
+                counts[internal+edges] += multiplicity*number*comb(s*(n-s), edges)
+    return tuple(counts)
+
+
+def normalize_sparse(n, odds):
+    dags = dag_counts(n)
+    return sum((comb(n*(n-1), e) - (dags[e] if e < len(dags) else 0))*odds**e
+               for e in range(2, n*(n-1)+1))
+
+
+def sparse():
+    curves = []
+    costs = np.linspace(0, 12, 97)
+    for n in (6, 8):
+        for p in (Fraction(1, 10), Fraction(1, 4)):
+            odds = p/(1-p)
+            sweeps = []
+            for cost in costs:
+                effective = odds*Fraction(str(exp(-cost)))
+                sweeps.append(float(comb(n, 2)*effective**2/normalize_sparse(n, effective)))
+            base = comb(n, 2)*odds**2/normalize_sparse(n, odds)
+            assert float(base) == sweeps[0]
+            curves.append({"n": n, "p": str(p), "cost": costs.tolist(),
+                           "latch_mass": sweeps, "gamma_zero": str(base)})
+    escape = []
+    for length in range(2, 9):
+        edge = np.zeros((8, 8), dtype=bool)
+        for u in range(length):
+            edge[u, (u+1) % length] = True
+        assert sum(cycle_counts(edge).values()) == 1
+        escape.append([length, str(Fraction(1, 2*8**length))])
+    return {"curves": curves, "escape": escape}
+
+
+def hierarchy():
+    rows = []
+    for levels in (3, 5):
+        n = 3**levels
+        edges = set()
+        decorated = set()
+        old = {frozenset([v]) for v in range(n)}
+        scales = []
+        for ell in range(levels):
+            width = 3**ell
+            count = n//width
+            coarse = {(u, u//3*3 + (u+1)%3) for u in range(count)}
+            edges |= {(u*width, v*width) for u, v in coarse}
+            labels = {u: j for j, group in enumerate(sorted(old, key=min)) for u in group}
+            quotient = {(labels[u], labels[v]) for u, v in edges if labels[u] != labels[v]}
+            assert quotient == coarse and all((v, u) not in quotient for u, v in quotient)
+            reverse = {(u+1, u) for u in range(0, count, 3)}
+            decorated |= edges | {(u*width, v*width) for u, v in reverse}
+            decorated_quotient = {(labels[u], labels[v]) for u, v in decorated
+                                  if labels[u] != labels[v]}
+            assert decorated_quotient == coarse | reverse
+            old = strongly_connected_components(n, edges)
+            assert old == strongly_connected_components(n, decorated)
+            assert all(len(component) == 3*width for component in old)
+            assert len(old) == count//3
+            scales.append({"scale": ell, "quotient_size": count, "scc_size": 3*width,
+                           "scc_count": len(old), "reciprocal_pairs": 0,
+                           "coarse_edges": len(coarse), "optional_reverse_edges": len(reverse)})
+        rows.append({"n": n, "scales": scales})
+    costs = np.linspace(0, 8, 65)
+    # Every optional reverse edge contributes at exactly one scale. It is
+    # hidden by contraction at all slower thresholds.
+    curves = [[(1 + exp(-cost))**(-layer["optional_reverse_edges"]) for cost in costs]
+              for layer in rows[0]["scales"]]
+    return {"sizes": rows, "cost": costs.tolist(), "scale_mass": curves,
+            "joint_mass": np.prod(curves, axis=0).tolist()}
+
+
+def figure(rows=2, cols=2):
+    return plt.subplots(rows, cols, figsize=(7.25, 5.25 if rows == 2 else 2.9),
+                        layout="constrained")
+
+
+def panel(ax, letter, title, x="", y=""):
+    ax.set_title(f"{letter}   {title}", loc="left", fontsize=9, fontweight="semibold")
+    ax.set(xlabel=x, ylabel=y)
+
+
+def save(fig, name):
+    stamp = datetime(2000, 1, 1, tzinfo=timezone.utc)
+    fig.savefig(FIGURES / name, metadata={"CreationDate": stamp, "ModDate": stamp})
+    plt.close(fig)
+
+
+def plot_mechanism(data):
+    fig, ((a, b), (c, d)) = figure()
+    base = data["tournament"]
+    thresholds = [float(Fraction(t["critical"])) for t in base["phase"]]
+    panel(a, "a", "Budget and memory", "Memory weight $\\lambda$", "Budget floor $b_0$")
+    for i in range(3):
+        a.barh(i, thresholds[0] if not i else 0, height=0.96, color=COLORS[0], alpha=.27)
+        start = thresholds[0] if not i else 0
+        a.barh(i, .008-start, left=start, height=.96, color=COLORS[min(i+1, 3)], alpha=.27)
+    a.vlines(thresholds[0], -.48, .48, color=COLORS[0], lw=1)
+    a.vlines(thresholds[1], -.48, .48, color=COLORS[2], lw=1, ls="--")
+    for i, label in enumerate(("One trimer", "Packing one", "All cyclic")):
+        a.text(.0078, i, label, ha="right", va="center", fontsize=7)
+    a.text(.00025, 0, "DAG", va="center", fontsize=7)
+    a.set(yticks=range(3), yticklabels=["0", "1", "≥2"], xlim=(0, .008))
+    panel(b, "b", "Complete tournament census", "SCC depth $D$", "Zero-budget failure")
+    for g, depth, _, fail, _, _, count in base["census_rows"]:
+        b.scatter(depth, fail/base["denominator"], s=3+2*sqrt(count),
+                  color=COLORS[g], alpha=.45, linewidth=0)
+    b.set_xticks([1, 2, 3, 4, 6])
+    panel(c, "c", "Memory staircase", "Successful episodes $N$", "Target posterior mass")
+    for target in base["graded"]:
+        m = target["m"]
+        c.semilogx(base["graded_episodes"][1:], target["target_mass"][1:],
+                   color=COLORS[m], label=f"$m^*={m}$")
+    c.legend(loc="lower right")
+    panel(d, "d", "Loss of rigidity at zero task weight", "Selected example", "SCC depth $D$")
+    d.bar([0, 1, 2], data["rigidity_depths"], color=[COLORS[4], COLORS[1], COLORS[2]])
+    d.set(xticks=[0, 1, 2], xticklabels=["$q_0=0$\nGiant SCC", "$q_0>0$\nOne trimer",
+                                       "$q_0=1$\nTwo trimers"], ylim=(0, 5))
+    save(fig, "fig1_crystallization_mechanism.pdf")
+
+
+def plot_statmech(data):
+    fig, ((a, b), (c, d)) = figure()
+    panel(a, "a", "Hard-trimer equation of state", "Fugacity $z$", "Density or depth")
+    rows = data["hard_trimer"]
+    z = [r["z"] for r in rows]
+    for j, name in enumerate(("$\\rho$", "$\\bar D$")):
+        for n in (12, 30, 60, 120):
+            a.semilogx(z, [r["finite"][n][j] for r in rows], color=COLORS[j], alpha=.22, lw=.6)
+        a.semilogx(z, [r["limit"][j] for r in rows], color=COLORS[j], label=name)
+    a.legend()
+    panel(b, "b", "Exact two-class collapse", "Scaling variable $x$", "Trimer posterior mass")
+    xgrid = np.linspace(-10, 12, 221)
+    b.plot(xgrid, [logistic(x) for x in xgrid], color="#222222", lw=.9)
+    for i, n in enumerate((6, 12, 24, 48, 96)):
+        batch = [(x, mass) for size, _, _, x, mass in data["two_phase"] if size == n]
+        b.scatter(*zip(*batch), color=COLORS[i], s=8, label=f"{n}", alpha=.65, linewidth=0)
+    b.legend(title="$n$", ncol=3, loc="lower right")
+    panel(c, "c", "Typical-world suppression", "Episodes $N/n^2$", "Typical-world mass proxy")
+    for i, row in enumerate(data["melting"]):
+        c.plot(row["N_over_n2"], row["typical_proxy"], color=COLORS[i], label=row["n"])
+    c.legend(title="$n$", ncol=2)
+    panel(d, "d", "Joint limit", "Vertices $n$", "Modules or depth")
+    scale = data["tournament"]["scaling"]
+    for key, ls, label in (("linear", "-", "Linear"), ("power", "--", "Power law")):
+        for metric, color in (("depth", COLORS[0]), ("modules", COLORS[1])):
+            d.plot(scale["n"], scale[f"{key}_{metric}"], c=color, ls=ls,
+                   label=f"{label} {metric}")
+    d.legend(loc="upper left", fontsize=6)
+    inset = d.inset_axes([.66, .31, .31, .24])
+    joint = data["tournament"]["joint_limit"][:3]
+    log10_bound = [r["multimodule"]["certified_upper_bound_power_of_two"]*np.log10(2) for r in joint]
+    inset.plot([r["n"] for r in joint], log10_bound, ".-", color=COLORS[3], lw=.8)
+    inset.set(xticks=[])
+    inset.set_title("$\\log_{10}$ deficit bound", fontsize=6, pad=2)
+    inset.tick_params(labelsize=6)
+    save(fig, "fig2_statmech_eos_scaling.pdf")
+
+
+def plot_universality(data):
+    fig, ((a, b), (c, d)) = figure()
+    panel(a, "a", "Alphabet and frustration", "Memory weight $\\lambda$", "One-trimer posterior")
+    for i, row in enumerate(data["shift_posteriors"]):
+        a.plot(row["lambda"], row["posterior"], label=f"$q={row['q']}$", c=COLORS[i])
+        a.axvline(float(Fraction(row["critical"])), lw=.6, c=COLORS[i], alpha=.35)
+    a.legend()
+    panel(b, "b", "Random Boolean rules", "Fixed-point existence", "$E[\\log_2|\\mathrm{Fix}|\\mid |\\mathrm{Fix}|>0]$")
+    for i, architecture in enumerate(("DAG", "Block DAG", "Random cyclic")):
+        matches = [r for r in data["kauffman"] if r["architecture"] == architecture]
+        for j, r in enumerate(matches):
+            b.errorbar(r["consistency"], r["conditional_memory"], xerr=r["consistency_se"],
+                       yerr=r["conditional_memory_se"], fmt=("o", "s", "D")[j],
+                       ms=4, c=COLORS[i], lw=.8, label=architecture if not j else None)
+    b.legend(loc="upper right")
+    panel(c, "c", "Exact sparse Gibbs ensemble", "Edge penalty $\\beta\\gamma$", "Latch posterior mass")
+    for i, row in enumerate(data["sparse"]["curves"]):
+        c.plot(row["cost"], row["latch_mass"], color=COLORS[i],
+               label=f"$n={row['n']}$, $p={row['p']}$")
+    c.legend(loc="lower right", fontsize=6.8)
+    escape = data["sparse"]["escape"]
+    inset = c.inset_axes([.40, .24, .23, .29])
+    inset.semilogy([x[0] for x in escape], [float(Fraction(x[1])) for x in escape],
+                  color=COLORS[4], marker=".", lw=.8)
+    inset.set(xticks=[2, 5, 8], yticks=[1e-3, 1e-6])
+    inset.set_title("Ring failure", fontsize=6, pad=1)
+    inset.tick_params(axis="both", labelsize=5, length=2)
+    panel(d, "d", "SCC-size envelopes", "Copy-memory density $k/n$", "SCC quotient size $D/n$")
+    for g in (2, 3):
+        d.plot([0, 1/g], [1, 1/g], c="#444444", lw=.8, ls="--" if g == 2 else ":",
+               label=f"$g={g}$")
+    for i, row in enumerate(data["frontier"]):
+        d.scatter(row["scaled_modules"], row["scaled_depth"], label=row["family"],
+                  s=27, facecolors="none", edgecolors=COLORS[i], marker=("o", "s", "D", "^")[i])
+    d.legend(loc="upper right", ncol=2, fontsize=6.2)
+    save(fig, "fig3_cross_model_universality.pdf")
+
+
+def plot_hierarchy(data):
+    fig, (a, b) = figure(1, 2)
+    panel(a, "a", "Sparse local-to-global filtration", "Scale threshold", "SCC block size")
+    scales = data["hierarchy"]["sizes"][-1]["scales"]
+    xx = [0] + [s["scale"]+1 for s in scales]
+    sizes = [1] + [s["scc_size"] for s in scales]
+    a.step(xx, sizes, where="post", color=COLORS[1], label="Sparse local-first")
+    a.scatter(xx, sizes, s=18, color=COLORS[1])
+    a.plot(xx, [1]+[3]*5, color=COLORS[4], ls="--", label="Dense, tournament quotients")
+    a.plot(xx[1:], [3]*5, color=COLORS[0], ls=":", lw=2, label="Flat condensation")
+    a.set(yscale="log", yticks=sizes, yticklabels=sizes, xticks=xx)
+    a.legend(loc="upper left", fontsize=6.8)
+    panel(b, "b", "Multiscale Gibbs selection", "Edge penalty $\\beta\\gamma$", "Crystallized mass")
+    h = data["hierarchy"]
+    for i, mass in enumerate(h["scale_mass"]):
+        b.plot(h["cost"], mass, color=COLORS[i], label=f"Scale {i+1}")
+    b.plot(h["cost"], h["joint_mass"], c="#222222", ls="--", label="Joint")
+    b.legend(loc="lower right", fontsize=7)
+    tree = b.inset_axes([.37, .16, .35, .27])
+    for ell in range(3):
+        width = 3**ell
+        for start in range(0, 27, 3*width):
+            x = [start+(2*j+1)*width/2 for j in range(3)]
+            tree.plot([x[0], x[-1]], [ell+1]*2, color=COLORS[ell], lw=.7)
+            for p in x:
+                tree.plot([p, p], [ell, ell+1], color=COLORS[ell], lw=.65)
+    tree.set(xticks=[], yticks=[])
+    for spine in tree.spines.values():
+        spine.set_visible(False)
+    save(fig, "fig4_multiscale_dendrogram.pdf")
+
+
+def main():
+    rng = [np.random.default_rng(s) for s in np.random.SeedSequence(SEED).spawn(2)]
+    tournament = modular_census()
+    hardness = [int(depth) for g, depth, fvs, _, _, _, _ in tournament["census_rows"]
+                if g == 3 and fvs == 1 and depth == 1]
+    assert hardness
+    grid = np.linspace(.0016, .0046, 121)
+    shift_posteriors = []
+    for q in range(2, 6):
+        critical = Fraction(q-1, q*6**3)
+        shift_posteriors.append({
+            "q": q, "critical": str(critical), "lambda": grid.tolist(), "episodes": 12000,
+            "posterior": [logistic(log(4/3)+12000*(log1p(-float(critical))-log1p(-lam)))
+                          for lam in grid],
+        })
+    frontier = []
+    for family, n, g, indices in (("Tournament", 6, 3, [0, 1, 2]),
+                                   ("Shift rings", 15, 3, [1, 2, 4]),
+                                   ("Boolean blocks", 10, 2, [1, 3, 5]),
+                                   ("Sparse latches", 8, 2, [1, 2, 3])):
+        depths = []
+        for m in indices:
+            edges = [(v, v//g*g + (v+1)%g) for v in range(g*m)]
+            if family == "Tournament":
+                block_id = [v//g if v < g*m else m+v-g*m for v in range(n)]
+                edges += [(u,v) for u,v in combinations(range(n), 2) if block_id[u] < block_id[v]]
+            if family == "Boolean blocks":
+                edges += [(v-2, v) for v in range(2, n)]
+            depth = len(strongly_connected_components(n, edges))
+            assert depth == n-(g-1)*m
+            depths.append(depth/n)
+        frontier.append({"family": family, "scaled_modules": [m/n for m in indices],
+                         "scaled_depth": depths})
+    result = {"seed": SEED, "tournament": tournament, "hard_trimer": hard_trimers(),
+              "two_phase": two_phase(), "melting": melting(rng[0]), "shift_census": shift_rings(),
+              "shift_posteriors": shift_posteriors, "kauffman": kauffman(rng[1]), "sparse": sparse(),
+              "hierarchy": hierarchy(), "frontier": frontier, "rigidity_depths": [min(hardness), *(s["depths"][0] for s in tournament["summaries"][1:3])]}
+    (ROOT / "experiments/crystallization_results.json").write_text(
+        json.dumps(result, indent=2, allow_nan=False) + "\n")
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "pdf.fonttype": 42,
+                         "axes.spines.top": False, "axes.spines.right": False,
+                         "axes.linewidth": .7, "legend.frameon": False, "legend.fontsize": 7})
+    plot_mechanism(result)
+    plot_statmech(result)
+    plot_universality(result)
+    plot_hierarchy(result)
+
+
+if __name__ == "__main__":
+    main()

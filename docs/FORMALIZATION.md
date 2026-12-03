@@ -1,8 +1,8 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [67-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [76-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1134 public theorems in 162 modules**. The focused paper presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
+The library contains **1,172 public theorems in 163 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
 
 ## Mathematical chains
 
@@ -27,6 +27,21 @@ The library contains **1134 public theorems in 162 modules**. The focused paper 
 | Field equations | Actual amplitude/phase, Maxwell and scalar action variations, boundary integration and smooth-test stationarity, constructed local polar wave equation, Maxwell/scalar mode dispersion, exact WKB and rest-phase identities, actual eikonal characteristics and free-particle action, global nonrelativistic remainder. | [TwoFieldSchrodinger](../TongWorld/TwoFieldSchrodinger.lean), [FieldStationarity](../TongWorld/FieldStationarity.lean), [PlaneWaveDispersion](../TongWorld/PlaneWaveDispersion.lean), [ScalarDispersion](../TongWorld/ScalarDispersion.lean), [EikonalRays](../TongWorld/EikonalRays.lean), [NonrelativisticEnergy](../TongWorld/NonrelativisticEnergy.lean) |
 | Dimension and curvature | Actual lattice return law and two-sided bounds, recurrence/transience threshold, radial stability, conditional integer dimension, determinant/inverse derivatives, actual nonlinear Levi–Civita/Ricci variation, admissible compact tests and full Einstein–Hilbert stationarity with matter. | [DimensionalSelection](../TongWorld/DimensionalSelection.lean), [MetricFamilies](../TongWorld/MetricFamilies.lean), [EinsteinHilbertTests](../TongWorld/EinsteinHilbertTests.lean), [EinsteinMatter](../TongWorld/EinsteinMatter.lean) |
 | Countermodels | Actual partially recursive tagged prefix interpreter and compiler overhead, arbitrary rational law as a finite sampling table, universal finite Boolean gate construction, actual lattice Bloch mode with quadratic dispersion. | [DescriptionMachines](../TongWorld/DescriptionMachines.lean), [BooleanCircuits](../TongWorld/BooleanCircuits.lean), [LatticeDispersion](../TongWorld/LatticeDispersion.lean) |
+
+## Computational crystallization
+
+[ComputationalCrystallization](../TongWorld/ComputationalCrystallization.lean) covers
+finite-alphabet fixed-point uniqueness, feedback-set restriction, disjoint
+feedback blocks, and the wiring minimum with an exact latch equality case.
+It checks real-temperature Gibbs concentration on a prior with positive mass
+on the minimizers, cyclic shift solvability and counting over finite abelian
+groups, and the graph-independent SCC-size bound and equality condition.
+The hard-trimer coefficient sum is proved to satisfy the recurrence, with
+the cubic root, pressure limit, derivative and endpoint limits. The two-class
+posterior identity and a ternary filtration with exact SCC sizes and zero
+reciprocal pairs complete the construction. The numerical suite checks the
+full tournament census, samples random Boolean rules, and evaluates a
+sparse Gibbs count and independent defect law.
 
 ## Hierarchical pattern selection
 

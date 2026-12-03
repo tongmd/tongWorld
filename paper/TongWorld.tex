@@ -722,7 +722,7 @@ The deterministic driver is
 \path{scripts/run_order_selection_experiments.py}. It records the full
 tournament histograms, graph-sample results, and simulation standard
 errors in \path{experiments/order_selection_results.json}. The standalone
-paper \emph{Emergence of Hierarchical Order from Consistency and Memory Constraints} gives the full method and numerical tables.
+paper \emph{The Emergence of Order and Complexity from Computational Constraints} gives the full method and numerical tables.
 
 \subsection{Hierarchical phase diagram}
 \input{derivations/hierarchical-selection-experiment}
@@ -823,15 +823,16 @@ boundary conditions. The source inventory and manuscript ledger link those
 statements to the calculations developed here.
 
 \begin{table}[!ht]
-\centering\small
+\centering\footnotesize
 \caption{Formalized mathematical components. The complete declaration inventory and manuscript claim ledger are in \texttt{docs/FORMALIZATION.md} and \texttt{paper/PROOF\_\allowbreak SKELETON.md}.}
 \label{tab:lean}
-\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Component & Kernel-checked coverage \\\midrule
 Order selection & Actual repair and tournament counts, sparse DAG selection, graded cycle gaps, finite-sample and binomial-tail posterior bounds, common rank, and robustness to positive prices.\\
 Modular hierarchies & Feedback-set memory, triangle rigidity, exact SCC depth,
 strict, graded and noisy joint limits, and the cyclic tournament quotient obstruction.\\
+\texttt{Computational\allowbreak Crystallization} & Finite-alphabet memory, sparse wiring, shift frustration, hard trimers, and sparse SCC hierarchies.\\
 Selection and information & Finite concentration with sublinear remainders; continuous posterior normalization and covariance; entropy under observation; exact inverse-weight realizability.\\
 Variational structure & Unique finite and continuous Gibbs optima; response identities; actual Gaussian normalizers, source moments and covariance; global matrix rank-penalty optimization.\\
 Clocks and causal geometry & Constructed graph clocks and calibration; full ergodic product-clock limit; order/volume rigidity; actual diamond measure and Poisson moments; continuous proper-time bounds; curved geodesics and the constructed Jacobi mechanical clock.\\

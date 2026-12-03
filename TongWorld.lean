@@ -161,3 +161,5 @@ import TongWorld.HierarchicalPatternSelection
 import TongWorld.TournamentRigidity
 import TongWorld.ModularHierarchySelection
 import TongWorld.JointLimitAndStratifiedHierarchy
+
+import TongWorld.ComputationalCrystallization

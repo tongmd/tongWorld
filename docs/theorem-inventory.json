@@ -520,6 +520,196 @@
     "line": 123
   },
   {
+    "name": "TongWorld.TemporalSelection.dag_unique_fixed_point_gen",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 26
+  },
+  {
+    "name": "TongWorld.TemporalSelection.fixedPoint_restriction_injective",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 51
+  },
+  {
+    "name": "TongWorld.TemporalSelection.fvs_bounds_fixed_points_gen",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.TemporalSelection.multistate_memory_requires_fvs",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 71
+  },
+  {
+    "name": "TongWorld.TemporalSelection.feedback_blocks_multistate_memory",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 82
+  },
+  {
+    "name": "TongWorld.TemporalSelection.disjoint_cycles_multistate_memory",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 122
+  },
+  {
+    "name": "TongWorld.TemporalSelection.mem_graphEdges",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 148
+  },
+  {
+    "name": "TongWorld.TemporalSelection.loopless_fvs_two_edges_per_bit",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 214
+  },
+  {
+    "name": "TongWorld.TemporalSelection.loopless_wiring_cost_lower_bound",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 242
+  },
+  {
+    "name": "TongWorld.TemporalSelection.loopless_wiring_cost_exact_characterization",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 295
+  },
+  {
+    "name": "TongWorld.TemporalSelection.loopless_wiring_cost_crystallization",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 378
+  },
+  {
+    "name": "TongWorld.TemporalSelection.loopless_wiring_minimum_exists",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 386
+  },
+  {
+    "name": "TongWorld.TemporalSelection.wiring_cost_crystallization_selection",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 421
+  },
+  {
+    "name": "TongWorld.TemporalSelection.universal_pareto_depth_envelope",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 508
+  },
+  {
+    "name": "TongWorld.TemporalSelection.universal_pareto_depth_equality",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 543
+  },
+  {
+    "name": "TongWorld.TemporalSelection.disjoint_latches_scc_depth",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 608
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zq_cycle_consistent_iff",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 698
+  },
+  {
+    "name": "TongWorld.TemporalSelection.zq_cycle_frustration_exact",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 729
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimerZ_initial",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 786
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimerZ_recurrence",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 790
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimer_unique_root",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 829
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimerRoot_spec",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 851
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimerZ_bounds",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 857
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimer_free_energy_limit",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 887
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimer_order_parameters",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 923
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimer_density_derivative",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 964
+  },
+  {
+    "name": "TongWorld.TemporalSelection.hardTrimer_order_parameter_limits",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 995
+  },
+  {
+    "name": "TongWorld.TemporalSelection.exact_two_phase_scaling_collapse",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1066
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_stratified_scc_iff",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1171
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_stratified_multiscale_selection",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1244
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_stratified_scc_count",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1281
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_coarse_disjoint_triangles",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1312
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_stratified_scc_size",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1384
+  },
+  {
+    "name": "TongWorld.TemporalSelection.spanning_triangle_wiring_minimum",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1419
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_quotient_wiring_minimum",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1452
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_defect_posterior_limit",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1462
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_coarse_card",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1479
+  },
+  {
+    "name": "TongWorld.TemporalSelection.local_fast_top_tournament",
+    "source": "TongWorld/ComputationalCrystallization.lean",
+    "line": 1489
+  },
+  {
     "name": "TongWorld.connected_consensus_gap",
     "source": "TongWorld/ConsensusDecay.lean",
     "line": 36

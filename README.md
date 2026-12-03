@@ -4,9 +4,15 @@
 
 Tong Zhang studies how a common dependency order can be selected in an ensemble of static relational worlds.
 
-- **Focused paper.** [Emergence of Hierarchical Order from Consistency and Memory Constraints](paper/OrderSelection.pdf) is the entry point for mathematics, computer science, and physics readers. It develops the finite intervention model, proofs, negative controls, and reproducible experiments. [LaTeX source](paper/OrderSelection.tex).
+- **Focused paper.** [The Emergence of Order and Complexity from Computational Constraints](paper/OrderSelection.pdf) is the entry point for mathematics, computer science, and physics readers. It develops the finite intervention model, proofs, negative controls, and reproducible experiments. [LaTeX source](paper/OrderSelection.tex).
 - **Working monograph.** [TongWorld: A Computational and Anthropic Framework for Emergent Physics](paper/TongWorld.pdf) develops the wider research program on observer selection, clocks, causal geometry, and conditional quantum and gravitational reconstruction. [LaTeX source](paper/TongWorld.tex).
 - **Lean 4 library.** The [Lean sources](TongWorld/) cover order selection and the monograph's mathematical physics. [Formalization coverage](docs/FORMALIZATION.md) · [Axiom audit](Audit.lean).
+
+## Computational Crystallization Theorem
+
+Finite-alphabet fixed-point memory is bounded by the feedback vertex number. A packing of disjoint cycles gives independent symbols in the fixed-state set. With a positive edge cost and a hard memory demand, the minimal loopless architectures are isolated reciprocal latches. In the tournament task, consistency selects cyclic triples within a total condensation order. Their exact hard-trimer partition function gives the cubic equation of state. A sparse ternary filtration yields cyclic coarse graphs at successive thresholds in one graph.
+
+[Lean theorem module](TongWorld/ComputationalCrystallization.lean) · [Crystallization results](experiments/crystallization_results.json) · [Experiment driver](scripts/run_crystallization_experiments.py).
 
 ## Order selection theorem
 
@@ -23,7 +29,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1134 public theorems across 162 modules.** The focused paper has 26 pages and the monograph has 98. The kernel scan also checks private and generated proofs.
+**1,172 public theorems across 163 modules.** The focused paper has 19 pages and the monograph has 98. The kernel scan also checks private and generated proofs.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -44,7 +50,7 @@ cyclic quotient requires reciprocal edges.
 The [exact census](experiments/modular_hierarchy_results.json) covers all
 32,768 six-vertex tournaments. [Four-panel figure](paper/figures/modular_hierarchy_phase_transition.pdf).
 
-The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [67-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
+The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [76-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
 
 The major continuous chains now include the ergodic clock limit, Gaussian normalizers and moments, heat resolvents, spectral logarithm and strong evolution, actual recursive random-access channels, mixed-state storage bounds, field stationarity, and the Einstein–Hilbert equation with the stated matter-action convention. The [coverage document](docs/FORMALIZATION.md) links these constructions to their source modules.
 
@@ -68,6 +74,7 @@ The CI workflow checks Lean and both papers and uploads the PDFs, both axiom rep
 Reproduce the [numerical results](experiments/order_selection_results.json) and [vector figures](paper/figures/order_selection_experiments.pdf) with Python 3, NumPy, and Matplotlib.
 
 ```sh
+python3 scripts/run_crystallization_experiments.py
 python3 scripts/run_order_selection_experiments.py
 python3 scripts/run_hierarchical_selection_experiments.py
 python3 scripts/run_modular_hierarchy_experiments.py
