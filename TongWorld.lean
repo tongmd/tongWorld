@@ -174,3 +174,7 @@ import TongWorld.MultiscaleVariationalRG
 import TongWorld.FoundationalIdentifiability
 import TongWorld.ConfigurationLawSelection
 import TongWorld.ObserverReflectionPositivity
+import TongWorld.ContinuousLawSelectionLimits
+import TongWorld.CriticalFluctuations
+import TongWorld.QuenchedGraphSelection
+import TongWorld.EndogenousGeometryAndOS
