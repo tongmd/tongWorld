@@ -13,7 +13,7 @@
 \definecolor{blue}{HTML}{20649A}
 \definecolor{orange}{HTML}{AD5614}
 \hypersetup{colorlinks,linkcolor=ink,citecolor=blue,urlcolor=blue,
-  pdftitle={Operational Selection of Common Order in Timeless Relational Ensembles},
+  pdftitle={Emergence of Hierarchical Order from Consistency and Memory Constraints},
   pdfauthor={Tong Zhang}}
 \urlstyle{same}
 \newtheorem{theorem}{Theorem}[section]
@@ -27,7 +27,7 @@
 \newcommand{\eps}{\varepsilon}
 \DeclareMathOperator{\Bin}{Bin}
 \DeclareMathOperator{\KL}{D_{\mathrm{KL}}}
-\title{\bfseries Operational Selection of Common Order\\ in Timeless Relational Ensembles}
+\title{\bfseries Emergence of Hierarchical Order\\ from Consistency and Memory Constraints}
 \author{Tong Zhang}
 \date{}
 \begin{document}
@@ -50,8 +50,11 @@ their posterior consequences. Coupling the task to autonomous memory
 selects cyclic worlds with bounded cycle packing at a guaranteed repair
 floor. With positive zero-budget mass, a one-bit memory demand yields
 an exact phase transition to a cyclic triple in a total condensation order.
-At zero budget, graded demands make both the number of triples and the
-order depth grow with system size.
+At zero budget, polynomially many episodes suffice for joint limits in
+which the modular posterior tends to one and both the module count and
+the condensation depth diverge. Flat condensation is acyclic. With a
+monotone edge filtration, a second cyclic layer requires leaving the
+tournament class on the induced quotient.
 \end{abstract}
 \noindent Keywords Directed graphs, Boolean networks, Bayesian
 conditioning, finite-sample bounds, formal verification.
@@ -103,7 +106,10 @@ requirement shifts selection from acyclic worlds to cyclic worlds whose
 active dependencies are repairable at the guaranteed budget. A positive
 zero-budget atom separates the triangle modules from larger cyclic
 components. We derive the exact memory threshold and distinguish the
-length of the resulting order from recursive nesting across scales.
+length of the resulting order from nesting across scales. We give
+joint size and episode limits for strict, graded, and noisy conditioning.
+For a single monotone edge filtration, we identify when a naturally
+induced quotient can support another cyclic layer.
 
 \section{Static Worlds and Intervention}
 \subsection{Worlds and episodes}
@@ -739,6 +745,9 @@ explicit uniform exponent, and posterior concentration.\\
 exact SCC depth, and the one-clamp counterexample.\\
 \texttt{ModularHierarchySelection} & Odd-cycle likelihoods, exact memory
 transitions, tolerated failures, graded selection, and recursive scales.\\
+\texttt{JointLimitAndStratified\allowbreak Hierarchy} &
+Uniform deficits, joint size and episode limits, and the obstruction to
+cyclic tournament quotients of a monotone filtration.\\
 \texttt{CompressionObstruction} & Memory-state counting and decoder
 construction.\\
 \texttt{SharedBudgetControl} & Likelihood with a common latent budget
@@ -822,9 +831,11 @@ the selected cycle packing. The resulting worlds support autonomous
 fixed states and admit an intrinsic order between strongly connected
 components. With zero-budget mass, exact memory thresholds select disjoint cyclic
 triples and a total condensation order. Increasing the number of
-demanded bits can grow the module count and order depth together.
-A recursive assignment of tournaments to coarse blocks separately
-constructs logarithmic nesting depth. Connecting the selected order to physical observables
+demanded bits can grow the module count and condensation depth together.
+The posterior concentrates along polynomial episode schedules as both counts
+diverge. A single monotone filtration can merge SCCs across scales. If the
+initial graph and its first induced quotient are tournaments, the quotient
+equals the acyclic condensation. Connecting the selected order to physical observables
 requires further structure.
 
 

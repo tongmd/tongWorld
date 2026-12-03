@@ -111,6 +111,92 @@ def posterior(scores, counts, groups, episodes):
     return np.bincount(groups, weights=weights, minlength=5) / weights.sum()
 
 
+def verify_joint_limit():
+    """Bound the exact geometric envelope by a dyadic, using rational arithmetic."""
+    # log(2) = 2 atanh(1/3). Bound the omitted positive series by a geometric tail.
+    x = Fraction(1, 3)
+    log2_upper = 2 * (sum(x**(2*j + 1) / (2*j + 1) for j in range(8))
+                      + x**17 / (17 * (1 - x*x)))
+    assert 2**67 > 10**20
+    rows = []
+    for n in (6, 12, 18, 24, 30, 60, 120):
+        m = n // 6
+        p = Fraction(1, 2*n**3)
+        assert 1 - (1 - p)**m + Fraction(53, 108*n**3) <= 1
+        row = {"n": n, "modules": m, "scc_depth": n - 2*m}
+        for key, multiplier, gap in (
+            ("multimodule", 3, Fraction(53, 108*n**3)),
+            ("graded", 4, Fraction(1, 4*n**3)),
+        ):
+            episodes = multiplier * n**6
+            # -log(1-gap) >= gap + gap**2/2. Retain the exact geometric
+            # bound in factored form and certify a convenient upper bound.
+            exponent = comb(n, 2) - (episodes * (gap + gap**2/2) // log2_upper)
+            assert exponent < -67  # 2**(-67) < 10**(-20)
+            row[key] = {"episodes": episodes, "gap": str(gap),
+                        "world_count_power_of_two": comb(n, 2),
+                        "certified_upper_bound_power_of_two": exponent}
+        row["multimodule"]["memory_weight"] = "1"
+        rows.append(row)
+    return rows
+
+
+def cyclic_triple_edge(u, v):
+    return u < v if u // 3 != v // 3 else (u + 1) % 3 == v % 3
+
+
+def strongly_connected_components(n, edges):
+    reach = [1 << u for u in range(n)]
+    for u, v in edges:
+        reach[u] |= 1 << v
+    for v in range(n):
+        for u in range(n):
+            if reach[u] & (1 << v):
+                reach[u] |= reach[v]
+    return {frozenset(v for v in range(n) if reach[u] & (1 << v)
+                      and reach[v] & (1 << u)) for u in range(n)}
+
+
+def verify_stratified_crystallization():
+    """Check natural quotient SCC growth and the tournament obstruction."""
+    rows = []
+    for L in range(1, 6):
+        n = 3**L
+        old_blocks = {frozenset((u,)) for u in range(n)}
+        edges = set()
+        scales = []
+        for ell in range(L):
+            width = 3**ell
+            count = n // width
+            # Add the new cyclic edges while retaining every inherited edge.
+            # Between old blocks the lift uses only the underlying vertex set.
+            later = edges | {(u, v) for u in range(n) for v in range(n)
+                             if cyclic_triple_edge(u // width, v // width)}
+            assert edges <= later
+            blocks = strongly_connected_components(n, later)
+            assert len(blocks) == count // 3
+            assert all(len(block) == 3*width for block in blocks)
+            labels = {u: j for j, block in enumerate(sorted(old_blocks, key=min))
+                      for u in block}
+            assert labels == {u: u // width for u in range(n)}
+            quotient = {(labels[u], labels[v]) for u, v in later if labels[u] != labels[v]}
+            expected = {(u, v) for u in range(count) for v in range(count) if u != v
+                        and (cyclic_triple_edge(u, v) or ell > 0 and u < v)}
+            assert quotient == expected
+            reciprocal = sum((v, u) in quotient for u, v in quotient) // 2
+            assert reciprocal == (count // 3 if ell > 0 else 0)
+            assert strongly_connected_components(count, quotient) == {
+                frozenset(range(u, u+3)) for u in range(0, count, 3)}
+            scales.append({"scale": ell, "quotient_vertices": count, "scc_count": len(blocks),
+                           "scc_size": 3*width, "reciprocal_pairs": reciprocal,
+                           "quotient_is_tournament": reciprocal == 0,
+                           "expected_quotient_verified": True})
+            edges, old_blocks = later, blocks
+        assert len(old_blocks) == 1
+        rows.append({"L": L, "n": n, "edge_filtration_verified": True, "scales": scales})
+    return rows
+
+
 def evaluate():
     table = enumerate_tournaments()
     rows = np.array([(*key, count) for key, count in sorted(table.items())])
@@ -175,6 +261,8 @@ def evaluate():
             "census_columns": ["class", "scc_depth", "fvs", "zero_budget_failure_numerator",
                                "one_budget_failure_numerator", "capacity_capped_at_two", "worlds"],
             "giant_examples": examples, "phase": phases, "graded": graded,
+            "joint_limit": verify_joint_limit(),
+            "stratified_crystallization": verify_stratified_crystallization(),
             "graded_episodes": episodes.tolist(), "scaling": {
                 "n": size, "c": str(c), "power_modules": power, "linear_modules": linear,
                 "power_depth": [n - 2*m for n, m in zip(size, power)],

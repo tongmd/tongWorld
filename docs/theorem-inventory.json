@@ -1980,6 +1980,101 @@
     "line": 85
   },
   {
+    "name": "TongWorld.TemporalSelection.uniform_multimodule_finite_deficit",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 162
+  },
+  {
+    "name": "TongWorld.TemporalSelection.joint_limit_multimodule_selection",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 223
+  },
+  {
+    "name": "TongWorld.TemporalSelection.joint_limit_modules_and_depth_diverge",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 248
+  },
+  {
+    "name": "TongWorld.TemporalSelection.joint_limit_linear_modules",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 262
+  },
+  {
+    "name": "TongWorld.TemporalSelection.joint_limit_power_modules",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 275
+  },
+  {
+    "name": "TongWorld.TemporalSelection.graded_linear_loser_ratio",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 463
+  },
+  {
+    "name": "TongWorld.TemporalSelection.joint_limit_graded_selection",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 472
+  },
+  {
+    "name": "TongWorld.TemporalSelection.fixed_memory_margin_eventually",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 507
+  },
+  {
+    "name": "TongWorld.TemporalSelection.flat_condensation_forbids_second_layer",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 548
+  },
+  {
+    "name": "TongWorld.TemporalSelection.stratified_scc_coarsens",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 560
+  },
+  {
+    "name": "TongWorld.TemporalSelection.coarse_reaches_iff_layer_reaches",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 589
+  },
+  {
+    "name": "TongWorld.TemporalSelection.coarse_scc_matches_next_scale",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 610
+  },
+  {
+    "name": "TongWorld.TemporalSelection.monotone_tournament_quotient_is_condensation",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 617
+  },
+  {
+    "name": "TongWorld.TemporalSelection.crystallized_stratified_impossible",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 645
+  },
+  {
+    "name": "TongWorld.TemporalSelection.crystallized_stratified_scc_sizes",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 663
+  },
+  {
+    "name": "TongWorld.TemporalSelection.crystallized_stratified_exists",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 678
+  },
+  {
+    "name": "TongWorld.TemporalSelection.crystallized_stratified_top",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 696
+  },
+  {
+    "name": "TongWorld.TemporalSelection.stratified_multilayer_crystallization_selection",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 712
+  },
+  {
+    "name": "TongWorld.TemporalSelection.joint_limit_noisy_multimodule",
+    "source": "TongWorld/JointLimitAndStratifiedHierarchy.lean",
+    "line": 862
+  },
+  {
     "name": "TongWorld.kleinGordonAction_first_variation",
     "source": "TongWorld/KleinGordonAction.lean",
     "line": 13

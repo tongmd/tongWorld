@@ -13,6 +13,15 @@ Figure~\ref{fig:modular-hierarchy}. The reversed-edge examples
 at sizes four, five and six have zero one-clamp failure and
 condensation depth one.
 
+At $n=6,12,18,24,30,60,120$, rational arithmetic bounds the
+joint-limit geometric envelopes by dyadics. Both protocols certify
+deficits below $10^{-20}$ by $n=12$, using $3n^6$ and $4n^6$ episodes.
+For $L=1,\ldots,5$, we add edges on a single $3^L$-vertex set and
+compute each SCC partition and its induced quotient. At scale $\ell$,
+every SCC has size $3^{\ell+1}$, and the quotient agrees exactly with
+the expected ordered triples. Each triple after the first scale has
+one reciprocal pair, as required by the tournament obstruction.
+
 \begin{table}[!htbp]
 \centering\small
 \caption*{Exact six-vertex census at zero budget. The minimum failure
@@ -44,7 +53,7 @@ $(p/2,p/4)$, $(2p,p/2)$, and $(3p,2p)$, with $p=1/432$.
 Each target exceeds $99.9\%$ by $10^5$ episodes.
 (d) Module count and SCC depth for the power law $c=1/16$ and the
 linear schedule. The dotted line gives the one-clamp giant-SCC
-counterexample. The inset counts recursive scales at powers of three.}
+counterexample. The inset counts strict SCC mergers at powers of three.}
 \label{fig:modular-hierarchy}
 \end{figure}
 

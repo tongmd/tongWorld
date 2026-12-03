@@ -1,8 +1,8 @@
 # Formalization coverage
 
-The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [62-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
+The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [67-item claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1115 public theorems in 161 modules**. The focused paper presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
+The library contains **1134 public theorems in 162 modules**. The focused paper presents the finite operational results and their numerical checks. The monograph also develops conditional mathematical physics constructions.
 
 ## Mathematical chains
 
@@ -54,6 +54,14 @@ The library contains **1115 public theorems in 161 modules**. The focused paper 
   episodes, graded memory selection, the two scaling limits, and the
   quotients of the recursive block construction. The labelled modular count
   and the leading growth orders are derived in the papers.
+
+- [JointLimitAndStratifiedHierarchy](../TongWorld/JointLimitAndStratifiedHierarchy.lean)
+  proves the uniform finite modular deficit, the strict and graded joint
+  limits along sixth-degree episode schedules, and the noisy joint limit
+  along a ninth-degree schedule. It identifies the natural stratified
+  quotient reachability and proves that a second cyclic tournament layer
+  cannot coexist with monotone edge inclusion and a tournament base layer.
+  The positive-prior product-score theorem reduces to the one-layer case.
 
 ## Scope of the conclusions
 

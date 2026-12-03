@@ -111,8 +111,8 @@ so its score is below the DAG score whenever the unmet-memory
 factor is positive. At full memory weight its score is zero,
 whereas modular worlds retain positive likelihood.
 
-With positive prior mass on both classes, the strict posterior
-concentrates on DAGs for $\lambda<\lambda_c$, on the union at
+With $q_0>0$, the stated gap condition, and positive prior mass on both
+classes, the strict posterior concentrates on DAGs for $\lambda<\lambda_c$, on the union at
 equality, and on $\mathcal H_{n,m}$ for $\lambda>\lambda_c$, where
 \[
   \lambda_c=1-s_m(q),\qquad
@@ -148,8 +148,9 @@ by the modular value
 \[
   S_r=(1-p)^r\prod_{k=r+1}^M(1-\lambda_k).
 \]
-For $r=0$ this bound is one, attained only by DAGs because every
-cyclic tournament has positive failure probability. If $r>0$, the
+For $r=0$ this bound is $\prod_{k=1}^M(1-\lambda_k)$, attained uniquely by DAGs
+whenever that product is positive because every cyclic tournament has positive
+failure probability. If $r>0$, the
 triangle bound gives at least $r$ triangles
 and the gap is strict for nonmodular worlds whenever the
 penalty product is positive. The difference between successive
@@ -160,7 +161,7 @@ scores is
 \]
 Thus the maximizing class is precisely $\mathcal H_{n,m}$ when
 $\lambda_m>p>\lambda_{m+1}$, omitting the unavailable inequality
-at either endpoint. Penalties equal to one can cause additional
+at either endpoint. Memory weights equal to one can cause additional
 zero scores below the maximizer. A single interior equality
 $\lambda_k=p$ gives the adjacent maximizing classes if all
 earlier weights exceed $p$ and all later weights lie below $p$.
@@ -171,18 +172,53 @@ $2n/3+O(1)$. For weights $\lambda_k=c/k^4$, with $0<c\le1$ and
 $M=\lfloor n/3\rfloor$, the largest maximizing index is
 $\min\{\lfloor n/3\rfloor,\lfloor(2cn^3)^{1/4}\rfloor\}$.
 The cap is eventually inactive, so $m\sim(2c)^{1/4}n^{3/4}$
-and $D/n\to1$. Both counts diverge in each schedule. The posterior
-limits here are for fixed size followed by these size limits.
+and $D/n\to1$. Both counts diverge in each schedule.
 
-\paragraph{Recursive nesting.}
-A flat tournament has at most two levels of description, comprising
-the vertices inside the SCCs and their total condensation order. The order
-may have linearly many positions. To obtain more nesting levels,
-start with $3^L$ singleton blocks. At scale $\ell<L$, assign a
-modular tournament on the $3^{L-\ell}$ current blocks, all in
-cyclic triples, with forward directions between triples. Identify
-each triple as one new block. Every scale has
-$3^{L-\ell-1}$ SCCs of size three, and after $L$ scales one
-block remains. This construction gives depth $L=\log_3 n$.
-The next scale assigns a new tournament on the blocks. The
-inherited condensation is acyclic and supplies no further cyclic groups.
+\paragraph{Joint infinite limit.}
+Use the uniform prior on all $2^{\binom n2}$ tournaments and let
+$d_n=53/(108n^3)$. At zero budget, for $1\le m\le n/3$ and
+$\lambda_c<\lambda\le1$, put $g_n=\min\{\lambda-\lambda_c,d_n\}$.
+Every winner has score $s=(1-p)^m\le1$, and every loser has
+score at most $s-g_n$. The prior gives the nonempty class
+$\mathcal H_{n,m}$ mass at least $2^{-\binom n2}$. Hence for every $N$,
+\[
+1-P_{n,N}(\mathcal H_{n,m})
+ \le 2^{\binom n2}(1-g_n)^N
+ \le \exp\!\left[\binom n2\log 2-Ng_n\right].
+\]
+With $\lambda\ge\lambda_c+d_n$, $N=3n^6$ gives concentration as
+$n\to\infty$ along the same sequence. Any fixed $\lambda\in(0,1]$
+eventually meets the margin because $\lambda_c\le mp$ and $3m\le n$.
+Both $m$ and $D=n-2m$ diverge
+for the linear and power-law module counts above. For graded weights
+$2p$ on the first $\lfloor n/6\rfloor$ demands and $p/2$ on the remaining
+demands up to $\lfloor n/3\rfloor$, the losing-to-winning ratio is at
+most $1-p/2$. Thus $N=4n^6$ gives the same simultaneous limits at
+$m=\lfloor n/6\rfloor$. Under noisy conditioning with $\eta=d_n/2$,
+the binomial likelihood ratio is at most $\exp(-Nd_n/2)$.
+Here $1-s\ge p>d_n$, and the bound follows by comparing each accepted
+count with the same count under the winner and applying $\log x\le x-1$.
+In particular, $N=12n^9$ suffices for the noisy joint limit.
+
+\paragraph{Flat no-go and stratified SCC growth.}
+The strict SCC condensation of any finite graph is acyclic and admits
+no bistable memory. A single stratified world can instead contain a
+nested filtration $E_0\subseteq\cdots\subseteq E_{L-1}$. Each
+$E_{\ell+1}$ naturally induces a quotient on the SCCs of $E_\ell$ by
+retaining every edge between distinct blocks. Reachability between
+blocks agrees with reachability at the larger scale because every
+old SCC remains internally traversable. However, when $E_0$ is a
+tournament, every pair of its SCCs has an inherited direction. If the
+first induced quotient is a tournament, it must keep that direction
+and equals the acyclic condensation. Consequently a positive-prior
+class with cyclic tournament quotients at every scale is impossible
+for $L\ge2$. To obtain strict mergers, start with $n=3^L$ labelled
+vertices and order the consecutive blocks of size $3^\ell$. At
+scale $\ell$ add all edges lifted from the cyclic-triple tournament
+on these blocks. Retain every earlier edge. Between the current
+blocks, the earlier edges point forward. The new quotient therefore
+has cyclic triples, each with one reciprocal pair for $\ell\ge1$,
+and only forward edges between triples. Each triple merges into one
+SCC. This gives $L=\log_3 n$ strict mergers up to one global SCC.
+Selection with the tournament score covers the first scale.
+Selection on the reciprocal quotients remains open.

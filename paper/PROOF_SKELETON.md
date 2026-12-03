@@ -1,6 +1,6 @@
 # Mathematical dependency and coverage ledger
 
-This 62-item claim ledger covers the focused paper and monograph and refers to the exact public declarations
+This 67-item claim ledger covers the focused paper and monograph and refers to the exact public declarations
 in `../docs/theorem-inventory.json`. A proved implication does not verify its
 physical hypotheses. `FORMAL` means a Lean theorem covers the specified scope;
 `DERIVED` means a manuscript calculation; `IMPORTED` means a named mathematical
@@ -143,8 +143,13 @@ clock reconstruction does not feed back as a proof of its own selection advantag
 | P58 | Monograph §5, focused §7 | The odd triangle has mass 1/(2n³). Overlapping events are disjoint and vertex-disjoint events independent. Modular repair is the number of odd active triangles. The union bound with the pair correction gives the strict excess-triangle gap. | FORMAL in `ModularHierarchySelection.triangleOddEvent_mass`, `overlapping_triangleOddEvents_disjoint`, `disjoint_triangleOddEvents_indep`, `modularTournament_repair_eq_odd_count`, `bonferroni_two_lower_bound`, and both excess-triangle regime bounds. |
 | P59 | Monograph §5, focused §7 | The memory phase boundary compares the DAG score 1−λ with the modular score. Coexistence keeps the prior ratio. Strict posterior deficit is geometric, and noisy posterior concentration holds below the losing failure probabilities. | FORMAL in `ModularHierarchySelection.zero_budget_memory_phase_transition`, both multimodule phase theorems, and `SelectedPhase`. Mixed budgets use the exact sum over independent module activations. |
 | P60 | Monograph §5, focused §7 | Decreasing graded weights crossing 1/(2n³) strictly select the associated number of modules. Linear and power-law schedules make both the module count and SCC depth diverge. | FORMAL in `ModularHierarchySelection.graded_memory_phase_selection`, `powerModuleCount_cutoff`, and `scaling_modules_and_depth`. The leading growth orders and adjacent ties are DERIVED from the score difference and cutoff. |
-| P61 | Monograph §5, focused §7 | A new modular tournament on coarse blocks at each scale groups them into SCC triples. A hierarchy on 3ᴸ vertices has L scales. | FORMAL in `ModularHierarchySelection.NestedBlockHierarchy` and `multiscale_nested_hierarchy_depth`. Each coarse map identifies precisely the SCC classes. The inherited condensation is acyclic. |
+| P61 | Monograph §5, focused §7 | Assigning a new modular tournament at each scale gives an externally specified hierarchy with L scales on 3ᴸ vertices. | FORMAL in `ModularHierarchySelection.NestedBlockHierarchy` and `multiscale_nested_hierarchy_depth`. Each coarse map identifies precisely the SCC classes. The inherited condensation is acyclic. |
 | P62 | Monograph §12, focused §7 | The exact six-vertex census checks all modular counts and likelihoods. The graded-memory posteriors use exact Boolean fixed-state capacity up to two bits. | DERIVED by `scripts/run_modular_hierarchy_experiments.py`. Every original census bin is compared with the existing JSON, and the concentration threshold is checked with integers. |
+| P63 | Monograph §5, focused §7 | The uniform all-tournament prior gives the finite modular score deficit and exponential envelope. Along 3n⁶ episodes, the linear and power-law module schedules have posterior mass tending to one and diverging module count and SCC depth. | FORMAL in `uniform_multimodule_finite_deficit`, `fixed_memory_margin_eventually`, and the multi-module joint-limit theorems. |
+| P64 | Monograph §5, focused §7 | The linear graded schedule gives a loser ratio at most 1−1/(4n³) and a joint limit along 4n⁶ episodes. Noisy multi-module conditioning at half the uniform gap concentrates along 12n⁹ episodes. | FORMAL in `graded_linear_loser_ratio`, `joint_limit_graded_selection`, and `joint_limit_noisy_multimodule`. |
+| P65 | Monograph §5, focused §7 | Flat strict condensation is acyclic and has no bistable memory. In a stratified world, induced quotient reachability agrees with the next scale, and SCC partitions coarsen. | FORMAL in `flat_condensation_forbids_second_layer`, `stratified_scc_coarsens`, `coarse_reaches_iff_layer_reaches`, and `coarse_scc_matches_next_scale`. |
+| P66 | Monograph §5, focused §7 | If the initial layer and its induced quotient are tournaments, the quotient equals the acyclic condensation. An all-modular stratified tournament class with positive prior mass therefore forces L=1 when L is positive. | FORMAL in `monotone_tournament_quotient_is_condensation`, `crystallized_stratified_exists`, and `stratified_multilayer_crystallization_selection`. |
+| P67 | Monograph §12, focused §7 | The two finite envelopes are below 10⁻²⁰ by n=12. A monotone filtration has exact factor-three SCC growth in the examples L=1,…,5, with reciprocal pairs in each later coarse quotient. | VERIFIED by rational bounds, explicit edge inclusion, transitive closure, and exact quotient edge-set equality in `scripts/run_modular_hierarchy_experiments.py`. |
 
 ## Boundary and counterexample obligations
 
@@ -163,7 +168,7 @@ our universe cannot be obtained by adding it as an unproved Lean axiom.
 
 ## Finite selection assumptions
 
-- The vertex count n is fixed while N tends to infinity. N counts independent task contexts, not physical time steps. The world prior and task/resource laws stay fixed.
+- At fixed size, the world prior and task law are held fixed as N grows. The joint limits specify a prior, task law, and episode count at each n. Episodes are independent task contexts.
 - The candidate world class includes every pair orientation. Local direction and pairwise comparability are modeling assumptions, while transitivity is derived under selection.
 - A task independently samples a candidate parent and sign at each vertex. The budget is independent of the local draws and freshly sampled in every independent context.
 - Success is existential constraint satisfiability after permitted equation replacements. Multiple successful repairs or assignments are counted as one successful task event.

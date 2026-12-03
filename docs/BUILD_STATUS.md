@@ -1,22 +1,22 @@
 # Build status
 
 The December 3, 2026 local run used Lean and mathlib **v4.19.0**.
-The source inventory contains **1115 public theorems in 161 modules**.
-TournamentRigidity adds 26 public theorems and ModularHierarchySelection
-adds 28. All 159 prior source modules remain intact.
+The source inventory contains **1134 public theorems in 162 modules**.
+JointLimitAndStratifiedHierarchy adds 19 public theorems. All 161
+source modules from commit `896575c` are unchanged.
 
 | Check | Result |
 |---|---|
-| Complete `make check` | Exit 0. The 161 modules and root import built, both axiom audits passed, and both papers compiled |
-| Public axiom audit | All 1115 inventory entries printed. The observed axioms are `propext`, `Classical.choice`, and `Quot.sound` |
-| Kernel audit | 2658 theorem declarations within 3341 safe project declarations, including private and generated proofs. Zero custom axioms |
-| Source and dependency integrity | 171 proof-input SHA-256 values matched before and after the run. The nine dependency checkouts were clean and matched their pins |
+| Complete `make check` | Exit 0. The 162 modules and root import built, both axiom audits passed, and both papers compiled |
+| Public axiom audit | All 1134 inventory entries printed. The observed axioms are `propext`, `Classical.choice`, and `Quot.sound` |
+| Kernel audit | 2755 theorem declarations within 3466 safe project declarations, including private and generated proofs. Zero custom axioms |
+| Source and dependency integrity | 172 proof-input SHA-256 values matched before and after the run. The nine dependency checkouts were clean and matched their pins |
 | Source policy | Zero proof placeholders, authored axioms, unsafe declarations, or disabled kernel checks |
-| Focused paper | 25 pages. The new results and experiments appear in Section 7, with the formalization references in Table 4 |
+| Focused paper | 26 pages. The new results and experiments appear in Section 7, with the formalization references in Table 4 |
 | Monograph | 98 pages. The new results appear in Section 5 and the experiments in Section 12 |
 | LaTeX and visual checks | Zero errors, warnings, undefined references or citations, overfull boxes, or blank pages. The vector figure and updated pages were inspected |
 | Working files | LaTeX intermediates are in `build/latex-intermediates/`. There are no LaTeX intermediates or `.aris/` files under `paper/` |
-| Numerical reproducibility | Two runs produced byte-identical JSON and vector PDF. The new census matches every existing six-vertex bin |
+| Numerical reproducibility | Two runs produced byte-identical JSON and vector PDF. All existing fields match the prior result. Exact joint-limit and stratified quotient checks are included |
 
 A separate enumeration of parent maps and bias signs reproduced the failure
 laws for the canonical modular tournaments and the giant SCCs on four, five,
@@ -25,15 +25,18 @@ posterior mass by 100,000 episodes with integer arithmetic.
 
 | Reproduced artifact | SHA-256 |
 |---|---|
-| [Modular census and posterior data](../experiments/modular_hierarchy_results.json) | `8425a8459ecc6ab1553b775b78f4c37b8fc7ba781c8946ad9ba3c3b2df49373e` |
-| [Four-panel vector figure](../paper/figures/modular_hierarchy_phase_transition.pdf) | `9ac63ed5ed38f195abdf86d1ba492475cd6b78583e3de97cc78fdd43a5c58b8b` |
+| [Modular census and posterior data](../experiments/modular_hierarchy_results.json) | `afffc9468b2720ee09bec894f88360a8d219803e417e195a7879f9e4464f5806` |
+| [Four-panel vector figure](../paper/figures/modular_hierarchy_phase_transition.pdf) | `cd28a737e9cb87c434f65cbad0cbbac53ff76fe089e37ee89584b264083a2dd7` |
 
-The [62-item claim ledger](../paper/PROOF_SKELETON.md) identifies the assumptions
+The [67-item claim ledger](../paper/PROOF_SKELETON.md) identifies the assumptions
 and scope of each result. The [formalization guide](FORMALIZATION.md) links those
 claims to the checked declarations. The labelled modular-tournament count and the
 leading growth orders for the schedules are manuscript derivations. The kernel
-checks the exact power-law cutoff, the two divergence limits, and the logarithmic
-nesting depth on powers of three.
+checks the joint posterior limits and the obstruction to a second cyclic
+tournament quotient. For the reciprocal-edge construction, the driver checks
+every scale through `L = 5` by comparing the actual quotient edges and SCCs.
+At `n = 12` the strict geometric envelopes are bounded by `2^-3604` for
+multi-module and `2^-2427` for graded selection.
 
 ## Reproduce the evidence
 

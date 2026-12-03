@@ -4,7 +4,7 @@
 
 Tong Zhang studies how a common dependency order can be selected in an ensemble of static relational worlds.
 
-- **Focused paper.** [Operational Selection of Common Order in Timeless Relational Ensembles](paper/OrderSelection.pdf) is the entry point for mathematics, computer science, and physics readers. It develops the finite intervention model, proofs, negative controls, and reproducible experiments. [LaTeX source](paper/OrderSelection.tex).
+- **Focused paper.** [Emergence of Hierarchical Order from Consistency and Memory Constraints](paper/OrderSelection.pdf) is the entry point for mathematics, computer science, and physics readers. It develops the finite intervention model, proofs, negative controls, and reproducible experiments. [LaTeX source](paper/OrderSelection.tex).
 - **Working monograph.** [TongWorld: A Computational and Anthropic Framework for Emergent Physics](paper/TongWorld.pdf) develops the wider research program on observer selection, clocks, causal geometry, and conditional quantum and gravitational reconstruction. [LaTeX source](paper/TongWorld.tex).
 - **Lean 4 library.** The [Lean sources](TongWorld/) cover order selection and the monograph's mathematical physics. [Formalization coverage](docs/FORMALIZATION.md) · [Axiom audit](Audit.lean).
 
@@ -23,7 +23,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1115 public theorems across 161 modules.** The focused paper has 25 pages and the monograph has 98. The kernel scan also checks private and generated proofs.
+**1134 public theorems across 162 modules.** The focused paper has 26 pages and the monograph has 98. The kernel scan also checks private and generated proofs.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -37,12 +37,14 @@ Positive zero-budget mass yields an exact one-bit memory phase transition.
 With zero budget, the transition extends to multiple bits. The selected
 modular tournaments have disjoint cyclic triples and a total
 condensation order of depth $n-2m$. Graded memory weights can grow both the
-number of modules and the order depth. Recursive coarse graining assigns
-new tournaments at successive scales and yields logarithmic nesting depth.
+number of modules and the order depth while the modular posterior tends
+to one along a polynomial episode schedule. A single monotone filtration
+can merge SCCs across scales. From a tournament base layer, a second
+cyclic quotient requires reciprocal edges.
 The [exact census](experiments/modular_hierarchy_results.json) covers all
 32,768 six-vertex tournaments. [Four-panel figure](paper/figures/modular_hierarchy_phase_transition.pdf).
 
-The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [62-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
+The formal library covers finite and continuous probability, clocks and causal geometry, spectral operators with explicit unbounded domains, quantum information, and actual field and metric actions. The [build report](docs/BUILD_STATUS.md) gives the checked declaration counts, exact source hashes and complete axiom output. The [67-item claim ledger](paper/PROOF_SKELETON.md) states each mathematical result's scope and physical premises.
 
 The major continuous chains now include the ergodic clock limit, Gaussian normalizers and moments, heat resolvents, spectral logarithm and strong evolution, actual recursive random-access channels, mixed-state storage bounds, field stationarity, and the Einstein–Hilbert equation with the stated matter-action convention. The [coverage document](docs/FORMALIZATION.md) links these constructions to their source modules.
 

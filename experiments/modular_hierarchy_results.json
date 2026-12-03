@@ -1541,6 +1541,134 @@
     94378,
     100000
   ],
+  "joint_limit": [
+    {
+      "graded": {
+        "certified_upper_bound_power_of_two": -296,
+        "episodes": 186624,
+        "gap": "1/864",
+        "world_count_power_of_two": 15
+      },
+      "modules": 1,
+      "multimodule": {
+        "certified_upper_bound_power_of_two": -444,
+        "episodes": 139968,
+        "gap": "53/23328",
+        "memory_weight": "1",
+        "world_count_power_of_two": 15
+      },
+      "n": 6,
+      "scc_depth": 4
+    },
+    {
+      "graded": {
+        "certified_upper_bound_power_of_two": -2427,
+        "episodes": 11943936,
+        "gap": "1/6912",
+        "world_count_power_of_two": 66
+      },
+      "modules": 2,
+      "multimodule": {
+        "certified_upper_bound_power_of_two": -3604,
+        "episodes": 8957952,
+        "gap": "53/186624",
+        "memory_weight": "1",
+        "world_count_power_of_two": 66
+      },
+      "n": 12,
+      "scc_depth": 8
+    },
+    {
+      "graded": {
+        "certified_upper_bound_power_of_two": -8260,
+        "episodes": 136048896,
+        "gap": "1/23328",
+        "world_count_power_of_two": 153
+      },
+      "modules": 3,
+      "multimodule": {
+        "certified_upper_bound_power_of_two": -12234,
+        "episodes": 102036672,
+        "gap": "53/629856",
+        "memory_weight": "1",
+        "world_count_power_of_two": 153
+      },
+      "n": 18,
+      "scc_depth": 12
+    },
+    {
+      "graded": {
+        "certified_upper_bound_power_of_two": -19667,
+        "episodes": 764411904,
+        "gap": "1/55296",
+        "world_count_power_of_two": 276
+      },
+      "modules": 4,
+      "multimodule": {
+        "certified_upper_bound_power_of_two": -29086,
+        "episodes": 573308928,
+        "gap": "53/1492992",
+        "memory_weight": "1",
+        "world_count_power_of_two": 276
+      },
+      "n": 24,
+      "scc_depth": 16
+    },
+    {
+      "graded": {
+        "certified_upper_bound_power_of_two": -38517,
+        "episodes": 2916000000,
+        "gap": "1/108000",
+        "world_count_power_of_two": 435
+      },
+      "modules": 5,
+      "multimodule": {
+        "certified_upper_bound_power_of_two": -56912,
+        "episodes": 2187000000,
+        "gap": "53/2916000",
+        "memory_weight": "1",
+        "world_count_power_of_two": 435
+      },
+      "n": 30,
+      "scc_depth": 20
+    },
+    {
+      "graded": {
+        "certified_upper_bound_power_of_two": -309852,
+        "episodes": 186624000000,
+        "gap": "1/864000",
+        "world_count_power_of_two": 1770
+      },
+      "modules": 10,
+      "multimodule": {
+        "certified_upper_bound_power_of_two": -457007,
+        "episodes": 139968000000,
+        "gap": "53/23328000",
+        "memory_weight": "1",
+        "world_count_power_of_two": 1770
+      },
+      "n": 60,
+      "scc_depth": 40
+    },
+    {
+      "graded": {
+        "certified_upper_bound_power_of_two": -2485837,
+        "episodes": 11943936000000,
+        "gap": "1/6912000",
+        "world_count_power_of_two": 7140
+      },
+      "modules": 20,
+      "multimodule": {
+        "certified_upper_bound_power_of_two": -3663076,
+        "episodes": 8957952000000,
+        "gap": "53/186624000",
+        "memory_weight": "1",
+        "world_count_power_of_two": 7140
+      },
+      "n": 120,
+      "scc_depth": 80
+    }
+  ],
   "phase": [
     {
       "coexistence_modular_mass": "4/7",
@@ -4671,6 +4799,178 @@
       42
     ]
   },
+  "stratified_crystallization": [
+    {
+      "L": 1,
+      "edge_filtration_verified": true,
+      "n": 3,
+      "scales": [
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": true,
+          "quotient_vertices": 3,
+          "reciprocal_pairs": 0,
+          "scale": 0,
+          "scc_count": 1,
+          "scc_size": 3
+        }
+      ]
+    },
+    {
+      "L": 2,
+      "edge_filtration_verified": true,
+      "n": 9,
+      "scales": [
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": true,
+          "quotient_vertices": 9,
+          "reciprocal_pairs": 0,
+          "scale": 0,
+          "scc_count": 3,
+          "scc_size": 3
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 3,
+          "reciprocal_pairs": 1,
+          "scale": 1,
+          "scc_count": 1,
+          "scc_size": 9
+        }
+      ]
+    },
+    {
+      "L": 3,
+      "edge_filtration_verified": true,
+      "n": 27,
+      "scales": [
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": true,
+          "quotient_vertices": 27,
+          "reciprocal_pairs": 0,
+          "scale": 0,
+          "scc_count": 9,
+          "scc_size": 3
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 9,
+          "reciprocal_pairs": 3,
+          "scale": 1,
+          "scc_count": 3,
+          "scc_size": 9
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 3,
+          "reciprocal_pairs": 1,
+          "scale": 2,
+          "scc_count": 1,
+          "scc_size": 27
+        }
+      ]
+    },
+    {
+      "L": 4,
+      "edge_filtration_verified": true,
+      "n": 81,
+      "scales": [
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": true,
+          "quotient_vertices": 81,
+          "reciprocal_pairs": 0,
+          "scale": 0,
+          "scc_count": 27,
+          "scc_size": 3
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 27,
+          "reciprocal_pairs": 9,
+          "scale": 1,
+          "scc_count": 9,
+          "scc_size": 9
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 9,
+          "reciprocal_pairs": 3,
+          "scale": 2,
+          "scc_count": 3,
+          "scc_size": 27
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 3,
+          "reciprocal_pairs": 1,
+          "scale": 3,
+          "scc_count": 1,
+          "scc_size": 81
+        }
+      ]
+    },
+    {
+      "L": 5,
+      "edge_filtration_verified": true,
+      "n": 243,
+      "scales": [
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": true,
+          "quotient_vertices": 243,
+          "reciprocal_pairs": 0,
+          "scale": 0,
+          "scc_count": 81,
+          "scc_size": 3
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 81,
+          "reciprocal_pairs": 27,
+          "scale": 1,
+          "scc_count": 27,
+          "scc_size": 9
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 27,
+          "reciprocal_pairs": 9,
+          "scale": 2,
+          "scc_count": 9,
+          "scc_size": 27
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 9,
+          "reciprocal_pairs": 3,
+          "scale": 3,
+          "scc_count": 3,
+          "scc_size": 81
+        },
+        {
+          "expected_quotient_verified": true,
+          "quotient_is_tournament": false,
+          "quotient_vertices": 3,
+          "reciprocal_pairs": 1,
+          "scale": 4,
+          "scc_count": 1,
+          "scc_size": 243
+        }
+      ]
+    }
+  ],
   "summaries": [
     {
       "depths": [
