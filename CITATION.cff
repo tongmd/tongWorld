@@ -8,32 +8,41 @@ authors:
 repository-code: https://github.com/tongmd/tongWorld
 license: Apache-2.0
 abstract: >-
-  TongWorld contains four manuscripts and a Lean 4 library with
-  1,410 public theorems across 175 modules, 3,783 kernel theorem declarations,
-  and 4,792 safe declarations. The audited baseline has zero sorry and zero custom axioms.
+  TongWorld contains three canonical manuscripts and a Lean 4 library with
+  1,464 public theorems across 181 modules, 4,007 kernel theorem declarations,
+  and 5,078 safe declarations. The audited baseline has zero sorry and zero custom axioms.
+  The manuscript archive and scientific audit documents are indexed under
+  paper/archive and docs. The migration map locates all releases.
 preferred-citation:
   type: article
-  title: The Emergence of Order and Complexity from Computational Constraints
+  title: Order, Memory and Complexity in Constrained Systems
   authors:
     - family-names: Zhang
       given-names: Tong
   url: https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf
 references:
   - type: article
-    title: The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection
+    title: Statistical Mechanics of Configuration Space
     authors:
       - family-names: Zhang
         given-names: Tong
-    url: https://github.com/tongmd/tongWorld/blob/main/paper/MultiscaleVariational.pdf
-  - type: article
-    title: The Statistical Emergence of Physical Laws from Configuration Space
-    authors:
-      - family-names: Zhang
-        given-names: Tong
-    url: https://github.com/tongmd/tongWorld/blob/main/paper/LawSelection.pdf
+    url: https://github.com/tongmd/tongWorld/blob/main/paper/ConfigurationStatisticalMechanics.pdf
   - type: book
-    title: 'TongWorld: A Computational and Anthropic Framework for Emergent Physics'
+    title: 'TongWorld: The Structure of Possible Worlds'
     authors:
       - family-names: Zhang
         given-names: Tong
     url: https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.pdf
+
+  - type: generic
+    title: Pre-consolidation manuscript releases
+    url: https://github.com/tongmd/tongWorld/tree/main/paper/archive
+  - type: generic
+    title: Scientific insight ledger
+    url: https://github.com/tongmd/tongWorld/blob/main/docs/INSIGHT_LEDGER.md
+  - type: generic
+    title: Manuscript migration map
+    url: https://github.com/tongmd/tongWorld/blob/main/docs/MANUSCRIPT_MIGRATION.md
+  - type: generic
+    title: Topological selection audit
+    url: https://github.com/tongmd/tongWorld/blob/main/docs/TOPOLOGICAL_SELECTION_AUDIT.md

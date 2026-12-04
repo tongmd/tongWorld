@@ -62,3 +62,29 @@ Calibrate candidate interactions, priors and observer channels on independently 
 **Prove an endogenous local continuum limit from a permutation-invariant configuration law.** Start with labeled sites carrying only internal variables and a permutation-invariant compatibility or record rule. Specify an equivariant, data-driven construction of local observables and an associated random Dirichlet form. Show that the selected law concentrates, modulo relabeling, on a nondegenerate scaling regime where rescaled forms converge to a strongly local form on a metric-measure space with stable finite dimension. A tractable target is Mosco convergence under a suitable changing-space identification, with convergence of the heat semigroups and a nonconstant local dispersion relation. The admissible configurations, compatibility and observation rule must be fixed independently of the target metric. Use exchangeable and rewired controls with the same coarse one-point statistics to require additional relational evidence for locality.
 
 This theorem would produce actual locality and a candidate continuum on which reflection, causality and effective field equations could be asked as mathematical questions. A complementary impossibility result under a sharp invariance or rank condition would identify the minimum additional relation or prior required. These alternatives focus the program on the first physical premise that the present spin and graph models leave external.
+
+## Phase V follow-up
+
+A shared law label can be removed in the heterogeneous model, and exact
+Fourier conservation then reveals which motifs correlate labels. A dense
+independent-bubble transition leaves the sparse interacting comparison model
+open. The joint critical window leaves open a uniform analysis as the
+candidate spectrum grows. Rank blindness and the phase-information
+obstruction require any proposed topological selector to use observables
+sensitive to supports, quantum phase and protection. The finite persistent
+record construction motivates a dilation criterion for more general PSD
+observed cuts. These are separate proof obligations for physical reconstruction.
+
+The formal baseline comprises 181 Lean 4 modules, 1,464 public theorems,
+4,007 kernel theorem declarations and 5,078 safe declarations, with zero
+`sorry` and zero custom axioms.
+
+## Canonical manuscripts and audits
+
+[Paper I](../paper/OrderSelection.pdf) ·
+[Paper II](../paper/ConfigurationStatisticalMechanics.pdf) ·
+[Monograph](../paper/TongWorld.pdf) ·
+[Release archive](../paper/archive/) ·
+[Insight ledger](INSIGHT_LEDGER.md) ·
+[Migration map](MANUSCRIPT_MIGRATION.md) ·
+[Topological selection audit](TOPOLOGICAL_SELECTION_AUDIT.md)

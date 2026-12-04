@@ -4,7 +4,7 @@
 \usepackage[margin=26mm,includefoot]{geometry}
 \usepackage{microtype,amsmath,amssymb,amsthm,mathtools}
 \usepackage{newtxtext,newtxmath}
-\usepackage{graphicx,booktabs,tabularx,array}
+\usepackage{graphicx,booktabs,tabularx,array,longtable,ragged2e}
 \usepackage{xcolor,tikz,pgfplots}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
 \pgfplotsset{compat=1.18}
@@ -15,7 +15,7 @@
 \definecolor{teal}{HTML}{087F85}
 \definecolor{slate}{HTML}{617788}
 \definecolor{amber}{HTML}{A46B26}
-\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,pdftitle={TongWorld: A Computational and Anthropic Framework for Emergent Physics},pdfauthor={Tong Zhang}}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,pdftitle={TongWorld: The Structure of Possible Worlds},pdfauthor={Tong Zhang}}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{TongWorld}}\fancyhead[R]{\small Theoretical framework}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
 \setlength{\parindent}{1.2em}\setlength{\parskip}{2pt plus 1pt}\setlength{\textfloatsep}{15pt plus 3pt minus 4pt}
 \allowdisplaybreaks[2]
@@ -25,21 +25,46 @@
 \theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
 \newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Prob}{\mathbb P}\newcommand{\tr}{\operatorname{Tr}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\KL}{D_{\mathrm{KL}}}\newcommand{\Ocal}{\mathcal O}\newcommand{\Wcal}{\mathcal W}\newcommand{\Fcal}{\mathcal F}\newcommand{\Hcal}{\mathcal H}\newcommand{\Dcal}{\mathcal D}
 \tikzset{nodebox/.style={draw=ink!65,fill=ink!4,rounded corners=2pt,align=center,inner sep=7pt,font=\small,minimum height=12mm},hypbox/.style={nodebox,draw=amber,fill=amber!7},resbox/.style={nodebox,draw=teal,fill=teal!7},arr/.style={-{Stealth[length=2mm]},thick,draw=slate},hyp/.style={arr,dashed,draw=amber}}
-\title{\vspace{-1.1em}\bfseries TongWorld:\\[2pt] A Computational and Anthropic Framework\\for Emergent Physics}
+\title{\bfseries TongWorld: The Structure of Possible Worlds}
 \author{Tong Zhang}
-\date{December 2, 2026\\[3pt]\small Working paper / theoretical proposal}
+\date{}
+
+\newcommand{\F}{\mathcal F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\lsfigure}[3]{\begin{figure}[!htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/#1.pdf}
+\caption{#2}\label{fig:#3}\end{figure}}
+\newcommand{\mvfigure}[3]{\begin{figure}[!htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/#1.pdf}
+\caption{#2}\label{#3}\end{figure}}
 \begin{document}
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-Can limited observers select a common order from a static ensemble that supplies no global clock? TongWorld studies this question through conditional distributions over relational worlds. We construct a finite model containing every orientation of pairwise dependencies. Local Boolean constraints define intervention tasks, and observers can replace equations within a random control budget. We prove that every globally ordered world solves every task without intervention, whereas every cyclic world has a uniformly positive probability of a task unrepairable within its sampled budget. Conditioning on independent successful tasks concentrates the world distribution on the ordered class, even after accounting for the abundance of cyclic worlds. A predecessor count reconstructs the same order for every supported task. The result persists under arbitrary positive intervention prices and independent local task laws with full support. Requiring autonomous memory and guaranteeing a repair floor selects cyclic worlds with bounded cycle packing and an intrinsic order of strongly connected components. Positive zero-budget mass gives an exact one-bit memory threshold and selects a cyclic triple in a total condensation order. At zero budget, graded demands can grow both the number of triples and the order depth. The selected coordinate gives logical order. Calibrated responses and geometric assumptions then support separate reconstructions of duration and causal intervals. Further conditional constructions connect positive transfer operators, quantum predictive compression, and effective gravitational dynamics. A Lean companion checks the finite selection mechanism and the subsequent mathematical implications with their explicit regularity and domain conditions. The framework identifies a resource-based mechanism for order selection and states the additional physical structure needed to connect it to measurable time.
+Compatibility and resource constraints select statistical structure in
+specified relational ensembles. Finite tasks distinguish acyclic order
+from feedback that supports memory. Continuous angular ensembles select
+ordered configurations and can correlate initially independent local law
+labels. Identifiability counterexamples delimit these conclusions.
+Reductions on supplied representations give spectral pruning, exact
+conditional variational identities and local generators under separate
+hypotheses. Internal records can change the selected measure, and persisting
+records can restore exact transfer composition on an enlarged space.
+Quantum phase, physical geometry and gravitational dynamics require
+additional structures. We state the mathematical implications and the
+conditions under which they hold.
 \end{abstract}
-\noindent\textbf{Keywords:} timeless universe; observer patterns; computational crystallization; anthropic selection; relational time; causal sets; quantum reconstruction; computational economy.
-
-\section{Introduction}
-Imagine a world builder with no desire to simulate more than is necessary. A conventional simulation updates an externally supplied clock, allocates a spatial grid, stores every object, and repeatedly applies physical laws. Yet this architecture might simply be one way to realize a set of internally consistent experiences. If a world can be specified through recursive constraints, shared substructures and compact laws, there may be no reason to require an external clock at all. The entire relation structure could be given at once. A program in this sense is a description of consistency, not necessarily a process unfolding in a higher-level time.
-
-The central conjecture of TongWorld is more specific than the assertion that time is unreal. An observer is a special pattern: it contains records, a predictive representation, a mechanism for action, and structural conditions for its own persistence. Among possible observer patterns, the ability to exploit a regular direction of relations may give a decisive advantage. The observer that only recognizes a configuration has less useful information than one that can infer which configurations are accessible, which are compatible with an intervention, and how they are related quantitatively. A temporal coordinate is potentially a remarkably compact representation of these relations. The prevalence of observers using such a coordinate, rather than the existence of an external clock, is the primary explanatory target.
+\setcounter{tocdepth}{2}
+\begingroup\small\tableofcontents\endgroup
+\FloatBarrier
+\part{Foundations}
+\section{Introduction and scope}
+A relational configuration specifies an assignment and its constraints.
+A probability law on configurations can be defined without an external
+clock. The question is which patterns support records, prediction and
+intervention under explicitly specified tasks and resources.
 
 The mechanism studied here is the cost of maintaining consistency under local changes. A directed cycle can demand that a Boolean variable equal its own complement. Repairing that task requires replacing an equation. A common order supports forward evaluation without such a replacement. We turn this difference into an explicit selection theorem over all tournaments, including every cyclic orientation. The observer can choose any clamp set and any satisfying assignment. The proof derives the success difference from the equations and the available control resources.
 
@@ -60,13 +85,11 @@ The dashed link marks the hypothesis that observer selection favors the structur
 \label{fig:framework}
 \end{figure}
 
-The research program has three independent companion manuscripts. The
-\href{https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf}{order-selection paper}
-treats graph interventions and the full tournament window.
-The \href{https://github.com/tongmd/tongWorld/blob/main/paper/MultiscaleVariational.pdf}{multiscale variational paper}
-treats continuous crystallization and coarse Gibbs reduction.
-The \href{https://github.com/tongmd/tongWorld/blob/main/paper/LawSelection.pdf}{law-selection paper}
-treats identifiability, Fourier compatibility, critical fluctuations, and the limits of observer conditioning.
+Paper I \cite{orderselection} treats graph interventions, memory and
+the full tournament window. Paper II \cite{lawselection} develops
+prior identifiability, continuous crystallization, Fourier law selection
+and critical fluctuations. The present monograph develops the mathematical
+conditions for multiscale and physical reconstruction.
 The finite theorem provides a starting point for the broader inverse problem. Section~\ref{sec:temporal-selection} derives common-order selection under the stated task law. The later clock and geometry constructions ask which additional response laws turn that order into measurable duration and spacetime intervals. Quantum and gravitational reconstructions impose their own operator and geometric premises. The common question is which of those premises can themselves be selected by a specified observer task.
 
 \section{Relational foundations}
@@ -108,30 +131,98 @@ The experiments here may be complete finite protocols, not just single measureme
 \end{equation}
 This is a basic minimal sufficient-state argument related to computational mechanics \cite{shalizi2001}. It does not prove optimality over arbitrary stochastic or quantum realizations. Furthermore, if many observers share a world, their joint predictions must be compatible. Preserving each marginal experience separately is insufficient to preserve later comparison of records, correlated experiments, and interventional consistency. TongWorld therefore requires a joint interface, not an independent private dream for every observer.
 
-\section{Computational crystallization}
-\subsection{Recurrence and multiplicity}
-An infinite collection need not be homogeneous. If worlds are independent samples of $N$ fair bits, every configuration occurs infinitely often almost surely, but its limiting fraction is $2^{-N}$. With infinite independent sequences the probability of two exactly equal samples is zero. Thus infinity alone cannot select a dominant world. A measure and a notion of equivalence are essential.
+\section{Configuration and law measures}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Term & Mathematical role \\ \midrule
+Microscopic configuration & A complete assignment \(X\) of the modeled variables.\\
+Relational structure & The constraints or relations between those variables.\\
+Candidate law & A label \(K\) specifying the compatibility rule under test.\\
+Reference measure & The configuration measure \(\mu_n\) and law prior \(\nu_n\) before selection.\\
+Compatibility event & A specified test outcome with likelihood \(W_n(X,K)\).\\
+Observer-conditioned measure & The reference ensemble reweighted by a specified record or success event.\\
+Operational distinguishability & A difference detectable by the stipulated tasks or observations.\\
+Coarse-graining map & A map that retains prescribed observables or equivalence classes.\\
+Effective law & A rule on retained variables induced under an explicit reduction or limit.\\
+Dynamical generator & An operator governing a specified evolution or transfer family.\\
+\bottomrule
+\end{tabularx}
+\end{center}
 
-A dynamic analogue of crystallization is branching: if types $A$ and $B$ have $b_A$ and $b_B$ descendants per replication layer, then their counts at depth $n$ scale as $b_A^n$ and $b_B^n$. For $b_B>b_A>0$, the normalized fraction of type $B$ tends to one. Here $n$ can be read as the depth of a static tree, not the passage of physical time. A static analogue counts compatible extensions. Suppose type $i$ has $g_i$ admissible choices at each of $N$ independent sites. Then $Z_i(N)=g_i^N$ and $Z_i/Z_j=(g_i/g_j)^N$. Repetition alone does not imply high multiplicity: a constraint forcing all sites to be identical may instead reduce the number of admissible microstates. The selection claim depends on the actual count, including compatibility, copying cost and base measure.
+The joint observer-conditioned law after a specified compatibility event is
+\[
+ P_n(\mathrm dX,\mathrm dK)=Z_n^{-1}
+ W_n(X,K)\mu_n(\mathrm dX)\nu_n(\mathrm dK),
+ \qquad Z_n=\iint W_n\,\mathrm d\mu_n\,\mathrm d\nu_n>0 .
+\]
+The reference is a product before selection. A fixed law uses a point
+mass for \(\nu_n\). The two marginals weight a configuration by its average
+compatibility across laws and a law by its compatible configuration volume.
+Choosing a measure, an observation protocol and the permissible law class
+is part of the model. Conditioning can distinguish hypotheses only when
+the stipulated observation assigns them different likelihoods.
+\section{Five progressively stronger questions}\label{sec:questions}
+The questions concern increasing explanatory obligations. Each asks for
+more structure or stronger identification than the preceding question.
+\begin{enumerate}
+\item \textbf{Statistical selection.} Which configurations dominate a
+specified reference ensemble under compatibility and record conditioning?
+\item \textbf{Effective laws.} Can configuration evidence distinguish
+candidate laws or align initially independent local labels?
+\item \textbf{Scale and geometry.} Which distinctions survive reduction,
+and when does the retained operator identify a local geometry?
+\item \textbf{Observers and dynamics.} Can internal records support
+common clocks and a consistent family of transformations?
+\item \textbf{Physical reconstruction.} Under which additional
+conditions do the representations support quantum, gauge or gravitational
+observables?
+\end{enumerate}
 
-\begin{proposition}[Concentration of effective types]\label{prop:crystal}
-Let $i=1,\ldots,k$ index finitely many world types. Suppose their observer-compatible weighted counts satisfy $Z_i(N)=\exp(Ns_i+o(N))$, with $Z_i(N)>0$ eventually. If $s_*$ is a unique largest exponent, then $P_N(i_*)=Z_{i_*}/\sum_j Z_j\to1$. For each $i\ne i_*$,
-\begin{equation}
- \log\frac{P_N(i)}{P_N(i_*)}=-N(s_*-s_i)+o(N).
-\end{equation}
-\end{proposition}
-\begin{proof} Divide numerator and denominator by $Z_{i_*}$. Each other ratio tends to zero exponentially, up to subexponential factors. Finiteness makes the sum vanish. \end{proof}
-The proposition allows a static meaning of computational crystallization: a class of structures can dominate by its extension entropy even when there is no process of reproduction in external time. If there are multiple equal maxima, exponentially many competing types, or no finite-size limiting measure, this simple statement is insufficient. A continuous type space needs a large-deviation or Laplace argument and regularity assumptions.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[question/.style={draw=ink!65,fill=ink!4,
+  rounded corners=2pt,minimum width=15mm,minimum height=7mm,font=\small},
+  status/.style={align=center,font=\scriptsize}]
+\node[question] (inputs) at (0,0) {Inputs};
+\node[question] (q1) at (2.55,0) {Q1};
+\node[question] (q2) at (5.10,0) {Q2};
+\node[question] (q3) at (7.65,0) {Q3};
+\node[question] (q4) at (10.20,0) {Q4};
+\node[question] (q5) at (12.75,0) {Q5};
+\draw[arr] (inputs) -- node[status,above] {rigorously\\proved} (q1);
+\draw[arr] (q1) -- node[status,above] {rigorously\\proved} (q2);
+\draw[arr] (q2) -- node[status,above] {imported\\mathematical\\result} (q3);
+\draw[arr] (q3) -- node[status,above] {conditional\\theorem} (q4);
+\draw[arr] (q4) -- node[status,above] {conditional\\theorem} (q5);
+\draw[hyp] (q1.south) to[bend right=17] node[status,below] {conjecture} (q5.south);
+\end{tikzpicture}
+\caption{Status-labeled dependency diagram for the five questions.
+The stated inputs differ across the conditional results.
+Table~\ref{tab:dependency-status} identifies the scope of each arrow and
+records the obstructions and numerical comparisons.}
+\end{figure}
 
-\subsection{Universality}
-Let $L(W)$ denote the effective laws inferred from $W$ at a specified coarse-graining scale. Two very different microstructures may share $L$. Let $\mathscr R$ be a coarse-graining map; a proposed explanation of the universality of physics would be
-\begin{equation}
- \lim_{k\to\infty}\lim_{N\to\infty}
- P_N\bigl(\mathscr R^k(W)\in B_\epsilon(L_*)\mid\Ocal\bigr)=1,
- \label{eq:universality}
-\end{equation}
-for each suitable $\epsilon>0$ and a specified order of limits. Here $B_\epsilon$ is a neighborhood in a space of effective theories, not a set of identical microstates. The renormalization scale is not physical time. Critical phenomena demonstrate how diverse microscopic models may share a long-distance description \cite{wilson1975}; they do not establish Eq.~\eqref{eq:universality} for possible universes. This is the central global conjecture of TongWorld.
-
+\begin{table}[!htbp]\small\centering
+\caption{Dependency status and mathematical scope.}\label{tab:dependency-status}
+\begin{tabularx}{\linewidth}{@{}p{.12\linewidth}p{.25\linewidth}X@{}}
+\toprule Arrow & Status & Inference and inputs \\ \midrule
+Inputs \(\to\) Q1 & Rigorously proved & Specified tasks or a circle tilt give exact selection mechanisms.\\
+Inputs \(\to\) Q1 & No-go theorem & Rotation, exchangeability and projectivity leave the prior unidentified.\\
+Q1 \(\to\) Q2 & Rigorously proved & Joint success evidence compares Fourier kernels and correlates local labels through pair bubbles.\\
+Q1 \(\to\) Q2 & No-go theorem & Conditional normalization erases integrated evidence.\\
+Q2 \(\to\) Q3 & Imported mathematical result & Gaussian information bottleneck and diffusion maps require a relevance law or an internal manifold and local kernel.\\
+Q2 \(\to\) Q3 & No-go theorem & A finite Fourier cutoff misses high modes. Equal constraint rank leaves recoverability unidentified.\\
+Q3 \(\to\) Q4 & Conditional theorem & Supplied record channels, calibration or Markov-local reflection weights support specific reconstructions.\\
+Q3 \(\to\) Q4 & Numerical evidence & Nested-record and localized-kernel controls measure the designated finite observables.\\
+Q4 \(\to\) Q5 & Conditional theorem & A positive transfer on spectral support gives finite unitary evolution. Geometry and a specified action give conditional gravitational equations.\\
+Q4 \(\to\) Q5 & Imported mathematical result & Continuum OS reconstruction requires the Schwinger-function axioms and an appropriate limit.\\
+Q4 \(\to\) Q5 & No-go theorem & Diagonal probabilities leave quantum phases unidentified.\\
+Q1 \(\to\) Q5 & Conjecture & A selection ensemble favors the joint structure needed for physical reconstruction.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier
 \section{Observer selection}
 \subsection{Embedded observers}
 \begin{definition}[Operational observer]
@@ -228,15 +319,497 @@ Thus stronger resource penalties lower the mean cost, and variability controls t
 \end{equation}
 Appendix~\ref{app:statistical-structure} derives these relations, proves global monotonicity and convexity, and states the reference-measure condition needed for an entropy response law.
 
+\section{Probability and identifiability}
+The inverse-weight construction identifies the role of the reference measure in the conditional ensemble.
+
+\begin{theorem}[Anthropic non-identifiability]\label{thm:no-go}
+Let a finite candidate class contain worlds $W_i$ with $L_i=P(\Ocal\mid W_i)>0$ and finite costs $E_i$. If the base measure is unconstrained, then every probability distribution $q_i$ on these worlds is the observer-conditioned distribution for some base measure, even at fixed costs.
+\end{theorem}
+\begin{proof} Choose $\mu_{0,i}=Z^{-1}q_i e^{E_i}/L_i$. In the observer posterior, the unnormalized weight $\mu_{0,i}e^{-E_i}L_i$ is proportional to $q_i$. Normalization gives the required distribution. \end{proof}
+For infinite classes, the analogous construction requires integrability. The finite counterexample already establishes that no unique physical laws follow from unspecified base measure, observer likelihood and cost. The inverse-weight construction permits changing the prior with the desired posterior. The selection limit in Theorem~\ref{thm:ts-main} instead fixes a prior with positive ordered mass and then lets the number of independent tasks grow. The two quantifier orders answer different questions. Further obstructions identify which resource assumptions need operational content.
+
+\paragraph{Machine dependence.} A universal prefix machine $U_*$ can be defined by $U_*(0)=W_*$ and $U_*(1p)=U(p)$ on valid programs $p$ of an existing prefix machine. A chosen finitely describable world then has a one-bit description under a universal machine. Appendix~\ref{app:computational-countermodels} constructs the partial recursive interpreter and its compiler explicitly. The invariance theorem for Kolmogorov complexity bounds differences between fixed machines by constants, but those constants can matter for choosing a single law. Treating a complex instruction as primitive similarly alters operation count unless the cost of the instruction set itself is charged. The apparent distinction between analog native operations and digital virtualization motivates a more principled resource model, rather than resolving this dependence by fiat.
+
+\paragraph{Memory capacity.} Suppose the answers to a complete query family distinguish worlds, and an observer has $m$ memory states. Exact retrieval on a set $S$ requires $|S|\leq m$ because the encoding must be injective there. Conversely, an unrestricted decoder can store a lookup table for any such subset. Every subset with $m$ worlds can be exactly the success set of a capacity-optimal code. A memory-state budget alone therefore leaves the semantic identity of the preferred subset undetermined when decoder description length and acquisition cost are uncharged. Appendix~\ref{app:memory-obstruction} proves both directions. The intervention task in Section~\ref{sec:temporal-selection} specifies a resource that the observer must use to change inconsistent equations.
+
+\paragraph{Observer existence is insufficient.} A finite classical directed Boolean constraint network can realize memory, prediction, communication and arbitrary finite computational protocols. Reversible cellular automata can perform universal computation without a continuum of pure states or $3+1$ geometry. This is a counterexample for the operational definition of observer used here, not a claim to demonstrate subjective consciousness in an automaton. Moreover, any finite experiment tree with finite-precision conditional probabilities can be implemented by a classical sampling table, using global information if necessary. Such a simulator is not necessarily local or efficient, so it does not conflict with Bell's theorem. Observational equivalence does not uniquely identify the underlying machine. Even quantum theory with local reversible dynamics need not be Lorentzian: a tight-binding Hamiltonian $H=J(2I-S-S^\dagger)$ gives $E(k)=2J[1-\cos(ka)]\sim Ja^2k^2$, unlike the linear massless relativistic dispersion.
+
+
+A continuous example makes the unidentified dependence explicit.
+A product Haar law and a latent-director mixture of conditionally
+independent nematic phases share rotation invariance, exchangeability,
+projectivity and uniform one-site marginals. Their limiting squared
+nematic orders differ by the squared Bessel response of the latent
+conditional law. A uniform \(o(n)\) bound on the log density ratio of
+two references preserves their speed-\(n\) posterior rates. An \(O(n)\)
+prior tilt can reverse a strict preference. In the experiment that
+draws a law and subsequently generates a configuration from a separately
+normalized conditional, integrating out the configuration returns the
+law prior. Joint success conditioning gives the integrated volume instead.
+The full comparison appears in \cite{lawselection}.
+\FloatBarrier\part{Statistical Structure}
 \input{derivations/temporal-selection-main}
 \input{derivations/temporal-selection-extensions}
+\section{Computational crystallization}
+\subsection{Recurrence and multiplicity}
+An infinite collection need not be homogeneous. If worlds are independent samples of $N$ fair bits, every configuration occurs infinitely often almost surely, but its limiting fraction is $2^{-N}$. With infinite independent sequences the probability of two exactly equal samples is zero. Thus infinity alone cannot select a dominant world. A measure and a notion of equivalence are essential.
+
+A dynamic analogue of crystallization is branching: if types $A$ and $B$ have $b_A$ and $b_B$ descendants per replication layer, then their counts at depth $n$ scale as $b_A^n$ and $b_B^n$. For $b_B>b_A>0$, the normalized fraction of type $B$ tends to one. Here $n$ can be read as the depth of a static tree, not the passage of physical time. A static analogue counts compatible extensions. Suppose type $i$ has $g_i$ admissible choices at each of $N$ independent sites. Then $Z_i(N)=g_i^N$ and $Z_i/Z_j=(g_i/g_j)^N$. Repetition alone does not imply high multiplicity: a constraint forcing all sites to be identical may instead reduce the number of admissible microstates. The selection claim depends on the actual count, including compatibility, copying cost and base measure.
+
+\begin{proposition}[Concentration of effective types]\label{prop:crystal}
+Let $i=1,\ldots,k$ index finitely many world types. Suppose their observer-compatible weighted counts satisfy $Z_i(N)=\exp(Ns_i+o(N))$, with $Z_i(N)>0$ eventually. If $s_*$ is a unique largest exponent, then $P_N(i_*)=Z_{i_*}/\sum_j Z_j\to1$. For each $i\ne i_*$,
+\begin{equation}
+ \log\frac{P_N(i)}{P_N(i_*)}=-N(s_*-s_i)+o(N).
+\end{equation}
+\end{proposition}
+\begin{proof} Divide numerator and denominator by $Z_{i_*}$. Each other ratio tends to zero exponentially, up to subexponential factors. Finiteness makes the sum vanish. \end{proof}
+The proposition allows a static meaning of computational crystallization: a class of structures can dominate by its extension entropy even when there is no process of reproduction in external time. If there are multiple equal maxima, exponentially many competing types, or no finite-size limiting measure, this simple statement is insufficient. A continuous type space needs a large-deviation or Laplace argument and regularity assumptions.
+
+\subsection{Universality}
+Let $L(W)$ denote the effective laws inferred from $W$ at a specified coarse-graining scale. Two very different microstructures may share $L$. Let $\mathscr R$ be a coarse-graining map; a proposed explanation of the universality of physics would be
+\begin{equation}
+ \lim_{k\to\infty}\lim_{N\to\infty}
+ P_N\bigl(\mathscr R^k(W)\in B_\epsilon(L_*)\mid\Ocal\bigr)=1,
+ \label{eq:universality}
+\end{equation}
+for each suitable $\epsilon>0$ and a specified order of limits. Here $B_\epsilon$ is a neighborhood in a space of effective theories, not a set of identical microstates. The renormalization scale is not physical time. Critical phenomena demonstrate how diverse microscopic models may share a long-distance description \cite{wilson1975}; they do not establish Eq.~\eqref{eq:universality} for possible universes. This is the central global conjecture of TongWorld.
+
 \subsection{Hierarchical pattern selection}
 \input{derivations/hierarchical-selection}
 \subsection{Modular hierarchy selection}
 \label{sec:modular-hierarchy}
 \input{derivations/modular-hierarchy}
 
-\section{Measurable time}
+\section{Discrete order, memory and modularity}
+
+Paper I \cite{orderselection} develops the full tournament critical window
+and its dependence on the observer measure. Independent single-parent
+permutation rules in a finite transitive action enter the operational
+threshold through the derangement fraction. More general solution-count
+weights produce a different cycle penalty. The Poisson trimer limit
+uses the tournament renewal estimate and controls the mass outside
+the modular class.
+\subsection{Completed finite order-selection experiments}
+At zero budget and zero memory weight, the full tournament ensemble has its DAG threshold at $2n^3\log n$, with window $N=\lfloor 2n^3(\log n+t)\rfloor$. The companion paper proves that the cyclic trimer count converges to $\operatorname{Poisson}(e^{-t}/3)$, and that all non-modular orientations together have vanishing posterior mass.
+
+The experiment enumerates every labelled tournament at each of the sizes in
+Table~\ref{tab:order-experiment}. Its independent budget law gives equal mass
+to zero and the full budget $n$. A trial with zero budget fails precisely when
+one of its active cycles has odd sign parity. Inclusion--exclusion over
+vertex-disjoint cycles gives exact one-task probabilities. Direct evaluation
+of every signed task verifies the smallest tournament enumeration.
+Representative simulations at larger sizes independently check the
+cycle calculations.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Verified finite posteriors. The tournament rows use the uniform
+census at $N=1000$. The sparse rows sample $2048$ graphs per row at
+edge probability $0.3$ and report the empirical-prior posterior at
+$N=8000$. Full-budget and all-copy controls equal the respective prior
+masses.}
+\label{tab:order-experiment}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Ensemble & Target / total & Prior & Zero failures & Comparison\\
+\midrule
+Tournament, $n=3$ & $6/8$ & 0.750000 & 0.999970 & 0.968204 (bound)\\
+Tournament, $n=4$ & $24/64$ & 0.375000 & 0.986724 & 0.614487 (bound)\\
+Tournament, $n=5$ & $120/1024$ & 0.117188 & 0.861159 & 0.179578 (bound)\\
+Sparse, $n=6$ & $281/2048$ & 0.137207 & 0.978959 & 0.567614 (noisy)\\
+Sparse, $n=8$ & $32/2048$ & 0.015625 & 0.809766 & 0.081749 (noisy)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[page=1,width=\linewidth]{figures/order_selection_experiments.pdf}
+\caption{Finite selection from independent intervention tasks.
+(a) Exact tournament posteriors (solid) and the single-triangle lower
+bound (dashed). (b) Group means of cyclic likelihood by directed
+triangle count, including overlapping triangles. (c,d) Sparse graph
+posterior with zero failures (solid) or tolerance $\eta=0.005$ (dashed).
+Dotted lines give the empirical prior and both negative controls.}
+\label{fig:order-experiment}
+\end{figure}
+
+The exact tournament posterior exceeds the single-witness guarantee.
+Cyclic groups with more triangles also have faster mean elimination in
+the census (Figure~\ref{fig:order-experiment}). Grouping by all triangles
+differs from certifying vertex-disjoint packs. Sampling directed graphs
+with independent edges gives DAG selection in the exact-conditioning
+runs. The relaxed criterion retains greater weight on cyclic worlds.
+The plotted tolerance exceeds the worst-case guaranteed gap, so
+Eq.~\eqref{eq:selection-noisy} does not imply concentration at that
+tolerance. A second experiment in the focused paper uses a positive
+tolerance below each empirical gap and shows both posterior deficits
+approaching zero.
+
+The deterministic driver is
+\path{scripts/run_order_selection_experiments.py}. It records the full
+tournament histograms, graph-sample results, and simulation standard
+errors in \path{experiments/order_selection_results.json}. The standalone
+paper \emph{Order, Memory and Complexity in Constrained Systems} gives the full method and numerical tables.
+
+\subsection{Hierarchical phase diagram}
+\input{derivations/hierarchical-selection-experiment}
+\subsection{Modular census and scaling}
+\input{derivations/modular-hierarchy-experiment}
+
+\FloatBarrier
+\section{Continuous order and candidate laws}\label{sec:mono-statistical}
+\subsection{Circle crystallization and critical fluctuations}
+A logarithmic tilt of the circle overlap has a global threshold
+\(\gamma_c=1\) and \(m^2\sim2(\gamma-1)/3\). The ordered phase leaves the
+microscopic signs equiprobable. At
+\(\gamma_n=1+u/\sqrt n\) and \(\sigma_n^2=v/\sqrt n\), the limiting radial
+law at harmonic \(j\) is proportional to
+\(r\exp((u-j^2v)r^2-3r^4/4)\). Its integral \(Z(u-j^2v)\)
+multiplies the prior mass in the limiting label posterior. Paper II
+\cite{lawselection} proves the analytic weak and moment limits and maps
+the kernel-checked exponent, tail and partition identities.
+
+\subsection{Fourier law competition}
+The nonnegative Fourier simplex selects pure laws above the noiseless
+threshold. Product Haar gives every pure harmonic the same finite
+partition at zero noise. Gaussian jitter favors the lowest harmonic
+above its threshold. At fixed ordered coupling, \(n\sigma_n^2\) governs a
+different window for the label odds. Paper II establishes exponential
+concentration at unit attenuation analytically and uses the verified
+continuous odds estimates to give the three size-noise regimes.
+Growing support permits subcritical first-mode mass loss, a theta-series
+critical limit, and exponential cutoff overwhelm.
+
+\subsection{Heterogeneous laws and sparse graphs}
+Independent local law labels allow a different mechanism. Haar integration
+conserves the signed integer flow \(s_ej_e\) at every vertex. A simple
+cycle contributes beyond the tree baseline only for equal labels.
+An articulation separates the evidence of its lobes. A three-edge
+\(\Theta\) motif supports \(1+1=2\) and \(1+2=3\), but its homogeneous
+\((1,1,1)\) assignment has the largest weight among the compared motifs.
+Independent pair bubbles induce \(\beta_{\rm eff}(b)=\log(1+b^2/2)\)
+through configuration marginalization. Under dense normalized comparison at \(b>0\),
+\[
+ \gamma_c(Q,b)=
+ \begin{cases}
+ 2/\beta_{\rm eff}(b),&Q=2,\\[2pt]
+ \dfrac{2(Q-1)\log(Q-1)}{(Q-2)\beta_{\rm eff}(b)},&Q\geq3 .
+ \end{cases}
+\]
+The binary transition is continuous and the larger alphabet transition
+is first order. Paper II gives the growing-alphabet boundary, the
+subextensive evidence counterexample to unification, and the explicit
+breaking of label symmetry by frequency-dependent noise. Its fixed-graph
+results distinguish forest neutrality, cycle volume and matched Jensen
+comparisons. The Bethe susceptibility thresholds are \(1/b\) for
+Poisson branching and \(1/b+1/2\) for regular branching in edges per vertex.
+Finite sparse graph simulations use these predictions as comparisons.
+\FloatBarrier\part{Scale and Geometry}
+\section{Variational renormalization}
+\label{sec:rg}
+\subsection{Variational coarse-graining}
+Let $X$ and $E$ have a nonsingular jointly Gaussian law. The representation $Y$ obeys $E-X-Y$ and the objective is
+\begin{equation}
+ \max_{P_{Y|X}}\{I(Y;E)-\lambda I(Y;X)\}, \qquad 0<\lambda<1 .
+ \label{eq:ib}
+\end{equation}
+The Gaussian bottleneck theorem supplies a linear Gaussian maximizer in canonical coordinates \cite{chechik}. We use that result for reduction to independent modes. The scalar variational proof, spectral composition, and distinct-depth count below concern this family. No coordinates are assigned sites or nested blocks. Maximal-correlation directions are obtained from the covariance of the joint law and are only unique up to symmetry inside degenerate eigenspaces.
+
+In one canonical mode $X$ and $E$ have unit variance and squared correlation $s\in[0,1)$. Write $Y=\sqrt{u}X+\sqrt{1-u}\,Z$ for independent standard Gaussian noise $Z$, with $0\le u<1$. The squared output relevance is $su$ and the objective is
+\begin{equation}
+ f_s(u)=\tfrac12[-\log(1-su)+\lambda\log(1-u)] .
+\end{equation}
+Its derivative has sign $s-\lambda-s(1-\lambda)u$, because the common denominator $2(1-su)(1-u)$ is positive. If $s\le\lambda$ the unique maximum is at zero, including a vanishing one-sided derivative at equality. For $s>\lambda$ the affine numerator crosses zero exactly once, giving
+\begin{equation}
+ u^*(s,\lambda)=\frac{s-\lambda}{s(1-\lambda)}, \qquad
+ T_\lambda(s)=su^*=\max\left(0,\frac{s-\lambda}{1-\lambda}\right).
+ \label{eq:mobius}
+\end{equation}
+The first formula is for the active branch. Below cutoff the fidelity is zero and the independent representation can be omitted. Units of information are nats. In contrast to a hard rank cutoff, even modes above threshold are gradually degraded.
+
+\subsection{Semigroup and fixed points}
+On the active portion the map multiplies $1-s$ by $1/(1-\lambda)$. Clipping replaces a gap of at least one by the absorbing gap one. Multiplication by a factor greater than one commutes with this one-sided saturation. Hence
+\begin{equation}
+ T_{\lambda_2}\circ T_{\lambda_1}
+ =T_{1-(1-\lambda_1)(1-\lambda_2)} .
+ \label{eq:semigroup}
+\end{equation}
+The scope is larger than agreement of two objective values. In standard Gaussian coordinates the composition of independent-noise channels has fidelity equal to the product of the conditional fidelities. For a surviving mode this product is the final squared relevance divided by the original $s$. It therefore agrees with the one-step optimum at the effective penalty in Eq.~\eqref{eq:semigroup}. Dropped modes transmit no relevance. This is a canonical-coordinate version of Gaussian bottleneck composition \cite{kline}.
+
+The only fixed points on the closed spectral interval are zero and one. Zero absorbs all input at or below cutoff. One is an unstable boundary point with one-sided derivative $1/(1-\lambda)>1$. Finite mutual information requires $s<1$. The unit endpoint describes the limiting highly correlated mode, and an exact unit correlation is excluded from the nonsingular Gaussian objective.
+
+\subsection{Distinct pruning scales}
+At fixed cutoff let $a=-\log(1-\lambda)$ and $g_k=1-s_k$. At step $\ell$ the surviving modes have $g_k e^{a\ell}<1$. Define $L^*$ as the number of integer steps with a strict decrease in the survivor count and with some survivors after that step. One can also include the final extinction event, which adds one when initially there are active modes. The Lean definition uses the former convention.
+
+For $s_k=1-1/(k+2)$, $k=0,\ldots,d-1$, the last survival time is controlled by $\log(d+1)/a$. This alone only bounds the number of potential scales. To get a matching lower bound observe that step $\ell$ removes integers $k+2$ in $(e^{a(\ell-1)},e^{a\ell}]$. These intervals eventually exceed unit width, independently of $d$. From that point until the last surviving mode, every eligible step removes at least one mode. Thus
+\begin{equation}
+ \left|L^*(d)-\frac{\log(d+1)}{a}\right|\le C_\lambda .
+ \label{eq:depth}
+\end{equation}
+This is a statement about spectral gap statistics. More generally, if $-\log g_k=b\log(k+2)+O(1)$ and ties or irregularities do not leave arbitrarily large gaps in the occupied exit bins, the last exit is proportional to $\log d$. To conclude the same for distinct steps one must bound the missing bins, as Eq.~\eqref{eq:depth} does in its specified example. A concrete sufficient lower-bound condition is a monotone sequence of logarithmic gaps with successive increments eventually at most $a$.
+
+With a constant $s_k\in(0,1)$ all modes exit on the same step, so $L^*(d)=0$ for every $d$, or one when the final extinction is included. Waiting for a mode to hit cutoff does not count as forming an intermediate resolution. For $s_k=1/(1+0.2 k^\alpha)$ indexed from $k=1$, the maximal $s_k$ is dimension independent. All its exit times are uniformly bounded and adding weak modes can only fill boundedly many bins. These controls isolate the upper-edge requirement in a way that a broad spectrum alone cannot.
+
+\subsection{Continuous spectral flow}
+A step of size $t/L$ in the additive coordinate $a$ means $\lambda_L=1-e^{-t/L}$. The semigroup identity yields for every positive integer $L$
+\begin{equation}
+ T_{\lambda_L}^L(s_0)=\max\{0,1-(1-s_0)e^t\}.
+ \label{eq:continuum}
+\end{equation}
+This is an exact time sampling, with finite precision responsible for differences in the numerical iteration. On the active branch $\dot s=s-1$. At its hitting time the mode stays at zero. For a finite spectrum and $t\ge0$, the relevant information is
+\begin{equation}
+ C(t)=\frac12\sum_k[-\log(1-s_k(0))-t]_+ .
+ \label{eq:c}
+\end{equation}
+It is continuous, piecewise linear and monotone. Away from hitting times $C'(t)=-N(t)/2$ for $N(t)$ active modes. The amount of information lost per logarithmic scale therefore measures the current number of represented canonical directions. If one passes to infinitely many modes, a normalized density or a summability condition is needed before taking the sum in Eq.~\eqref{eq:c}.
+
+For $Y_0=X$, input information at step zero is infinite in a continuous deterministic channel. At step $\ell>0$ it is finite. Each surviving canonical coordinate carries input information $-\tfrac12\log(1-s_k(\ell)/s_k(0))$, from the composed fidelity. Relevant information is $-\tfrac12\log(1-s_k(\ell))$ per coordinate. At a given resolution a mode with smaller original gap remains active longer, even though its relevance decreases. This is the precise sense in which the procedure preserves stronger modes.
+
+\mvfigure{mv_fig2_emergent_rg}{Variational spectral flow at fixed cutoff and in continuous time. (a) The maps and power-law trajectories. (b) The logarithmic depth prediction uses nonterminal drops. The flat control displays its one drop only when extinction is included. Inverse-power spectra use bounded-edge indexing. (c) Information relative to the original Gaussian source and the relevance variable at each step, with the surviving mode count inset. (d) Continuous trajectories with the sixteen-step iterates at sampled times and the information monotone.}{fig:rg}
+\FloatBarrier
+
+\section{Hierarchical global optimization}
+\label{sec:variational}
+\subsection{The conditional Gibbs identity}
+Let $\pi:X\to Y$ be a surjection of finite sets, $\mu(x)>0$ a reference probability, $A:X\to\R$ an action, and $\beta>0$. Write $q_Y=\pi_\#q$, $\mu_Y=\pi_\#\mu$, and define the conditional partition function and coarse action by
+\begin{equation}
+ Z(y)=\sum_{x:\pi x=y}\mu(x|y)e^{-\beta A(x)},\qquad
+ \T_{\pi,\mu}^{\beta}A(y)=-\beta^{-1}\log Z(y).
+ \label{eq:softmin}
+\end{equation}
+The conditionals $G(x|y)=\mu(x|y)e^{-\beta A(x)}/Z(y)$ are positive on every fiber. With $\F_{\mu,A}(q)=\E_q A+\beta^{-1}\KL(q\|\mu)$, the split of the log density ratio gives
+\begin{equation}
+ \F_{\mu,A}(q)=\F_{\mu_Y,\T^\beta A}(q_Y)
+   +\beta^{-1}\sum_y q_Y(y)\KL(q(\cdot|y)\|G(\cdot|y)).
+ \label{eq:one-step}
+\end{equation}
+A fiber of zero candidate mass contributes zero. For a direct verification expand the last KL using $\log G=\log\mu(\cdot|y)-\beta A-\log Z(y)$. The term with $\log Z$ cancels the coarse-action expectation and the remaining conditional and marginal entropy terms form the full KL. The same calculation with a singleton $Y$ is the Gibbs variational identity.
+
+Define $X_0\to\cdots\to X_L$ by surjections and push forward the reference and candidate laws at each step. Form $A_{\ell+1}=\T_{\pi_\ell,\mu_\ell}^\beta A_\ell$. Write $\Delta_\ell$ for the conditional KL term in Eq.~\eqref{eq:one-step} and $\F_\ell$ for the corresponding scale objective. Iteration gives
+\begin{equation}
+ \F_0(q_0)=\F_L(q_L)+\sum_{\ell=0}^{L-1}\Delta_\ell(q_\ell),
+ \qquad \Delta_\ell\ge0 .
+ \label{eq:telescope}
+\end{equation}
+Each coarse marginal can be lifted by the Gibbs conditional and incurs zero gap. Therefore the microscopic minimum equals the terminal minimum. A candidate is globally optimal if and only if $q_L$ minimizes $\F_L$ and all occupied conditional laws are the prescribed Gibbs laws. At the optimum, positivity of the terminal Gibbs distribution and of each fiber Gibbs distribution gives full support. The characterization provides a global guarantee for specific local operations, even when there is more than one possible tower.
+
+\subsection{Stability of coarse actions}
+The conditional soft minimum preserves pointwise inequalities and commutes with constant shifts. If $\|A-B\|_\infty\le e$, sandwiching $A$ between $B-e$ and $B+e$ gives $\|\T^\beta A-\T^\beta B\|_\infty\le e$. The operator is $1$-Lipschitz at every positive temperature. A second consequence of conditioning is that consecutive exact reductions agree with direct reduction through the composite map. Indeed, exponentiating Eq.~\eqref{eq:softmin} and conditioning a second time invokes the tower law for the same underlying reference measure.
+
+Now use approximate actions $\widetilde A_\ell$ with $\widetilde A_0=A_0$ and local defects $\|\widetilde A_{\ell+1}-\T^\beta\widetilde A_\ell\|_\infty\le e_\ell$. The free energy under a normalized law changes by at most $e_\ell$ when one replaces the exact update of $\widetilde A_\ell$ by $\widetilde A_{\ell+1}$. Compare a candidate tower and a globally optimal reference tower on the same maps and priors, evaluating both with the approximate actions. Assume the candidate's terminal free energy is no larger than the reference's under $\widetilde A_L$. This holds when the terminal candidate is optimized for $\widetilde A_L$. At each transition, one error $e_\ell$ can increase the candidate cost and one can decrease the reference cost. If the candidate conditional gap is at most $\eta_\ell$, the reference gap can be dropped by positivity. Summing gives
+\begin{equation}
+ \F_0(q_0)-\min\F_0\le
+ 2\sum_{\ell=0}^{L-1} e_\ell+\sum_{\ell=0}^{L-1}\eta_\ell .
+ \label{eq:bound}
+\end{equation}
+An additional terminal regret is added if terminal optimization is inexact. The hypotheses imply a linear upper envelope in depth when per-step errors are uniformly bounded. The observed regret in one family can be smaller. In particular a constant action defect has no effect on the fiber Gibbs law and partly cancels in comparing candidates.
+
+\subsection{The temperature bridge}
+For fixed finite fibers, cumulant expansion and dominance by minimizing states give the two limits
+\begin{align}
+ \T^\beta A(y)
+ &=\E_{\mu|y}A-\frac\beta2\operatorname{Var}_{\mu|y}A+O(\beta^2),
+ &&\beta\downarrow0,\label{eq:hot}\\
+ \T^\beta A(y)
+ &=\min_{\pi x=y}A(x)-\frac1\beta\log\mu(M_y|y)+o(\beta^{-1}),
+ &&\beta\to\infty,\label{eq:cold}
+\end{align}
+where $M_y$ contains the minimizing points. The cold limit gives the min recursion of deterministic dynamic programming. In sequential problems the effective cost-to-go must include the downstream choices in Bellman's principle \cite{bellman}. The hot mean is the action averaged against the reference conditional. Choosing a single branch from these means discards downstream conditional selection. The finite-temperature marginal Gibbs law can allocate nonzero mass to several branches with unequal effective actions.
+
+\subsection{Myopic counterexamples}
+For a uniform four-state reference, choose actions $(1,1)$ in fiber zero and $(0,10)$ in fiber one. The reference means are $1$ and $5$, so mean-action selection restricts the fine distribution to fiber zero. The exact effective action of fiber one is
+\begin{equation}
+ A_1^{(\beta)}(1)=\frac{\log2-\log(1+e^{-10\beta})}{\beta},
+ \qquad A_1^{(\beta)}(0)=1 .
+ \label{eq:four}
+\end{equation}
+The action of fiber one decreases strictly with $\beta$. Its derivative is $-\KL(G_\beta\|\mu)/\beta^2$ for the fixed fiber. It crosses once. At $\beta=1$, its value is less than one, and the unrestricted Gibbs distribution assigns positive mass to both fibers. Every law constrained to fiber zero has strictly larger free energy than the unrestricted minimizer. Equation~\eqref{eq:four} therefore diagnoses both a reversal in branch preference and a loss from hard restriction.
+
+A separate map-selection example transmits one coordinate of an independent uniform bit pair $(B_0,B_1)$. Stage one rewards decoding $B_0$, while the terminal objective is accuracy for $B_1$. A myopic encoder retains $B_0$. Any decoder of that single bit achieves only chance accuracy for $B_1$. Keeping $B_1$ gives perfect terminal accuracy. This example changes the target across stages and compares terminal performance. It demonstrates that exact marginalization on each fixed map does not solve the optimization over maps.
+
+The numerical Gaussian comparison also exhibits a loss with a fixed target when admissible maps are restricted to nested coordinate subsets. Stage one chooses two raw coordinates for maximal target information and stage two keeps one of those coordinates. A different pair can be optimal for committing to a later singleton. In the experiment the covariances between the target and the two weaker marginal coordinates have the same sign, whereas those coordinates are negatively correlated with one another. This drives the advantage of the pair without improving either of its singleton scores. A full canonical bottleneck is a different admissible family. Its Gaussian composition identity concerns the product penalty in Eq.~\eqref{eq:semigroup}, and gives equality of sequential and direct bottleneck channels up to Gaussian noise representations.
+
+\subsection{Scale-consistent aggregation}
+A finite probability list and its action values can be grouped into fibers with their correct total weights. Refinement consistency says the mean of the full list equals the mean of the fiber means with those weights. Under the strict monotonicity, continuity, and mean axioms of the Kolmogorov\textendash Nagumo representation, this gives a quasi-arithmetic mean
+\begin{equation}
+ M_p(A)=\varphi^{-1}\left(\sum_i p_i\varphi(A_i)\right).
+ \label{eq:kn}
+\end{equation}
+The weighted form follows by replication for rational weights and continuity in weights. Inside Eq.~\eqref{eq:kn}, the generator is identified up to a nonzero affine rescaling. Nagumo already derived the arithmetic and exponential family from shift equivariance \cite[Sec.~6]{nagumo}. The Lean theorem begins with a strictly monotone generator and assumes differentiability of the generator and its derivative. It proves the shift-equivariance classification under those hypotheses.
+
+To see the classification, let $g_c(z)=\varphi(\varphi^{-1}(z)+c)$. Shift equivariance implies $g_c$ preserves every binary convex combination on the generator's range, so $g_c(z)=a(c)z+b(c)$, $a(c)>0$. Composition of translations gives $a(c+d)=a(c)a(d)$ and continuity gives $a(c)=e^{-\beta c}$ for real $\beta$. Differentiating in the action gives $\varphi'(x)=\varphi'(0)e^{-\beta x}$. Strict monotonicity excludes the identically zero derivative. The affine case gives the arithmetic mean. Otherwise Eq.~\eqref{eq:kn} gives Eq.~\eqref{eq:softmin}. Conversely, each member of this family respects both shift equivariance and weighted refinement by linearity in generator coordinates. Positive $\beta$ yields soft minima, negative $\beta$ soft maxima. Shift equivariance alone fixes neither sign nor magnitude.
+
+\mvfigure{mv_fig3_greedy_vs_global}{Finite-tower identities, approximation errors, and myopic failures. (a) Bars are referenced to a common zoomed baseline. The top optimum and individual conditional gaps sum to the directly evaluated free energy. (b) Observed suboptimality and the additive upper bound. (c) Exact fiber actions with the positive crossover and the $\beta=1$ evaluation. (d) Terminal information for nested coordinate subsets in a correlated Gaussian channel. Inset shows the distinct two-bit accuracy counterexample. The diagonal comparison reports direct versus composed bottleneck maps.}{fig:greedy}
+\FloatBarrier
+
+\subsection{Spectral robustness}
+We compare spectra by their upper-edge gaps $g_k$. The closing-gap power law and its deterministic oscillatory perturbation keep the same leading logarithmic lifetime. The perturbation multiplies each gap by a bounded factor, so its effect on logarithmic exit times is uniformly bounded. Any occupied bin for the original spectrum moves by at most a fixed number of bins, preserving a logarithmic lower bound for the number of distinct events. The finite lattice Laplacian example uses $s_k=[1+0.8\sin^2(\pi k/(2d))]^{-1}$ for $1\le k\le d$. Its strongest mode has gap of order $d^{-2}$. The spacing in $-\log g_k$ is bounded above by a constant, by the ratio of adjacent wavenumbers, and the last exit is of order $\log d$. These two facts imply logarithmically many distinct events up to multiplicative constants. This Laplacian model explicitly supplies a microscopic spatial covariance, unlike the main Gaussian example.
+
+For the stretched-exponential edge gap $g_k=\exp(-0.52 k^{0.35})$, the last exit is of order $d^{0.35}$. The logarithmic gaps have eventually vanishing adjacent increments, so the number of distinct exit bins has the same order. Its finite-range depth can appear close to that of a power-law gap even when the asymptotics differ. The inverse-power correlation curves of Fig.~\ref{fig:rg}b instead have a uniform upper bound on depth. Thus the robust feature is pruning driven by spectral gaps. The logarithmic law has a specified class of gap profiles.
+
+Figure~\ref{fig:rg}c shows that total relevant information and information about the original data both decline. The order of removal separates high and low canonical correlations. This distinction is indexed by covariance, without requiring that the stronger coordinates have large physical wavelengths. In Fig.~\ref{fig:robust}c the spectral families also differ in the amount of information they carry initially. The inset uses absolute nats throughout.
+
+\subsection{Finite-tower checks}
+For every depth the exact run constructs a uniform binary projection tower with two terminal states, optimizes the terminal law, and lifts it with tilted reference conditionals. Since those conditionals differ from the Gibbs lifts, the gaps are positive. The direct microscopic free energy matches the stacked identity to floating-point precision. In the approximate run the same type of lift is combined with bounded action perturbations. The upper bound grows additively, and the actual regret grows across the displayed depths. Neither the plots nor the theorem assert a linear lower bound for arbitrary approximate maps.
+
+At fixed positive temperature one has
+$\min A\le -\beta^{-1}\log\E_\mu e^{-\beta A}\le\E_\mu A$.
+The first inequality is the zero-temperature Bellman lower bound, and the second evaluates the free energy at the reference law. Their differences from the finite-temperature result compare two approximations of a fixed objective. Fig.~\ref{fig:robust}d shows the values and the reference-law excess. The tower example uses a uniform, unoptimized mean-field law, with the term mean field referring to its use of conditional reference means.
+
+\begin{table}[htbp]\centering\small
+\caption{Numerical results from the deterministic experiment driver. Order and compatibility estimates at $\gamma=1.80$ are means with one Monte Carlo standard error shown for $m$. Depth excludes the terminal extinction except where stated.}
+\label{tab:numerics}
+\begin{tabularx}{\linewidth}{@{}p{.40\linewidth}Y@{}}
+\toprule
+Observable & Result \\ \midrule
+Circle at $\gamma=1.80$ & $m=0.62361968$, $p=69.44508\%$ \\
+Circle finite-size $m$ at $\gamma=1.80$ &
+$0.63962\pm0.00044$ ($n=20$), $0.62918\pm0.00069$ ($n=60$), $0.62453\pm0.00060$ ($n=200$) \\
+Potts coexistence ($q=3,4,6$) & $0.490157$, $0.475877$, $0.450493$, respectively \\
+Spherical uniaxial coexistence & $\gamma_c=1.207839$, jump $m=0.148852$ \\
+Gap slopes on logarithmic axes & $1.9991$ (circle), $1.9996$ (von Mises), $1.9990$ (polynomial), $1.0382$ (sphere) \\
+Pruning depth at $d=2048$ & Power law $19$, perturbed $19$, stretched exponential $20$, lattice Laplacian $33$, constant $0$ ($1$ including extinction) \\
+Relevant information, $d=256$ & $540.749$ nats after step one and $71.005$ after step twelve \\
+Maximum continuum iteration residual & $1.61\times10^{-14}$ in squared correlation \\
+Maximum exact tower residual & $6.66\times10^{-16}$ in free energy \\
+Approximate tower at $L=10$ & Actual error $0.308637$ with bound $0.644508$ \\
+Four-state crossover & $\beta=0.692161$, with $A_1^{(1)}(1)=0.693102$ \\
+Map selection & Bit accuracies $0.50$ (myopic) and $1.00$ (joint), with maximum Gaussian coordinate loss $0.145167$ nats \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\mvfigure{mv_fig4_universality_robustness}{Kernel and spectral comparisons. (a) Order under horizontal rescaling by transition strength, using coexistence for the spherical uniaxial branch. (b) Free-energy gain against absolute excess strength. (c) Nonterminal pruning depth and absolute retained information at dimension $256$. (d) Exact Gibbs optimum between its Bellman and reference-mean bounds. The inset shows the excess of the latter.}{fig:robust}
+\FloatBarrier
+
+\subsection{Wilsonian connections}
+Wilsonian coarse-graining reduces the description of a physical system while preserving specified large-scale effects \cite{wilson}. Information-based approaches identify relevant observations or distinguishable perturbations and compare coarse descriptions by their retained information \cite{beny,koch,gordon}. Here the retained directions are linear canonical modes of a Gaussian relevance channel. Their squared correlations determine survival time and their common cutoff defines a semigroup in resolution. The model supplies a relevance variable, and changing it changes the spectrum. Relating the modes to scaling operators of a particular field theory requires a matching between covariance, physical observables, and the field-theoretic flow.
+
+Information decay gives a resolution ordering without a microscopic Hamiltonian. Equation~\eqref{eq:c} is a $c$-function in the limited sense of a monotone along a coarse-graining flow. Its definition uses finite-dimensional mutual information, while Zamolodchikov's theorem concerns a local two-dimensional field theory and a function with fixed-point values tied to conformal central charge \cite{zamo}. No central charge appears in the Gaussian expression. An effective theory becomes economical here when weakly relevant modes can be removed at low cost in predictable information. Neither the resulting scale index nor its additive continuum parameter is elapsed physical time.
+
+\subsection{Variational operations}
+\begin{enumerate}
+\item Exact conditional marginalization pushes an exponential weight through a specified map with its reference measure. It is an equality of partition weights and yields the conditional KL remainder.
+\item Bellman minimization retains minima or cost-to-go values under composition of maps. It is the cold limit of the finite conditional soft minimum.
+\item Myopic greedy optimization picks a locally attractive branch or map using an intermediate score. Global validity requires information about continuation values or a geometric structure such as the canonical Gaussian composition. The two counterexamples expose different failures.
+\item Euclidean free-energy minimization treats the law as a variational variable and minimizes a real action expectation plus relative entropy. With a positive reference and finite positive temperature it is strictly convex in the law. A cold limit can concentrate on real action minimizers under the stated support conditions. The action as a function of configurations can itself be nonconvex.
+\item Lorentzian stationary action requires $\delta S=0$ under admissible variations. A stationary point can be a saddle, and a formal quantum path integral weights paths by phases $e^{iS/\hbar}$. Positive conditional weights use sums of nonnegative terms and give KL gaps with a fixed sign. Lorentzian phases may cancel and cannot supply that argument. A complex-amplitude principle or a justified Wick continuation with appropriate reconstruction assumptions would be an additional postulate.
+\end{enumerate}
+
+\subsection{Evidence and open questions}
+The Lean modules check real-valued scalar and finite-law statements under their explicit hypotheses. The passage from the product probability to the thermodynamic variational principle invokes classical large deviations. The Gaussian existence and modal reduction theorem and the quasi-arithmetic representation theorem are imported. The derivations here combine those results with the model-specific identities. The numerical results test concrete branches, finite-system expectations, and approximate-action examples. They provide neither a proof of global uniqueness for arbitrary kernels nor a guarantee about every microscopic spectrum.
+
+The existence of a relevance variable for a physical system, the selection of its reference law, and the relation between the resulting spectrum and locality are separate modeling questions. It is open whether broader ensembles favor spectra with many distinguishable cutoff events or whether other divergences give useful scale-consistent coarse actions. A Lorentzian extension would have to supply a complex or reconstruction structure and independently justify its physical semantics. This work establishes no derivation of quantum mechanics or general relativity.
+
+\subsection{Numerical methods}
+\begin{quote}\small\ttfamily experiments/multiscale\_variational\_results.json\end{quote}
+It stores the numerical series, model parameters and checks used in the figures.
+We compare fresh runs in the same environment by SHA-256 for all data and figure files. Floating-point and font-library differences can change the bytes across environments. The code records no wall-clock timestamp in the figure files.
+
+\texttt{make check} runs source, dependency and kernel audits and builds the manuscripts. The statement inventory links theorem names to the pinned sources. AI coding and writing assistance was used to implement the experiments, draft and revise the exposition, and check integration with the existing Lean modules. The reproducible data, proofs, and compilation logs provide the evidence for the stated results.
+\section{Geometry from localized compatibility}\label{sec:geometry}
+\subsection{A finite-rank obstruction}\label{sec:rank}
+On the angular circle the integral operator generated by $K_a(\theta,\vartheta)=\tfrac12[1+\sum_j a_j\cos(j(\theta-\vartheta))]$  has
+\[
+ \operatorname{im}K_a \subseteq
+ \operatorname{span}\{1,\cos(j\theta),\sin(j\theta):1\leq j\leq J\}.
+\]
+Every Fourier mode above $J$ is annihilated. The Lean statement certifies the trigonometric representation on integrable inputs and the vanishing on high sine and cosine modes. As an operator on $L^2(\mu)$ this gives rank at most $2J+1$. The constant mode has eigenvalue $1/2$ and the two modes at index $j$ have eigenvalue $a_j/4$. These are statements about the spin angle and carry no metric on the coordinate labels.
+
+The obstruction has two forms. First, the local heat semigroup of the circle Laplacian has strictly positive eigenvalues $e^{-tk^2}$ on every Fourier mode at each finite $t>0$. A fixed truncated kernel cannot equal it or be recovered as the limit of time steps $T_{\varepsilon}$ all supported on the same truncated modes. In the latter case $T_{\varepsilon}f=0$ for every fixed high mode, so $T_{\varepsilon}f\to f$ at time zero fails. Replacing the kernel by its row-normalized version changes none of these zeros. A bounded generator constructed as identity minus the truncated operator would instead have a flat high-mode branch and cannot reproduce the unbounded Laplacian spectrum.
+
+Second, on the site index set any permutation-invariant covariance has the form $dI+c\mathbf1\mathbf1^\mathsf{T}$. It distinguishes the uniform vector and a single degenerate contrast subspace. A permutation-equivariant construction of a deterministic two-index distance likewise assigns one value to every distinct pair, because the permutation action on pairs is transitive. This argument allows random symmetry breaking but identifies the amount of structure available in permutation-invariant two-point summaries. The ring heat comparator in Figure~\ref{fig:controls} supplies adjacency explicitly, giving a dispersion $4\sin^2(k/2)$ at lattice wave number $k$. The low-wave-number quadratic law comes from that adjacency.
+
+\subsection{Localized continuum operator}\label{sec:witten}
+Consider an unordered sample from the selected first-harmonic density $\rho_h(\theta)=e^{h\cos\theta}/I_0(h)$ in a frame aligned with the ordered phase. Connect samples by
+\[
+ k_\varepsilon(\theta,\vartheta)
+ =\exp\!\left(\frac{\cos(\theta-\vartheta)-1}{\varepsilon}\right).
+\]
+Relabeling the samples conjugates the matrix of weights by a permutation. Each realized matrix depends on the realized angular differences. This equivariance is compatible with the flat contrast spectrum of a deterministic invariant matrix or averaged covariance.
+
+Let $q_\varepsilon$ denote the kernel row sum against the sampling measure. Divide $k_\varepsilon$ by $\sqrt{q_\varepsilon(\theta)q_\varepsilon(\vartheta)}$ and row-normalize to the Markov operator $P_\varepsilon$. This is the $\alpha=1/2$ normalization of Coifman and Lafon \cite{coifmanlafon}. The local Gaussian has variance $\varepsilon$ to leading order, so the positive graph generator uses $2(I-P_\varepsilon)/\varepsilon$. In the population calculation the normalized kernel acts by the ratio of smoothings of $gf$ and $g$, where $g=\rho_h/\sqrt{q_\varepsilon}$. Up to an angle-independent factor $g$ tends smoothly to $\sqrt{\rho_h}$. The normalized smoothing has expansion $v+\varepsilon v''/2+o(\varepsilon)$ on smooth periodic functions. Subtracting the denominator correction gives $f''+2(\log\sqrt{\rho_h})'f'$ for the Markov generator. Thus the positive continuum operator is
+\[
+ L_h f=-\rho_h^{-1}(\rho_h f')'.
+\]
+The empirical-to-population step requires enough sampling at the shrinking bandwidth. The diffusion-map limit supplies the continuum identification under sampling and bandwidth control. Figure~\ref{fig:complete}c measures the spectral approximation for randomly permuted stratified von Mises draws and an iid von Mises control with its own bandwidth schedule.
+
+Multiplication by $s=\sqrt{\rho_h}$ is unitary from $L^2(\rho_h\dd\mu)$ to $L^2(\dd\mu)$. The product rule gives $sL_h f=-(sf)''+(s''/s)(sf)$, so the Witten-Schr\"odinger operator on periodic functions is
+\[
+ H_h=-\partial_\theta^2+V_{\mathrm{eff}}(\theta),
+ \qquad V_{\mathrm{eff}}(\theta)=\frac{h^2}{4}\sin^2\theta-\frac h2\cos\theta.
+\]
+The quadratic form of $L_h$ is $\int |f'|^2\rho_h\dd\mu$. Its constant ground mode gives the exact zero-energy ground state $\psi_0=s$. The forward Fokker-Planck operator on densities uses the inverse multiplication by $s$. Lean verifies both conjugation identities, the potential and ground state, and failure of the opposite cosine sign at $h>0$. Lean also checks the uniform-density heat generator limit on Fourier modes, with dispersion $k^2$, and the permutation-invariant matrix and flat-variance identities.
+
+The metric topology enters through $S^1$, and $\varepsilon$ supplies the neighborhood scale. The differential operator, spectral dispersion and confining potential follow from the localized weights and selected density without a spatial lattice on the sample labels. The proof of the similarity identities and the numerical spectral estimates have different scopes from the diffusion-map sampling limit.
+
+\subsection{Coarse representations}\label{sec:hierarchy}
+For a normalized zero-sum Haar contrast $v$, an exchangeable covariance gives $v^\mathsf{T}(dI+c\mathbf1\mathbf1^\mathsf{T})v=d$. Reblocking or scrambling such a covariance leaves detail variances unchanged. Block averaging can still reduce variance, so a drop in the variance of means is insufficient evidence of scale structure. The hierarchical Gaussian control assigns independent block effects at successive dyadic scales and produces scale-dependent detail variances. Scrambling the coordinates provides a control on whether the imposed partition aligns with the covariance.
+
+The companion multiscale formalization has two relevant domains. Gaussian information bottleneck transformations contract squared canonical correlations through a clipped M\"obius map. A closing spectral gap can yield many pruning scales, and an exchangeable spectrum has a single collective drop. Also, on fixed coarse maps, conditional Gibbs reduction decomposes the fine variational cost into a coarse cost and a sum of conditional relative entropies. For a single map $Y=\pi(X)$ and a reference $Q$, the identity
+\[
+\KL(P_X\|Q_X)=\KL(P_Y\|Q_Y)+\E_{P_Y}\KL(P_{X\mid Y}\|Q_{X\mid Y})
+\]
+makes the contraction explicit. Repeated application gives a tower, with equality when each conditional law agrees with the corresponding Gibbs conditional. Neither construction recovers spatial neighbors from an isotropic site ensemble. A field-theoretic renormalization group requires control of a spatial limit and local interactions \cite{gordon}.
+
+\section{Relational cycles and homology}\label{sec:phase-cycles}
+On a finite undirected multigraph \(G=(V,E)\) with \(c(G)\) connected
+components, let \(\partial_1:\mathbb F_2^E\to\mathbb F_2^V\) be
+the incidence map. The transpose sends a vertex labeling to its edge
+differences, so its kernel consists of labelings constant on components.
+Thus \(\operatorname{rank}\partial_1=|V|-c(G)\) and
+\[
+ C(G)=\ker\partial_1,\qquad |C(G)|=2^{|E|-|V|+c(G)}.
+\]
+For a finite chain complex with \(\partial_1\partial_2=0\), let
+\(Z_1=\ker\partial_1\), \(B_1=\operatorname{im}\partial_2\) and
+\(H_1=Z_1/B_1\). Every quotient fiber is a coset of \(B_1\), giving
+\(|Z_1|=|B_1||H_1|\). These identities are verified in
+\texttt{RelationalCycleSpace}.
+
+Counts under uniform linear constraints depend only on rank.
+Two four-bit rank-two checks have four admissible configurations.
+Fixing the first two bits leaves either free bit unrecoverable if erased.
+The two checks \(x_1=x_2\) and \(x_3=x_4\) allow recovery of any single
+erasure. This gives a rank-blindness counterexample for compatibility volume.
+
+The topology of \(S^1\) belongs to the internal configuration coordinate.
+The homology above belongs to a chosen constraint complex. A physical
+spatial topology would require correspondence with physical locality
+and observables. Quantum phase topology further requires a state or
+Hamiltonian, a locality class and phase invariants. Neither a count of
+allowed configurations nor a nonzero \(H_1\) identifies those structures.
+\FloatBarrier\part{Observers and Dynamics}
+\section{Shared and local internal records}
+A record can be a variable generated from the internal states being measured. Write two binary states as $x,y\in\{-1,1\}$ with reference density $(1+\kappa xy)/4$. The shared record $r$ is emitted with $P(r\mid x,y)=(1+\lambda rxy)/2$. Bayes' rule changes the selected-record correlation at $r=1$ to $(\kappa+\lambda)/(1+\kappa\lambda)$, because each marginal remains symmetric. An independent bit flip on the record reduces its effective coefficient. In the local comparison two independent draws from the same emission rule are made conditional on the internal states. The record channel is supplied in every case, and the word endogenous refers to the dependence of its outcome on the states.
+
+Conditioning the first channel at $r=1$ increases the parity correlation for positive $\lambda$ and $|\kappa|<1$. Conditional mutual information $I(x;y\mid R)$ also averages over all records, so it answers a different question from correlation at the selected record. The shared, noisy and local comparisons in the annealed and quenched figure in Paper II \cite{lawselection} use one specified record model with explicit emission and noise probabilities. They provide a control for the effect of observing a shared variable.
+\subsection{Nested-record consistency}\label{sec:clock}
+Let $C$ be the cross-covariance matrix between two channels' vectors of centered record bits, indexed by internal record states. If $C\ne0$, define
+\[
+ R_{\rm clock}=\frac{s_1(C)^2}{\sum_k s_k(C)^2},
+\]
+where the singular values are arranged in decreasing order. The score is the fraction of squared Frobenius norm captured by the best rank-one approximation. A shared scalar record with conditionally independent channels gives rank one when
+$\E[A_i\mid L]=a_i L$ and $\E[B_j\mid L]=b_j L$ for centered variables and a centered latent record, $C_{ij}=a_i b_j\operatorname{Var}(L)$. A cycle with a shared angular variable can supply two modes, while independent exchangeable channels have zero population cross-covariance. The finite-sample noise yields a generally nonzero empirical matrix in the last case.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Mean empirical record score from the archived controls. The nested state order comes from inclusion of retained records.}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Record ensemble & Mean $R_{\rm clock}$ \\ \midrule
+Exchangeable & 0.39192 \\
+Cyclic & 0.55696 \\
+Nested, replacement probability $0.20$ & 0.97787 \\
+Nested, replacement probability $0.05$ & 0.99966 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The score is invariant under separate permutations of the row and column indices. Consequently it cannot determine direction, ordering, or clock calibration by itself. Record inclusion supplies the precedence in the nested control. The operational question is whether two record channels share a dominant consistency coordinate. Identifying proper time would also require additivity, a stable calibration across systems, and a causal or metric interpretation. Page and Wootters start from quantum subsystems and conditional dynamics \cite{page1983}. The present score uses classical records.
+
+\section{Conditional clock reconstruction}
 \subsection{Order and logical depth}
 We distinguish four objects: the logical order of dependencies, the orientation of records, the metric duration assigned to a path, and the phenomenology of temporal experience. A representation useful for prediction may explain the statistical prevalence of the first three, conditional on structure, but does not itself derive the last one.
 
@@ -346,7 +919,7 @@ A reversible copy operation $(X,M)\mapsto(X,M\oplus X)$ acting on an initially b
 
 If an involution $\Theta$ reverses all candidate orientations, and the prior, cost, and observer likelihood are invariant under $\Theta$, then $P(W\mid\Ocal)=P(\Theta W\mid\Ocal)$. The ensemble has no selected global orientation. It may nevertheless contain oriented observers in symmetry-related regions. Selection of one universal arrow requires a non-symmetric boundary or a specification of spontaneous symmetry breaking. The subjective feeling of passage remains a separate explanatory question.
 
-\section{Causal geometry}
+\section{Conditional causal geometry}
 \subsection{Local dependency order}
 Consider a static directed network of nodes $(n,j)\in\mathbb Z^2$ with edges from $(n,j)$ to $(n+1,j+\delta)$ for $\delta\in\{-1,0,1\}$. The coordinates initially label only dependencies. If each edge permits a possible information influence, the transitive closure yields
 \begin{equation}
@@ -433,7 +1006,7 @@ Consider a coarse-grained quadratic theory with kinetic coefficients $a_i,b_i>0$
 \end{equation}
 Here $\ell$ is a scale parameter and the weighted coupling graph is connected. The mean $\bar c$ is conserved and $c-\bar c\mathbf1$ decays exponentially, as follows from the positive nonzero spectrum of its graph Laplacian. This is a demonstrable consensus mechanism, not the beta function of a derived field theory. Anber and Donoghue give actual interacting-field examples of velocity convergence, often logarithmically slow \cite{anber2011}. Observer selection might favor the shared geometry because it permits reusable predictions and cross-process calibration, but the magnitude of that advantage and its basin of attraction remain unknown. The theory must also exclude or constrain anisotropic scaling, multiple persistent causal cones, and preferred frames.
 
-\section{Proper time}
+\section{Proper time under metric assumptions}
 For a timelike trajectory $\gamma$ in a Lorentzian metric of signature $(+---)$, define
 \begin{equation}
  \tau[\gamma]=\frac1c\int_\gamma\sqrt{g_{\mu\nu}\,dx^\mu dx^\nu}.
@@ -449,6 +1022,110 @@ A second illustration is the Jacobi construction of classical relational dynamic
 For a nonzero tangent, varying $e$ gives $e=\sqrt{h_{ij}q'^iq'^j/[2(E-V)]}$. Thus the action reduces to $\int\sqrt{2(E-V)h_{ij}dq^idq^j}$, and the emergent mechanical clock is $dt=e\,d\lambda$. A unit-speed geodesic of this Jacobi metric becomes a fixed-energy mechanical trajectory under this clock, as derived in Appendix~\ref{app:jacobi-mechanical-clock}. It exemplifies the desired inversion from stationary path relations to an internal time, without establishing those particular relations from the anthropic measure.
 
 
+\section{Observer-weighted OS reconstruction}\label{sec:rp}
+\subsection{Finite matrix classification}
+Let a reflection exchange two finite halves labeled by $X$ and identify each half with the same index set. Let $P_{xy}$ be the joint probabilities after identifying the reflected configurations and assume $P$ is positive semidefinite (PSD). In this setting the reflection form is $f^*Pf$. A real weight $W_{xy}$ modifies the underlying joint entries by the Hadamard product $P\circ W$. When the entries of $W$ are nonnegative and the total mass $Z_W=\sum_{xy}P_{xy}W_{xy}$ is positive, the conditioned reflection form is $Z_W^{-1}f^*(P\circ W)f$.
+
+\begin{proposition}\label{prop:rp}
+On a nonempty finite index set, a real weight preserves positive semidefiniteness under entrywise multiplication for every reflection-positive probability matrix if and only if the weight is PSD. Nonnegative entries and positive surviving mass suffice in addition for normalized probabilistic conditioning.
+\end{proposition}
+
+\begin{proof}
+A weight of the form $W_{xy}=\sum_a w_a(x)w_a(y)$ is PSD by its Gram representation, and every real PSD matrix admits this representation. Given Gram vectors $u_x$ for $P$ and $v_x$ for $W$, the vectors $u_x\otimes v_x$ have Gram matrix $P\circ W$. This is the Schur product theorem. Division by positive $Z_W$ preserves the PSD inequality and gives total probability one. Conversely take $P$ to be the constant uniform matrix with entries $|X|^{-2}$. Its form is the nonnegative square of a mean. Then $P\circ W=|X|^{-2}W$ and universal preservation forces $W$ to be PSD.
+\end{proof}
+
+When both halves condition on the same latent record category $a$, nonnegative factors $w_a(x)$ and $w_a(y)$ give the Gram weight after summation over $a$. The condition is universal over base matrices. For one fixed base matrix, its zeros and support can allow other weights. A nonnegative weight can fail even for the uniform base. For a two-element set the weight which accepts only opposite configurations has matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The unnormalized reflected quadratic form on $(1,-1)$ is $-1/2$, and positive normalization leaves its sign negative. This failure shows that probabilistic admissibility alone does not ensure reflection positivity.
+
+\subsection{OS quotient and transfer}\label{sec:local-os}
+For a finite real PSD reflection matrix $M$, let $\mathcal{N}_M=\{f:f^\mathsf{T}Mf=0\}$. Cauchy-Schwarz for $f^\mathsf{T}Mg$ makes every null vector pair to zero with every vector. Hence $f^\mathsf{T}Mg$ descends to a positive-definite inner product on $\mathcal{H}_M=\R^X/\mathcal{N}_M$. This finite-dimensional space is complete. The quotient identifies isometrically with $\operatorname{ran}M^{1/2}$ via $[f]\mapsto M^{1/2}f$. Lean checks the form inequality, the quotient positivity and completeness.
+
+Let $T$ be a symmetric PSD transfer, and apply the same nonnegative local likelihood $w(x)$ for a fixed record at each step. Write $D_w=\operatorname{diag}(w)$. Splitting the likelihood between adjacent endpoints weights each interior state once and gives the transfer
+\[
+ T_w=D_w^{1/2}T D_w^{1/2}\succeq0.
+\]
+Summing over intermediate states gives the exact integer-step law $T_w^{k+\ell}=T_w^kT_w^\ell$. Scalar normalization per step by $\lambda_{\max}>0$ preserves it. With a strictly positive spectrum, or on the positive spectral support of a nonzero $T_w$, take
+\[
+ H_w=-\log(T_w/\lambda_{\max})\succeq0,\qquad
+ S_w(s)=e^{-sH_w},\quad U_w(t)=e^{-itH_w}.
+\]
+For $M=T_w$ the positive spectral support is the isometric image of the OS quotient, and the unitary evolution acts on its complexification. $S_w(s)$ interpolates the normalized transfer powers and has the Euclidean semigroup law for $s\geq0$. The energies are $-\log(\lambda_i/\lambda_{\max})$. The complex phases have modulus one and multiply under addition, giving the exact finite-dimensional Lorentzian unitary group. Lean checks the PSD sandwich, integer semigroup law and spectral unitary construction with strictly positive eigenvalues. Figure~\ref{fig:complete}d reports numerical residuals for this construction.
+
+\subsection{Cross-time obstruction}\label{sec:nonmarkov}
+Let $T=\tfrac12\mathbf1\mathbf1^\mathsf{T}$ on two states, with observer weights $W_1=\mathbf1\mathbf1^\mathsf{T}$ and $W_2=I$ at separations one and two. The two-step observer accepts paths whose separated endpoints agree. With $M_W(k)=T^k\circ W_k$ the resulting matrices are $M_W(1)=T$ and $M_W(2)=I/2$. Each cut is PSD with minimum eigenvalues $0$ and $1/2$, respectively. But $M_W(1)^2=T$ and
+\[
+ \|M_W(2)-M_W(1)^2\|_F
+  =\left\|\begin{pmatrix}0&-1/2\\-1/2&0\end{pmatrix}\right\|_F
+  =1/\sqrt{2}.
+\]
+Lean verifies the PSD cuts and failure of the semigroup identity. The calculated norm and Figure~\ref{fig:complete}d quantify the defect even though each observed cut preserves reflection positivity.
+
+\subsection{Continuum reconstruction and action}
+The finite classification controls one reflection. The continuum Osterwalder-Schrader reconstruction concerns an entire family of Schwinger distributions \cite{os1973,os1975}. It requires appropriate Euclidean covariance, symmetry, regularity and reflection positivity for observables supported in positive Euclidean time, together with the relevant growth and clustering conditions for the desired reconstruction. A scaling limit must first exist on a consistent algebra of observables, with time translations and a meaningful reflection in that limit. Positivity can pass to limits of convergent finite reflection forms on a suitably identified observable class. The finite calculation supplies neither the convergence nor the geometry needed for that identification.
+
+A positive transfer semigroup and a Hamiltonian generator require compatibility with translations and continuity on the reconstructed Hilbert space. Analytic continuation and locality require additional control of the Euclidean correlation functions. A Lorentzian stationary action also needs a specification of the fields, allowed variations, and dynamics generated by that action. The Euclidean configuration tilt is a positive probability weight, with a relative-entropy variational principle. A Lorentzian path amplitude is oscillatory. Its stationarity cannot be read off from domination by positive probability alone.
+\lsfigure{ls_fig5_geometry_clock_rp}{A local ring heat kernel retains all lattice modes, whereas a fixed Fourier compatibility has a strict cutoff. Exchangeable and hierarchical covariances differ in the detail modes. Nested records give a concentrated singular spectrum. A shared Gram weight preserves the finite reflection form, and a non-PSD off-diagonal weight gives a negative eigenvalue.}{controls}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/ls_fig6_quenched_witten_os.pdf}
+\caption{Sparse thresholds, localized geometry and observer-weighted evolution. (a) At $b=0.8$ and $n=256,512$, $\chi_n^{-1}$ at $\gamma=1.5$ falls from $0.027994$ to $0.014408$ for ER and stays near $0.147$ for degree three. For degree four at $\gamma=2$, it falls from $0.010268$ to $0.005225$. (b) Tree correlations follow $(b/2)^\ell$. The distinct-pair comparator closes $44.9\%$ of the mean absolute order gap over the $n=32$, $b=0.65$ grid and $70.7\%$ at $M/n=1.5$. (c) For $h=2$ the eight-eigenvalue RMSE decreases from $1.8550$ to $1.1649$ to $0.5730$ at $n=256,512,1024$. The iid control at $n=1024$ has RMSE $1.5561$. (d) Unitarity and group residuals are below $7.3\times10^{-15}$. The cross-time cuts have minimum eigenvalues $0$ and $1/2$ and a semigroup defect of $1/\sqrt2\approx0.7071$.}\label{fig:complete}
+\end{figure}
+\FloatBarrier
+\section{Stationarity and persistent records}\label{sec:phase-record}
+A stationary distribution leaves the dynamical generator unidentified.
+For the uniform law on two states let
+\[
+ T(a)=\frac12
+ \begin{pmatrix}1+a&1-a\\1-a&1+a\end{pmatrix}.
+\]
+The constant and contrast modes have eigenvalues \(1\) and \(a\).
+For \(0\leq a<1\) the transfer is reversible, stochastic and PSD, and
+the relaxation rate depends on \(a\). For \(a>0\), the logarithmic
+generator has contrast eigenvalue \(-\log a\). One can also compare the
+discrete generators \(I-T(a)\), including the case \(a=0\).
+
+The cross-time cuts in Section~\ref{sec:nonmarkov} admit a finite Markov
+dilation. Keep a binary record \(R\) of the initial system value and
+define \(A_{(x,r),(y,s)}=\frac12\mathbf1_{r=s}\) on \(X\times R\).
+Initialize with \(r=x\). The transfer refreshes \(x\) uniformly and
+retains the record. Its two uniform system blocks are symmetric PSD
+and stochastic. Its powers compose exactly,
+\(A^{k+\ell}=A^kA^\ell\). Summing the output record at one step
+recovers \(\mathbf1\mathbf1^\mathsf T/2\). At two steps require \(y=r\)
+before summing, which recovers \(I/2\). The two output maps observe
+different events. The semigroup identity on the enlarged state space
+holds even though the two reduced observed cuts fail to compose.
+\texttt{ObserverDynamicsConsistency} checks the two-state spectrum and
+non-uniqueness, enlarged stochasticity, positivity, exact semigroup
+and recovery of the cuts.
+\section{Prospective tests of temporal representations}
+TongWorld becomes testable as a model of representation selection before it becomes a theory of fundamental physics. Construct ensembles of finite random constraint networks, with a variety of local factors and graph geometries. Assign variable identities randomly so that a coordinate or layer label is not visible to the learner. Sample both networks with planted temporal-like structures (positive controls) and genuinely unordered, recurrent, or multi-coordinate structures (negative controls and alternative hypotheses). Introduce directed intervention semantics only as an explicit structural choice, and report results separately for directed and undirected ensembles. Use bounded memory and inference budgets to compare observer encodings.
+
+For a task with explicitly specified structural compatibility conditions, an encoding $z_\theta$ is evaluated by its compatibility probability $p_\theta$, memory and computation cost, and held-out predictive and interventional performance. Compare no shared coordinate, a learned scalar coordinate, a vector of coordinates, and a model given the planted ordering as an upper-bound control. Use matched parameter and operation budgets. A high singular-value concentration by itself is not sufficient: common static causes and spatial distances can be low-rank. An emergent temporal candidate must also pass tests of order consistency, interval additivity, independent-clock agreement, and intervention direction.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Candidate quantities for a finite-world experiment. These are proposed metrics, not reported experimental results.}
+\label{tab:metrics}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.30\linewidth}X@{}}
+\toprule
+Property & Quantity & Interpretation\\\midrule
+Observer compatibility & $N^{-1}\log P(\Ocal_N\mid\theta)$ & Large-size selection rate; measure its dependence on representation and cost.\\
+Common coordinate & $s_1^2/\sum_i s_i^2$ & Fraction of variance in first singular mode of a centered, calibrated response matrix.\\
+Interval consistency & $\E|\tau_{AC}-\tau_{AB}-\tau_{BC}|$ & Evaluate on concatenated intervals along the same chosen path.\\
+Clock agreement & $\E(\hat\tau_a-\hat\tau_b)^2$ & Compare independently calibrated clocks on held-out intervals.\\
+Order consistency & Fraction of violated dependencies & A candidate coordinate must respect accessible directed constraints.\\
+Causal usefulness & Held-out intervention success & Distinguishes useful causal structure from mere correlations.\\
+Geometry & $d\log \E N/d\log s$ & Interval-volume scaling where an independent calibrated scale $s$ exists.\\
+Resource efficiency & Gates, memory, depth, precision & Report separately before any weighted scalar cost.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Theorem~\ref{thm:ts-main} resolves order selection in the specified finite intervention model. Section~\ref{sec:order-extensions} covers sparse graphs and bounded-error conditioning for the same signed-parent intervention law. Representations with computational budgets call for a different operational model. For those broader ensembles, the key null hypothesis is that scalar temporal representations are no more prevalent in observer-compatible networks than in comparable non-observer networks after controlling for model class, resource budget, and planted structure. A positive result would require a reliable selection advantage beyond general compression, not merely recovery of a time coordinate already encoded in the generator. A negative result would constrain the proposed observer-selection mechanism in that ensemble. It would not falsify every possible timeless ontology.
+
+\FloatBarrier\part{Physical Reconstruction}
 \section{Quantum reconstruction}
 \subsection{Graph Gaussian models}
 For a finite undirected graph with Laplacian $L_G$, maximize differential entropy subject to constraints on $\E[\sum_i\phi_i^2]$ and $\E[\sum_{(i,j)}(\phi_i-\phi_j)^2]$. Whenever the constraint multipliers produce a positive precision matrix $A=\alpha I+\beta L_G$, the maximum-entropy Gaussian is
@@ -620,7 +1297,114 @@ An independent dimension-selection argument is possible under different premises
 \end{equation}
 Stable orbits require $d<4$. Together these hypotheses give $d=3$. Neither transience nor these particular bound orbits has been proved necessary for observerhood, and the force law assumes a geometric regime already. This is a conditional selection example rather than a universal prediction.
 
-\section{Effective gravity}
+\section{Phase information and topological memory}\label{sec:phase-quantum}
+For a finite normalized distribution \(P\), the classical density and
+phase-dependent quantum state are
+\[
+ \rho_{\rm cl}=\sum_x P(x)|x\rangle\langle x|,\qquad
+ |\Psi_{P,\phi}\rangle=\sum_x \sqrt{P(x)}\,e^{i\phi_x}|x\rangle .
+\]
+The nonnegative square-root choice \(|\Psi_P\rangle\) is an RK-type
+state vector \cite{rk}. A local RK parent Hamiltonian would require
+further structure. Every diagonal observable has the same expectation
+under \(\rho_{\rm cl}\) and the pure state. Their purities are
+\(\sum_xP(x)^2\) and \(1\), giving a strict gap when more than one
+configuration has positive mass. For \(x\ne y\) the Hermitian swap
+\(|x\rangle\langle y|+|y\rangle\langle x|\) has pure-state expectation
+\(2\sqrt{P(x)P(y)}\cos(\phi_x-\phi_y)\) and zero classical expectation.
+Its imaginary quadrature can detect the sine. These identities in
+\texttt{QuantumPhaseIdentifiability} give a no-go theorem for recovering
+coherence or relative phase from a diagonal law alone.
+
+\subsection{Wen's framework and finite controls}
+Wen's topological order classifies features of gapped quantum states
+through robust degeneracy and the structure of their global sectors
+\cite{wen}. Levin and Wen derive solvable string-net Hamiltonians using
+local fusion and recoupling data \cite{levinwen}. Chen, Gu and Wen compare
+gapped states by local unitary equivalence and relate intrinsic
+topological order to long-range entanglement \cite{cgw}.
+These criteria concern the quantum state and the locality of allowed
+operations. They supply the bridge from relational loop constraints to
+a testable quantum reconstruction question.
+
+The toric code and double-semion string-net show why equal loop
+magnitudes can conceal distinct phase structure \cite{kitaev,levinwen}.
+The positive and signed two-loop superpositions in the finite control
+have the same diagonal probabilities and opposite swap expectations.
+The diagonal mixture gives zero swap expectation. This is a
+two-configuration obstruction using a double-semion-motivated sign.
+Certification of a double-semion phase requires a local Hamiltonian
+and its fusion and braiding data.
+
+For a code projector \(P_0\), local indistinguishability asks for
+\(P_0OP_0=c_OP_0\) for operators \(O\) on the stated local supports
+\cite{knilllaflamme}. In the four-qubit \([[4,2,2]]\) code,
+\(P_0=(I+XXXX)(I+ZZZZ)/4\) has rank four. Each one-qubit
+nonidentity Pauli anticommutes with at least one stabilizer, so its
+compression vanishes. Linearity handles all one-qubit observables.
+Lean verifies the projector and Pauli witnesses, including the
+one-site \(Z\) counterexample for the GHZ repetition subspace.
+On the eight-edge \(2\times2\) torus, the star and plaquette checks
+likewise detect each one-edge Pauli. The finite stabilizer enumeration
+verifies rank four and the one-edge witnesses. Rank-one projectors
+satisfy the compression identity automatically, so that identity on
+its own supplies no test of protected logical memory for a single
+state.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.21\linewidth}X X@{}}
+\toprule
+Finite control & Operational comparison & Entanglement scope \\ \midrule
+Product & Trivial rank-one compression & Short-range product state.\\
+Cluster & Rank-one compression on a ring & A short circuit prepares the state when no protecting symmetry is imposed.\\
+Ising repetition & One-site \(Z\) distinguishes the sectors & Symmetry-breaking subspace.\\
+Classical loops & Diagonal mixture with no swap signal & Separable in the displayed basis.\\
+Toric code & Rank-four protected space under one-site tests & Eight-edge torus supplies the finite entropy check.\\
+Signed loop & Opposite swap signal with the same probabilities & A phase witness in a single sector.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The toric-code phase has Kitaev--Preskill constant
+\(\gamma_{\mathrm{TEE}}=\log2\) in the usual entropy convention
+\cite{kp}. In the eight-edge control the specified tripartition
+returns one bit for the subtraction \(-I_3\). The finite subtraction
+can also be nonzero for small signed-loop regions, so the finite
+value alone does not certify a thermodynamic invariant.
+The comparison uses the same one-site compression criterion with
+the stated supports and treats finite entropy subtractions separately
+from intrinsic topological entanglement entropy.
+
+\section{Gauge representations and endpoint defects}\label{sec:phase-gauge}
+For an edge chain \(x\) over \(\mathbb F_2\), each occupied edge
+contributes to two endpoints. Thus \(\sum_v(\partial_1x)_v=0\)
+in \(\mathbb F_2\), and open strings create endpoints in pairs.
+With two prescribed defects at graph distance \(r\), any admissible
+edge set contains a connecting path of length at least \(r\).
+A shortest path attains this bound. For endpoint cost \(\Delta\)
+and nonnegative string tension \(\mu\), the minimum energy is
+\(2\Delta+\mu r\). Positive tension confines this pair in the
+specified energetic sense. At \(\mu=0\) it is separation independent.
+These statements concern the supplied string energy. They do not
+determine a thermal phase or a particle's exchange statistics.
+
+In a toric-code representation, an electric and a magnetic Wilson
+operator that cross once apply anticommuting Pauli factors at the
+crossing and commute elsewhere. This yields \(W_eW_m=-W_mW_e\).
+Lean checks the finite logical Pauli algebra. In the lattice theory the
+sign detects mutual braiding with the specified electric and magnetic
+operators. Gauge-equivalent representatives of a cycle class describe
+a redundancy when observables factor through the quotient. Emergent
+gauge dynamics would additionally require a physical observable
+algebra, an energy or transfer law, and control of the relevant limit.
+
+\lsfigure{tw_fig_quantum_topological_controls}
+{Finite quantum, topological and record controls. The positive, signed and classical loop states have swap signals \(1,-1,0\)
+and purities \(1,1,1/2\), respectively, with identical diagonals. The stabilizer tests
+compare local compression. The string-energy and record panels compare
+the specified tension and transfer models.}
+{quantum-controls}
+\FloatBarrier
+\section{Conditional effective gravity}
 Suppose the local causal cone varies over a smooth effective manifold. A coframe $e^a{}_{\mu}(x)$ identifies local displacements with the standard cone and defines $g_{\mu\nu}=\eta_{ab}e^a{}_{\mu}e^b{}_{\nu}$. Allowing different local coframes permits curvature; it does not specify its dynamics.
 
 A possible microscopic origin of a curvature action is the dependence of Gaussian field multiplicity on geometry. In Euclidean signature, take a smooth compact four-dimensional Riemannian manifold without boundary, with a massive scalar operator $A_g=-\Delta_g+\mu^2$. Assign the unnormalized joint weight $P_0(g)e^{-\frac12\langle\phi,A_g\phi\rangle}$. Integration over $\phi$ produces
@@ -653,170 +1437,7 @@ Its metric variation (with a consistent stress-tensor and curvature convention) 
 \end{equation}
 The four-dimensional Lovelock uniqueness result explains why the Einstein tensor plus a cosmological term is selected among appropriate local, symmetric, divergence-free metric tensors with second-order equations \cite{lovelock1971}. The metric-only premise, smooth manifold limit and truncation of additional operators are nontrivial restrictions. Higher derivatives, extra degrees of freedom and nonlocal terms remain possible. Equation~\eqref{eq:gravityprior} changes a posterior on possible geometries; it does not establish a causal force exerted by observers on spacetime. The measured Newton constant, cosmological constant, and matter content have not been predicted.
 
-\section{Identifiability and finite experiments}
-The previous sections assemble conditional bridges, not a deductive chain starting only from the existence of observers. It is possible to make the obstruction precise.
-
-\begin{theorem}[Anthropic non-identifiability]\label{thm:no-go}
-Let a finite candidate class contain worlds $W_i$ with $L_i=P(\Ocal\mid W_i)>0$ and finite costs $E_i$. If the base measure is unconstrained, then every probability distribution $q_i$ on these worlds is the observer-conditioned distribution for some base measure, even at fixed costs.
-\end{theorem}
-\begin{proof} Choose $\mu_{0,i}=Z^{-1}q_i e^{E_i}/L_i$. In the observer posterior, the unnormalized weight $\mu_{0,i}e^{-E_i}L_i$ is proportional to $q_i$. Normalization gives the required distribution. \end{proof}
-For infinite classes, the analogous construction requires integrability. The finite counterexample already establishes that no unique physical laws follow from unspecified base measure, observer likelihood and cost. The inverse-weight construction permits changing the prior with the desired posterior. The selection limit in Theorem~\ref{thm:ts-main} instead fixes a prior with positive ordered mass and then lets the number of independent tasks grow. The two quantifier orders answer different questions. Further obstructions identify which resource assumptions need operational content.
-
-\paragraph{Machine dependence.} A universal prefix machine $U_*$ can be defined by $U_*(0)=W_*$ and $U_*(1p)=U(p)$ on valid programs $p$ of an existing prefix machine. A chosen finitely describable world then has a one-bit description under a universal machine. Appendix~\ref{app:computational-countermodels} constructs the partial recursive interpreter and its compiler explicitly. The invariance theorem for Kolmogorov complexity bounds differences between fixed machines by constants, but those constants can matter for choosing a single law. Treating a complex instruction as primitive similarly alters operation count unless the cost of the instruction set itself is charged. The apparent distinction between analog native operations and digital virtualization motivates a more principled resource model, rather than resolving this dependence by fiat.
-
-\paragraph{Memory capacity.} Suppose the answers to a complete query family distinguish worlds, and an observer has $m$ memory states. Exact retrieval on a set $S$ requires $|S|\leq m$ because the encoding must be injective there. Conversely, an unrestricted decoder can store a lookup table for any such subset. Every subset with $m$ worlds can be exactly the success set of a capacity-optimal code. A memory-state budget alone therefore leaves the semantic identity of the preferred subset undetermined when decoder description length and acquisition cost are uncharged. Appendix~\ref{app:memory-obstruction} proves both directions. The intervention task in Section~\ref{sec:temporal-selection} specifies a resource that the observer must use to change inconsistent equations.
-
-\paragraph{Observer existence is insufficient.} A finite classical directed Boolean constraint network can realize memory, prediction, communication and arbitrary finite computational protocols. Reversible cellular automata can perform universal computation without a continuum of pure states or $3+1$ geometry. This is a counterexample for the operational definition of observer used here, not a claim to demonstrate subjective consciousness in an automaton. Moreover, any finite experiment tree with finite-precision conditional probabilities can be implemented by a classical sampling table, using global information if necessary. Such a simulator is not necessarily local or efficient, so it does not conflict with Bell's theorem. Observational equivalence does not uniquely identify the underlying machine. Even quantum theory with local reversible dynamics need not be Lorentzian: a tight-binding Hamiltonian $H=J(2I-S-S^\dagger)$ gives $E(k)=2J[1-\cos(ka)]\sim Ja^2k^2$, unlike the linear massless relativistic dispersion.
-
-Consequently a complete derivation of the actual universe cannot follow from the three premises ``high-dimensional patterns, observer existence, computational economy'' without specifying more structure. This negative conclusion is a useful result: it identifies what a successful theory must make independently precise, and avoids replacing the intended derivation with hidden physical axioms.
-
-\subsection{Completed finite order-selection experiments}
-At zero budget and zero memory weight, the full tournament ensemble has its DAG threshold at $2n^3\log n$, with window $N=\lfloor 2n^3(\log n+t)\rfloor$. The companion paper proves that the cyclic trimer count converges to $\operatorname{Poisson}(e^{-t}/3)$, and that all non-modular orientations together have vanishing posterior mass.
-
-The experiment enumerates every labelled tournament at each of the sizes in
-Table~\ref{tab:order-experiment}. Its independent budget law gives equal mass
-to zero and the full budget $n$. A trial with zero budget fails precisely when
-one of its active cycles has odd sign parity. Inclusion--exclusion over
-vertex-disjoint cycles gives exact one-task probabilities. Direct evaluation
-of every signed task verifies the smallest tournament enumeration.
-Representative simulations at larger sizes independently check the
-cycle calculations.
-
-\begin{table}[tbp]
-\centering\small
-\caption{Verified finite posteriors. The tournament rows use the uniform
-census at $N=1000$. The sparse rows sample $2048$ graphs per row at
-edge probability $0.3$ and report the empirical-prior posterior at
-$N=8000$. Full-budget and all-copy controls equal the respective prior
-masses.}
-\label{tab:order-experiment}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Ensemble & Target / total & Prior & Zero failures & Comparison\\
-\midrule
-Tournament, $n=3$ & $6/8$ & 0.750000 & 0.999970 & 0.968204 (bound)\\
-Tournament, $n=4$ & $24/64$ & 0.375000 & 0.986724 & 0.614487 (bound)\\
-Tournament, $n=5$ & $120/1024$ & 0.117188 & 0.861159 & 0.179578 (bound)\\
-Sparse, $n=6$ & $281/2048$ & 0.137207 & 0.978959 & 0.567614 (noisy)\\
-Sparse, $n=8$ & $32/2048$ & 0.015625 & 0.809766 & 0.081749 (noisy)\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[page=1,width=\linewidth]{figures/order_selection_experiments.pdf}
-\caption{Finite selection from independent intervention tasks.
-(a) Exact tournament posteriors (solid) and the single-triangle lower
-bound (dashed). (b) Group means of cyclic likelihood by directed
-triangle count, including overlapping triangles. (c,d) Sparse graph
-posterior with zero failures (solid) or tolerance $\eta=0.005$ (dashed).
-Dotted lines give the empirical prior and both negative controls.}
-\label{fig:order-experiment}
-\end{figure}
-
-The exact tournament posterior exceeds the single-witness guarantee.
-Cyclic groups with more triangles also have faster mean elimination in
-the census (Figure~\ref{fig:order-experiment}). Grouping by all triangles
-differs from certifying vertex-disjoint packs. Sampling directed graphs
-with independent edges gives DAG selection in the exact-conditioning
-runs. The relaxed criterion retains greater weight on cyclic worlds.
-The plotted tolerance exceeds the worst-case guaranteed gap, so
-Eq.~\eqref{eq:selection-noisy} does not imply concentration at that
-tolerance. A second experiment in the focused paper uses a positive
-tolerance below each empirical gap and shows both posterior deficits
-approaching zero.
-
-The deterministic driver is
-\path{scripts/run_order_selection_experiments.py}. It records the full
-tournament histograms, graph-sample results, and simulation standard
-errors in \path{experiments/order_selection_results.json}. The standalone
-paper \emph{The Emergence of Order and Complexity from Computational Constraints} gives the full method and numerical tables.
-
-\subsection{Hierarchical phase diagram}
-\input{derivations/hierarchical-selection-experiment}
-\subsection{Modular census and scaling}
-\input{derivations/modular-hierarchy-experiment}
-
-\FloatBarrier
-\section{Research program}
-\subsection{Prospective tests of temporal representations}
-TongWorld becomes testable as a model of representation selection before it becomes a theory of fundamental physics. Construct ensembles of finite random constraint networks, with a variety of local factors and graph geometries. Assign variable identities randomly so that a coordinate or layer label is not visible to the learner. Sample both networks with planted temporal-like structures (positive controls) and genuinely unordered, recurrent, or multi-coordinate structures (negative controls and alternative hypotheses). Introduce directed intervention semantics only as an explicit structural choice, and report results separately for directed and undirected ensembles. Use bounded memory and inference budgets to compare observer encodings.
-
-For a task with explicitly specified structural compatibility conditions, an encoding $z_\theta$ is evaluated by its compatibility probability $p_\theta$, memory and computation cost, and held-out predictive and interventional performance. Compare no shared coordinate, a learned scalar coordinate, a vector of coordinates, and a model given the planted ordering as an upper-bound control. Use matched parameter and operation budgets. A high singular-value concentration by itself is not sufficient: common static causes and spatial distances can be low-rank. An emergent temporal candidate must also pass tests of order consistency, interval additivity, independent-clock agreement, and intervention direction.
-
-\begin{table}[htbp]
-\centering\small
-\caption{Candidate quantities for a finite-world experiment. These are proposed metrics, not reported experimental results.}
-\label{tab:metrics}
-\renewcommand{\arraystretch}{1.27}
-\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.30\linewidth}X@{}}
-\toprule
-Property & Quantity & Interpretation\\\midrule
-Observer compatibility & $N^{-1}\log P(\Ocal_N\mid\theta)$ & Large-size selection rate; measure its dependence on representation and cost.\\
-Common coordinate & $s_1^2/\sum_i s_i^2$ & Fraction of variance in first singular mode of a centered, calibrated response matrix.\\
-Interval consistency & $\E|\tau_{AC}-\tau_{AB}-\tau_{BC}|$ & Evaluate on concatenated intervals along the same chosen path.\\
-Clock agreement & $\E(\hat\tau_a-\hat\tau_b)^2$ & Compare independently calibrated clocks on held-out intervals.\\
-Order consistency & Fraction of violated dependencies & A candidate coordinate must respect accessible directed constraints.\\
-Causal usefulness & Held-out intervention success & Distinguishes useful causal structure from mere correlations.\\
-Geometry & $d\log \E N/d\log s$ & Interval-volume scaling where an independent calibrated scale $s$ exists.\\
-Resource efficiency & Gates, memory, depth, precision & Report separately before any weighted scalar cost.\\\bottomrule
-\end{tabularx}
-\end{table}
-
-Theorem~\ref{thm:ts-main} resolves order selection in the specified finite intervention model. Section~\ref{sec:order-extensions} covers sparse graphs and bounded-error conditioning for the same signed-parent intervention law. Representations with computational budgets call for a different operational model. For those broader ensembles, the key null hypothesis is that scalar temporal representations are no more prevalent in observer-compatible networks than in comparable non-observer networks after controlling for model class, resource budget, and planted structure. A positive result would require a reliable selection advantage beyond general compression, not merely recovery of a time coordinate already encoded in the generator. A negative result would constrain the proposed observer-selection mechanism in that ensemble. It would not falsify every possible timeless ontology.
-
-\subsection{Multiscale variational crystallization}
-A continuous product ensemble can select nematic order using compatibility alone. A logarithmic tilt of the circle overlap has a global continuous threshold and leaves independent microscopic sign choices equiprobable. In a Gaussian relevance channel, optimizing the representation induces a spectral cutoff without a planted tree. A closing power-law spectral gap yields logarithmically many distinct pruning scales. An exchangeable spectrum has only the final collective drop.
-
-On a fixed tower of coarse maps, conditional Gibbs marginalization decomposes the microscopic free energy into a terminal optimum and conditional relative-entropy gaps when the terminal law is optimal. Approximate actions contribute a sum of local errors. Choosing coarse maps by immediate performance can lose terminal relevance. These results address positive-measure free-energy minimization and its Bellman limit. Lorentzian stationary action requires additional assumptions. The independent treatment, numerical checks, and exact theorem inventory appear in \cite{multiscalevariational}.
-
-\subsection{Foundational law selection}
-A product Haar prior and a projective mixture over a latent nematic director
-share rotational symmetry, exchangeability, and a Haar one-coordinate
-marginal. Their limiting squared order differs. Symmetry and projectivity
-therefore leave independence unidentified. Uniformly subextensive log-density
-perturbations preserve exponential posterior rates. Extensive changes can
-reverse phase preferences.
-
-Optimization over nonnegative Fourier coefficients selects pure laws above
-the noiseless order threshold. Product Haar gives all pure harmonics equal
-partition functions at every finite size. Gaussian phase jitter favors the
-lowest harmonic above its threshold. The law-selection
-companion gives the following results \cite{lawselection}.
-
-\begin{itemize}
-\item On the continuous product circle, Lean derives the joint size and noise
-odds regimes from exponential concentration at unit attenuation. For growing
-harmonic support it verifies first-mode mass loss at subcritical noise,
-the theta-series limit in the critical window, and exponential cutoff
-overwhelm. Conditional normalization still removes marginal law evidence
-when the configuration is unobserved.
-\item The analytic law at $\gamma_n=1+u/\sqrt n$ has radial density
-proportional to $r\exp(ur^2-3r^4/4)$. Lean checks the Bessel and Cram\'er
-estimates, local exponent and quartic tail, radial moments, and XY comparison.
-The full weak and moment limit uses analytic Kluyver and tilted Fourier inversion.
-\item The continuous graph proofs give tree neutrality, exact cycle weights
-and path correlations, and a strict matched Jensen gap for the three-edge
-ensemble. The Bethe instability is at $\gamma=1/b$ for Erd\H{o}s-R\'enyi
-branching and $\gamma=1/b+1/2$ for regular branching. Finite samples support
-this comparison. A sparse quenched free-energy limit remains open.
-\item Localized compatibility on the internal circle produces the reversible
-diffusion operator in the diffusion-map limit. Lean verifies its equivalence
-to the Witten-Schr\"odinger operator with
-$V_{\mathrm{eff}}=h^2\sin^2\theta/4-h\cos\theta/2$ and ground state
-$\sqrt{\rho_h}$. The circle supplies the topology and the shrinking kernel
-supplies the scale.
-\item Finite reflection positivity gives a complete OS quotient. A
-time-local observer transfer yields a Euclidean semigroup and, on positive
-spectral support, a nonnegative Hamiltonian and a real-time unitary group.
-A cross-time counterexample preserves positivity at each cut and breaks
-the semigroup law.
-\end{itemize}
-Locality without a supplied manifold, the continuum
-Osterwalder-Schrader axioms, Lorentzian field dynamics, and induced gravity
-remain open in the selection framework.
-
+\section{Open reconstruction questions}
 \subsection{Testing universality}
 The next stage is to compare ensembles by their effective response operators. On a graph, the return kernel $P(s)=|V|^{-1}\tr(e^{-sL_G})$ defines a scale-dependent spectral dimension $d_s(s)=-2\,d\log P(s)/d\log s$. A regime $P(s)\propto s^{-D/2}$ indicates effective spectral dimension $D$; it does not establish a Lorentzian manifold. One should separately measure causal-order structure, reflection positivity of candidate transfer kernels, common limiting velocities, and approximate geometric locality. A test of Eq.~\eqref{eq:universality} requires demonstrating robustness across base ensembles, resource definitions and regulator choices, rather than tuning a single generator until it reproduces the desired laws.
 
@@ -840,13 +1461,12 @@ Universal convergence & Conjecture & Prove dominance of the required universalit
 \end{tabularx}
 \end{table}
 
-\section{Conclusion}
+\subsection{Conclusions}
 Limited control resources select a common dependency order in the finite ensemble constructed here. The mechanism has an operational cause. Cyclic worlds admit local tasks whose equations contradict one another, and resolving those contradictions consumes intervention resources. Ordered worlds evaluate every task without repair. Independent successful tasks therefore concentrate the world distribution on the ordered class, overcoming its small initial fraction under the uniform prior. The selected rank applies to all supported tasks and is unchanged by renaming variables. At positive zero-budget mass, autonomous memory can favor disjoint cyclic triples while preserving a total macroscopic order. Recursive grouping adds nesting scales through a new tournament on the blocks at each scale.
 
 The result survives changes in positive intervention prices and independent local sampling probabilities. Its negative controls identify the roles of task diversity and scarce control. Sufficient resources for every task remove the advantage, as do local rules that always admit a common constant solution. Memory capacity alone also fails to identify which semantic world class should be favored.
 
-A common logical order is one component of physical time. The remaining constructions show how calibrated responses, causal volume, and operator structure yield duration and conditional physical laws. Establishing that those additional structures are themselves typical requires further specified selection mechanisms. TongWorld now contains a proved finite case in which operational usefulness changes world structure, together with mathematical conditions for pursuing that question beyond the order model.
-
+A common logical order supplies a coordinate for the stipulated dependencies. The remaining constructions show how calibrated responses, causal volume, and operator structure yield duration and conditional physical laws. Establishing that those additional structures are themselves typical requires further specified selection mechanisms. TongWorld now contains a proved finite case in which operational usefulness changes world structure, together with mathematical conditions for pursuing that question beyond the order model.
 \clearpage
 
 \appendix
@@ -872,12 +1492,95 @@ A common logical order is one component of physical time. The remaining construc
 \input{derivations/two-state-entropy}
 \input{derivations/exact-memory}
 \input{derivations/computational-countermodels}
+\section{Declaration map for scale and transfer}
+\subsubsection*{EndogenousGeometryAndOS}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.83\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{permutation\_\allowbreak invariant\_\allowbreak matrix\_\allowbreak form} & \ref{sec:rank} \\
+\texttt{permutation\_\allowbreak invariant\_\allowbreak zero\_\allowbreak sum\_\allowbreak variance\_\allowbreak flat} & \ref{sec:rank} \\
+\texttt{witten\_\allowbreak schrodinger\_\allowbreak similarity\_\allowbreak identity} & \ref{sec:witten} \\
+\texttt{fokker\_\allowbreak planck\_\allowbreak schrodinger\_\allowbreak similarity\_\allowbreak identity} & \ref{sec:witten} \\
+\texttt{crystallized\_\allowbreak vonMises\_\allowbreak witten\_\allowbreak potential} & \ref{sec:witten} \\
+\texttt{crystallized\_\allowbreak witten\_\allowbreak ground\_\allowbreak state} & \ref{sec:witten} \\
+\texttt{crystallized\_\allowbreak opposite\_\allowbreak sign\_\allowbreak ground\_\allowbreak state\_\allowbreak counterexample} & \ref{sec:witten} \\
+\texttt{heat\_\allowbreak kernel\_\allowbreak continuum\_\allowbreak generator\_\allowbreak on\_\allowbreak fourier} & \ref{sec:witten} \\
+\texttt{os\_\allowbreak form\_\allowbreak cauchy\_\allowbreak schwarz} & \ref{sec:local-os} \\
+\texttt{mem\_\allowbreak os\_\allowbreak null\_\allowbreak space\_\allowbreak submodule} & \ref{sec:local-os} \\
+\texttt{os\_\allowbreak quotient\_\allowbreak pos\_\allowbreak def} & \ref{sec:local-os} \\
+\texttt{localObserverTransfer\_\allowbreak apply} & \ref{sec:local-os} \\
+\texttt{local\_\allowbreak observer\_\allowbreak transfer\_\allowbreak psd} & \ref{sec:local-os} \\
+\texttt{local\_\allowbreak observer\_\allowbreak transfer\_\allowbreak complex\_\allowbreak psd} & \ref{sec:local-os} \\
+\texttt{local\_\allowbreak observer\_\allowbreak semigroup\_\allowbreak law} & \ref{sec:local-os} \\
+\texttt{os\_\allowbreak quotient\_\allowbreak complete} & \ref{sec:local-os} \\
+\texttt{spectral\_\allowbreak unitary\_\allowbreak evolution\_\allowbreak from\_\allowbreak psd\_\allowbreak transfer} & \ref{sec:local-os} \\
+\texttt{non\_\allowbreak markov\_\allowbreak observer\_\allowbreak breaks\_\allowbreak semigroup} & \ref{sec:nonmarkov} \\
+\end{longtable}
+\subsubsection*{ObserverReflectionPositivity}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.75\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{quenched\_\allowbreak tree\_\allowbreak integral\_\allowbreak neutral} & \ref{sec:mono-statistical} \\
+\texttt{quenched\_\allowbreak cycle\_\allowbreak integral\_\allowbreak eq\_\allowbreak trace} & \ref{sec:mono-statistical} \\
+\texttt{cycle\_\allowbreak integral\_\allowbreak detects\_\allowbreak kernel} & \ref{sec:mono-statistical} \\
+\texttt{fourier\_\allowbreak kernel\_\allowbreak annihilates\_\allowbreak high\_\allowbreak modes} & \ref{sec:rank} \\
+\texttt{fourier\_\allowbreak operator\_\allowbreak finite\_\allowbreak rank} & \ref{sec:rank} \\
+\texttt{gram\_\allowbreak observer\_\allowbreak weight\_\allowbreak psd} & \ref{sec:rp} \\
+\texttt{psd\_\allowbreak weight\_\allowbreak preserves\_\allowbreak reflection\_\allowbreak positivity} & \ref{sec:rp} \\
+\texttt{psd\_\allowbreak nonneg\_\allowbreak smul} {\scriptsize (private)} & \ref{sec:rp} \\
+\texttt{normalized\_\allowbreak psd\_\allowbreak weight\_\allowbreak preserves\_\allowbreak reflection\_\allowbreak positivity} & \ref{sec:rp} \\
+\texttt{uniform\_\allowbreak rp} {\scriptsize (private)} & \ref{sec:rp} \\
+\texttt{psd\_\allowbreak weight\_\allowbreak necessary\_\allowbreak for\_\allowbreak all\_\allowbreak rp} & \ref{sec:rp} \\
+\texttt{non\_\allowbreak psd\_\allowbreak weight\_\allowbreak breaks\_\allowbreak reflection\_\allowbreak positivity} & \ref{sec:rp} \\
+\end{longtable}
+
+{\small
+\begin{longtable}{@{}p{.80\linewidth}r@{}}
+\caption{Variational RG declarations and source lines in the pinned baseline.}
+\label{tab:lean-rg}\\
+\toprule
+Theorem declaration & Line \\ \midrule
+\endfirsthead
+\toprule
+Theorem declaration & Line \\ \midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{2}{@{}l@{}}{\textbf{MultiscaleVariationalRG} (\href{https://github.com/tongmd/tongWorld/blob/69b5a97/TongWorld/MultiscaleVariationalRG.lean}{23 public theorems})} \\
+\texttt{ibMode\_\allowbreak unique\_\allowbreak global\_\allowbreak maximizer} & 34 \\
+\texttt{rgFlowMap\_\allowbreak semigroup\_\allowbreak closure} & 107 \\
+\texttt{rgFlowMap\_\allowbreak fixed\_\allowbreak points\_\allowbreak and\_\allowbreak stability} & 146 \\
+\texttt{rg\_\allowbreak continuum\_\allowbreak flow\_\allowbreak limit} & 163 \\
+\texttt{rgFlowMap\_\allowbreak iterated\_\allowbreak cutoffs} & 181 \\
+\texttt{rg\_\allowbreak continuum\_\allowbreak active\_\allowbreak derivative} & 209 \\
+\texttt{exchangeable\_\allowbreak spectrum\_\allowbreak at\_\allowbreak most\_\allowbreak one\_\allowbreak scale} & 224 \\
+\texttt{exchangeable\_\allowbreak spectrum\_\allowbreak strict\_\allowbreak drop\_\allowbreak unique} & 230 \\
+\texttt{rg\_\allowbreak emergent\_\allowbreak depth\_\allowbreak log\_\allowbreak bound} & 291 \\
+\texttt{rg\_\allowbreak emergent\_\allowbreak depth\_\allowbreak unbounded} & 394 \\
+\texttt{gibbs\_\allowbreak variational\_\allowbreak exact\_\allowbreak identity} & 414 \\
+\texttt{gibbs\_\allowbreak variational\_\allowbreak unique\_\allowbreak minimizer} & 437 \\
+\texttt{coarseAction\_\allowbreak nonexpansive} & 518 \\
+\texttt{one\_\allowbreak step\_\allowbreak free\_\allowbreak energy\_\allowbreak decomposition} & 624 \\
+\texttt{condGap\_\allowbreak nonneg\_\allowbreak and\_\allowbreak eq\_\allowbreak zero} & 640 \\
+\texttt{coarseAction\_\allowbreak temperature\_\allowbreak limits} & 680 \\
+\texttt{multiscale\_\allowbreak free\_\allowbreak energy\_\allowbreak telescoping} & 767 \\
+\texttt{greedy\_\allowbreak to\_\allowbreak global\_\allowbreak iff\_\allowbreak exact\_\allowbreak marginalization} & 811 \\
+\texttt{multiscale\_\allowbreak error\_\allowbreak accumulation\_\allowbreak bound} & 883 \\
+\texttt{myopic\_\allowbreak mean\_\allowbreak field\_\allowbreak greedy\_\allowbreak fails\_\allowbreak counterexample} & 955 \\
+\texttt{myopic\_\allowbreak mean\_\allowbreak field\_\allowbreak greedy\_\allowbreak strict\_\allowbreak loss} & 999 \\
+\texttt{greedy\_\allowbreak coarse\_\allowbreak graining\_\allowbreak map\_\allowbreak fails\_\allowbreak counterexample} & 1024 \\
+\texttt{shift\_\allowbreak equivariant\_\allowbreak associative\_\allowbreak uniqueness} & 1058 \\
+\end{longtable}
+}
+
 
 \clearpage
 \section{Formal proof companion}\label{app:lean}
 The companion library is pinned to Lean and mathlib v4.19.0. The audited baseline
-contains 1,410 public theorems across 175 Lean~4 modules, 3,783 kernel theorem
-declarations, and 4,792 safe declarations with zero proof placeholders and zero
+contains 1,464 public theorems across 181 Lean~4 modules, 4,007 kernel theorem
+declarations, and 5,078 safe declarations with zero proof placeholders and zero
 custom axioms. Its declarations
 cover probability laws and integrals, finite and continuous clocks, causal
 geometry, spectral operators with explicit domains, and differential field
@@ -914,15 +1617,13 @@ Geometry and effective action & Lattice return laws and radial stability; actual
 \end{tabularx}
 \end{table}
 
-From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. Source hashes before and after the run must agree. A second audit enumerates the imported kernel environment, including private and generated theorems and unused proof-valued definitions, and rejects every axiom outside the standard logical foundations. \texttt{make paper} compiles the three independent manuscripts and this monograph. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
+From the repository root, \texttt{make lean} builds all modules and audits the transitive axiom dependencies of every public theorem. Source hashes before and after the run must agree. A second audit enumerates the imported kernel environment, including private and generated theorems and unused proof-valued definitions, and rejects every axiom outside the standard logical foundations. \texttt{make paper} compiles the two companion papers and this monograph. The script rejects proof placeholders; the full compiler run establishes that the supplied proof terms type check. Build logs, source hashes, independent source reviews, and the precise boundary between formalized and manuscript-only results are preserved with the repository. The continuously updated public build is available at \href{https://github.com/tongmd/tongWorld/actions/workflows/build.yml}{the TongWorld verification workflow}.
 
 The finite intervention theorem establishes selection of common dependency order in its specified ensemble. The open physical obligations are extending that mechanism to physical clock responses, a common Lorentzian continuum limit, the operational interpretation of reconstructed quantum structure, the event-cone identification, and dominance of a gravitational effective action. They enter the research program as explicit hypotheses or conjectures. Mathematical deductions from those premises and evidence for the premises remain separate obligations.
 
 \clearpage
 \footnotesize
 \begin{thebibliography}{99}
-\setlength{\itemsep}{1pt}
-\setlength{\parsep}{0pt}
 \bibitem{shalizi2001} C. R. Shalizi and J. P. Crutchfield. Computational mechanics: Pattern and prediction, structure and simplicity. \emph{Journal of Statistical Physics} 104, 817--879 (2001). \href{https://arxiv.org/abs/cond-mat/9907176}{arXiv:cond-mat/9907176}.
 \bibitem{wilson1975} K. G. Wilson. The renormalization group: Critical phenomena and the Kondo problem. \emph{Reviews of Modern Physics} 47, 773--840 (1975). \href{https://doi.org/10.1103/RevModPhys.47.773}{doi:10.1103/RevModPhys.47.773}.
 \bibitem{barbour1999} J. Barbour. \emph{The End of Time: The Next Revolution in Our Understanding of the Universe}. Oxford University Press (1999).
@@ -952,7 +1653,28 @@ The finite intervention theorem establishes selection of common dependency order
 \bibitem{price1970} G. R. Price. Selection and covariance. \emph{Nature} 227, 520--521 (1970). \href{https://doi.org/10.1038/227520a0}{doi:10.1038/227520a0}.
 \bibitem{bongers2021} S. Bongers, P. Forr\'e, J. Peters, and J. M. Mooij. Foundations of structural causal models with cycles and latent variables. \emph{The Annals of Statistics} 49(5), 2885--2915 (2021). \href{https://doi.org/10.1214/21-AOS2064}{doi:10.1214/21-AOS2064}.
 \bibitem{muller2020} M. P. M\"uller. Law without law: from observer states to physics via algorithmic information theory. \emph{Quantum} 4, 301 (2020). \href{https://doi.org/10.22331/q-2020-07-20-301}{doi:10.22331/q-2020-07-20-301}.
-\bibitem{multiscalevariational} T. Zhang. \emph{The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection}. \href{https://github.com/tongmd/tongWorld/blob/main/paper/MultiscaleVariational.pdf}{Independent manuscript}.
-\bibitem{lawselection} T. Zhang. \emph{The Statistical Emergence of Physical Laws from Configuration Space}. \href{https://github.com/tongmd/tongWorld/blob/main/paper/LawSelection.pdf}{Independent manuscript}.
+\bibitem{multiscalevariational} T. Zhang. Archived pre-consolidation release. \href{https://github.com/tongmd/tongWorld/blob/main/paper/archive/MultiscaleVariational.pdf}{Multiscale variational manuscript}.
+\bibitem{lawselection} T. Zhang. \textit{Statistical Mechanics of Configuration Space}. \href{https://github.com/tongmd/tongWorld/blob/main/paper/ConfigurationStatisticalMechanics.pdf}{Paper II}.
+\bibitem{orderselection} T. Zhang. \textit{Order, Memory and Complexity in Constrained Systems}. \href{https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf}{Paper I}.
+\bibitem{wilson} K. G. Wilson and J. Kogut, The renormalization group and the $\epsilon$ expansion. \emph{Phys. Rep.} \textbf{12}, 75--200 (1974). \href{https://doi.org/10.1016/0370-1573(74)90023-4}{doi:10.1016/0370-1573(74)90023-4}.
+\bibitem{chechik} G. Chechik, A. Globerson, N. Tishby, and Y. Weiss, Information bottleneck for Gaussian variables. \emph{J. Mach. Learn. Res.} \textbf{6}, 165--188 (2005). \href{https://www.jmlr.org/papers/v6/chechik05a.html}{Journal record}.
+\bibitem{kline} A. G. Kline and S. E. Palmer, Gaussian information bottleneck and the non-perturbative renormalization group. \emph{New J. Phys.} \textbf{24}, 033007 (2022). \href{https://doi.org/10.1088/1367-2630/ac395d}{doi:10.1088/1367-2630/ac395d}.
+\bibitem{beny} C. B\'eny and T. J. Osborne, Information-geometric approach to the renormalization group. \emph{Phys. Rev. A} \textbf{92}, 022330 (2015). \href{https://doi.org/10.1103/PhysRevA.92.022330}{doi:10.1103/PhysRevA.92.022330}.
+\bibitem{koch} M. Koch-Janusz and Z. Ringel, Mutual information, neural networks and the renormalization group. \emph{Nat. Phys.} \textbf{14}, 578--582 (2018). \href{https://doi.org/10.1038/s41567-018-0081-4}{doi:10.1038/s41567-018-0081-4}.
+\bibitem{gordon} A. Gordon, A. Banerjee, M. Koch-Janusz, and Z. Ringel. Relevance in the renormalization group and in information theory. \textit{Physical Review Letters} 126, 240601 (2021). \href{https://doi.org/10.1103/PhysRevLett.126.240601}{DOI}.
+\bibitem{zamo} A. B. Zamolodchikov, Irreversibility of the flux of the renormalization group in a 2D field theory. \emph{JETP Lett.} \textbf{43}, 730--732 (1986).
+\bibitem{dupuis} P. Dupuis and R. S. Ellis, \emph{A Weak Convergence Approach to the Theory of Large Deviations} (Wiley, 1997). \href{https://doi.org/10.1002/9781118165904}{doi:10.1002/9781118165904}.
+\bibitem{bellman} R. Bellman, \emph{Dynamic Programming} (Princeton University Press, 1957).
+\bibitem{kolmogorov} A. Kolmogoroff, Sur la notion de la moyenne. \emph{Atti Accad. Naz. Lincei, Rend. Cl. Sci. Fis. Mat. Natur.} (6) \textbf{12}, 388--391 (1930).
+\bibitem{nagumo} M. Nagumo, \"Uber eine Klasse der Mittelwerte. \emph{Jpn. J. Math.} \textbf{7}, 71--79 (1930). \href{https://doi.org/10.4099/jjm1924.7.0_71}{Journal record}.
+\bibitem{aczel} J. Acz\'el, \emph{Lectures on Functional Equations and Their Applications} (Academic Press, 1966).
+\bibitem{coifmanlafon} R. R. Coifman and S. Lafon. Diffusion maps. \textit{Applied and Computational Harmonic Analysis} 21, 5--30 (2006). \href{https://doi.org/10.1016/j.acha.2006.04.006}{DOI}.
+\bibitem{wen} X.-G. Wen. Topological orders in rigid states. \textit{Int. J. Mod. Phys. B} 4, 239--271 (1990). \href{https://doi.org/10.1142/S0217979290000139}{DOI}.
+\bibitem{levinwen} M. A. Levin and X.-G. Wen. String-net condensation. \textit{Phys. Rev. B} 71, 045110 (2005). \href{https://arxiv.org/abs/cond-mat/0404617}{arXiv}.
+\bibitem{cgw} X. Chen, Z.-C. Gu and X.-G. Wen. Local unitary transformation, long-range quantum entanglement, wave function renormalization, and topological order. \textit{Phys. Rev. B} 82, 155138 (2010). \href{https://arxiv.org/abs/1004.3835}{arXiv}.
+\bibitem{kitaev} A. Yu. Kitaev. Fault-tolerant quantum computation by anyons. \textit{Ann. Phys.} 303, 2--30 (2003). \href{https://arxiv.org/abs/quant-ph/9707021}{arXiv}.
+\bibitem{rk} D. S. Rokhsar and S. A. Kivelson. Superconductivity and the quantum hard-core dimer gas. \textit{Phys. Rev. Lett.} 61, 2376--2379 (1988). \href{https://doi.org/10.1103/PhysRevLett.61.2376}{DOI}.
+\bibitem{kp} A. Kitaev and J. Preskill. Topological entanglement entropy. \textit{Phys. Rev. Lett.} 96, 110404 (2006). \href{https://arxiv.org/abs/hep-th/0510092}{arXiv}.
+\bibitem{knilllaflamme} E. Knill and R. Laflamme. Theory of quantum error-correcting codes. \textit{Phys. Rev. A} 55, 900--911 (1997). \href{https://arxiv.org/abs/quant-ph/9604034}{arXiv}.
 \end{thebibliography}
 \end{document}

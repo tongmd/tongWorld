@@ -2,7 +2,11 @@
 
 The library checks the manuscript's mathematical deductions for actual probability measures, linear maps, operators, functions, and actions. The [build report](BUILD_STATUS.md) binds the complete compiler run and axiom audit to exact source hashes. The [claim ledger](../paper/PROOF_SKELETON.md) records the assumptions and scope of each application. The [declaration inventory](theorem-inventory.json) gives every public theorem's source location.
 
-The library contains **1,410 public theorems in 175 modules**. [*The Emergence of Order and Complexity from Computational Constraints*](../paper/OrderSelection.pdf) presents the operational results, the full-ensemble critical-window argument and their numerical checks. The kernel audit covers **3,783 theorem declarations** and **4,792 safe declarations**, with zero `sorry` and zero custom axioms. The monograph also develops conditional mathematical physics constructions. The [law-selection manuscript](../paper/LawSelection.pdf) completes the set of four manuscripts. The [independent multiscale manuscript](../paper/MultiscaleVariational.pdf) lists the exact 54 companion declarations and separates imported results from new derivations and numerical checks.
+The source inventory lists **1,464 public theorems across 181 Lean 4 modules**.
+The kernel audit covers **4,007 theorem declarations** and **5,078 safe
+declarations**, with zero `sorry` and zero custom axioms. Paper I covers
+finite operational selection. Paper II covers continuous configuration
+selection. The monograph develops multiscale and conditional reconstruction.
 
 ## Mathematical chains
 
@@ -144,4 +148,32 @@ The following four modules add 60 public theorems.
 | [QuenchedGraphSelection](../TongWorld/QuenchedGraphSelection.lean) | 16 | Continuous tree and cycle partitions, tree path correlations and graft invariance, Bethe susceptibility and ER versus regular thresholds, and strict matched Jensen for $G(n,3)$. |
 | [EndogenousGeometryAndOS](../TongWorld/EndogenousGeometryAndOS.lean) | 18 | Flat exchangeable contrasts, Witten similarity and von Mises ground state, Fourier heat-generator limit, complete finite OS quotient, time-local weighted transfer and spectral unitary group, and a cross-time semigroup counterexample. |
 
-The [independent manuscript](../paper/LawSelection.pdf) maps the declarations to sections. It establishes exponential concentration at $b=1$ using the analytic product-circle Laplace principle. The critical weak and moment limit uses analytic Kluyver and tilted Fourier inversion. Coifman–Lafon normalization supplies the continuum generator on $S^1$. Lean checks the operator identities after this identification, and the [numerical results](../experiments/complete_derivation_results.json) measure finite graph and spectral behavior. Sparse thermodynamic free energy, geometry without a supplied manifold, continuum OS reconstruction and induced gravity remain open.
+Paper II maps the selection declarations to sections. The monograph maps the geometry and transfer declarations. It establishes exponential concentration at $b=1$ using the analytic product-circle Laplace principle. The critical weak and moment limit uses analytic Kluyver and tilted Fourier inversion. Coifman–Lafon normalization supplies the continuum generator on $S^1$. Lean checks the operator identities after this identification, and the [numerical results](../experiments/complete_derivation_results.json) measure finite graph and spectral behavior. Sparse thermodynamic free energy, geometry without a supplied manifold, continuum OS reconstruction and induced gravity remain open.
+
+## Phase V
+
+| Module | Public theorems | Scope |
+| --- | ---: | --- |
+| [FourierFlowConservation](../TongWorld/FourierFlowConservation.lean) | 9 | Heterogeneous edge partition, orientation invariance, tree neutrality, simple-cycle agreement, parallel resonances, articulation and leaf grafts. |
+| [HeterogeneousLawUnification](../TongWorld/HeterogeneousLawUnification.lean) | 13 | Exact bubble marginalization, binary threshold, Potts profile coexistence, growing-alphabet boundary, subextensive evidence and symmetry breaking. |
+| [JointCriticalWindows](../TongWorld/JointCriticalWindows.lean) | 6 | Exponent and tail estimates, positive increasing quartic normalizer, posterior limit conditional on normalized partition convergence, and low-frequency preference. |
+| [RelationalCycleSpace](../TongWorld/RelationalCycleSpace.lean) | 11 | Incidence rank and parity, cycle and homology cardinalities, rank blindness and erasure recovery witness. |
+| [QuantumPhaseIdentifiability](../TongWorld/QuantumPhaseIdentifiability.lean) | 9 | Diagonal statistics, purity and swap witnesses, signed-loop obstruction, logical Pauli algebra, GHZ and four-qubit stabilizer compression. |
+| [ObserverDynamicsConsistency](../TongWorld/ObserverDynamicsConsistency.lean) | 6 | Stationary generator non-uniqueness, positive stochastic enlarged transfer, exact semigroup and recovery of two observed cuts. |
+
+The joint critical-window density and posterior error rate use analytic local
+Fourier inversion in Paper II. The dense Potts reduction combines Lean
+profile bounds with an analytic reduction of simplex maxima to the permitted
+profiles. The eight-edge torus calculation and finite entropy subtraction
+are numerical controls. The four-qubit local-compression witnesses and
+explicit two-state record dilation are kernel checked.
+
+## Canonical manuscripts and audits
+
+[Paper I](../paper/OrderSelection.pdf) ·
+[Paper II](../paper/ConfigurationStatisticalMechanics.pdf) ·
+[Monograph](../paper/TongWorld.pdf) ·
+[Release archive](../paper/archive/) ·
+[Insight ledger](INSIGHT_LEDGER.md) ·
+[Migration map](MANUSCRIPT_MIGRATION.md) ·
+[Topological selection audit](TOPOLOGICAL_SELECTION_AUDIT.md)

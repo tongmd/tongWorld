@@ -9,7 +9,7 @@
 \usepackage{xcolor,hyperref}
 \definecolor{link}{HTML}{20547B}
 \hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
-  pdftitle={The Emergence of Order and Complexity from Computational Constraints},
+  pdftitle={Order, Memory and Complexity in Constrained Systems},
   pdfauthor={Tong Zhang}}
 \newcommand{\Fix}{\operatorname{Fix}}
 \newcommand{\fvs}{\operatorname{fvs}}
@@ -20,7 +20,7 @@
 \newcommand{\Expect}{\mathbb E}
 \newcommand{\paperfig}[3]{\begin{figure}[!htp]\centering
   \includegraphics[width=.94\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure}\FloatBarrier}
-\title{\bfseries The Emergence of Order and Complexity\\ from Computational Constraints}
+\title{\bfseries Order, Memory and Complexity in Constrained Systems}
 \author{Tong Zhang}
 \date{}
 \begin{document}
@@ -28,6 +28,9 @@
 \begin{abstract}
 Feedback enables memory and can frustrate simultaneous local tasks. We study the resulting selection of ordered graphs with small cyclic modules through two principles. \emph{Operational Observer Selection} weights feasible task trials equally. Weighting by the number of solutions instead makes topology neutral in the transitive permutation model, and stronger solution weighting favors feedback. \emph{Computational Universality} identifies the derangement fraction $\kappa_\Gamma$ as the sole rule-group parameter for operational selection with independent single-parent permutation rules. For observer exponent $\alpha<1$, the effective cycle penalty $1-B_\alpha$ generalizes $\kappa_\Gamma$. The full tournament ensemble has a Poisson trimer window centered at $N_c=n^3\log n/(1-B_\alpha)$. The center diverges as $(1-\alpha)^{-1}$ with coefficient set by the fixed-point relative entropy. The modular ensemble has a hard-trimer equation of state. For arbitrary finite alphabets and multi-input rules, the feedback vertex number bounds autonomous memory. A per-edge cost selects isolated two-vertex latches in loopless graphs at fixed memory. Lean~4 verifies finite graph bounds, the critical divergence and ingredients of the Poisson window.
 \end{abstract}
+\setcounter{tocdepth}{2}
+\begingroup\small\tableofcontents\endgroup
+\FloatBarrier
 
 \section{Introduction}
 Consider a pair of processors, each required to copy the other. The pair has two solutions and stores a bit with no external input. Reverse one of the copy instructions and the pair has no solution. The rest of the network can use the same local instruction set. Where a network can store a bit and where it can satisfy arbitrary local tasks depend on how its edges are arranged.
@@ -41,6 +44,49 @@ Two selection mechanisms turn the tension into an exact ground state. In a compl
 \textbf{Principle I. Operational Observer Selection.} A task contributes one unit when it can be carried out within the observer's resource budget. The choice of measure matters even at zero budget. Solution counting cancels topology selection in the permutation model, and superlinear solution weighting reverses it.
 
 \textbf{Principle II. Computational Universality.} At zero repair budget, independent single-parent permutation tasks give the same full-ensemble Poisson window for every fixed $\alpha<1$ and finite transitive action. The effective cycle penalty $1-B_\alpha$ sets the episode scale, and it reduces to the derangement fraction at $\alpha=0$.
+
+
+\subsection{Joint configuration and law measure}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Term & Mathematical role \\ \midrule
+Microscopic configuration & A complete assignment \(X\) of the modeled variables.\\
+Relational structure & The constraints or relations between those variables.\\
+Candidate law & A label \(K\) specifying the compatibility rule under test.\\
+Reference measure & The configuration measure \(\mu_n\) and law prior \(\nu_n\) before selection.\\
+Compatibility event & A specified test outcome with likelihood \(W_n(X,K)\).\\
+Observer-conditioned measure & The reference ensemble reweighted by a specified record or success event.\\
+Operational distinguishability & A difference detectable by the stipulated tasks or observations.\\
+Coarse-graining map & A map that retains prescribed observables or equivalence classes.\\
+Effective law & A rule on retained variables induced under an explicit reduction or limit.\\
+Dynamical generator & An operator governing a specified evolution or transfer family.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The observer-conditioned measure has the common form
+\[
+ P_n(\mathrm dX,\mathrm dK)=
+ Z_n^{-1}W_n(X,K)\mu_n(\mathrm dX)\nu_n(\mathrm dK).
+\]
+In this paper \(X\) is a directed graph, its edges specify the relational
+structure, and \(K\) fixes a task and budget protocol. For operational
+selection let \(s_K(X)\) be the probability of a feasible episode.
+Independent episodes then give \(W_n(X,K)=s_K(X)^N\). A fixed protocol uses
+a point mass for \(\nu_n\). Under solution weighting, the one-episode
+score is the corresponding moment of the solution count and \(W_n\) is
+a statistical weight. The difference of scores across graphs specifies
+operational distinguishability. SCC contraction supplies a
+coarse-graining map, and its dependency order is a property of the
+retained graph. A dynamical generator would require separate input.
+
+\href{https://github.com/tongmd/tongWorld/blob/main/paper/ConfigurationStatisticalMechanics.pdf}{Paper II}
+uses continuous angular configurations and Fourier kernels.
+\href{https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.pdf}{The monograph}
+places both models alongside conditional reconstructions. The joint
+measure specifies the shared conditioning and marginalization operations.
+The finite and continuous conclusions rely on their respective model inputs.
 
 \section{Computational Crystallization Theorem}
 Let $G=(V,E)$ have $n$ vertices. For an alphabet $A$ with $q\ge2$ symbols, the rule $F_v$ reads an arbitrary function of the incoming neighbors of $v$. A fixed point is a joint assignment satisfying $x_v=F_v(x)$ at every vertex. We measure maximal autonomous memory by
@@ -152,6 +198,15 @@ With $3^L$ vertices this construction produces $L$ nontrivial SCC partitions. At
 
 \paperfig{fig4_multiscale_dendrogram}{Sparse early layers leave edges available for later cyclic quotients. \textbf{a}, Exact SCC growth on $243$ vertices. In a flat graph and in a monotone tournament-valued quotient, the initial component sizes cannot grow by further cyclic contraction under the stated restrictions. \textbf{b}, The inset gives the SCC merge tree on $27$ vertices. The curves give the finite Gibbs mass for each defect-free scale and their product in an explicit independent-edge candidate law.}{fig:hierarchy}
 
+
+\subsection{Hierarchical and modular checks}
+\paperfig{hierarchical_phase_diagram}{Exact finite consistency and memory
+comparisons under changes to the task and budget protocol. The hierarchical
+selection driver supplies the census and posterior curves.}{fig:hierarchical-controls}
+\paperfig{modular_hierarchy_phase_transition}{Finite modular phase comparisons
+and scaling checks under the graded memory and budget schedules. The modular
+hierarchy driver supplies the census and joint-limit checks.}{fig:modular-controls}
+
 \section{Observer Measures and Permutation Rules}
 \label{sec:observer-measures}
 \subsection{Principle I. Operational Observer Selection}
@@ -204,9 +259,9 @@ A common dependency order can coexist with local feedback because contraction an
 
 The selection protocol defines which architectural differences are visible. Signed tasks distinguish a cyclic world from a DAG only when a cycle is activated and a clamp is unavailable. A connection cost resolves sparse competitors even when that event is rare. Using a shared resource budget instead of a fresh draw per episode changes the distribution being conditioned on and can prevent an otherwise strict posterior limit. These distinctions matter when comparing the model with evolved biological networks, where the accessible rules, connection geometry and payoffs may differ from the static ensemble.
 
-The critical scale in Eq.~\eqref{eq:unified-critical} depends on an operational observer measure favoring feasibility ($\alpha<1$), which is postulated independently of bare existence. The exact universality class assumes independent single-parent permutation tasks with transitive actions. Multi-input rules and consistency under all local operations can change selection \cite{baumeler2016,baumeler2018}. The invariant $n^3\lambda_c=\kappa_\Gamma$ is a computational-structure prediction. Programmable networks or FPGAs can sample local actions, tune the DAG error rate and measure the crossing independently for each group. Finite-scale corrections to Lorentz invariance, clock fluctuations and the Born rule remain open physical-prediction targets. The model supplies no quantitative physical values for them.
+The critical scale in Eq.~\eqref{eq:unified-critical} depends on an operational observer measure favoring feasibility ($\alpha<1$), which is postulated independently of bare existence. The exact universality class assumes independent single-parent permutation tasks with transitive actions. Multi-input rules and consistency under all local operations can change selection \cite{baumeler2016,baumeler2018}. The invariant $n^3\lambda_c=\kappa_\Gamma$ is a computational-structure prediction. Programmable networks or FPGAs can sample local actions, tune the DAG error rate and measure the crossing independently for each group.
 
-The order derived here organizes strongly connected components of the stipulated dependencies. A physical arrow of time would require observables that identify those dependencies, a clock model and a relation to physical dynamics. In the multiscale construction, the coupling thresholds likewise specify a filtration without defining a dynamical relaxation time. The hard-trimer system has a smooth equation of state at finite positive fugacity, while the nonanalytic zero-temperature selection comes from taking a large-episode or large-inverse-temperature limit in a constrained ensemble.
+The order derived here organizes strongly connected components of the stipulated dependencies. The multiscale coupling thresholds specify a filtration of dependency structures. The hard-trimer system has a smooth equation of state at finite positive fugacity, while the nonanalytic zero-temperature selection comes from taking a large-episode or large-inverse-temperature limit in a constrained ensemble.
 
 \appendix
 \small\linespread{0.96}\selectfont
@@ -377,7 +432,9 @@ Index vertices by ternary words of length $L$. Connect blocks within each parent
 For the plotted scale posterior, every quotient starts with a prescribed set of disjoint triples. Give each cyclic orientation equal prior mass. At that layer, allow one optional reverse edge per directed triple. Take these additions to be independent. Each reverse edge lies wholly inside a new SCC, and it cannot connect separate parent blocks. It is inherited in the underlying graph but is internal to a contracted SCC by the next level. Therefore each defect increases the total quotient energy by exactly one edge cost across the whole filtration, and the clean and decorated worlds have the same SCC partitions. The defect-free probability at scale $\ell$ is $(1+e^{-\beta\gamma})^{-3^{L-1-\ell}}$. The joint curve is the product of the scale masses. The exact SCC census checks the clean nested graphs directly through $L=5$.
 
 \subsection{Formal verification}
-Table~\ref{tab:lean} lists results checked in Lean~4. The source inventory locates public theorems, and a separate kernel scan checks the transitive axiom dependencies of public, private and generated declarations. Appendix~\ref{sec:critical-proof} proves the tournament-specific renewal identity and the large-component weight estimate. Lean checks the source SCC, the triangle Bonferroni bound, the abstract renewal estimates and the Poisson limits conditional on these inputs.
+Table~\ref{tab:lean} lists results checked in Lean~4. The source inventory lists 1,464 public theorems across 181 Lean~4 modules.
+The kernel audit covers 4,007 theorem declarations and 5,078 safe declarations,
+with zero \texttt{sorry} and zero custom axioms. Appendix~\ref{sec:critical-proof} proves the tournament-specific renewal identity and the large-component weight estimate. Lean checks the source SCC, the triangle Bonferroni bound, the abstract renewal estimates and the Poisson limits conditional on these inputs.
 
 \begin{center}\begin{minipage}{\linewidth}\small\captionsetup{hypcap=false}
 \captionof{table}{Lean modules supporting the results. The full inventory covers the monograph library as well.}

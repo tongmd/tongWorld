@@ -4,13 +4,17 @@
 
 Tong Zhang studies order, effective scales, and variational structure in static configuration ensembles.
 
-- **Focused paper.** [The Emergence of Order and Complexity from Computational Constraints](paper/OrderSelection.pdf) is the entry point for mathematics, computer science, and physics readers. It develops the finite intervention model, proofs, negative controls, and reproducible experiments. [LaTeX source](paper/OrderSelection.tex).
-- **Multiscale variational paper.** [The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection](paper/MultiscaleVariational.pdf) develops the continuous circle transition, Gaussian spectral renormalization, and exact conditional Gibbs reduction. [LaTeX source](paper/MultiscaleVariational.tex) · [Results](experiments/multiscale_variational_results.json) · [Experiment driver](scripts/run_multiscale_variational_experiments.py).
-- **Law-selection paper.** [The Statistical Emergence of Physical Laws from Configuration Space](paper/LawSelection.pdf) develops prior identifiability, Fourier law selection, continuous noise and cutoff limits, the critical radial law, sparse Bethe thresholds, a Witten operator on the internal circle, and finite observer-weighted reconstruction. [LaTeX source](paper/LawSelection.tex) · [Results](experiments/law_selection_results.json) · [Experiment driver](scripts/run_law_selection_experiments.py) · [Figure 6 data](experiments/complete_derivation_results.json) · [Figure 6 driver](scripts/run_complete_derivation_experiments.py).
-- **Working monograph.** [TongWorld: A Computational and Anthropic Framework for Emergent Physics](paper/TongWorld.pdf) develops the wider research program on observer selection, clocks, causal geometry, and conditional quantum and gravitational reconstruction. [LaTeX source](paper/TongWorld.tex).
-- **Lean 4 library.** The [Lean sources](TongWorld/) cover order selection and the monograph's mathematical physics. [Formalization coverage](docs/FORMALIZATION.md) · [Axiom audit](Audit.lean).
+- **Paper I.** [Order, Memory and Complexity in Constrained Systems](paper/OrderSelection.pdf) develops finite operational order selection, autonomous memory, modular architecture, and the full tournament Poisson window. [LaTeX](paper/OrderSelection.tex)
+- **Paper II.** [Statistical Mechanics of Configuration Space](paper/ConfigurationStatisticalMechanics.pdf) develops continuous crystallization, law identifiability and competition, critical fluctuations, sparse thresholds, and heterogeneous Fourier-flow selection. [LaTeX](paper/ConfigurationStatisticalMechanics.tex)
+- **Monograph.** [TongWorld: The Structure of Possible Worlds](paper/TongWorld.pdf) connects the foundations and statistical results to multiscale reductions, relational homology, observers, and conditional geometric, quantum and gravitational reconstructions. [LaTeX](paper/TongWorld.tex)
+- **Lean 4 library.** The [Lean sources](TongWorld/) verify statements under the hypotheses in their declarations. [Formalization guide](docs/FORMALIZATION.md) · [Axiom audit](Audit.lean)
 
-The [foundational assumptions audit](docs/FOUNDATIONAL_ASSUMPTIONS.md), [novelty audit](docs/NOVELTY_AUDIT.md), and [research roadmap](docs/RESEARCH_ROADMAP.md) trace the premises, literature, and open problems across the four manuscripts.
+The [release archive](paper/archive/) preserves the original snapshots.
+The [migration map](docs/MANUSCRIPT_MIGRATION.md) locates results, figures
+and experiment drivers. The [insight ledger](docs/INSIGHT_LEDGER.md)
+records the implications and next proof obligations. The
+[topological selection audit](docs/TOPOLOGICAL_SELECTION_AUDIT.md)
+traces the Phase V claims to prior work.
 
 ## Computational Crystallization Theorem
 
@@ -41,7 +45,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1,410 public theorems across 175 modules.** The kernel audit covers **3,783 theorem declarations** within **4,792 safe declarations**, with zero proof placeholders and zero custom axioms.
+**1,464 public theorems across 181 Lean 4 modules.** The kernel audit covers **4,007 theorem declarations** within **5,078 safe declarations**, with zero proof placeholders and zero custom axioms.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -79,9 +83,9 @@ lake exe cache get
 make check
 ```
 
-Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all four manuscripts in `build/latex-intermediates/`. It copies the law-selection paper and monograph to `paper/` and preserves the released order-selection and multiscale PDFs when present. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
+Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all three canonical manuscripts in `build/latex-intermediates/`. It copies the three canonical PDFs to `paper/`. The original releases are indexed in the archive. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 
-The CI workflow checks Lean and all four manuscripts and uploads the PDFs, both axiom reports and source hashes. Do not infer proof validity from the presence of a file or a CI configuration.
+The CI workflow checks Lean and the three canonical manuscripts, uploads the PDFs and audit logs, and repeats the law selection, complete derivation and Phase V drivers for hash verification. Do not infer proof validity from the presence of a file or a CI configuration.
 
 Reproduce the [numerical results](experiments/order_selection_results.json) and [vector figures](paper/figures/order_selection_experiments.pdf) with Python 3, NumPy, and Matplotlib.
 

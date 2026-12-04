@@ -1,8 +1,8 @@
 # Mathematical dependency and coverage ledger
 
-This ledger covers four manuscripts and refers to the exact public declarations
-in `../docs/theorem-inventory.json`. The Lean 4 baseline has 1,410 public theorems
-in 175 modules, 3,783 kernel theorem declarations, and 4,792 safe declarations,
+This ledger covers three canonical manuscripts and refers to the exact public declarations
+in `../docs/theorem-inventory.json`. The Lean 4 baseline has 1,464 public theorems
+in 181 Lean 4 modules, 4,007 kernel theorem declarations, and 5,078 safe declarations,
 with zero `sorry` and zero custom axioms. A proved implication does not verify its
 physical hypotheses. `FORMAL` means a Lean theorem covers the specified scope;
 `DERIVED` means a manuscript calculation; `IMPORTED` means a named mathematical
@@ -200,18 +200,18 @@ our universe cannot be obtained by adding it as an unproved Lean axiom.
 
 | ID | Location | Claim | Evidence |
 |---|---|---|---|
-| P85 | Multiscale §2.1–2.2 | Ordered-pair compatibility is (1 + m²)/2, sitewise sign flips preserve it, and conditional sign entropy is n log 2. The scalar circle free energy has global onset at γ = 1 with the square-root critical law. | FORMAL in ConfigurationSpaceCrystallization. |
-| P86 | Multiscale §2.1 | Product-reference volumes tilted by compatibility have the entropy–compatibility limiting variational principle. | IMPORTED Sanov and Varadhan theorems, with the continuous positive compatibility application DERIVED. |
-| P87 | Multiscale §2.3–2.5 | The centered spectral criterion gives local simplex stability and a four-state Potts witness precedes its spinodal. | FORMAL in ConfigurationSpaceCrystallization. General q coexistence formula and product-torus marginal transition are DERIVED. |
-| P88 | Multiscale §3.1–3.2 | Scalar Gaussian bottleneck optimum composes by the clipped Möbius law, with exact continuous-time sampling. | FORMAL in MultiscaleVariationalRG. Gaussian channel reduction and prior composition formulation are IMPORTED. |
-| P89 | Multiscale §3.3–3.4 | A closing power-law gap gives logarithmic nonterminal depth and a constant spectrum has no nonterminal drop. Information decays with derivative minus half the active count off the cutoff times. | FORMAL depth and exchangeable controls. Information formula and derivative are DERIVED. |
-| P90 | Multiscale §4.1–4.3 | Conditional Gibbs identities telescope with nonnegative gaps. Exact lifts plus the terminal optimum characterize global optimality. Approximate actions satisfy an additive bound and soft minima interpolate between means and minima. | FORMAL on the finite towers and surjections in MultiscaleVariationalRG. |
-| P91 | Multiscale §4.4 | A four-state mean-action choice selects the worse fiber; myopic selection of a one-bit encoder can lose terminal accuracy. | FORMAL counterexamples. Same-target Gaussian coordinate-subset loss is NUMERICAL with an explicit covariance and exhaustive pair comparison. |
-| P92 | Multiscale §4.5 | Shift-equivariant quasi-arithmetic generators give arithmetic and exponential means. | FORMAL classification from a smooth generator. IMPORTED Kolmogorov–Nagumo representation and prior shift-equivariant classification. |
-| P93 | Multiscale §5.1–5.2 and Figs. 1, 4 | Importance estimates, finite Potts thresholds, kernel branch amplitudes, and gap exponents. | NUMERICAL in the multiscale JSON. Circle coefficients and local kernel normal forms are DERIVED. Spherical axisymmetry is IMPORTED. |
-| P94 | Multiscale §5.3 and Figs. 2, 4 | Distinct spectral gap profiles yield different pruning depths and retained information. | NUMERICAL comparisons. Bounded-edge, perturbed power-law, lattice and stretched-exponential growth orders are DERIVED. |
-| P95 | Multiscale §5.4 and Figs. 3, 4 | Direct free energies match the finite-tower decomposition to floating-point precision. Gibbs values sit between the Bellman and reference-mean values. | NUMERICAL residual and gap checks under the stated action and projection law. |
-| P96 | Multiscale §6 | Extending spectral relevance to physical locality or selecting an admissible complex reconstruction would require additional structure. | CONJECTURE for broader physical ensembles. The positive-measure results establish finite Gibbs optimization under their stated hypotheses. |
+| P85 | Paper II §§2, 4–5 | Ordered-pair compatibility is (1 + m²)/2, sitewise sign flips preserve it, and conditional sign entropy is n log 2. The scalar circle free energy has global onset at γ = 1 with the square-root critical law. | FORMAL in ConfigurationSpaceCrystallization. |
+| P86 | Paper II §§2 and 4 | Product-reference volumes tilted by compatibility have the entropy–compatibility limiting variational principle. | IMPORTED Sanov and Varadhan theorems, with the continuous positive compatibility application DERIVED. |
+| P87 | Paper II §4 | The centered spectral criterion gives local simplex stability and a four-state Potts witness precedes its spinodal. | FORMAL in ConfigurationSpaceCrystallization. General q coexistence formula and product-torus marginal transition are DERIVED. |
+| P88 | Monograph Part III | Scalar Gaussian bottleneck optimum composes by the clipped Möbius law, with exact continuous-time sampling. | FORMAL in MultiscaleVariationalRG. Gaussian channel reduction and prior composition formulation are IMPORTED. |
+| P89 | Monograph Part III | A closing power-law gap gives logarithmic nonterminal depth and a constant spectrum has no nonterminal drop. Information decays with derivative minus half the active count off the cutoff times. | FORMAL depth and exchangeable controls. Information formula and derivative are DERIVED. |
+| P90 | Monograph Part III | Conditional Gibbs identities telescope with nonnegative gaps. Exact lifts plus the terminal optimum characterize global optimality. Approximate actions satisfy an additive bound and soft minima interpolate between means and minima. | FORMAL on the finite towers and surjections in MultiscaleVariationalRG. |
+| P91 | Monograph Part III | A four-state mean-action choice selects the worse fiber; myopic selection of a one-bit encoder can lose terminal accuracy. | FORMAL counterexamples. Same-target Gaussian coordinate-subset loss is NUMERICAL with an explicit covariance and exhaustive pair comparison. |
+| P92 | Monograph Part III | Shift-equivariant quasi-arithmetic generators give arithmetic and exponential means. | FORMAL classification from a smooth generator. IMPORTED Kolmogorov–Nagumo representation and prior shift-equivariant classification. |
+| P93 | Paper II §§4 and 10 | Importance estimates, finite Potts thresholds, kernel branch amplitudes, and gap exponents. | NUMERICAL in the multiscale JSON. Circle coefficients and local kernel normal forms are DERIVED. Spherical axisymmetry is IMPORTED. |
+| P94 | Monograph Part III | Distinct spectral gap profiles yield different pruning depths and retained information. | NUMERICAL comparisons. Bounded-edge, perturbed power-law, lattice and stretched-exponential growth orders are DERIVED. |
+| P95 | Monograph Part III | Direct free energies match the finite-tower decomposition to floating-point precision. Gibbs values sit between the Bellman and reference-mean values. | NUMERICAL residual and gap checks under the stated action and projection law. |
+| P96 | Monograph Parts III–V | Extending spectral relevance to physical locality or selecting an admissible complex reconstruction would require additional structure. | CONJECTURE for broader physical ensembles. The positive-measure results establish finite Gibbs optimization under their stated hypotheses. |
 
 ## Foundational identifiability and harmonic laws
 
@@ -222,7 +222,7 @@ our universe cannot be obtained by adding it as an unproved Lean axiom.
 | FORMAL | The nonnegative Fourier simplex selects a pure law above the transition. Noiseless Haar partitions tie all pure laws. Conditional normalization returns the prior after marginalizing over configurations. A fixed observed configuration can change law odds. | [ConfigurationLawSelection](../TongWorld/ConfigurationLawSelection.lean). `fourier_compatibility_exact_identity`, `distinct_harmonics_cannot_co_maximize`, `fourier_joint_law_selection_theorem`, `pure_harmonic_partition_function_degeneracy`, `conditional_normalization_eliminates_law_selection`, `conditionally_normalized_law_posterior_eq_prior`. |
 | FORMAL | Gaussian phase difference variance $2\sigma^2$ attenuates harmonic $j$ by $e^{-j^2\sigma^2}$, sets the inverse-attenuation threshold, and strictly selects the lowest harmonic above its threshold. A single negative harmonic suppresses the corresponding homogeneous mode. | `wrapped_gaussian_cosine_attenuation`, `attenuation_critical_value`, `attenuated_circle_global_phase_transition`, `lowest_harmonic_strict_selection`, `nonpositive_fourier_counterexample`, `antialignment_variational_value_nonpos`. |
 | FORMAL / DERIVED | The continuous attenuation derivative is $N\E_b[m^2/(1+bm^2)]$. Density comparison transfers exponential concentration at $b=1$ into uniform convergence and the three odds regimes. Growing-cutoff results cover vanishing mass at subcritical noise, exponential overwhelm and the critical theta series. | [ContinuousLawSelectionLimits](../TongWorld/ContinuousLawSelectionLimits.lean). The product-circle concentration input and strong-noise subexponential-cutoff conclusion use analytic arguments. |
-| FORMAL / DERIVED | Under the pure logarithmic tilt and $\gamma_n=1+u/\sqrt n$, $n^{1/4}m_n$ converges with all positive moments to $r e^{ur^2-3r^4/4}/Z(u)$. | [CriticalFluctuations](../TongWorld/CriticalFluctuations.lean) checks the Bessel and Cramér estimates, quartic exponent and radial moments. Full weak and moment convergence uses analytic Kluyver and tilted local Fourier inversion. [LawSelection](LawSelection.pdf), Section 4. |
+| FORMAL / DERIVED | Under the pure logarithmic tilt and $\gamma_n=1+u/\sqrt n$, $n^{1/4}m_n$ converges with all positive moments to $r e^{ur^2-3r^4/4}/Z(u)$. | [CriticalFluctuations](../TongWorld/CriticalFluctuations.lean) checks the Bessel and Cramér estimates, quartic exponent and radial moments. Full weak and moment convergence uses analytic Kluyver and tilted local Fourier inversion. [Paper II](ConfigurationStatisticalMechanics.pdf), Section 5. |
 | FORMAL / DERIVED | The continuous edge kernel gives exact tree and cycle partitions, path correlation $(b/2)^{\operatorname{dist}(u,v)}$, graft invariance and strict matched Jensen in $G(n,3)$. The Bethe criterion yields thresholds $1/b$ for ER and $1/b+1/2$ for regular branching. | [QuenchedGraphSelection](../TongWorld/QuenchedGraphSelection.lean). The high-density finite Jensen extension uses the analytic path-versus-triangle argument. The sparse quenched free-energy limit is open. |
 | FORMAL / DERIVED | Fixed Fourier cutoff annihilates high modes and prevents that operator family from furnishing a local heat semigroup on the circle. | `fourier_kernel_annihilates_high_modes`, `fourier_operator_finite_rank`. The heat-flow consequence is analytic. |
 | FORMAL | Real PSD observer weights preserve all finite RP kernels under Hadamard multiplication. Under nonnegative weighting and positive surviving mass normalization gives an RP probability law. Universal preservation forces PSD. | `gram_observer_weight_psd`, `psd_weight_preserves_reflection_positivity`, `normalized_psd_weight_preserves_reflection_positivity`, `psd_weight_necessary_for_all_rp`, `non_psd_weight_breaks_reflection_positivity`. |
@@ -231,3 +231,24 @@ our universe cannot be obtained by adding it as an unproved Lean axiom.
 | FORMAL / DERIVED | A finite PSD form defines a complete OS quotient. Repeated time-local weighting gives a Euclidean semigroup and positive transfer support yields a nonnegative Hamiltonian and a unitary group. Positive cross-time cuts can have semigroup defect $1/\sqrt2$. | [EndogenousGeometryAndOS](../TongWorld/EndogenousGeometryAndOS.lean) checks quotient completeness, transfer composition, the positive-spectrum construction and the counterexample. The manuscript computes the defect norm. |
 | NUMERICAL | Figure 6 tests sparse order and inverse susceptibility, tree correlations, the distinct-pair comparator, Witten spectra and observer-weighted evolution. | [Data](../experiments/complete_derivation_results.json) · [Driver](../scripts/run_complete_derivation_experiments.py). |
 | OPEN | Locality without an input manifold, continuum OS and Lorentzian field dynamics, and induced gravity remain unresolved. | [Roadmap](../docs/RESEARCH_ROADMAP.md). |
+
+## Phase V proof obligations
+
+| Claim | Evidence |
+| --- | --- |
+| Integer-conserved Fourier expansion, orientation invariance, cycle agreement, articulation and resonance | [Fourier flow](../TongWorld/FourierFlowConservation.lean). Paper II §9. The integer currents are fixed by edge harmonics after selecting the labels. |
+| Induced Potts coupling and law-unification threshold | [Law unification](../TongWorld/HeterogeneousLawUnification.lean) checks bubble integration and one-dominant-profile results. Paper II §9 proves the dense mean-field reduction and profile sufficiency. |
+| Joint critical radial law and posterior | [Joint window](../TongWorld/JointCriticalWindows.lean) checks exponent and tail estimates, normalizer properties and the induced posterior limit given radial integrals. Analytic tilted Fourier inversion gives the relative density and integration rate in Paper II §5. |
+| Cycle count and rank-blind erasure contrast | [Relational cycle space](../TongWorld/RelationalCycleSpace.lean), Monograph Part III. |
+| Classical/quantum diagonal equivalence, purity, signed loop and four-qubit code witnesses | [Quantum phase](../TongWorld/QuantumPhaseIdentifiability.lean), Monograph Part V. The eight-edge torus and finite entropy subtraction are experiment checks. |
+| Distinct stationary dynamics and enlarged record-space semigroup | [Observer dynamics](../TongWorld/ObserverDynamicsConsistency.lean), Monograph Part IV. The finite dilation recovers specified cuts using specified readouts. |
+
+## Canonical manuscripts and audits
+
+[Paper I](OrderSelection.pdf) ·
+[Paper II](ConfigurationStatisticalMechanics.pdf) ·
+[Monograph](TongWorld.pdf) ·
+[Release archive](archive/) ·
+[Insight ledger](../docs/INSIGHT_LEDGER.md) ·
+[Migration map](../docs/MANUSCRIPT_MIGRATION.md) ·
+[Topological selection audit](../docs/TOPOLOGICAL_SELECTION_AUDIT.md)

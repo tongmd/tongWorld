@@ -1,31 +1,20 @@
 # Build status
 
-The workspace pins Lean and mathlib **v4.19.0**. The Phase C baseline has
-**1,410 public theorems across 175 Lean 4 modules**, **3,783 kernel theorem
-declarations**, and **4,792 safe declarations**. The library supports
-four manuscripts. The Lean inputs and the two previously released independent
-manuscripts match the protected baseline at `0c1844e`.
+The workspace pins Lean and mathlib **v4.19.0**. The audit covers **181 Lean 4
+modules**, **1,464 public theorems**, **4,007 kernel theorem declarations**,
+and **5,078 safe declarations**. The only approved axioms are `propext`,
+`Classical.choice` and `Quot.sound`. The baseline has zero `sorry` and zero
+custom axioms.
 
 | Check | Result |
-|---|---|
-| Verification commands | `bash scripts/check-lean.sh` and `make paper` both exited 0. |
-| Public axioms | All 1,410 public entries passed. The only observed axioms were `propext`, `Classical.choice`, and `Quot.sound`. |
-| Kernel and source policy | Zero `sorry` and zero custom axioms. The source check also rejects unsafe declarations and disabled kernel checks. |
-| Source and dependency integrity | All 185 proof-input SHA-256 hashes matched before and after the audit. All nine dependency checkouts were clean and matched their pins. |
-| [Order-selection paper](../paper/OrderSelection.pdf) | 24 pages. Released source and PDF match the baseline. |
-| [Multiscale variational paper](../paper/MultiscaleVariational.pdf) | 23 pages. Released source and PDF match the baseline. |
-| [Law-selection paper](../paper/LawSelection.pdf) | 32 pages. Integrates the five derivations, Figure 6 and the map of 60 additional public theorems. |
-| [Monograph](../paper/TongWorld.pdf) | 100 pages. Summarizes all five derivations and the updated Lean baseline. |
-| LaTeX and visual checks | All four manuscripts have zero LaTeX errors, undefined references or citations, overfull hboxes, and blank pages. The two edited LaTeX sources passed the missing-backslash scan. |
-| Working files | Intermediate files live under `build/latex-intermediates/`. No LaTeX intermediates or `.aris/` exist under `paper/`. |
-| Law-selection reproduction | Scratch runs in earlier phases reproduced the original results and figures and the Figure 6 results and PDF byte for byte. Both data families match the committed artifacts in Phase C. |
-
-The [claim ledger](../paper/PROOF_SKELETON.md) links the manuscript claims to
-proofs and evidence. The [formalization guide](FORMALIZATION.md) and
-[declaration inventory](theorem-inventory.json) describe the checked library.
-The [foundational audit](FOUNDATIONAL_ASSUMPTIONS.md) records premises and
-third-party provenance. The [novelty audit](NOVELTY_AUDIT.md) and
-[roadmap](RESEARCH_ROADMAP.md) distinguish established results and open problems.
+| --- | --- |
+| Lean | All 1,464 public entries passed. The kernel audit covered 4,007 theorem declarations and 5,078 safe declarations. |
+| Input and dependency integrity | 191 proof inputs had identical SHA-256 hashes before and after auditing. The nine dependency checkouts matched their pins. |
+| Canonical PDFs | [Paper I](../paper/OrderSelection.pdf) (27 pages), [Paper II](../paper/ConfigurationStatisticalMechanics.pdf) (32 pages), [Monograph](../paper/TongWorld.pdf) (127 pages). |
+| PDF checks | All three active manuscripts have zero LaTeX errors, unresolved citations or references, overfull hboxes and blank pages. The source scan found no missing backslashes in the checked command patterns. |
+| LaTeX intermediates | `build/latex-intermediates/` contains the compiler outputs other than the three PDFs copied into `paper/`. |
+| Release preservation | The four pre-consolidation source/PDF pairs were checked byte for byte against the original release tree. [Archive](../paper/archive/) |
+| Experiment repetition | Double runs in scratch directories matched each of the 11 generated JSON and PDF files across runs and against the committed artifacts. |
 
 ## Reproduce the checks
 
@@ -43,6 +32,8 @@ distinguish the direct Haar ESS check from the exact moment polynomial,
 numerical quadrature and importance sampling. In the finite graph results
 the reported with-replacement gaps use a different sampler from the quenched
 graphs. The matched Jensen estimates have separate fields.
+
+The Phase V driver generates the heterogeneous law and topological PDFs and tests the critical posterior, finite code and record-dilation examples. [Driver](../scripts/run_heterogeneous_and_topological_experiments.py) · [Results](../experiments/heterogeneous_and_topological_results.json)
 
 The Figure 6 driver uses NumPy, SciPy, NetworkX and Matplotlib. Its JSON records finite sparse graph estimates, tree correlations, Witten spectra and observer-transfer residuals. [Driver](../scripts/run_complete_derivation_experiments.py) · [Results](../experiments/complete_derivation_results.json) · [Figure 6](../paper/figures/ls_fig6_quenched_witten_os.pdf)
 
@@ -80,3 +71,13 @@ experiment drivers are retained for reproduction.
 | [mv_fig2_emergent_rg.pdf](../paper/figures/mv_fig2_emergent_rg.pdf) | `492b4d7cc19ef84f127424dd9ebf02cd2e3f4b3b80f8982dfc87f2eb1b151dfd` |
 | [mv_fig3_greedy_vs_global.pdf](../paper/figures/mv_fig3_greedy_vs_global.pdf) | `fb0f1df708e5df069013f06f3684494ef03b063039f1891bae908d08856f3647` |
 | [mv_fig4_universality_robustness.pdf](../paper/figures/mv_fig4_universality_robustness.pdf) | `f7d5c083f195b1cf79570193ac1a097f7c52133e044a8a0b58b21c619d9c656d` |
+
+## Canonical manuscripts and audits
+
+[Paper I](../paper/OrderSelection.pdf) ·
+[Paper II](../paper/ConfigurationStatisticalMechanics.pdf) ·
+[Monograph](../paper/TongWorld.pdf) ·
+[Release archive](../paper/archive/) ·
+[Insight ledger](INSIGHT_LEDGER.md) ·
+[Migration map](MANUSCRIPT_MIGRATION.md) ·
+[Topological selection audit](TOPOLOGICAL_SELECTION_AUDIT.md)

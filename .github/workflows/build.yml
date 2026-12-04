@@ -42,15 +42,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p build/latex-intermediates
-      - name: Build three independent manuscripts and the monograph
+      - name: Build the canonical papers and monograph
         uses: xu-cheng/latex-action@v3
         with:
           working_directory: paper
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -outdir=../build/latex-intermediates
           root_file: |
             OrderSelection.tex
-            MultiscaleVariational.tex
-            LawSelection.tex
+            ConfigurationStatisticalMechanics.tex
             TongWorld.tex
       - uses: actions/upload-artifact@v4
         with:
@@ -58,8 +57,7 @@ jobs:
           if-no-files-found: error
           path: |
             build/latex-intermediates/OrderSelection.pdf
-            build/latex-intermediates/MultiscaleVariational.pdf
-            build/latex-intermediates/LawSelection.pdf
+            build/latex-intermediates/ConfigurationStatisticalMechanics.pdf
             build/latex-intermediates/TongWorld.pdf
   hierarchical-experiments:
     runs-on: ubuntu-latest
@@ -94,3 +92,31 @@ jobs:
           sha256sum experiments/multiscale_variational_results.json paper/figures/mv_fig*.pdf > /tmp/multiscale-variational.sha256
           python scripts/run_multiscale_variational_experiments.py
           sha256sum --check /tmp/multiscale-variational.sha256
+
+  configuration-experiments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy matplotlib networkx
+      - name: Reproduce Fourier selection and critical fluctuations
+        run: |
+          python scripts/run_law_selection_experiments.py
+          sha256sum experiments/law_selection_results.json paper/figures/ls_fig[1-5]*.pdf > /tmp/law-selection.sha256
+          python scripts/run_law_selection_experiments.py
+          sha256sum --check /tmp/law-selection.sha256
+      - name: Reproduce sparse graph, Witten and finite transfer checks
+        run: |
+          python scripts/run_complete_derivation_experiments.py
+          sha256sum experiments/complete_derivation_results.json paper/figures/ls_fig6_quenched_witten_os.pdf > /tmp/complete-derivation.sha256
+          python scripts/run_complete_derivation_experiments.py
+          sha256sum --check /tmp/complete-derivation.sha256
+      - name: Reproduce heterogeneous law, joint window and topological checks
+        run: |
+          python scripts/run_heterogeneous_and_topological_experiments.py
+          sha256sum experiments/heterogeneous_and_topological_results.json paper/figures/csm_fig_heterogeneous_law_unification.pdf paper/figures/tw_fig_quantum_topological_controls.pdf > /tmp/heterogeneous-topological.sha256
+          python scripts/run_heterogeneous_and_topological_experiments.py
+          sha256sum --check /tmp/heterogeneous-topological.sha256

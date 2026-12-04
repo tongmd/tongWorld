@@ -1,6 +1,6 @@
 # Foundational assumptions audit
 
-TongWorld proves which structures win specified statistical competitions. Each of the four manuscripts defines the competition before drawing a conclusion. An ensemble, sampling law, success event, coefficient class, or geometric input that supplies the target structure cannot independently explain that structure. The [proof ledger](../paper/PROOF_SKELETON.md) records theorem-level premises. This audit follows those premises through the research program.
+TongWorld proves which structures win specified statistical competitions. Each of the three canonical manuscripts defines the competition before drawing a conclusion. An ensemble, sampling law, success event, coefficient class, or geometric input that supplies the target structure cannot independently explain that structure. The [proof ledger](../paper/PROOF_SKELETON.md) records theorem-level premises. This audit follows those premises through the research program.
 
 ## Taxonomy
 
@@ -21,13 +21,13 @@ TongWorld proves which structures win specified statistical competitions. Each o
 - Tournament rigidity uses complete orientation, the exact score and SCC structure. Modular enumeration alone does not justify the full-ensemble Poisson window. The analytic renewal and large-SCC bounds supply that step. Observer reweighting uses a fixed finite transitive action, uniform rule randomness and its moment penalty. Near $\alpha=1$, entropy determines the divergence, and results at fixed $\alpha<1$ cannot simply be substituted at neutrality. [ExactCriticalWindow](../TongWorld/ExactCriticalWindow.lean) · [UnifiedCriticalWindow](../TongWorld/UnifiedCriticalWindow.lean)
 - The memory and wiring conclusions assume autonomous fixed states, a finite alphabet, a hard memory constraint, and positive edge cost. The latch equality case and hard-trimer equation of state belong to those models. Hierarchical witnesses specify an edge architecture, and monotone inclusions restrict which cyclic quotient layers can coexist. [ComputationalCrystallization](../TongWorld/ComputationalCrystallization.lean) · [JointLimitAndStratifiedHierarchy](../TongWorld/JointLimitAndStratifiedHierarchy.lean)
 
-### MultiscaleVariational
+### Continuous crystallization and multiscale reduction
 
 - The circle threshold and square-root onset follow from a homogeneous logarithmic compatibility tilt and the entropy cost of a Fourier moment. Product Haar makes the entropy calculation possible and provides independently flippable signs in the nematic lift. Matching the variational and probabilistic limits uses large deviations. Potts and product-circle comparisons have their own mode and coexistence assumptions. [ConfigurationSpaceCrystallization](../TongWorld/ConfigurationSpaceCrystallization.lean)
 - Gaussian relevance and compression presuppose the class of channels, joint Gaussian covariance, and a relevance target. Spectral pruning selects modes within this class. A closing power-law edge gap yields many pruning scales without a planted tree, whereas an exchangeable spectrum has a collective drop. A spectrum of canonical correlations does not supply distances on sites. [MultiscaleVariationalRG](../TongWorld/MultiscaleVariationalRG.lean)
-- Finite block reductions require a fixed tower of surjections, a positive reference/Gibbs law where used, and exact marginal free energies. The KL chain rule supplies the conditional gaps. Approximate actions have additive errors in the proved regime. Choosing a branch or coarse map greedily can lose the terminal optimum. Shift equivariance and the quasi-arithmetic representation constrain the permissible aggregators. The Bellman limit is a positive-measure variational result. [Multiscale manuscript](../paper/MultiscaleVariational.pdf)
+- Finite block reductions require a fixed tower of surjections, a positive reference/Gibbs law where used, and exact marginal free energies. The KL chain rule supplies the conditional gaps. Approximate actions have additive errors in the proved regime. Choosing a branch or coarse map greedily can lose the terminal optimum. Shift equivariance and the quasi-arithmetic representation constrain the permissible aggregators. The Bellman limit is a positive-measure variational result. [Monograph Part III](../paper/TongWorld.pdf)
 
-### LawSelection
+### Joint configuration and law selection
 
 - The identifiability counterexample holds at every size with the same one-coordinate Haar marginal and distinct pair behavior. The analytic perturbation comparison extends the finite Lean odds bound by integrating a bounded likelihood ratio. The bound requires common event weights and common support up to null sets. Singular changes or perturbations of exponential size lie outside it. [FoundationalIdentifiability](../TongWorld/FoundationalIdentifiability.lean)
 - The simplex proof combines a pointwise maximum, entropy minimization, and uniqueness of the largest mode of each Gibbs extremizer. It identifies variational maximizers. A distribution on laws and its support are needed to turn this into law odds. The normalization counterexample concerns marginal inference without observing $X$. The negative Fourier control covers the specified homogeneous anti-alignment model rather than antiferromagnets with spatial modes. [ConfigurationLawSelection](../TongWorld/ConfigurationLawSelection.lean)
@@ -47,6 +47,22 @@ TongWorld proves which structures win specified statistical competitions. Each o
 | Classical fields and gravitation | Prescribed differentiable fields, (pseudo-)metric, local action, coefficients, smooth compact tests and boundary conditions. Induced-gravity discussions also require a regulator, heat expansion, and a local continuum. | Stationarity gives the equations of the posited actions. The observer ensemble has no derivation of the Einstein action, its coefficients, or diffeomorphism-invariant induced gravity. |
 | Descriptions and universality | Choice of interpreter, coding weights, resource law, observer definition and regulator. | Coding invariance up to overhead is weaker than invariance of model probabilities. A universal continuum law across priors and observers remains conjectural. |
 
+### Phase V assumptions
+
+- The integer flow expansion integrates independent uniform angular variables
+  with fixed edge labels. The Potts factorization uses fresh angles in each
+  bubble and the threshold uses the dense normalized comparison action.
+  Correlated checks and sparse comparison thermodynamics are separate problems.
+- The joint critical window uses a fixed finite harmonic support, common noise
+  scale and specified product reference. Convergence follows from analytic
+  radial densities and Lean-checked exponent and partition implications.
+- Incidence defines the constraint complex. Quantum coherence, locality,
+  the code projector and defect energy require their own inputs. A signed
+  two-loop witness proves phase ambiguity for classical measurements.
+- A stationary law does not identify relaxation rates. The enlarged Markov
+  transfer uses a persistent record and specified readouts to recover the
+  two observed cuts. There is no general finite-dilation theorem here.
+
 ## Numerical evidence and limits
 
 | Check | Evidence | Limit |
@@ -64,6 +80,16 @@ The result files give estimators, settings and uncertainty summaries for sparse 
 |---|---|---|
 | Atlas adaptation | `BirkhoffErgodic`, `BoundedSpectralMeasure` | `atlas-lean` at the recorded revision. The complete Apache-2.0 text and prefatory non-ML notice are retained. [Atlas metadata](../TongWorld/ThirdParty/Atlas-source.json) · [License and notice](../TongWorld/ThirdParty/Atlas-LICENSE) |
 | Lattice-Probability adaptation and port support | `LatticeWalkKernel`, `LatticeWalkRecurrence`, `LatticeWalkAsymptotics`, `LatticeWalkTransience` | The transience module supplies TongWorld's finite-word interpretation and summability consequences for the port. The retained Apache-2.0 license and attribution accompany the recorded source revision and hashes. [Metadata](../TongWorld/ThirdParty/LatticeProbability-source.json) · [License](../TongWorld/ThirdParty/LatticeProbability-LICENSE) · [Notice](../TongWorld/ThirdParty/LatticeProbability-NOTICE) |
-| Original TongWorld | 169 original modules, including `ComputationalCrystallization`, `ConfigurationSpaceCrystallization`, `MultiscaleVariationalRG`, `FoundationalIdentifiability`, `ConfigurationLawSelection` and `ObserverReflectionPositivity` | The listed crystallization, multiscale, prior, law and RP modules have no transitive import of the six adaptation-family modules. They use the pinned Lean/mathlib library. Original authorship does not imply mathematical novelty. |
+| Original TongWorld | Project-authored modules, including `ComputationalCrystallization`, `ConfigurationSpaceCrystallization`, `MultiscaleVariationalRG`, `FoundationalIdentifiability`, `ConfigurationLawSelection` and `ObserverReflectionPositivity` | The listed crystallization, multiscale, prior, law and RP modules have no transitive import of the six adaptation-family modules. They use the pinned Lean/mathlib library. Original authorship does not imply mathematical novelty. |
 
-The six Lean modules live directly under `TongWorld/`. `TongWorld/ThirdParty/` holds their provenance, notices and licenses. Among the original modules, `ErgodicCalibration`, `DimensionalSelection`, `UnboundedTransfer`, `UnboundedDynamics` and `UnboundedContinuation` transitively use at least one adaptation. The compiled baseline audits 175 modules, 1,410 public theorems, 3,783 kernel theorem declarations, and 4,792 safe declarations with zero `sorry` and zero custom axioms. Upstream proof claims and numerical output are outside the Lean trust base. [Third-party provenance](../TongWorld/ThirdParty/README.md) · [Build status](BUILD_STATUS.md)
+The six Lean modules live directly under `TongWorld/`. `TongWorld/ThirdParty/` holds their provenance, notices and licenses. Among the original modules, `ErgodicCalibration`, `DimensionalSelection`, `UnboundedTransfer`, `UnboundedDynamics` and `UnboundedContinuation` transitively use at least one adaptation. The compiled baseline audits 181 modules, 1,464 public theorems, 4,007 kernel theorem declarations, and 5,078 safe declarations with zero `sorry` and zero custom axioms. Upstream proof claims and numerical output are outside the Lean trust base. [Third-party provenance](../TongWorld/ThirdParty/README.md) · [Build status](BUILD_STATUS.md)
+
+## Canonical manuscripts and audits
+
+[Paper I](../paper/OrderSelection.pdf) ·
+[Paper II](../paper/ConfigurationStatisticalMechanics.pdf) ·
+[Monograph](../paper/TongWorld.pdf) ·
+[Release archive](../paper/archive/) ·
+[Insight ledger](INSIGHT_LEDGER.md) ·
+[Migration map](MANUSCRIPT_MIGRATION.md) ·
+[Topological selection audit](TOPOLOGICAL_SELECTION_AUDIT.md)

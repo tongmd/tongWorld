@@ -1,0 +1,1073 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{newtxtext,newtxmath}
+\usepackage{ragged2e}
+\usepackage{graphicx,booktabs,tabularx,array,longtable,placeins}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Statistical Mechanics of Configuration Space},pdfauthor={Tong Zhang}}
+\linespread{1.12}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\lsfigure}[3]{\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{figures/#1.pdf}
+\caption{#2}\label{fig:#3}\end{figure}}
+\newcommand{\C}{\mathcal C}
+\title{Statistical Mechanics of Configuration Space}
+\author{Tong Zhang}
+\date{}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+Compatibility selection distinguishes the statistics of configurations from
+the evidence for a candidate law. In continuous circle ensembles, repeated
+pair compatibility generates an ordered phase and selects extreme Fourier
+kernels in the joint variational problem. Haar symmetry leaves pure harmonics
+exactly degenerate at finite size. Noise changes the law odds and shifts the
+critical radial distribution. On fixed graphs, conservation of integer
+Fourier flow explains both cycle agreement and resonance among unequal
+edge labels. Marginalizing independent pair checks induces a Potts overlap
+interaction on the labels. Counterexamples identify which conclusions require
+a product reference, a joint success likelihood, or a specified graph ensemble.
+\end{abstract}
+\setcounter{tocdepth}{2}
+\begingroup\small\tableofcontents\endgroup
+\FloatBarrier
+\section{Configuration Spaces and Compatibility}\label{sec:intro}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
+\toprule
+Term & Mathematical role \\ \midrule
+Microscopic configuration & A complete assignment \(X\) of the modeled variables.\\
+Relational structure & The constraints or relations between those variables.\\
+Candidate law & A label \(K\) specifying the compatibility rule under test.\\
+Reference measure & The configuration measure \(\mu_n\) and law prior \(\nu_n\) before selection.\\
+Compatibility event & A specified test outcome with likelihood \(W_n(X,K)\).\\
+Observer-conditioned measure & The reference ensemble reweighted by a specified record or success event.\\
+Operational distinguishability & A difference detectable by the stipulated tasks or observations.\\
+Coarse-graining map & A map that retains prescribed observables or equivalence classes.\\
+Effective law & A rule on retained variables induced under an explicit reduction or limit.\\
+Dynamical generator & An operator governing a specified evolution or transfer family.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Let \(X=(\theta_1,\ldots,\theta_n)\in(S^1)^n\), with its product Borel
+sigma algebra. The reference in the selection calculations is
+\(\mu_n=\mu^{\otimes n}\), where \(\mu(\dd\theta)=\dd\theta/(2\pi)\)
+is normalized Haar measure. Lean uses periodic representatives with
+normalized Lebesgue integration on a full period. Write
+\(m_j(X)=|n^{-1}\sum_i e^{ij\theta_i}|\). The circle supplies an internal
+coordinate. The site index set carries no assumed spatial metric.
+For a symmetric nonnegative pair kernel \(K\), write
+\(\C[\rho]=\iint K(x,y)\rho(\dd x)\rho(\dd y)\).
+Repeated annealed comparisons use the empirical law for \(\rho\).
+When \(K\) is a pass probability and independent tests are required to pass,
+the weight is \(\C[\rho_n]^{N_n}\). Other positive kernels can be used
+as weights or rescaled by a fixed constant to obtain pass probabilities.
+
+\begin{table}[htbp]\centering\small
+\caption{Epistemic status of the configuration selection results.}
+\begin{tabularx}{\linewidth}{@{}p{.28\linewidth}Y@{}}
+\toprule Status & Scope \\ \midrule
+Model inputs & Circle, product reference, independent comparisons and candidate class.\\
+Rigorously proved & Circle and Fourier variational results, joint critical density, graph partition identities and induced label coupling.\\
+Imported mathematical result & Sanov and the Laplace principle supply the empirical-measure limit.\\
+Conditional theorem & Fixed-graph and Bethe conclusions use the supplied graph and branching assumptions.\\
+No-go theorem & Symmetry leaves the prior unidentified. Conditional normalization cancels marginal law evidence.\\
+Numerical evidence & Finite radial, sparse graph, overlap and resonance checks.\\
+Conjecture & Selection of physical dynamics or a universal law class.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Joint Configuration-Law Ensembles}\label{sec:ensemble}
+
+For a configuration reference \(\mu_n\), law prior \(\nu_n\) and
+nonnegative integrable likelihood \(W_n\) of positive total mass, define
+\[
+ P_n(\dd X,\dd K)=Z_n^{-1}W_n(X,K)\mu_n(\dd X)\nu_n(\dd K),
+ \qquad Z_n=\iint W_n\,\dd\mu_n\,\dd\nu_n.
+\]
+Configuration selection integrates \(W_n(X,K)\) over \(\nu_n\) at fixed
+\(X\). Law selection integrates over \(\mu_n\) at fixed \(K\), giving
+\(P_n(\dd K)=Z_{K,n}\nu_n(\dd K)/Z_n\) with
+\(Z_{K,n}=\int W_n(X,K)\mu_n(\dd X)\).
+Fixing \(K\) instead gives the selected configuration law
+\(W_n(\cdot,K)\mu_n/Z_{K,n}\) whenever \(Z_{K,n}>0\).
+
+The KL chain rule separates configuration and law costs for a competing
+joint law \(Q\) absolutely continuous relative to the product reference:
+\[
+ \KL(Q\|\mu_n\otimes\nu_n)=
+ \KL(Q_K\|\nu_n)+\int\KL(Q_{X\mid K}\|\mu_n)\,Q_K(\dd K).
+\]
+On a finite uniform label alphabet the label cost is the entropy deficit
+\(\log q-H(K)\) for \(q\) labels. The configuration cost concerns the
+conditional microscopic states. For the nematic pure law the \(2^n\)
+lifts of the quotient phases remain equiprobable, with conditional
+microscopic entropy \(n\log 2\), even when the nematic amplitude is
+ordered. This entropy is distinct from the entropy of competing labels.
+
+The same construction supplies the empirical-measure variational principle
+for any continuous kernel on a compact metric space whose mean compatibility
+has a positive lower bound across empirical laws and their weak closure.
+Sanov's theorem and the Laplace principle yield the supremum of
+\(\gamma\log\C[\rho]-\KL(\rho\|\mu)\) for \(N_n/n\to\gamma\)
+\cite{ellis,dz}. Below we use the form of this principle for a Fourier simplex.
+\subsection{Compatibility and entropy}\label{sec:identity}
+For a fixed positive integer $J$, set $a_j\geq0$ and $\sum_{j=1}^J a_j=1$. Define
+\begin{equation}
+K_a(\theta,\vartheta)=\tfrac12\left(1+\sum_{j=1}^J a_j\cos(j(\theta-\vartheta))\right),\qquad
+p_a(X)=\frac{1}{n^2}\sum_{i,k} K_a(\theta_i,\theta_k).
+\end{equation}
+Pairs are sampled independently with replacement, including coincident endpoints. The cosine expansion gives
+\begin{equation}\label{eq:compat}
+p_a(X)=\tfrac12\left(1+\sum_j a_j m_j(X)^2\right).
+\end{equation}
+For a probability density $\rho$ relative to $\mu$ the same identity holds with $m_j(\rho)=|\int e^{ij\theta}\rho(\theta)\,\mu(\dd\theta)|$. The kernel takes values in $[0,1]$ and its Haar row integral is $1/2$. The cosine and sine projection formulas give its action on integrable densities.
+
+Let $Z_{a,n}=\int p_a(X)^{N_n}\,\mu_n(\dd X)$ with $N_n/n\to\gamma\geq0$. The shifted log-volume per coordinate converges to the supremum of
+\begin{equation}\label{eq:joint}
+\Phi_\gamma(a,\rho)=\gamma\log\left(1+\sum_j a_j m_j(\rho)^2\right)-\KL(\rho\mu\|\mu).
+\end{equation}
+Indeed the empirical probability measure on the compact circle obeys Sanov's theorem and the displayed log reward is bounded and weakly continuous. The Laplace principle gives the variational formula after adding $(N_n/n)\log 2$ to the log-volume per coordinate \cite{ellis,dz}. Singular probability laws have infinite relative entropy. The Lean theorem concerns the functional itself and its equality cases. The limiting interpretation here invokes the analytic large-deviation principle.
+
+\section{Statistical Selection and Identifiability}\label{sec:prior}
+\subsection{Two projective circle priors}\label{sec:models}
+Model A has density one with respect to $\mu_n$. Model B has the density
+\begin{equation}
+q_n(\theta)=\int\prod_{i=1}^n
+  \frac{\exp[h\cos(2\theta_i-2\phi)]}{I_0(h)}\,\mu(\dd\phi),
+\qquad
+I_0(h)=\int e^{h\cos t}\,\mu(\dd t).
+\end{equation}
+The latent angle $\phi$ is uniform. Given $\phi$, all angles are independent draws from the same nematic von Mises law. The integrand is positive. Integration in each coordinate gives one, using the measure-preserving multiplication map $\theta\mapsto 2\theta$ on the circle. Fubini gives normalization and shows that deleting a coordinate simply cancels one factor. Permutations rearrange product factors. A common rotation is canceled by rotating $\phi$. In particular the one-coordinate density is one.
+
+Write $A(h)=I_1(h)/I_0(h)$ with $I_1=I_0^\prime$. The conditional first complex moment of $e^{2i\theta_i}$ is $e^{2i\phi}A(h)$. Pair expansion of the squared amplitude gives
+\begin{equation}\label{eq:two-priors}
+\E_A m_2^2=\frac1n,\qquad
+\E_B m_2^2= A(h)^2+\frac{1-A(h)^2}{n}.
+\end{equation}
+The diagonal terms contribute $1/n$ in both ensembles. The cross terms vanish in Model A. In Model B each cross term has conditional expectation $A(h)^2$, independent of $\phi$. The ratio $A$ is strictly increasing because $A'(h)$ is the variance of $\cos t$ under the tilted measure. It vanishes at zero, so for $h>0$ the two limiting expectations differ strictly.
+
+Both priors are projective, exchangeable and invariant under global rotations. Their common uniform marginal also follows from rotation invariance alone. The counterexample localizes the unidentified structure in the directing measure of the exchangeable sequence. The directing law is constant in Model A and random in Model B, in agreement with the de Finetti representation of Hewitt and Savage \cite{hewitt}. A hypothesis of independent coordinate rotations would impose much more symmetry than the single shared rotation used here.
+
+\subsection{Prior sensitivity}\label{sec:stability}
+Let $W_n$ be a common positive weight and let $\widetilde\mu_n=f_n\mu_n$ with $|\log f_n|\leq\delta_n$ almost everywhere. For measurable $A,B$ of positive posterior mass the posterior odds are a ratio of unnormalized integrals. Each integral changes by a factor in $[e^{-\delta_n},e^{\delta_n}]$. Hence
+\begin{equation}
+e^{-2\delta_n}\frac{P_\mu(A)}{P_\mu(B)}
+\leq \frac{P_{\widetilde\mu}(A)}{P_{\widetilde\mu}(B)}
+\leq e^{2\delta_n}\frac{P_\mu(A)}{P_\mu(B)}.
+\end{equation}
+Taking $B$ as the full space gives an event-probability bound. If $\delta_n=o(n)$, dividing the logarithms by $n$ preserves any existing speed-$n$ exponential rate. Lean proves the finite-space forms. The integral form follows by integration of the same pointwise inequalities. This bound allows a subextensive change to shift a critical crossover or select among phases with tied speed-$n$ rates.
+
+An extensive change can reverse even a strict leading preference. Give two phases original odds $e^{n\Delta}$ with $\Delta>0$ and multiply the numerator phase's prior weight by $e^{-nc}$ with $c>\Delta$. The original posterior mass tends to one and the perturbed mass tends to zero. Model B is a separate obstruction. Projectivity supplies no pointwise subextensive bound, so the odds comparison gives no reason to expect its behavior to agree with Model A.
+
+The circle analogue is a prior tilt proportional to $\exp(-cnm_j^2)$. It replaces the order objective by $\gamma\log(1+m^2)-I(m)-cm^2$. The inequalities $I(m)\geq m^2$ and $\log(1+m^2)\leq m^2$ imply disorder for $\gamma\leq 1+c$ with $c\geq0$. For $\gamma>1+c$ the expansion at zero gives a positive value at some small $m$. This is an analytic illustration of why independence and prior scale are substantive choices. Figure~\ref{fig:robustness} includes the corresponding radial integrations.
+
+\subsection{Conditional normalization}
+\label{sec:normalization}
+Let $S$ denote repeated success. The joint law on $j,X$ before normalization is
+$\nu(j)p_j(X)^N\,\mu_n(\dd X)$. Marginalizing over $X$ yields $P(j\mid S)\propto \nu(j)Z_j$. In the conditionally normalized experiment, $X$ is generated from $p_j(X)^N\mu_n(\dd X)/Z_j$ after drawing $j$ from $\nu$. Integrating over $X$ returns $\nu(j)$. If a specific $X$ is observed, the latter experiment has posterior
+\begin{equation}
+P_{\rm cond}(j\mid X) =
+\frac{\nu(j)p_j(X)^N/Z_j}{\sum_k\nu(k)p_k(X)^N/Z_k}.
+\end{equation}
+This quantity can depend on $X$ even when all $Z_j$ are equal. The normalization obstruction concerns the marginal of the law label when configurations are unobserved.
+
+\section{Continuous Crystallization}\label{sec:crystal}
+
+The cosine-squared kernel is the pure nematic harmonic \(j=2\) in
+\eqref{eq:compat}. Haar invariance makes the analysis identical for the
+radius of any pure harmonic.
+Let $I(m)=\sup_{h\geq0}\{hm-\log I_0(h)\}$ for $0\leq m<1$. Choose the phase $\psi$ so that the $j$th moment points in direction $\psi$. Relative entropy with respect to the harmonic density $g_{j,h,\psi}=e^{h\cos(j\theta-\psi)}/I_0(h)$ yields the exact identity
+\begin{equation}
+\KL(\rho\mu\|\mu)=\KL(\rho\mu\|g_{j,h,\psi}\mu)+hm_j(\rho)-\log I_0(h).
+\end{equation}
+The entropy cost at fixed amplitude is bounded below by $I(m_j)$. It is attained by the harmonic Gibbs law with $A(h)=m_j$. The strict convexity and smoothness of $\log I_0$ follow by differentiation under the integral. The range of $A$ on nonnegative fields extends from zero to one, since the tilt concentrates near the maximizing angle as $h\to\infty$.
+
+The scalar optimization at attenuation $b>0$ is
+\[
+F_{\gamma,b}(m)=\gamma\log(1+bm^2)-I(m).
+\]
+For $\gamma b\leq1$ the optimum is uniquely zero. For positive $\gamma$ this follows from $I(m)\geq m^2$ and the strict log bound at $m>0$. For $\gamma b>1$ the Taylor expansion gives a positive value near zero. At positive $h$ the critical-point equation is
+\[
+\gamma=C_b(h)=\frac{h}{2bA(h)}+\frac{hA(h)}2.
+\]
+The increase of $h/A(h)$ gives strict monotonicity. The second term also increases. Set $z=h^2/4$ and differentiate the logarithm of the Bessel series. With $I_0(h)=\sum_{k\geq0}z^k/(k!)^2$, the ratio $2A(h)/h$ is the weighted average of $1/(k+1)$ with weights proportional to $z^k/(k!)^2$. Its derivative with respect to $\log z$ is the covariance with $k$ and is strictly negative. The range of $C_b$ extends from $1/b$ to infinity. Since $I'(m)=h$ at $m=A(h)$, the derivative of $F_{\gamma,b}$ has the sign of $\gamma-C_b(h)$ for $m>0$. This gives the unique positive maximizing amplitude, including the global comparison to zero.
+
+
+At unit attenuation the stationarity equation reads
+\(\gamma=h(1+A(h)^2)/(2A(h))\). The ordered density has an arbitrary
+harmonic phase and the finite rotationally invariant law has zero mean
+complex order. The empirical distribution concentrates near the orbit of
+maximizers. From \(I(m)=m^2+m^4/4+O(m^6)\), derived in
+Section~\ref{sec:critical}, the excess objective near \(\gamma=1\) is
+\[
+ (\gamma-1)m^2-\tfrac34m^4+O((\gamma-1)m^4+m^6).
+\]
+Thus \(m_\gamma^2\sim 2(\gamma-1)/3\), and the maximized excess is
+asymptotic to \((\gamma-1)^2/3\).
+The quadratic mean-field XY tilt has the same power of onset and a
+different amplitude, as Section~\ref{sec:critical} calculates.
+\subsection{Spectral instability}
+Let $K$ be symmetric, let $K1=p_0>0$ in $L^2(\mu)$, and define $Kf(x)=\int K(x,y)f(y)\mu(\dd y)$. For a bounded real mean-zero test function $f$, take $\rho_t=(1+tf)\mu$ with $|t|$ sufficiently small. The first compatibility derivative vanishes and the second compatibility coefficient is $\langle f,Kf\rangle$. Expansion of the entropy gives
+\begin{equation}
+ \left.\frac{\dd^2}{\dd t^2}\Phi[\rho_t]\right|_{t=0}
+ =\frac{2\gamma}{p_0}\langle f,Kf\rangle-\|f\|_{L^2(\mu)}^2 .
+ \label{eq:hessian}
+\end{equation}
+When the top centered eigenvalue $\lambda_{\max}$ is positive and attained on an admissible direction, the local threshold is $p_0/(2\lambda_{\max})$. In a finite simplex the strict negative sign below threshold yields a strict local maximum by compactness of unit mean-zero directions and a uniform Taylor bound. In a continuous space the same expansion proves directional statements. A choice of neighborhood topology and uniform remainder control is needed for a neighborhood claim. For the circle, $p_0=1/2$ and the eigenvalues of the two nematic modes are $1/4$, giving the exact global threshold already obtained from the circle stationarity equation.
+
+An everywhere constant kernel has no centered modes. More generally, a finite permutation-invariant kernel with one common diagonal value and one common off-diagonal value acts as a scalar on the mean-zero subspace under the uniform reference. It admits no spectral ordering among centered directions. The scalar can be positive, so this narrower spectral statement is compatible with a symmetry-breaking transition such as Potts crystallization. Degenerate centered spectra remove distinguishable pruning scales, whereas a completely constant kernel removes even the incentive to order.
+
+\subsection{First-order Potts transition}
+With $q\ge3$ and the equality kernel on a uniform alphabet, $\C(p)=\sum_i p_i^2$. The centered eigenvalue and row sum both equal $1/q$, so the uniform spinodal is $1/2$. An optimizing probability vector has all coordinates positive at finite $\gamma$. Adding a vanishingly small weight to an empty coordinate gives an entropy gain of order $-t\log t$ and a compatibility change of order $t$.
+
+At any interior stationary point the values $p_i$ satisfy $\log p_i-(2\gamma/\C)p_i=\mathrm{const}$. The function of $p_i$ is strictly concave and can take a given value at most twice. If two distinct values $r<p$ occur, the ratio $(\log p-\log r)/(p-r)=2\gamma/\C$ exceeds $1/p$. A variation that splits two equal high probabilities, preserving their sum, lies in a Hessian direction with curvature proportional to $2\gamma/\C-1/p>0$. Thus any nonuniform maximizer has one high coordinate and $q-1$ equal low coordinates.
+
+Set $p=(1+(q-1)m)/q$ and $r=(1-m)/q$. Relative to uniform, the entropy cost is $D_q(m)=p\log(qp)+(q-1)r\log(qr)$ and the log compatibility gain is $\log(1+(q-1)m^2)$. The onset is
+\begin{equation}
+ \gamma_{\rm 1st}=\min_{0<m\le1}
+       \frac{D_q(m)}{\log(1+(q-1)m^2)} .
+ \label{eq:potts}
+\end{equation}
+The quotient tends to $1/2$ from below because
+$D_q(m)=(q-1)m^2/2-(q-1)(q-2)m^3/6+O(m^4)$. Its minimum therefore occurs away from zero. A nonzero order parameter coexists with the stable uniform solution at the global transition. The Lean statement supplies an explicit four-state witness of a nonuniform advantage below the spinodal. Equation~\eqref{eq:potts} and the numerical branches address general $q$ independently of that certificate.
+
+\subsection{Sequential product transitions}
+Consider a joint empirical law on $S^1\times S^1$ with independent reference marginals. Apply two sectors of compatibility tests, with densities $\gamma w_1$ and $\gamma w_2$. The overall likelihood is a product of powers of marginal compatibilities, giving $\gamma\sum_j w_j\log\C[\rho_j]$ in the exponent. This defines a geometric product of the collective compatibilities. A pairwise product kernel inside a single logarithm would generally couple the sectors and does not justify the following factorization.
+
+The joint KL cost is the sum of the two marginal KL costs plus the mutual information between the coordinates of a site. Thus independent marginals are optimal for every fixed pair of marginal laws. The circle stationarity equation applies with $\gamma w_j$ separately. For weights $(0.7,0.3)$, the first marginal orders at $1/0.7$ and the second at $1/0.3$. The first sector is called coarse because it orders earlier in this comparison. No map from one circle to the other is required.
+\FloatBarrier
+
+\section{Critical Fluctuations and Finite-Size Scaling}\label{sec:critical}
+First let the coupling approach the transition for a single pure law. Under Haar its phase variables have the same distribution for every positive harmonic. Write $V_i=(\cos\theta_i,\sin\theta_i)$, $T_n=\sum_i V_i$ and $m_n=|T_n|/n$.
+
+\begin{theorem}\label{thm:critical}
+Fix $u\in\R$ and set $\gamma_n=1+u/\sqrt n$. Under the probability measure proportional to $(1+m_n^2)^{n\gamma_n}\mu_n$, $R_n=n^{1/4}m_n$ converges in distribution and in every positive moment to the density
+\begin{equation}\label{eq:critical}
+f_u(r)=Z(u)^{-1}r\exp(ur^2-3r^4/4),\qquad
+Z(u)=\int_0^\infty r\exp(ur^2-3r^4/4)\,\dd r .
+\end{equation}
+The same limit holds with the integer exponent $N_n=\lfloor n\gamma_n\rfloor$ for sufficiently large $n$.
+\end{theorem}
+
+\subsection{Radial Fourier inversion}
+The one-step characteristic function is $J_0(|t|)$, where $J_0(v)=\int e^{iv\cos\theta}\mu(\dd\theta)$. The characteristic function of $T_n$ is its $n$th power. The estimates below ensure absolute integrability in the plane for $n>4$. By two-dimensional Fourier inversion and angular integration, the density $g_{n,0}$ of $T_n$ satisfies
+\[
+g_{n,0}(x)=\frac1{2\pi}\int_0^\infty tJ_0(|x|t)J_0(t)^n\,\dd t .
+\]
+The radial Jacobian from $x$ to $m=|x|/n$ is $2\pi n^2m$, so the Haar density is the Kluyver integral
+\begin{equation}\label{eq:kluyver}
+ f_n^{(0)}(m)=n^2m\int_0^\infty tJ_0(nmt)J_0(t)^n\,\dd t .
+\end{equation}
+The same representation appears in the study of short planar walks \cite{kluyver}. At the moderate-deviation scale considered here the Haar density is exponentially small and the required error bound is relative.
+
+\subsection{Uniform Fourier estimates}
+Put $\Lambda(h)=\log I_0(h)$ and tilt the one-step law by $e^{h\cos\theta-\Lambda(h)}$ for $0\leq h\leq H$. Let $a_h=\E_h V_1=(A(h),0)$, $\Sigma_h=\operatorname{Cov}_h(V_1)$ and let $\psi_h(t)$ be the centered characteristic function. Positive density on the circle gives positive variance in every direction. Continuity on the compact set of fields and unit directions bounds the covariance eigenvalues away from zero. Bounded steps give the uniform expansion
+\begin{equation}\label{eq:logpsi}
+\log\psi_h(t)=-\tfrac12t^\mathsf{T}\Sigma_h t+iP_{3,h}(t)+O_H(|t|^4),
+\end{equation}
+where $P_{3,h}$ is real, cubic and odd. This follows by expanding the expectation and the logarithm near zero. In particular $|\psi_h(t)|\leq e^{-c|t|^2}$ on a sufficiently small disk.
+
+For nonzero $t$, $t\cdot V_1$ has interval support, so $e^{it\cdot V_1}$ cannot have constant argument almost surely. Thus $|\psi_h(t)|<1$, and its supremum on any fixed annulus and compact field range is less than one. For large $|t|=v$, rotate the integration variable to write the phase as $v\cos\theta$. The amplitude and its derivative are uniformly bounded. Intervals of length $O(v^{-1/2})$ about the stationary points contribute $O_H(v^{-1/2})$. On their complement integrate by parts using $(e^{iv\cos\theta})'=-iv\sin\theta\,e^{iv\cos\theta}$. The endpoint terms are $O_H(v^{-1/2})$. The differentiated amplitude contributes $O_H(v^{-1}\log v)$, and the derivative of $1/\sin\theta$ gives
+\[
+v^{-1}\int_{\operatorname{dist}(\theta,\{0,\pi,2\pi\})\geq v^{-1/2}}
+ \frac{|\cos\theta|}{\sin^2\theta}\,\dd\theta=O(v^{-1/2}).
+\]
+Centering preserves the modulus. For a sufficiently large fixed $B$, the integral of $(C_H|t|^{-1/2})^n$ over $|t|>B$ equals $2\pi B^2(C_H/\sqrt B)^n/(n/2-2)$ for $n>4$ and decays exponentially. The intermediate annulus is also exponentially small. The small disk then gives $\int |\psi_h(t)|^n\dd t=O_H(n^{-1})$.
+
+Let $g_{n,h}$ denote the density of the tilted sum. Fourier inversion gives $\sup_x g_{n,h}(x)\leq C_H/n$. At the tilted mean it gives
+\begin{equation}\label{eq:tiltedlocal}
+ g_{n,h}(na_h)=\frac{1}{2\pi n\sqrt{\det\Sigma_h}}\left(1+O_H(n^{-1})\right).
+\end{equation}
+To evaluate the integral, substitute $t=y/\sqrt n$ and restrict to $|y|\leq n^{1/12}$ with an error smaller than any power of $n^{-1}$ by the preceding bounds. Equation~\eqref{eq:logpsi} gives $e^{-y^\mathsf{T}\Sigma_h y/2}$ times
+\[
+ 1+i n^{-1/2}P_{3,h}(y)+O_H\!\left(n^{-1}(|y|^4+|y|^6)\right).
+\]
+The exponent corrections tend to zero uniformly on this disk. The odd term integrates to zero. The remainder has integral $O_H(n^{-1})$ against the Gaussian. Extending the leading Gaussian integral to the plane contributes a superpolynomially small error. The Gaussian integral is $2\pi/\sqrt{\det\Sigma_h}$ and Fourier inversion has factor $(2\pi)^{-2}$.
+
+\subsection{The moderate-deviation coefficient}
+For small $m\geq0$ choose $h=h(m)$ such that $A(h)=m$. The exact change of measure gives $g_{n,0}(nm,0)=e^{-nI(m)}g_{n,h}(na_h)$. Both densities are continuous by Fourier inversion, so this holds pointwise. The series
+\begin{align}
+I_0(h)&=1+h^2/4+h^4/64+O(h^6),\\
+\Lambda(h)&=h^2/4-h^4/64+O(h^6),\\
+A(h)&=h/2-h^3/16+O(h^5)
+\end{align}
+give $h(m)=2m+m^3+O(m^5)$ and hence
+\begin{equation}\label{eq:cramer}
+ I(m)=h(m)m-\Lambda(h(m))=m^2+\tfrac14m^4+O(m^6).
+\end{equation}
+Changing $h$ to $-h$ rotates the tilted law by $\pi$, so the smooth covariance is even in $h$. At zero $\Sigma_0=\tfrac12\mathrm{Id}$, giving $(\det\Sigma_h)^{-1/2}=2+O(h^2)$. Combining the radial Jacobian and~\eqref{eq:tiltedlocal} yields $f_n^{(0)}(m)=2nm e^{-nI(m)}(1+O(m^2+n^{-1}))$ uniformly for sufficiently small $m$. With $m=rn^{-1/4}$ it follows that, for each fixed $M<\infty$,
+\begin{equation}\label{eq:moderate}
+ n^{-1/4} f_n^{(0)}(rn^{-1/4})
+ =2\sqrt n\,r\,e^{-r^2\sqrt n-r^4/4}
+   \left(1+O_M(n^{-1/2})\right),\qquad 0\leq r\leq M .
+\end{equation}
+The two densities vanish at $r=0$, where the multiplier extends with the same bound.
+
+The Fourier expansion provides a second coefficient calculation. In~\eqref{eq:kluyver} set $t=s/\sqrt n$, $\rho=\sqrt n\,m$. The expansion $\log J_0(t)=-t^2/4-t^4/64+O(t^6)$ gives the first correction $-s^4/(64n)$ to $e^{-s^2/4}$. The Gaussian transform is
+\[
+G(a,\rho)=\int_0^\infty sJ_0(s\rho)e^{-as^2}\,\dd s
+     =\frac{1}{2a}e^{-\rho^2/(4a)}.
+\]
+The $s^4$ multiplier corresponds to $\partial_a^2G$. With $x=\rho^2/(4a)$, this equals $a^{-2}G(a,\rho)(x^2-4x+2)$. Consequently the first two terms of the integral in~\eqref{eq:kluyver} are
+\begin{equation}\label{eq:edge}
+\frac{2}{n}e^{-\rho^2}\left[1-\frac{\rho^4-4\rho^2+2}{4n}\right].
+\end{equation}
+To bound the remainder, restrict to $s\leq n^{1/12}$ and expand the exponent. The omitted terms are bounded by a Gaussian times $O((s^6+s^8)/n^2)$. The factor $1/n$ from radial integration gives an absolute $O(n^{-3})$ error using $|J_0(s\rho)|\leq1$ and the same Fourier tail bounds. This yields a relative expansion for bounded $\rho$. At $\rho=rn^{1/4}$ the leading $\rho^4/(4n)$ term has order one, and an absolute error can exceed the exponentially small leading density. The tilted local inversion retains the full rate exponential and supplies the relative estimate~\eqref{eq:moderate}.
+
+\subsection{Tail bound and normalization}
+The series for $I_0$ gives $I_0(h)\leq e^{h^2/4}$ by coefficient comparison. In the exact change of measure choose $h=2m$ for all $m\in[0,1]$. The uniform density bound with $H=2$ gives the pointwise Cram\'er bound
+\begin{equation}\label{eq:tail}
+ f_n^{(0)}(m)\leq Cnm e^{-n[2m^2-\Lambda(2m)]}\leq Cnm e^{-nm^2}.
+\end{equation}
+For $x\in[0,1]$, $x-\log(1+x)=\int_0^x t/(1+t)\dd t\geq x^2/4$ and $\log(1+x)\leq x$. For $N_n=n+u\sqrt n+O(1)$ the exponent can therefore be bounded by
+\[
+ -nm^2+N_n\log(1+m^2)\leq (|u|+C)r^2-r^4/4 .
+\]
+Here we write the left side as $n[\log(1+m^2)-m^2]+(N_n-n)\log(1+m^2)$. The first term supplies quartic decay up to $m=1$.
+
+For bounded $r$, expansion of the tilt gives
+\[
+N_n\log(1+m^2)=\sqrt n\,r^2+ur^2-r^4/2+O_M(n^{-1/2}).
+\]
+Multiply~\eqref{eq:moderate} by this exponential tilt and divide by $2\sqrt n$. The unnormalized density tends to $r e^{ur^2-3r^4/4}$. Extend it by zero above $n^{1/4}$. Equation~\eqref{eq:tail} bounds the resulting density times $r^p$ by $C r^{p+1} e^{(|u|+C)r^2-r^4/4}$ for any $p\geq0$. This bound is integrable. Dominated convergence gives convergence of the normalizers to $Z(u)>0$, convergence in distribution by testing bounded continuous functions, and convergence of every positive moment. This proves Theorem~\ref{thm:critical}.
+
+\subsection{Mean-field XY comparison}
+For $u=0$ set $a=3/4$. The substitution $v=ar^4$ gives
+\[
+\int_0^\infty r^{p+1}e^{-ar^4}\,\dd r
+ =\tfrac14 a^{-(p+2)/4}\Gamma((p+2)/4).
+\]
+Dividing by the $p=0$ integral yields
+\[
+\E R^2=\frac{2}{\sqrt{3\pi}},\qquad
+\E R^4=\frac23,\qquad
+U(0)=\frac{\E R^4}{(\E R^2)^2}=\frac\pi2.
+\]
+Here $U$ is the Binder moment ratio in the stated convention.
+
+For the quadratic mean-field XY tilt $e^{n\gamma_n m^2}$ the corresponding density is proportional to $r e^{ur^2-r^4/4}$. For its tail bound, $h^2/4-\Lambda(h)>0$ at positive $h$ by strict coefficient comparison. Its ratio to $h^4$ extends continuously at zero with value $1/64$ and has positive minimum on $[0,2]$. The first bound in~\eqref{eq:tail} now supplies uniform quartic decay for the quadratic tilt. Both models have the mean-field $O(2)$ order exponent $\beta=1/2$ from the positive quartic term in the Landau cost, the $n^{-1/4}$ scale, and the same zero-window Binder ratio. In the logarithmic model the stationarity expansion is $0=2(\gamma-1)m-(2\gamma+1)m^3+O(m^5)$ near onset. This gives $m^2\sim 2(\gamma-1)/3$. The corresponding expansion for the quadratic tilt gives $m^2\sim 2(\gamma-1)$. At a common amplitude the logarithmic tilt has exactly three times the quartic stiffness.
+
+Non-Gaussian critical behavior has classical antecedents in scalar Curie-Weiss models \cite{en} and vector mean-field models \cite{kn}. Here the stiffness follows from the entropic $-r^4/4$ and the compatibility contribution $-r^4/2$. The Binder ratio is invariant under the amplitude rescaling relating the critical densities at $u=0$.
+Lean checks the Bessel sub-Gaussian bound and quartic expansion, the quartic gap for the log Bessel function, the Cram\'er lower bound and quartic expansion, and the quartic gap for $\log(1+x)$. It also checks the local critical exponent limit, its uniform exponent tail bound, the three quartic radial integrals and the zero-window moments and XY comparison. The full weak and moment convergence in Theorem~\ref{thm:critical} uses the analytic Kluyver formula and tilted Fourier inversion developed in this section. The kernel-checked exponent bounds enter after the density estimate.
+
+\lsfigure{ls_fig3_critical_fluctuations}{The finite radial law approaches the quartic density in the order-transition window. Kluyver quadrature, tilted Fourier inversion and sampling checks probe the critical distribution. The quadratic mean-field XY comparator shares the Binder limit and has a wider radial law.}{critical}
+\FloatBarrier
+\subsection{Joint order and noise window}\label{sec:joint-critical}
+Fix a finite set of positive harmonics with prior masses \(\pi_j\), \(u\in\mathbb R\)
+and \(v\geq0\). Set \(\gamma_n=1+u/\sqrt n\), \(\sigma_n^2=v/\sqrt n\),
+\(b_{n,j}=e^{-j^2 v/\sqrt n}\), and \(N_n=n+u\sqrt n+O(1)\).
+The following statements also hold for the unrounded real tilt.
+Under the success experiment the conditional radial law at label \(j\)
+converges weakly and in all positive moments to
+\[
+ p_{u,v,j}(r)=\frac{r}{Z(u-j^2v)}
+              \exp\!\left((u-j^2v)r^2-\tfrac34 r^4\right),\qquad r\geq0,
+\]
+and the label posterior satisfies
+\[
+ P_n(j)\longrightarrow
+ \frac{\pi_j Z(u-j^2v)}{\sum_k\pi_k Z(u-k^2v)}.
+\]
+For equal positive prior masses and \(v>0\), the limit favors the lower
+harmonic in each pair, because the integral defining \(Z(w)\) is strictly
+increasing in \(w\).
+
+To prove the statements, use Haar multiplication to put all labels on the
+same unweighted radial density. After dividing the shifted radial likelihood
+by \(2\sqrt n\), write the resulting density as \(q_{n,j}(r)\). For
+\(m=rn^{-1/4}\) the expansion of \(N_n\log(1+b_{n,j}m^2)\) on bounded
+\(r\)-sets is
+\[
+ \sqrt n\,r^2+(u-j^2v)r^2-\tfrac12r^4+O(n^{-1/2}).
+\]
+Multiplying by \eqref{eq:moderate} cancels the quadratic term of order
+\(\sqrt n\). Since \(b_{n,j}\leq1\), the tail bound of the unattenuated
+tilt applies to every label. Dominated convergence applies to
+\(r^p q_{n,j}\) for each \(p\geq0\). In particular the shifted partitions
+divided by \(2\sqrt n\) converge to the positive integrals \(Z(u-j^2v)\).
+The finite sum of these partitions gives the posterior denominator, which
+proves the probability limit.
+
+The same estimates give an \(O(n^{-1/2})\) error for the partition after
+rescaling and hence for posterior probabilities, uniformly over compact
+sets of \((u,v)\) and a fixed finite label set. Indeed on \(0\leq r\leq
+n^{1/32}\), the covariance prefactor differs from its limit by
+\(O(n^{-1/2}(1+r^2))\). The exponent remainder is bounded there by
+\(C n^{-1/2}(r^2+r^4+r^6)\), using \eqref{eq:cramer} and the Taylor
+remainder of the logarithm. Its supremum on that interval tends to zero.
+The inequality \(|e^x-1|\leq e^{|x|}|x|\) bounds the integrated error by a
+constant times \(n^{-1/2}\) against the limiting quartic weight. The
+complement gives an error smaller than any power by the common quartic tail.
+Compactness and positivity bound the limiting posterior denominator away
+from zero. Lean checks the exponent and tail bounds, integrability and
+monotonicity of \(Z\), and the finite-label normalization limit given the
+partition limits. The relative local-density argument above supplies the
+analytic integration step and rate.
+\begin{center}
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Numerical check & Value\\ \midrule
+Grid supremum posterior error, fitted log--log slope & \(-0.491\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The slope comes from the finite parameter grid and sizes in the Phase V
+dataset. It measures agreement with the rate and does not determine its
+constant or sharpness. The critical window panels of
+Figure~\ref{fig:heterogeneous} report these calculations.
+\section{Competition Between Candidate Laws}\label{sec:fourier}
+\subsection{Extreme-point selection}
+A simplex average is bounded by its largest entry. Choose $j_*$ with maximal $m_j$ and put $m=m_{j_*}$. Then $\Phi_\gamma(a,\rho)\leq \gamma\log(1+m^2)-I(m)$. The bound is sharp on a simplex vertex.
+Equality in the joint bound at $b=1$ and $\gamma>1$ requires the Gibbs density at $j_*$. This density is invariant under $2\pi/j_*$ rotations. Its other modes vanish unless their index is a multiple of $j_*$. For $h>0$ the nonzero higher multiples have smaller amplitude. To see the strict inequality, use orthogonality for $I_k(h)=\int e^{h\cos t}\cos(kt)\,\mu(\dd t)$ and integrate by parts to obtain
+\[
+I_k(h)=\frac h k\int \sin(kt)\sin t\,e^{h\cos t}\,\mu(\dd t)
+< h\int \sin^2 t\,e^{h\cos t}\,\mu(\dd t)=I_1(h)
+\]
+for $k>1$, using $|\sin(kt)|\leq k|\sin t|$ with strict inequality wherever $\sin t\ne0$. The coefficients are positive by the power series of $e^{(h/2)(e^{it}+e^{-it})}$. Thus $m_{j_*}$ is the unique largest mode and equality forces $a=e_{j_*}$. Below or at the transition, the only maximizing density is Haar, with every simplex weight permitted. Above it, all pure laws have equal optimal value at zero noise.
+
+There is also a direct obstruction to a common Gibbs extremizer at distinct
+harmonics. If $g_{j,h,\psi}=g_{k,g,\phi}$ almost everywhere, take logarithms and
+test against $\cos(j\theta-\psi)$. For $k\ne j$, orthogonality kills the constant
+and the $k$ mode. The $j$ mode gives $h/2$, which is strictly positive for
+$h>0$. This proves the incompatibility of the equality cases even when the
+two fields and phases are allowed to differ.
+
+\subsection{Pure-law degeneracy and the mixture deficit}
+Under product Haar, $j\theta_i$ has the same law modulo $2\pi$ as $\theta_i$ for every positive integer $j$. This identity holds for the entire product. Consequently the pure-harmonic partition functions are exactly equal at every finite $n$ and $N$. The posterior on pure laws at zero noise is the law prior, despite the ordered phase and despite the selection of simplex vertices in the variational problem. The extremizer theorem alone does not specify a measure on the simplex or the posterior mass of its boundary. For the
+unattenuated model, finite-size volume also favors vertices over mixtures
+when $n,N\geq2$. The function $p\mapsto p^N$ is strictly convex, so
+$Z_{a,n}\leq\sum_j a_j Z_{e_j,n}$. If two coefficients are positive, the two
+associated pure compatibilities differ on an open set of positive Haar
+measure. To see this, set all but one angle to zero and vary the remaining
+angle. The compatibilities then differ by a nonzero multiple of
+$\cos(j\theta)-\cos(k\theta)$ for $j\ne k$. Strict Jensen inequality holds on
+that open set and integrates to a strict volume deficit for the mixture.
+
+The coefficient constraint also has content. For the signed single harmonic $K=(1-\cos(\theta-\vartheta))/2$, the compatibility is $(1-m_1^2)/2$. Its variational reward is nonpositive at positive $\gamma$, and any nonzero first harmonic has strictly lower objective than Haar. This gives an anti-alignment control within the homogeneous model. Systems with spatially varying order can behave differently.
+
+\section{Finite-Resolution Selection}\label{sec:resolution}
+\subsection{Gaussian phase jitter}\label{sec:atten}
+Add an independent wrapped difference error with unwrapped variance $2\sigma^2$. Its characteristic coefficient at harmonic $j$ is $b_j(\sigma)=e^{-j^2\sigma^2}$, so each cosine is multiplied by $b_j$. The sine coefficient of the error vanishes. This convention is also obtained by subtracting independent jitters of variance $\sigma^2$ on each angular argument. In numerical nematic coordinates the phase is twice the director angle, and the variance convention applies to that phase.
+
+For a pure harmonic the critical coupling is $\gamma_c(j,\sigma)=1/b_j=e^{j^2\sigma^2}$. If the first harmonic is ordered and $\sigma>0$, the joint optimum is attained at the first-harmonic law alone. Bound the reward by the largest unattenuated squared moment times $b_1$, and apply its entropy bound. A positive equality requires a pure Gibbs law at the maximizing moment and equality in the attenuation bound. Those conditions force the first harmonic. Increasing $b$ increases an ordered branch's optimal value, since it increases the reward at its positive maximizing amplitude. The statement is conditional on the common Gaussian error law and on the simplex.
+\lsfigure{ls_fig1_fourier_law_selection}{Fourier compatibility selects a pure law in the ordered variational problem. Gaussian jitter separates the critical curves. Exact moment expansions check finite-size degeneracy, and the negative coefficient supplies an anti-alignment control. In the direct Haar test at $n=32$, the effective sample size is only $1.9$ to $10.2$ out of $50{,}000$. The finite-volume analysis uses exact moments, radial quadrature and importance sampling.}{fourier}
+
+\subsection{Joint noise and size}\label{sec:noise}
+Write $s=m^2$ and $\widehat Z_n(b)=\E_{\mu_n}(1+bs)^{N_n}$. The shifted partition function omits $2^{-N_n}$, which cancels in odds. With the normalized $(1+bs)^{N_n}$ tilt, differentiation under the integral gives
+\begin{equation}\label{eq:deriv}
+\frac{\dd}{\dd b}\log\widehat Z_n(b)=N_n Q_n(b),
+\qquad Q_n(b)=\E_b\frac{s}{1+bs}.
+\end{equation}
+Lean verifies the derivative directly on $(S^1)^n$ in \texttt{ContinuousLawSelectionLimits}. For circle configurations $0\leq s\leq1$ supplies domination on compact positive attenuation intervals. The integrated derivative compares any two attenuations using the same reference distribution. The Haar multiplication identity ensures that this distribution of $s$ is the same for every harmonic.
+
+\begin{theorem}\label{thm:noise}
+Fix $\gamma>1$, set $N_n=\lfloor\gamma n\rfloor$ and let $m_\gamma$ maximize $F_{\gamma,1}$. For fixed $j>1$ and $\sigma_n\to0$, let
+\[
+L_{n,j}=\log\frac{\widehat Z_n(b_1(\sigma_n))}{\widehat Z_n(b_j(\sigma_n))},
+\qquad \alpha=\frac{\gamma m_\gamma^2}{1+m_\gamma^2}.
+\]
+As $n\sigma_n^2$ tends to $0$, to $c\in(0,\infty)$, or to $\infty$, the log odds from the partition functions tend respectively to $0$, to $c\alpha(j^2-1)$, or to $+\infty$.
+\end{theorem}
+
+\begin{proof}
+Uniqueness of the maximizing radius and the compact-space Laplace principle give exponential concentration of $m$ at $m_\gamma$ for the $b=1$ tilted measure. To make the bound uniform in $b$, compare normalized weights at $b$ and $1$. The log ratio of the unnormalized weights is bounded in absolute value by $N_n|b-1|$ because the derivative of $\log(1+bs)$ is bounded by one. The corresponding normalized density ratio is bounded above by $e^{2N_n|b-1|}$. On the shrinking interval $[b_j(\sigma_n),b_1(\sigma_n)]$ this multiplies the exponentially small mass of any fixed complement of a neighborhood of $m_\gamma$ by $e^{o(n)}$. Uniform continuity of $s/(1+bs)$ now gives uniform convergence of $Q_n$ to $m_\gamma^2/(1+m_\gamma^2)$ on the interval. Integrate~\eqref{eq:deriv} and use
+\[
+b_1(\sigma_n)-b_j(\sigma_n)=(j^2-1)\sigma_n^2+O_j(\sigma_n^4).
+\]
+This also covers exact zero noise by the identity $L_{n,j}=0$ there.
+\end{proof}
+
+Lean checks the continuous normalized density comparison, uniform convergence of $Q_n$ and all three odds limits on $(S^1)^n$. The formal limit takes exponential concentration at $b=1$ as its input. The product-Haar Laplace argument above establishes that input analytically at the ordered maximizer. Prior odds add a log prior ratio to $L_{n,j}$. For fixed finite support and positive fixed law weights, pairwise collapse, finite discrimination and first-mode concentration follow in the three respective regimes.
+
+\subsection{A growing harmonic cutoff}\label{sec:uv}
+With a uniform pure-law prior on $1\leq j\leq J_n$, the posterior mass at the lowest mode is
+\begin{equation}
+P_n(1)=\left(1+\sum_{j=2}^{J_n}e^{-L_{n,j}}\right)^{-1}.
+\end{equation}
+A fixed-mode asymptotic does not control this sum. Some uniform statements follow directly from the derivative. In the regime $n\sigma_n^2\to0$, choose $k_n=\min(J_n,\lfloor(n\sigma_n^2)^{-1/2}\rfloor)$, taking the second entry infinite when the noise vanishes. For $j\leq k_n$, $L_{n,j}\leq N_n j^2\sigma_n^2\leq\gamma$ because $Q_n\leq1$ and $b_1-b_j\leq j^2\sigma_n^2$. If $J_n\to\infty$, the number of such competitors diverges and $P_n(1)\to0$.
+
+For the other regimes choose $b_*<1$ sufficiently close to one that the concentration estimate used in Theorem~\ref{thm:noise} gives $Q_n(b)\geq q_*>0$ uniformly on $[b_*,1]$ for large $n$. For instance, take a fixed neighborhood of $m_\gamma>0$ and choose $1-b_*$ small compared with the exponential concentration rate of its complement. If $b_j\geq b_*$, then $b_1-b_j\geq b_*(j^2-1)\sigma_n^2$. If $b_j<b_*$, the integral over $[b_*,b_1]$ gives $L_{n,j}\geq C n$ for some $C>0$. For $\log J_n=o(n)$ the latter competitors contribute a vanishing total. The former are controlled by a summable Gaussian in $j$ when $n\sigma_n^2$ is bounded away from zero. Hence when $n\sigma_n^2\to c>0$ and $J_n\to\infty$ the odds sum converges to $\sum_{j\geq2}e^{-c\alpha(j^2-1)}$. When $n\sigma_n^2\to\infty$ and $\sigma_n\to0$, the sum tends to zero. Conversely $\widehat Z_n(b_j)\geq1$ and $\widehat Z_n(b_1)\leq 2^{N_n}$. Thus $J_n/2^{N_n}\to\infty$ can defeat lowest-mode concentration even if each fixed competitor vanishes. Lean verifies the vanishing first-mode mass when $n\sigma_n^2\to0$ and $J_n\to\infty$, the exponential cutoff overwhelm when $J_n/2^{N_n}\to\infty$, and convergence of the critical-window odds sum to the theta series under the stated concentration and subexponential cutoff assumptions. The growing-cutoff concentration as $n\sigma_n^2\to\infty$ follows from the analytic bounds above.
+\lsfigure{ls_fig2_joint_critical_window}{The attenuation derivative and pairwise odds are computed from finite partition polynomials. Rescaling by $n\sigma_n^2$ aligns the fixed-harmonic log odds. The cutoff control compares their sum with the fixed-window theta-series prediction and shows the effect of a growing number of nearly degenerate modes.}{noise}
+\FloatBarrier
+
+\section{Annealed and Quenched Compatibility}\label{sec:graphs}
+\subsection{Trees and cycles}\label{sec:cycles}
+For a fixed graph $G$ define
+\[
+Z_G=\int \prod_{\{i,k\}\in E(G)}K(\theta_i,\theta_k)\,\mu_n(\dd X).
+\]
+This is a quenched partition function. Integrating a leaf replaces its edge factor by the Haar row integral $1/2$. Iterating until only the root remains gives $Z_G=2^{-|E|}$ for a tree, and the formula extends by independent integration to forests. On a finite state space the same recursion holds for any kernel with constant row mass relative to the base measure. Lean verifies both the finite-state recursion and the continuous circle identity for rooted trees.
+
+For a cycle of length $\ell$, the sum over cyclic assignments is the trace of the $\ell$th power of the transfer operator. On a finite space the operator matrix incorporates the reference weight in its columns. On the circle the identity follows by multiplying and integrating the finite Fourier expansion. For $K(\theta,\vartheta)=(1+b\cos(j(\theta-\vartheta)))/2$, the eigenvalues on the constant and sine-cosine span are $1/2,b/4,b/4$. Thus
+\begin{equation}\label{eq:circle-cycle}
+ Z_{C_\ell}=2^{-\ell}\bigl[1+2(b/2)^\ell\bigr].
+\end{equation}
+At positive $b$ there is strictly positive cycle excess over the tree edge baseline. At negative $b$ odd cycles give a deficit. The trace detects certain changes in the kernel, including a change of the coefficient from zero to positive. Pure harmonics of the same strength have identical spectra and identical $Z_G$ for every fixed graph by Haar multiplication, so the trace does not identify their frequencies. Lean proves the exact continuous cycle partition, pure-harmonic degeneracy and strict excess at positive $b$.
+
+Normalize the edge kernel to the Markov transition $2K$ with respect to Haar. This transition multiplies both sine and cosine at harmonic $j$ by $b/2$. On a tree the Gibbs measure is Haar at the root and follows this transition along each oriented edge. Integrating every subtree off the unique path from $u$ to $v$ cancels its partition factor against normalization. Iterating the normalized transition along the path therefore gives
+\[
+ \E_T[\cos(j(\theta_u-\theta_v))]=(b/2)^{\operatorname{dist}(u,v)}.
+\]
+The continuous Lean proof verifies this path formula and invariance when trees are grafted to the path.
+
+\subsection{Finite graph comparison}\label{sec:jensen}
+Let $G(n,M)$ be the fixed-edge Erd\H{o}s-R\'enyi ensemble with all simple graphs on $n$ labeled vertices with $M$ edges equally likely. Its quenched intensive log-partition is $n^{-1}\E_G\log Z_G$, and its matched annealed value is $n^{-1}\log\E_G Z_G$. At $0<b<1$ the edge kernel is strictly positive. Jensen gives
+\begin{equation}
+ \frac1n\log\E_G Z_G\geq\frac1n\E_G\log Z_G,
+\end{equation}
+with strict inequality if $Z_G$ varies on the graph support. A simple sufficient condition is $M\geq3$, $n\geq4$ and $M-3\leq\binom{n-4}{2}$. Choose any common graph with $M-3$ edges on $n-4$ vertices. On the other four vertices append a three-edge path to one graph and a triangle plus an isolated vertex to the other. The path and triangle differ strictly by~\eqref{eq:circle-cycle}, so the full partitions differ. This proves strict matched Jensen dominance at both sizes in the $M/n=4$ rows of Table~\ref{tab:graphs}. Lean proves the path-versus-triangle witness directly in the continuous circle ensemble and strict matched Jensen for $G(n,3)$ when $n\geq4$ and $0<b<1$.
+
+The analytic annealed comparator in the experiment independently draws ordered endpoint pairs with replacement and includes the diagonal. It has exactly the partition of Section~\ref{sec:fourier}. The simple graph uses distinct edges without replacement. A second comparator independently draws distinct endpoints but still allows repeated edges. Its one-pair compatibility replaces $m^2$ in $(1+bm^2)/2$ by $(nm^2-1)/(n-1)$. The strict Jensen statement applies within the matched ensemble. The with-replacement difference and the smaller matched estimate are recorded separately below.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Finite graph estimates at $M/n=4$ and $b=0.65$. Values come from the two corresponding graph rows of the archived data. The matched Jensen gap is estimated by aggregating finite graph partitions via annealed importance sampling.}
+\label{tab:graphs}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & With-replacement gap & Matched gap estimate & Quenched $\E m^2$ & Comparator $\E m^2$ \\
+\midrule
+24 & 0.04855 & 0.000593 & 0.71082 & 0.66473 \\
+32 & 0.03821 & 0.000436 & 0.69963 & 0.66096 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sampled quenched means of $m^2$ exceed the with-replacement comparator across the tested grid. These finite runs give no evidence for delayed quenched ordering relative to that comparator. Even within a matched graph law, Jensen compares partition levels and supplies no general ordering of their parameter derivatives. A matched annealed observable averages graph-specific expectations with weights proportional to $Z_G$, whereas the quenched observable gives every graph equal weight. Their difference has the sign of a covariance with $Z_G$, which need not follow from the direction of the log-partition inequality. The sparse Bethe calculation uses the tree correlation to test the linear stability of the uniform cavity solution.
+
+\subsection{Bethe susceptibility thresholds}\label{sec:bethe}
+On a tree with mean excess branching $B$, the contribution to the branch susceptibility from distance $\ell$ scales as $B^\ell(b/2)^\ell$. Equivalently, one edge applies the eigenvalue $b/2$ to the harmonic perturbation of a cavity message, and incoming messages add at linear order. This is the Bethe-lattice linearization used for sparse angular spin models \cite{lupoxy}. For this edge kernel the branch sum is
+\[
+ \chi_{\mathrm{branch}}=\sum_{\ell\geq0}(Bb/2)^\ell
+   =\frac{1}{1-Bb/2}\qquad(Bb/2<1).
+\]
+It diverges from the threshold onward. If the root has degree $D$ and subsequent branching is $B$, the vertex susceptibility below threshold is $1+D(b/2)/(1-Bb/2)$. The root degree affects its prefactor while the branch criterion fixes its singularity.
+
+For the local Poisson tree of $G(n,\lfloor\gamma n\rfloor)$, $B=2\gamma$. For a $d$-regular tree $B=d-1$ and $\gamma=d/2$. Lean proves the summability criterion and both threshold identities,
+\[
+ \gamma_c^{\mathrm{ER}}(b)=1/b,\qquad
+ d_c(b)=1+2/b,\quad \gamma_c^{\mathrm{reg}}(b)=1/b+1/2.
+\]
+The ER cavity threshold coincides with the annealed transition. The exact regular-tree shift is $1/2$ in edges per vertex. These are tree susceptibility and linear-instability results. Establishing the thermodynamic quenched free energy and global ordering on sparse $G(n,\lfloor\gamma n\rfloor)$ requires a separate limit theorem.
+
+The archived sparse graph dataset shows finite-size trends consistent with ER order at the same edge density where the three-regular graphs remain paramagnetic. The four-regular graphs show ordered scaling. Here $\chi_n=n\E m_n^2$ and an approximately constant positive $\chi_n^{-1}$ is consistent with a paramagnetic limit. For the three-regular tree, the root correction predicts $\chi^{-1}=1/7$ at the tested attenuation. In a separate finite comparison (the distinct-pair comparison in the same dataset), independent draws of distinct endpoints bring the annealed mean squared order closer to the quenched estimate. This comparator still permits repeat edges. The reported fraction closed is one minus the ratio of the distinct-pair absolute gap to the with-replacement absolute gap, using mean absolute gaps across the grid or the single gap at the stated density.
+
+
+The \href{https://github.com/tongmd/tongWorld/blob/main/experiments/complete_derivation_results.json}{complete derivation dataset}
+contains the graph runs at \(n=256,512\) and \(b=0.8\). The ER cavity
+threshold is \(\gamma=1.25\) and the regular-tree threshold is
+\(\gamma=1.75\). At the three-regular density the ER susceptibility increases with size and
+the three-regular estimate stays near its paramagnetic comparison. The
+four-regular susceptibility rises with size.
+The monograph reproduces the combined figure \path{ls_fig6_quenched_witten_os.pdf} alongside its Witten and observer-transfer analyses.
+
+\lsfigure{ls_fig4_annealed_quenched_robustness}{The fixed-edge graph controls compare annealed and quenched partitions and squared order. The remaining panels compare tree and cycle weights, subextensive and extensive prior tilts, two projective priors, and shared or local record conditioning analyzed in the monograph.}{robustness}
+\FloatBarrier
+
+\section{Heterogeneous Local Laws and Collective Consistency}\label{sec:heterogeneous}
+\subsection{Fourier flow conservation}
+Allow each edge \(e\) of a finite multigraph to carry its own positive
+harmonic \(j_e\) and attenuation \(b_e\in[0,1]\), which determine its kernel \(K_e\). The prior can assign labels
+independently. Integrating out the configuration generally correlates the
+posterior labels. Orient the edges to index signs, and let \(\partial\) be
+the signed incidence map. With \(s_e\in\{-1,0,1\}\) and
+\(w_e(0)=1,\ w_e(\pm1)=b_e/2\), the partition conditional on the labels is
+\begin{equation}\label{eq:flow}
+ Z_G(\mathbf j,\mathbf b)=2^{-|E|}
+ \sum_{\partial(s_ej_e)_e=0}\ \prod_e w_e(s_e).
+\end{equation}
+Expanding each edge cosine into two characters yields a phase
+\(\exp(i\sum_x\theta_x[\partial(s_ej_e)_e]_x)\). Haar integration at every
+vertex removes exactly the nonzero integer charges. Reversing an edge sends
+\(s_e\) to \(-s_e\), preserving each weight and giving orientation independence.
+
+Leaves force their flow to vanish. A simple cycle admits a nonzero flow only
+when every \(j_e\) equals the same harmonic. The excess above \(2^{-|E|}\)
+then equals \(2^{1-|E|}\prod_e(b_e/2)\). On a graph glued at one articulation
+vertex, the integrated mass of each piece conditional on the shared angle
+is constant by global rotation invariance. Hence the partitions multiply.
+Cycles in separate lobes have independent evidence under a product prior,
+even when they share a vertex.
+
+For the degree-three \(\Theta\) multigraph with three parallel edges,
+the normalized weights at common attenuation \(0<b\leq1\) are
+\[
+\begin{array}{c|cccc}
+(j_1,j_2,j_3)&(1,1,1)&(1,1,2)&(1,2,3)&(1,2,4)\\\hline
+8Z_G&1+\frac32 b^2&1+\frac12 b^2+\frac14 b^3&
+ 1+\frac14 b^3&1
+\end{array}
+\]
+The cubic terms arise from \(1+1=2\) and \(1+2=3\). The quadratic terms come
+from opposite signs on equal labels. Thus both resonant assignments gain
+over the nonresonant control and homogeneous \((1,1,1)\) dominates all three.
+An agreement-only interaction would miss the unequal-label resonance.
+
+\subsection{Independent pair bubbles and law unification}
+Place \(L\) label sites under a uniform independent \(Q\)-label prior.
+For each comparison of sites use a pair of parallel edges with fresh angular
+variables independent across comparisons. Equation~\eqref{eq:flow} gives the
+factor \(\tfrac14[1+(b^2/2)\mathbf1_{j=k}]\). Conditional on the labels,
+the independent angular integrals therefore multiply. The induced weight,
+apart from the common factor, is
+\(\exp(\beta_{\rm eff}(b)\sum_{\mathrm{checks}}\mathbf1_{j=k})\), where
+\[
+ \beta_{\rm eff}(b)=\log(1+b^2/2).
+\]
+The comparisons are supplied by design and the coupling follows from
+configuration marginalization. This exact product uses independent bubbles.
+It need not hold for interacting checks that share angular variables.
+
+For the dense mean-field comparison take the normalized complete-pair action
+\(\gamma\beta_{\rm eff}L\sum_j p_j^2/2\), with \(p_j\) the empirical label
+frequencies. This scaling can be obtained by raising the product of
+all unordered pair factors to \(\gamma/L\), with an additive constant from
+the diagonal. It is a mean-field scaling of a log weight. A sparse randomly
+sampled comparison graph defines a different model. At fixed \(Q\),
+multinomial counting and Stirling's formula give the maximization of
+\[
+ \frac{J}{2}\sum_j p_j^2-\sum_j p_j\log(Qp_j),
+ \qquad J=\gamma\beta_{\rm eff}(b).
+\]
+For \(Q=2\), set \(p=(\tfrac12(1+m),\tfrac12(1-m))\).
+Stationarity is \(\operatorname{artanh}(m)=Jm/2\).
+The ratio \(\operatorname{artanh}(m)/m\) increases strictly from one to
+infinity, giving a continuous transition at \(J=2\).
+For \(Q\geq3\), any maximizer is interior because the entropy gain of adding
+a missing label dominates the linear energy loss. The equation
+\(\log p_j-Jp_j=\mathrm{const}\) has at most two distinct solutions.
+If the larger value is \(s\), the secant of \(\log\) between the two values
+has slope \(J>1/s\). Splitting two high coordinates would then increase the
+objective at second order. Thus every nonuniform maximizer has one dominant
+coordinate. At the coexistence coupling
+\[
+ J_c=\frac{2(Q-1)\log(Q-1)}{Q-2}
+\]
+the one-dominant profile inequality gives precisely the uniform profile and
+permutations of \(s=(Q-1)/Q\), with all other entries \(1/[Q(Q-1)]\).
+This inequality and the equality cases are checked in Lean. Below \(J_c\)
+the uniform profile uniquely wins because every other profile has strictly
+larger squared overlap and therefore loses more upon decreasing \(J\).
+Above \(J_c\) the coexistence profile already beats uniform. For \(J\)
+decreasing to \(J_c\) from above, any maximizing profile has overlap at least
+that of the coexistence profile, by subtracting its objective at \(J_c\).
+Compactness then forces the ordered coexistence limit. For \(b>0\)
+this proves the first-order threshold
+\[
+ \gamma_c(Q,b)=
+ \frac{2(Q-1)\log(Q-1)}{(Q-2)\log(1+b^2/2)} .
+\]
+
+For \(Q\to\infty\), \(J_c/(2\log Q)\to1\). Thus for a fixed positive
+margin on either side of \(2\log Q\) the uniform and coexistence profiles
+exchange order. The fixed-\(Q\) variational maximizer obeys the corresponding
+threshold at each \(Q\). Finite-size concentration for growing \(Q\) needs
+uniform entropy estimates. In the opposite regime of subextensive total pair
+evidence, suppose a disorder event has prior complement at most
+\(e^{-\alpha L}\). If the number of checks \(M_L\) obeys
+\(\beta_{\rm eff}M_L=o(L)\), its posterior complement is at most
+\(\exp(-\alpha L+\beta_{\rm eff}M_L)\), by bounding the numerator and using
+a shifted normalizer at least one. This is the entropy versus overlap
+dichotomy at the stated variational and probabilistic levels.
+
+With Gaussian jitter the equal-label factor becomes \(1+b_j(\sigma)^2/2\).
+The effective diagonal couplings \(\log(1+b_j^2/2)\) decrease with \(j\)
+for \(\sigma>0\). They explicitly break \(S_Q\) and favor low frequencies
+among fully unified labels. The symmetric Potts coexistence formula concerns
+equal attenuation.
+\lsfigure{csm_fig_heterogeneous_law_unification}
+{Heterogeneous edge labels. Fourier and quadrature comparisons test the
+motif weights. Independent pair bubbles give the label-overlap comparison.
+The remaining panels test the joint order and noise critical window.}
+{heterogeneous}
+\FloatBarrier
+\section{Universality, Counterexamples, Limitations, and Machine Verification}\label{sec:verification}
+\subsection{Kernel dependence}
+For the periodic kernels let $\varphi=2\theta$ and expand
+$K(\theta,\vartheta)/p_0=1+\sum_{j\ge1}a_j\cos(2j(\theta-\vartheta))$. Write $M_j=\int e^{ij\varphi}\dd\rho$ in this nematic coordinate. The normalized compatibility is $1+\sum_j a_j|M_j|^2$. We use these three circle kernels.
+\begin{align*}
+ K_{\rm circ}/p_0 &= 1+\cos(2(\theta-\vartheta)),\
+ K_{\rm VM}(\theta,\vartheta) &= \exp\{0.4\cos(2(\theta-\vartheta))\},\\
+ K_{\rm poly}(\theta,\vartheta) &= [1+\cos(2(\theta-\vartheta))]^2.
+\end{align*}
+For the von Mises kernel $a_j=2I_j(0.4)/I_0(0.4)$. The numerical branch retains the first eight Fourier harmonics. For the polynomial kernel $(a_1,a_2)=(4/3,1/3)$ exactly. These kernels have the directional spinodal $\gamma_{\mathrm{sp}}=1/a_1$.
+
+The critical exponents can agree even when rescaling $\gamma$ leaves different amplitudes. Fix the phase of $M_1=m$ to be real. On the aligned branch set $n_2=M_2$ real. The log normalizer for the first two fields, $h_1$ and $h_2$, begins with
+\[
+ \frac{h_1^2+h_2^2}{4}+\frac{h_1^2h_2}{8}-\frac{h_1^4}{64}
+\]
+when $h_2=O(h_1^2)$. The higher harmonics do not contribute at fourth order on the branch, because the third harmonic first appears at cubic order and its own linear response is subcritical. Legendre transforming gives the entropy cost through fourth order as
+$m^2+n_2^2-m^2n_2+m^4/2$. The leading $n_2$ optimum has
+$n_2=m^2/[2(1-a_2/a_1)]$. With $\epsilon=\gamma a_1-1$, substitution yields
+\begin{equation}
+ \Phi_\gamma-\Phi_\gamma(0)=\epsilon m^2-Bm^4+o(m^4)+O(\epsilon m^4),
+ \qquad B=\frac{1+a_1}{2}-\frac{1}{4(1-a_2/a_1)}.
+ \label{eq:landau}
+\end{equation}
+The coefficients give $B>0$ for the three circle kernels. Thus on the continuous branch $m\sim\sqrt{\epsilon/(2B)}$ and the gain is $\epsilon^2/(4B)$ to leading order. An amplitude rescaling by $\sqrt{2B}$ collapses the leading order parameter. The curves plotted with only horizontal rescaling retain their actual amplitudes. Except for the exact cosine-squared result, the Euler branches and free-energy comparison provide numerical evidence about the studied stationary family rather than a global classification of all periodic densities.
+
+For unit vectors in $S^2$ under uniform surface measure, $K(\mathbf u,\mathbf v)=(\mathbf u\cdot\mathbf v)^2$ yields $\C=\mathrm{tr}(Q^2)$, where $Q=\E[\mathbf u\mathbf u^\top]$ is the second moment matrix. Let $m=\E P_2(\mathbf u\cdot\mathbf n)$ in the uniaxial sector, where $P_2(z)=(3z^2-1)/2$. Then $\C=(1+2m^2)/3$ and
+\[
+ \Phi_\gamma(m)-\Phi_\gamma(0)=\gamma\log(1+2m^2)-
+   \sup_h\left[hm-\log\int_{-1}^{1}e^{hP_2(z)}\frac{\dd z}{2}\right].
+\]
+This uses Maier\textendash Saupe symmetry and a logarithmic compatibility tilt, with different control parameters from the conventional Maier\textendash Saupe action \cite{maier}. The uniform spinodal is $5/4$. The cubic entropy term is $-25m^3/21$, obtained from the second and third moments $1/5$ and $2/35$ of $P_2$ under surface measure. Consequently a prolate trial law beats uniform below the spinodal. The uniaxial coexistence in the archived kernel comparison uses the lowest coexistence quotient found by searching the signed field branches. Every positive stationary density is a Maier\textendash Saupe stationary density with coupling rescaled by the positive factor $\gamma/\C[\rho]$. The axisymmetry theorem of Fatkullin and Slastikov thus reduces the continuum equilibrium search to signed uniaxial densities \cite{fatkullin}. The coexistence values are floating-point estimates within that reduction.
+
+At any smooth ordered branch crossing with $\C_* > \C[\mu]$, the envelope derivative of the gain is $\log(\C_*/\C[\mu])>0$. This explains the linear free-energy crossing for the uniaxial nematic. In contrast, compatibility at a continuous onset differs from the uniform value quadratically in order, and the gain has zero slope there. Fitted slopes in Table~\ref{tab:kernel-results} are finite-window summaries. The exact circle law and the local normal forms supply the limiting exponents.
+
+
+\begin{table}[htbp]\centering\small
+\caption{Continuous and kernel comparison values from the multiscale
+experiment dataset. Reported errors for finite circle order are
+Monte Carlo standard errors.}
+\label{tab:kernel-results}
+\begin{tabularx}{\linewidth}{@{}p{.41\linewidth}Y@{}}
+\toprule
+Observable & Value \\ \midrule
+Thermodynamic circle at \(\gamma=1.80\) & \(m=0.62361968\),
+mean pair compatibility \(69.44508\%\) \\
+Finite circle at \(\gamma=1.80\) &
+\(0.63962\pm0.00044\) at \(n=20\), \(0.62918\pm0.00069\) at \(n=60\),
+\(0.62453\pm0.00060\) at \(n=200\) \\
+Log-Potts coexistence at \(q=3,4,6\) & \(0.490157,\,0.475877,\,0.450493\) \\
+Spherical uniaxial coexistence & \(\gamma=1.207839\), jump \(m=0.148852\) \\
+Free-energy crossing slopes on log axes &
+\(1.9991\) (circle), \(1.9996\) (von Mises), \(1.9990\) (polynomial),
+\(1.0382\) (sphere) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\subsection{Related work}
+Mean-field statistical mechanics treats entropy and empirical order through
+large deviations \cite{ellis,dz,kn}. The Fourier competition here adds a law
+variable to that variational problem. Joint evidence distinguishes that
+competition from a statistical model whose law likelihood has already been
+normalized over the data. Bayesian evidence has the same integration structure
+\cite{mackay}. The pure-law equality at zero jitter and its finite-noise split
+depend on the rotational structure of this ensemble.
+
+Network neutrality has a different analogue in random Boolean rules.
+Mori and Mochizuki obtain topology-independent expected fixed-point counts
+under a stochastic neutrality condition on a feedback arc set \cite{mori}.
+The factor integrated at a leaf here is a constant row mass. Closing a cycle
+changes the integration from repeated elimination to a trace and can expose
+the nonconstant spectrum. The graph result also identifies a distinction
+between integrated volume and observables conditional on a graph.
+
+
+The two-state overlap and Potts coexistence in Section~\ref{sec:heterogeneous}
+have the Curie--Weiss--Potts model as their direct antecedent \cite{elliswang}.
+Here the marginalization derives the microscopic origin of the effective
+coupling within independent angular comparisons. The change from signed
+single-harmonic rules to arbitrary kernels or densely shared angular
+variables requires new partition bounds. The graph experiments measure
+finite behavior and the Bethe equations locate tree instabilities.
+Physical laws would require experimentally identified observables and
+dynamical generators. \href{https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf}{Paper I}
+addresses finite operational order and memory. \href{https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.pdf}{The monograph}
+develops multiscale information bottleneck and Gibbs reduction, the
+Witten-Schr\"odinger operator, reflection positivity, and quantum and
+topological reconstruction.
+
+\subsection{Numerical reproducibility}\label{sec:repro}
+The archived driver \texttt{scripts/run\_law\_selection\_experiments.py} uses NumPy, SciPy and Matplotlib. It writes the JSON at \texttt{experiments/law\_selection\_results.json} and the vector figures cited here. Its random streams come from one fixed seed with group-specific substreams. To regenerate in a scratch checkout, run \texttt{python3 scripts/run\_law\_selection\_experiments.py} from the root. The driver regenerates its output paths by design.
+
+The multinomial expansion and Haar orthogonality give the finite pure-law polynomial
+\[
+ \E m^{2k}=\frac{(k!)^2}{n^{2k}}[z^k]
+    \left(\sum_{d\geq0}\frac{z^d}{(d!)^2}\right)^n,\qquad
+ \widehat Z_n(b)=\sum_{k=0}^{N_n}\binom{N_n}{k}b^k\E m^{2k}.
+\]
+Only terms where each index occurs with identical multiplicity in the product and its conjugate survive. The implementation evaluates this polynomial in log space. Independent radial calculations use Fourier inversion and quadrature. The importance sampler uses a rotational mixture of product von Mises laws whose density is an explicit Bessel factor. This targets ordered configurations directly. Its effective sample size is the squared sum of weights divided by the sum of squared weights. Naive Haar sampling remains a stress test for the estimator. It is too degenerate to verify the partition identities at the larger size in Figure~\ref{fig:fourier}.
+
+The critical-fluctuation group compares radial integration with importance and Markov-chain estimates. The graph group applies an annealed importance sampling schedule conditionally on each graph, then aggregates estimates over sampled graphs. The clock group computes a singular-value score across simulated record trials. These checks apply to the archived parameter settings. Sampling intervals describe finite estimators and do not certify the analytic limits.
+
+Use the archived \texttt{run\_multiscale\_variational\_experiments.py}
+for the circle and kernel comparisons, and
+\texttt{run\_complete\_derivation\_experiments.py} for the sparse graph and
+distinct-pair comparisons. The Phase V driver
+\texttt{run\_heterogeneous\_and\_topological\_experiments.py}
+writes the corresponding \texttt{heterogeneous\_and\_topological\_results.json}
+dataset. It checks Fourier-flow counts against angular quadrature,
+enumerates small label histograms, estimates larger label systems, and
+compares finite critical radial laws and label odds with their limits.
+Run each with \texttt{python3} in a scratch checkout with NumPy,
+SciPy, Matplotlib and NetworkX. Two runs in one environment should give
+the same SHA-256 hashes. For the multiscale circle estimates, the proposal at field \(h\) mixes a
+product von Mises law over the director. Its radial likelihood relative to
+Haar is \(I_0(nhm)/I_0(h)^n\). Mixing fields and dividing the unnormalized
+tilt by the mixture likelihood gives a self-normalized importance estimate.
+The periodic branch solver uses a real Fourier exponential family,
+periodic quadrature and multiple starting fields. For the spherical
+uniaxial calculation it brackets the coexistence root using
+Gauss--Legendre integration. The
+\href{https://github.com/tongmd/tongWorld/blob/main/experiments/multiscale_variational_results.json}
+{multiscale experiment dataset} records the settings and numerical outputs.
+AI tools assisted with writing, formalization and numerical code.
+
+\subsection{Machine verification}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Lean verification baseline. The package pins Lean and mathlib v4.19.0.}
+\begin{tabular}{@{}l r@{}}
+\toprule
+Audit item & Count \\ \midrule
+Lean modules & 181 \\
+Public theorems & 1,464 \\
+Kernel theorem declarations & 4,007 \\
+Safe project declarations & 5,078 \\
+\texttt{sorry} and custom axioms & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The inventory below links machine-checked declarations to their use.
+The analytic large-deviation and local Fourier limits are stated separately.
+\subsubsection*{FoundationalIdentifiability}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.75\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{period\_\allowbreak pos} {\scriptsize (private)} & \ref{sec:models} \\
+\texttt{circle\_\allowbreak integral\_\allowbreak eq\_\allowbreak interval} & \ref{sec:models} \\
+\texttt{harmonic\_\allowbreak scaling\_\allowbreak preserves\_\allowbreak circle\_\allowbreak integral} & \ref{sec:models} \\
+\texttt{exp\_\allowbreak cos\_\allowbreak periodic} {\scriptsize (private)} & \ref{sec:models} \\
+\texttt{harmonicDensity\_\allowbreak integral} & \ref{sec:models} \\
+\texttt{modelB\_\allowbreak permutation\_\allowbreak invariant} & \ref{sec:models} \\
+\texttt{modelB\_\allowbreak rotational\_\allowbreak invariant} & \ref{sec:models} \\
+\texttt{harmonicDensity\_\allowbreak pos} & \ref{sec:models} \\
+\texttt{harmonicDensity\_\allowbreak le} & \ref{sec:models} \\
+\texttt{integrable\_\allowbreak density\_\allowbreak product} {\scriptsize (private)} & \ref{sec:models} \\
+\texttt{circleProduct\_\allowbreak integral\_\allowbreak prod} {\scriptsize (private)} & \ref{sec:models} \\
+\texttt{modelB\_\allowbreak nonneg\_\allowbreak and\_\allowbreak normalized} & \ref{sec:models} \\
+\texttt{modelB\_\allowbreak projective\_\allowbreak consistent} & \ref{sec:models} \\
+\texttt{modelB\_\allowbreak one\_\allowbreak coord\_\allowbreak marginal\_\allowbreak haar} & \ref{sec:models} \\
+\texttt{harmonicDensity\_\allowbreak centered\_\allowbreak moments} & \ref{sec:models} \\
+\texttt{circleProduct\_\allowbreak pair\_\allowbreak integral} {\scriptsize (private)} & \ref{sec:models} \\
+\texttt{ordered\_\allowbreak sq\_\allowbreak eq\_\allowbreak pair\_\allowbreak sum} {\scriptsize (private)} & \ref{sec:models} \\
+\texttt{conditional\_\allowbreak nematic\_\allowbreak sq} {\scriptsize (private)} & \ref{sec:models} \\
+\texttt{modelB\_\allowbreak nematic\_\allowbreak order\_\allowbreak sq\_\allowbreak expectation} & \ref{sec:models} \\
+\texttt{modelA\_\allowbreak nematic\_\allowbreak order\_\allowbreak sq\_\allowbreak expectation} & \ref{sec:models} \\
+\texttt{model\_\allowbreak nematic\_\allowbreak order\_\allowbreak sq\_\allowbreak limits} & \ref{sec:models} \\
+\texttt{weightedMass\_\allowbreak pos} {\scriptsize (private)} & \ref{sec:stability} \\
+\texttt{weightedMass\_\allowbreak compare} {\scriptsize (private)} & \ref{sec:stability} \\
+\texttt{posterior\_\allowbreak ratio\_\allowbreak perturbation\_\allowbreak bounds} & \ref{sec:stability} \\
+\texttt{subextensive\_\allowbreak prior\_\allowbreak perturbation\_\allowbreak rate\_\allowbreak invariant} & \ref{sec:stability} \\
+\texttt{exponential\_\allowbreak prior\_\allowbreak perturbation\_\allowbreak flips\_\allowbreak phase} & \ref{sec:stability} \\
+\end{longtable}
+\subsubsection*{ConfigurationLawSelection}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.75\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{circle\_\allowbreak cos\_\allowbreak weight\_\allowbreak integrable} & \ref{sec:identity} \\
+\texttt{circle\_\allowbreak sin\_\allowbreak weight\_\allowbreak integrable} & \ref{sec:identity} \\
+\texttt{integral\_\allowbreak cos\_\allowbreak shift} {\scriptsize (private)} & \ref{sec:identity} \\
+\texttt{fourierOperator\_\allowbreak eq\_\allowbreak modes} & \ref{sec:identity} \\
+\texttt{circle\_\allowbreak uniform\_\allowbreak trig\_\allowbreak modes} & \ref{sec:identity} \\
+\texttt{fourierKernel\_\allowbreak row\_\allowbreak integral\_\allowbreak half} & \ref{sec:identity} \\
+\texttt{fourier\_\allowbreak compatibility\_\allowbreak exact\_\allowbreak identity} & \ref{sec:identity} \\
+\texttt{simplex\_\allowbreak weighted\_\allowbreak sum\_\allowbreak le\_\allowbreak max} & \ref{sec:identity} \\
+\texttt{conditional\_\allowbreak normalization\_\allowbreak eliminates\_\allowbreak law\_\allowbreak selection} & \ref{sec:normalization} \\
+\texttt{conditionally\_\allowbreak normalized\_\allowbreak continuous\_\allowbreak law\_\allowbreak posterior\_\allowbreak eq\_\allowbreak prior} & \ref{sec:normalization} \\
+\texttt{harmonicGibbs\_\allowbreak identity} {\scriptsize (private)} & \ref{sec:identity} \\
+\texttt{harmonicGibbs\_\allowbreak integrable} {\scriptsize (private)} & \ref{sec:identity} \\
+\texttt{circle\_\allowbreak harmonic\_\allowbreak kl\_\allowbreak lower\_\allowbreak bound} & \ref{sec:identity} \\
+\texttt{mode\_\allowbreak aligned} {\scriptsize (private)} & \ref{sec:identity} \\
+\texttt{circle\_\allowbreak harmonic\_\allowbreak cramer\_\allowbreak lower\_\allowbreak bound} & \ref{sec:identity} \\
+\texttt{integral\_\allowbreak cos\_\allowbreak integer} {\scriptsize (private)} & \ref{sec:fourier} \\
+\texttt{integral\_\allowbreak sin\_\allowbreak integer} {\scriptsize (private)} & \ref{sec:fourier} \\
+\texttt{circle\_\allowbreak trigonometric\_\allowbreak orthogonality} & \ref{sec:fourier} \\
+\texttt{harmonicDensity\_\allowbreak periodic} & \ref{sec:fourier} \\
+\texttt{distinct\_\allowbreak harmonics\_\allowbreak cannot\_\allowbreak co\_\allowbreak maximize} & \ref{sec:fourier} \\
+\texttt{mode\_\allowbreak lt\_\allowbreak one} {\scriptsize (private)} & \ref{sec:identity} \\
+\texttt{circle\_\allowbreak harmonic\_\allowbreak cramer\_\allowbreak equality} & \ref{sec:identity} \\
+\texttt{pure\_\allowbreak mode\_\allowbreak magnitude} {\scriptsize (private)} & \ref{sec:fourier} \\
+\texttt{fourier\_\allowbreak joint\_\allowbreak law\_\allowbreak selection\_\allowbreak theorem} & \ref{sec:fourier} \\
+\texttt{attenuatedCoupling\_\allowbreak strictMono} {\scriptsize (private)} & \ref{sec:atten} \\
+\texttt{attenuated\_\allowbreak circle\_\allowbreak global\_\allowbreak phase\_\allowbreak transition} & \ref{sec:atten} \\
+\texttt{attenuated\_\allowbreak free\_\allowbreak energy\_\allowbreak strictMono\_\allowbreak in\_\allowbreak b} & \ref{sec:atten} \\
+\texttt{conditionally\_\allowbreak normalized\_\allowbreak law\_\allowbreak posterior\_\allowbreak eq\_\allowbreak prior} & \ref{sec:normalization} \\
+\texttt{nonpositive\_\allowbreak fourier\_\allowbreak counterexample} & \ref{sec:fourier} \\
+\texttt{antialignment\_\allowbreak variational\_\allowbreak value\_\allowbreak nonpos} & \ref{sec:fourier} \\
+\texttt{attenuation\_\allowbreak posterior\_\allowbreak eq\_\allowbreak gibbsDist} & \ref{sec:noise} \\
+\texttt{attenuationPartition\_\allowbreak pos} {\scriptsize (private)} & \ref{sec:noise} \\
+\texttt{log\_\allowbreak partition\_\allowbreak attenuation\_\allowbreak derivative} & \ref{sec:noise} \\
+\texttt{log\_\allowbreak partition\_\allowbreak attenuation\_\allowbreak integral\_\allowbreak comparison} & \ref{sec:noise} \\
+\texttt{wrapped\_\allowbreak gaussian\_\allowbreak cosine\_\allowbreak attenuation} & \ref{sec:atten} \\
+\texttt{joint\_\allowbreak noise\_\allowbreak size\_\allowbreak three\_\allowbreak regimes} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak finCons} {\scriptsize (private)} & \ref{sec:normalization} \\
+\texttt{circleProduct\_\allowbreak integral\_\allowbreak cons} {\scriptsize (private)} & \ref{sec:normalization} \\
+\texttt{circleProduct\_\allowbreak harmonic\_\allowbreak scaling} {\scriptsize (private)} & \ref{sec:normalization} \\
+\texttt{pure\_\allowbreak harmonic\_\allowbreak partition\_\allowbreak function\_\allowbreak degeneracy} & \ref{sec:fourier} \\
+\texttt{attenuation\_\allowbreak critical\_\allowbreak value} & \ref{sec:atten} \\
+\texttt{attenuation\_\allowbreak strictAnti} {\scriptsize (private)} & \ref{sec:atten} \\
+\texttt{lowest\_\allowbreak harmonic\_\allowbreak strict\_\allowbreak selection} & \ref{sec:atten} \\
+\end{longtable}
+\subsubsection*{ContinuousLawSelectionLimits}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.83\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{orderParamSq\_\allowbreak mem\_\allowbreak Icc} & \ref{sec:noise} \\
+\texttt{circlePartition\_\allowbreak bounds} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak log\_\allowbreak partition\_\allowbreak attenuation\_\allowbreak derivative} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak log\_\allowbreak attenuation\_\allowbreak ratio\_\allowbreak bound} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak tilted\_\allowbreak density\_\allowbreak ratio\_\allowbreak bound} & \ref{sec:noise} \\
+\texttt{circle\_\allowbreak concentration\_\allowbreak radius\_\allowbreak bound} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak uniform\_\allowbreak tilted\_\allowbreak convergence} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak joint\_\allowbreak noise\_\allowbreak size\_\allowbreak three\_\allowbreak regimes} & \ref{sec:noise} \\
+\texttt{uv\_\allowbreak cutoff\_\allowbreak exponential\_\allowbreak overwhelm} & \ref{sec:uv} \\
+\texttt{uv\_\allowbreak cutoff\_\allowbreak subcritical\_\allowbreak noise\_\allowbreak vanishes} & \ref{sec:uv} \\
+\texttt{circle\_\allowbreak theta\_\allowbreak summable} & \ref{sec:uv} \\
+\texttt{uv\_\allowbreak cutoff\_\allowbreak critical\_\allowbreak window\_\allowbreak theta\_\allowbreak bound} & \ref{sec:uv} \\
+\end{longtable}
+\subsubsection*{CriticalFluctuations}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.83\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{besselI0\_\allowbreak le\_\allowbreak exp\_\allowbreak sq\_\allowbreak div\_\allowbreak four} & \ref{sec:critical} \\
+\texttt{besselI0\_\allowbreak quartic\_\allowbreak expansion} & \ref{sec:critical} \\
+\texttt{log\_\allowbreak besselI0\_\allowbreak quartic\_\allowbreak gap} & \ref{sec:critical} \\
+\texttt{cramerRate\_\allowbreak ge\_\allowbreak sq} & \ref{sec:critical} \\
+\texttt{cramerRate\_\allowbreak of\_\allowbreak nonpos} & \ref{sec:critical} \\
+\texttt{cramerRate\_\allowbreak quartic\_\allowbreak expansion} & \ref{sec:critical} \\
+\texttt{log\_\allowbreak one\_\allowbreak add\_\allowbreak quartic\_\allowbreak gap} & \ref{sec:critical} \\
+\texttt{critical\_\allowbreak window\_\allowbreak tail\_\allowbreak bound} & \ref{sec:critical} \\
+\texttt{critical\_\allowbreak window\_\allowbreak local\_\allowbreak exponent\_\allowbreak limit} & \ref{sec:critical} \\
+\texttt{quarticRadialIntegral\_\allowbreak zero} & \ref{sec:critical} \\
+\texttt{quarticRadialIntegral\_\allowbreak two} & \ref{sec:critical} \\
+\texttt{quarticRadialIntegral\_\allowbreak four} & \ref{sec:critical} \\
+\texttt{critical\_\allowbreak log\_\allowbreak selection\_\allowbreak exact\_\allowbreak moments} & \ref{sec:critical} \\
+\texttt{log\_\allowbreak selection\_\allowbreak vs\_\allowbreak mean\_\allowbreak field\_\allowbreak xy\_\allowbreak comparison} & \ref{sec:critical} \\
+\end{longtable}
+\subsubsection*{QuenchedGraphSelection}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.83\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{continuous\_\allowbreak quenched\_\allowbreak tree\_\allowbreak neutral} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak cycle\_\allowbreak partition\_\allowbreak exact} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak cycle\_\allowbreak pure\_\allowbreak harmonic\_\allowbreak degeneracy} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak cycle\_\allowbreak strict\_\allowbreak excess\_\allowbreak over\_\allowbreak tree} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak tree\_\allowbreak two\_\allowbreak point\_\allowbreak exact} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak normalized\_\allowbreak graft\_\allowbreak neutral} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak tree\_\allowbreak two\_\allowbreak point\_\allowbreak graft\_\allowbreak invariance} & \ref{sec:cycles} \\
+\texttt{bethe\_\allowbreak susceptibility\_\allowbreak threshold} & \ref{sec:bethe} \\
+\texttt{er\_\allowbreak quenched\_\allowbreak threshold\_\allowbreak eq\_\allowbreak annealed} & \ref{sec:bethe} \\
+\texttt{regular\_\allowbreak quenched\_\allowbreak threshold\_\allowbreak shift} & \ref{sec:bethe} \\
+\texttt{er\_\allowbreak bethe\_\allowbreak susceptibility} & \ref{sec:bethe} \\
+\texttt{regular\_\allowbreak bethe\_\allowbreak susceptibility\_\allowbreak diverges} & \ref{sec:bethe} \\
+\texttt{strict\_\allowbreak matched\_\allowbreak jensen\_\allowbreak on\_\allowbreak nonconstant\_\allowbreak ensemble} & \ref{sec:jensen} \\
+\texttt{strict\_\allowbreak matched\_\allowbreak jensen\_\allowbreak with\_\allowbreak path\_\allowbreak triangle} & \ref{sec:jensen} \\
+\texttt{circleGraphPartition\_\allowbreak pos} & \ref{sec:jensen} \\
+\texttt{strict\_\allowbreak matched\_\allowbreak jensen\_\allowbreak Gn3} & \ref{sec:jensen} \\
+\end{longtable}
+
+\subsubsection*{ConfigurationSpaceCrystallization}
+\begin{longtable}{@{}p{.80\linewidth}r@{}}
+\caption{Configuration-space declarations and source lines in the pinned baseline.}\label{tab:lean}\\
+\toprule
+Theorem declaration & Line \\ \midrule
+\endfirsthead
+\toprule
+Theorem declaration & Line \\ \midrule
+\endhead
+\midrule
+\multicolumn{2}{r@{}}{Continued on the next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{2}{@{}l@{}}{\textbf{ConfigurationSpaceCrystallization} (\href{https://github.com/tongmd/tongWorld/blob/69b5a97/TongWorld/ConfigurationSpaceCrystallization.lean}{31 public theorems})} \\
+\texttt{overlap\_\allowbreak compatibility\_\allowbreak identity} & 31 \\
+\texttt{orderParam\_\allowbreak bounds} & 47 \\
+\texttt{avgCompatibility\_\allowbreak bounds} & 71 \\
+\texttt{nematic\_\allowbreak z2\_\allowbreak invariance} & 80 \\
+\texttt{microscopic\_\allowbreak conditional\_\allowbreak entropy\_\allowbreak exact} & 96 \\
+\texttt{besselI0\_\allowbreak hasSum} & 121 \\
+\texttt{besselI1\_\allowbreak hasSum} & 125 \\
+\texttt{besselI0\_\allowbreak ge\_\allowbreak one} & 136 \\
+\texttt{besselI0\_\allowbreak zero} & 139 \\
+\texttt{besselI0\_\allowbreak hasDerivAt} & 147 \\
+\texttt{besselI0\_\allowbreak eq\_\allowbreak circle\_\allowbreak integral} & 274 \\
+\texttt{besselI1\_\allowbreak eq\_\allowbreak circle\_\allowbreak integral} & 291 \\
+\texttt{besselRatio\_\allowbreak positive\_\allowbreak derivative} & 379 \\
+\texttt{besselRatio\_\allowbreak strictMono\_\allowbreak range} & 422 \\
+\texttt{bessel\_\allowbreak ratio\_\allowbreak div\_\allowbreak h\_\allowbreak strictAnti} & 470 \\
+\texttt{cramerRate\_\allowbreak zero} & 537 \\
+\texttt{besselRatio\_\allowbreak tendsto\_\allowbreak one} & 600 \\
+\texttt{bessel\_\allowbreak inverse\_\allowbreak ratio\_\allowbreak strictMono} & 630 \\
+\texttt{bessel\_\allowbreak inverse\_\allowbreak ratio\_\allowbreak tendsto\_\allowbreak atTop} & 656 \\
+\texttt{circlePhi\_\allowbreak subcritical\_\allowbreak unique} & 667 \\
+\texttt{bessel\_\allowbreak inverse\_\allowbreak ratio\_\allowbreak tendsto\_\allowbreak two} & 715 \\
+\texttt{configuration\_\allowbreak space\_\allowbreak global\_\allowbreak phase\_\allowbreak transition} & 807 \\
+\texttt{critical\_\allowbreak order\_\allowbreak parameter\_\allowbreak asymptotic} & 1009 \\
+\texttt{exchangeable\_\allowbreak constant\_\allowbreak kernel\_\allowbreak no\_\allowbreak multiscale} & 1070 \\
+\texttt{uniform\_\allowbreak is\_\allowbreak stationary} & 1200 \\
+\texttt{general\_\allowbreak variational\_\allowbreak second\_\allowbreak variation} & 1207 \\
+\texttt{spectral\_\allowbreak instability\_\allowbreak threshold} & 1219 \\
+\texttt{spectral\_\allowbreak threshold\_\allowbreak directional\_\allowbreak local\_\allowbreak extrema} & 1339 \\
+\texttt{spectral\_\allowbreak threshold\_\allowbreak strict\_\allowbreak local\_\allowbreak stability} & 1416 \\
+\texttt{circle\_\allowbreak overlap\_\allowbreak spectral\_\allowbreak match} & 1536 \\
+\texttt{potts\_\allowbreak first\_\allowbreak order\_\allowbreak before\_\allowbreak spinodal} & 1576 \\
+\end{longtable}
+\subsubsection*{Phase V}
+The following module map gives result families. The linked inventory contains
+each public declaration and its source location.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.43\linewidth}Y@{}}
+\toprule Module & Result families and sections \\ \midrule
+\texttt{ConfigurationSpace\allowbreak Crystallization} &
+Circle compatibility, Bessel response, global threshold, onset, sign lifts,
+spectral instability, Potts witness and product transitions.
+Sections~\ref{sec:ensemble} and~\ref{sec:crystal}.\\
+\texttt{FourierFlow\allowbreak Conservation} &
+Partition and orientation identities, tree neutrality, cycle agreement,
+parallel expansions, resonance, articulation factorization and leaf graft.
+Section~\ref{sec:heterogeneous}.\\
+\texttt{HeterogeneousLaw\allowbreak Unification} &
+Bubble coupling, independent checks, binary threshold, profile comparison
+and coexistence, growing alphabet and noise symmetry breaking.
+Section~\ref{sec:heterogeneous}.\\
+\texttt{JointCritical\allowbreak Windows} &
+Exponent, tail, integrability, strict monotonicity, finite-label posterior
+normalization and low-harmonic preference.
+Section~\ref{sec:joint-critical}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\href{https://github.com/tongmd/tongWorld/blob/main/docs/theorem-inventory.json}{Complete declaration inventory} and \href{https://github.com/tongmd/tongWorld/blob/main/docs/MANUSCRIPT_MIGRATION.md}{manuscript migration map}.
+\begin{thebibliography}{99}
+\bibitem{ellis} R. S. Ellis. \textit{Entropy, Large Deviations, and Statistical Mechanics}. Springer (1985). \href{https://doi.org/10.1007/978-1-4613-8533-2}{DOI}.
+\bibitem{maier} W. Maier and A. Saupe, Eine einfache molekular-statistische Theorie der nematischen kristallinfl\"ussigen Phase. Teil I. \emph{Z. Naturforsch. A} \textbf{14}, 882--889 (1959). \href{https://doi.org/10.1515/zna-1959-1005}{doi:10.1515/zna-1959-1005}.
+\bibitem{fatkullin} I. Fatkullin and V. Slastikov, Critical points of the Onsager functional on a sphere. \emph{Nonlinearity} \textbf{18}, 2565--2580 (2005). \href{https://doi.org/10.1088/0951-7715/18/6/008}{doi:10.1088/0951-7715/18/6/008}.
+\bibitem{hewitt} E. Hewitt and L. J. Savage. Symmetric measures on Cartesian products. \textit{Transactions of the American Mathematical Society} 80, 470--501 (1955). \href{https://doi.org/10.1090/S0002-9947-1955-0076206-8}{AMS record}.
+\bibitem{dz} A. Dembo and O. Zeitouni. \textit{Large Deviations Techniques and Applications}, 2nd ed., corrected printing. Springer (2010). \href{https://doi.org/10.1007/978-3-642-03311-7}{DOI}.
+\bibitem{kluyver} J. M. Borwein, A. Straub, J. Wan, and W. Zudilin, with an appendix by D. Zagier. Densities of short uniform random walks. \textit{Canadian Journal of Mathematics} 64, 961--990 (2012). \href{https://doi.org/10.4153/CJM-2011-079-2}{DOI}.
+\bibitem{en} R. S. Ellis and C. M. Newman. The statistics of Curie-Weiss models. \textit{Journal of Statistical Physics} 19, 149--161 (1978). \href{https://doi.org/10.1007/BF01012508}{DOI}.
+\bibitem{kn} K. Kirkpatrick and T. Nawaz. Asymptotics of mean-field $O(N)$ models. \textit{Journal of Statistical Physics} 165, 1114--1140 (2016). \href{https://doi.org/10.1007/s10955-016-1667-9}{DOI}.
+\bibitem{mackay} D. J. C. MacKay. \textit{Information Theory, Inference, and Learning Algorithms}. Cambridge University Press (2003). \href{https://www.inference.org.uk/mackay/itila/}{Author site}.
+\bibitem{mori} F. Mori and A. Mochizuki. Expected number of fixed points in Boolean networks with arbitrary topology. \textit{Physical Review Letters} 119, 028301 (2017). \href{https://doi.org/10.1103/PhysRevLett.119.028301}{DOI}.
+\bibitem{lupoxy} C. Lupo. Critical properties of disordered XY model on sparse random graphs. Ph.D. thesis (2017). \href{https://arxiv.org/abs/1706.08899}{arXiv}.
+\bibitem{elliswang} R. S. Ellis and K. Wang. Limit theorems for the empirical vector of the Curie--Weiss--Potts model. \textit{Stochastic Processes and their Applications} 35, 59--79 (1990). \href{https://doi.org/10.1016/0304-4149(90)90122-9}{DOI}.
+\end{thebibliography}
+\end{document}
