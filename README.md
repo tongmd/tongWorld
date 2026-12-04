@@ -2,7 +2,33 @@
 
 [![Verify TongWorld](https://github.com/tongmd/tongWorld/actions/workflows/build.yml/badge.svg)](https://github.com/tongmd/tongWorld/actions/workflows/build.yml)
 
+[**Interactive Explorer & Papers**](https://world.stonezhang.com) · [Paper I PDF](paper/OrderSelection.pdf) · [Paper II PDF](paper/ConfigurationStatisticalMechanics.pdf) · [Monograph PDF](paper/TongWorld.pdf)
+
+**Lean 4 verification** · 181 modules · 1,464 public theorems · 4,007 kernel theorem declarations · 5,078 safe declarations · 0 `sorry` · 0 custom axioms
+
 Tong Zhang studies order, effective scales, and variational structure in static configuration ensembles.
+
+## Visual Highlights
+
+### Configuration-space crystallization
+
+![Circle phases, their resultant, and the free-energy minimum across the continuous transition](assets/animations/crystallization_phase_transition.gif)
+
+The von Mises sample follows the equilibrium tilt while the free-energy minimum leaves zero at $\gamma=1$, where the critical radial exponent has quartic stiffness $3/4$. [Paper II §§4–5](paper/ConfigurationStatisticalMechanics.pdf#page=5) · [Circle crystallization](TongWorld/ConfigurationSpaceCrystallization.lean) · [Critical fluctuations](TongWorld/CriticalFluctuations.lean)
+
+### Heterogeneous law unification
+
+![Four-law interface network beside the equilibrium dominant-law fraction](assets/animations/heterogeneous_law_unification.gif)
+
+Independent bubbles induce the dense Potts coupling, with a dominant-fraction jump from $1/4$ to $3/4$ at $\gamma_c=3\log 3/\log(1+0.9^2/2)\approx9.69$. [Paper II §9](paper/ConfigurationStatisticalMechanics.pdf#page=21) · [Law unification](TongWorld/HeterogeneousLawUnification.lean)
+
+### Witten potential and phase obstruction
+
+![Witten potential and ground state beside plaquette states with equal diagonal probabilities and opposite flip signs](assets/animations/witten_and_topological_phase.gif)
+
+The von Mises density gives the Witten ground state $\sqrt{\rho_h}$, and the two loop witnesses have identical diagonal weights and opposite flip eigenvalues. [Monograph on localization](paper/TongWorld.pdf#page=42) · [Monograph on phase](paper/TongWorld.pdf#page=61) · [Witten conjugation](TongWorld/EndogenousGeometryAndOS.lean) · [Phase witness](TongWorld/QuantumPhaseIdentifiability.lean)
+
+## Papers and formalization
 
 - **Paper I.** [Order, Memory and Complexity in Constrained Systems](paper/OrderSelection.pdf) develops finite operational order selection, autonomous memory, modular architecture, and the full tournament Poisson window. [LaTeX](paper/OrderSelection.tex)
 - **Paper II.** [Statistical Mechanics of Configuration Space](paper/ConfigurationStatisticalMechanics.pdf) develops continuous crystallization, law identifiability and competition, critical fluctuations, sparse thresholds, and heterogeneous Fourier-flow selection. [LaTeX](paper/ConfigurationStatisticalMechanics.tex)
