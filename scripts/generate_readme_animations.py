@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""Render the Paper II and monograph illustrations used in the README."""
-import atexit
+"""Render the three archival animated plates used in the README and gallery."""
 from itertools import combinations_with_replacement
 from math import factorial
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-if "MPLCONFIGDIR" not in os.environ:
-    cache = TemporaryDirectory(prefix="tongworld-mpl-")
+cache = TemporaryDirectory(prefix="tongworld-mpl-") if "MPLCONFIGDIR" not in os.environ else None
+if cache:
     os.environ["MPLCONFIGDIR"] = cache.name
-    atexit.register(cache.cleanup)
 
 import matplotlib
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
-from matplotlib.collections import LineCollection
+from matplotlib.collections import LineCollection, PathCollection
+from matplotlib.colors import to_rgb
 from matplotlib.patches import Circle, Rectangle
+from matplotlib.path import Path as MplPath
 import numpy as np
 from PIL import Image
 from scipy.integrate import cumulative_trapezoid
@@ -24,269 +24,351 @@ from scipy.optimize import brentq
 from scipy.special import gammaln, i0, i1
 
 ROOT = Path(__file__).resolve().parents[1]
-BG, CARD, GRID, WHITE, MUTED = "#0B1020", "#10192B", "#293854", "#F1F5FF", "#A5B6D0"
-CYAN, AMBER, CORAL, GREEN, VIOLET = "#38BDF8", "#F59E0B", "#FB7185", "#34D399", "#A78BFA"
-COLORS = [CYAN, AMBER, CORAL, VIOLET]
-FRAMES = 60
-T = np.linspace(-np.pi, np.pi, 4097)
-M = np.linspace(0, .92, 360)
+PAPER, BORDER, GRID, AXIS = "#FAF8F4", "#E5E0D5", "#EAE5DC", "#8A8F99"
+INK, SLATE = "#1C1F26", "#5A6270"
+BLUE, RED, OCHRE, SAGE, PLUM = "#1D4E89", "#B8432E", "#B57C1E", "#2A6F63", "#6B4C8A"
+PIGMENTS = [BLUE, OCHRE, RED, SAGE]
+FRAMES, FRAME_MS = 64, 55
+THETA = np.linspace(-np.pi, np.pi, 4097)
+M = np.linspace(0, .9, 361)
 H = np.array([brentq(lambda h: i1(h) / i0(h) - m, 0, 40) for m in M])
 RATE = H * M - np.log(i0(H))
+plt.rcParams.update({
+    "mathtext.fontset": "stix", "font.family": "serif",
+    "font.serif": ["STIXGeneral", "DejaVu Serif"], "text.color": INK,
+})
 
 
-def base(kicker, title, left, right, footer, split=False):
-    f = plt.figure(figsize=(8.8, 4.2), dpi=100, facecolor=BG)
-    f.text(.045, .927, kicker, color=CYAN, fontsize=9, fontfamily="monospace")
-    f.text(.045, .828, title, color=WHITE, fontsize=25, fontfamily="serif")
-    starts = [.045, .54] if split else [.045, .455]
-    widths = [.477, .415] if split else [.39, .50]
-    for x, w, label in zip(starts, widths, [left, right]):
-        f.add_artist(Rectangle((x, .145), w, .605, transform=f.transFigure,
-                               fc=CARD, ec=GRID, lw=.8, zorder=-1))
-        f.text(x + .021, .690, label, color=WHITE, fontsize=11, weight="semibold")
-    f.text(.045, .057, footer, color=MUTED, fontsize=8.4, fontfamily="monospace")
-    return f
+def plate(kicker, title, left, right, split=.491, title_size=24):
+    fig = plt.figure(figsize=(9.6, 4.4), dpi=200, facecolor=PAPER)
+    fig.add_artist(Rectangle((.008, .017), .984, .966, transform=fig.transFigure,
+                             fill=False, edgecolor=BORDER, linewidth=.55))
+    fig.text(.051, .903, kicker, fontsize=8.7, color=SLATE)
+    fig.text(.050, .799, title, fontsize=title_size)
+    fig.add_artist(plt.Line2D([.05, .95], [.761, .761], transform=fig.transFigure,
+                              color=BORDER, linewidth=.65))
+    fig.text(.051, .697, left, fontsize=12.3)
+    fig.text(split, .697, right, fontsize=12.3)
+    return fig
 
 
-def readout(f, x, value, color=WHITE):
-    f.text(x, .177, value, color=color, fontsize=9, fontfamily="monospace")
+def chart(fig, bounds, xlim, ylim, xticks, yticks, xlabel, ylabel):
+    ax = fig.add_axes(bounds, facecolor="none", xlim=xlim, ylim=ylim,
+                      xticks=xticks, yticks=yticks)
+    ax.set_axisbelow(True)
+    ax.grid(color=GRID, linewidth=.6, linestyle=(0, (3, 3)))
+    ax.spines[["top", "right"]].set_visible(False)
+    for spine in (ax.spines["left"], ax.spines["bottom"]):
+        spine.set(color=AXIS, linewidth=.8)
+    ax.tick_params(color=AXIS, labelcolor=SLATE, labelsize=9.5, length=2.5, width=.6, pad=3)
+    ax.set_xlabel(xlabel, color=SLATE, fontsize=11, labelpad=3)
+    ax.set_ylabel(ylabel, color=SLATE, fontsize=11, labelpad=5)
+    return ax
 
 
-def chart(f, bounds, xlim, ylim, xticks, yticks, xlabel, ylabel):
-    a = f.add_axes(bounds, facecolor="none", xlim=xlim, ylim=ylim,
-                   xticks=xticks, yticks=yticks)
-    a.set_axisbelow(True)
-    a.grid(color=GRID, lw=.6)
-    a.tick_params(colors=MUTED, labelsize=8, length=0, pad=4)
-    for spine in a.spines.values():
-        spine.set_color(GRID)
-    a.set_xlabel(xlabel, color=MUTED, labelpad=1, fontsize=9)
-    a.set_ylabel(ylabel, color=MUTED, labelpad=4, fontsize=9)
-    return a
+def diagram(fig, bounds, xlim, ylim):
+    ax = fig.add_axes(bounds, aspect="equal", xlim=xlim, ylim=ylim)
+    ax.set_axis_off()
+    return ax
 
 
-def glow(a, x, y, color):
-    for size, alpha in [(196, .07), (94, .15), (40, .35), (19, 1)]:
-        a.scatter(x, y, s=size, c=color, alpha=alpha, linewidths=0, zorder=6)
+def compass(ax, x, y, radius):
+    ax.add_patch(Circle((x, y), radius, fill=False, edgecolor=AXIS, linewidth=.65))
+    ax.plot([x-radius, x+radius], [y, y], color=BORDER, linewidth=.55, zorder=0)
+    ax.plot([x, x], [y-radius, y+radius], color=BORDER, linewidth=.55, zorder=0)
 
 
-def curve(a, x, y, color, **kwargs):
-    a.plot(x, y, color=color, lw=6, alpha=.09)
-    a.plot(x, y, color=color, lw=1.7, **kwargs)
+def arrow(ax, start, end, color, width=1.25, head=9):
+    ax.annotate("", xy=end, xytext=start, arrowprops={
+        "arrowstyle": "-|>", "color": color, "lw": width,
+        "shrinkA": 0, "shrinkB": 0, "mutation_scale": head,
+    }, zorder=7)
 
 
-def circle_axes(f, bounds, radius=1.15):
-    a = f.add_axes(bounds, aspect="equal", xlim=(-radius, radius), ylim=(-radius, radius))
-    a.set_axis_off()
-    return a
+def sample_angles(h, quantiles):
+    cdf = cumulative_trapezoid(np.exp(h * (np.cos(THETA) - 1)), THETA, initial=0)
+    return np.interp(quantiles, cdf / cdf[-1], THETA)
 
 
-def tilt(h, uniforms):
-    cdf = cumulative_trapezoid(np.exp(h * (np.cos(T) - 1)), T, initial=0)
-    return np.interp(uniforms, cdf / cdf[-1], T)
-
-
-def circle_marks(a, theta, rotation=0):
-    z = np.exp(1j * (theta + rotation))
-    for r in (.5, 1, 1.04):
-        a.add_patch(Circle((0, 0), r, fc="none", ec=GRID, lw=.7))
-    a.axhline(0, c=GRID, lw=.5)
-    a.axvline(0, c=GRID, lw=.5)
-    points = np.column_stack((z.real, z.imag))
-    a.add_collection(LineCollection(np.stack((.76 * points, points), axis=1),
-                                    colors=CYAN, alpha=.32, linewidths=.9))
-    a.scatter(z.real, z.imag, c=CYAN, s=54, alpha=.08, linewidths=0)
-    a.scatter(z.real, z.imag, c=CYAN, s=7, alpha=.83, linewidths=0)
-    return z.mean()
-
-
-def equilibrium(gamma):
-    if gamma <= 1 + 1e-12:
+def circle_equilibrium(gamma):
+    if gamma <= 1:
         return 0., 0.
 
     def stationarity(h):
         m = i1(h) / i0(h)
         return h - 2 * gamma * m / (1 + m*m)
 
-    h = brentq(stationarity, 1e-7, 4)
+    h = brentq(stationarity, 1e-8, 5)
     return i1(h) / i0(h), h
 
 
-def crystallization(t, step):
-    # Put the critical point on a displayed frame during each half-cycle.
-    crossing = (1 - np.cos(2*np.pi*12/FRAMES))/2
-    gamma = .2 + 2.4 * step**(np.log(1/3)/np.log(crossing))
-    m, h = equilibrium(gamma)
-    q = np.random.default_rng(142).uniform(size=64)
-    f = base("CONFIGURATION ENSEMBLES  /  PAPER II", "Circle crystallization",
-             "64 internal phases", "Effective free energy",
-             "Haar reference  ·  I(m) = hm − log I₀(h)  ·  r = n^(1/4)m  ·  critical law ∝ r exp(ur² − 3r⁴/4)")
-    a = circle_axes(f, [.100, .243, .28, .418])
-    z = circle_marks(a, tilt(h, q), .10 * np.sin(t))
-    a.plot([0, z.real], [0, z.imag], color=AMBER, lw=7, alpha=.17)
-    a.annotate("", xy=(z.real, z.imag), xytext=(0, 0),
-               arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=2, shrinkA=0, shrinkB=0))
-    glow(a, z.real, z.imag, AMBER)
-    p = chart(f, [.521, .300, .405, .330], (0, .92), (-.55, 1.25),
-              [0, .2, .4, .6, .8], [-.5, 0, .5, 1], "order amplitude  m", "Vγ(m)")
-    v = RATE - gamma * np.log1p(M*M)
-    p.axhline(0, color=MUTED, alpha=.5, lw=.7)
-    curve(p, M, v, CYAN)
-    glow(p, m, np.interp(m, M, v), AMBER)
-    measured = abs(z)
-    p.scatter(measured, np.interp(measured, M, v), s=26, edgecolors=CYAN,
-              facecolors=CARD, zorder=7)
-    u = 8 * (gamma - 1)
-    if abs(u) <= 1:
-        r = np.linspace(0, 3, 500)
-        cdf = cumulative_trapezoid(r * np.exp(u*r*r - .75*r**4), r, initial=0)
-        band = np.interp([.1, .9], cdf / cdf[-1], r) / 64**.25
-        p.plot(band, [.99, .99], color=VIOLET, lw=2, solid_capstyle="round")
-        p.text(band.mean(), 1.045, "critical-window central 80%", color=VIOLET, fontsize=8, ha="center")
-    readout(f, .065, f"von Mises draws   mₙ {abs(z):.3f}", AMBER)
-    readout(f, .476, f"γ {gamma:.2f}   γc 1.00   equilibrium m {m:.3f}", CYAN)
-    return f
+_, H_MAX = circle_equilibrium(2.5)
+RHO_MAX = np.exp(H_MAX) / i0(H_MAX)
+PHASE_Q = np.random.default_rng(142).uniform(size=64)
+RUG_Q = (np.arange(48) + np.random.default_rng(802).uniform(size=48)) / 48
 
 
+def crystallization(_, step):
+    gamma = .35 + 2.15 * step
+    m, h = circle_equilibrium(gamma)
+    fig = plate("C O N F I G U R A T I O N   E N S E M B L E S",
+                r"Configuration-Space Crystallization on $(S^1)^n$",
+                r"(a)  Empirical phase distribution on $S^1$",
+                r"(b)  Effective free energy $V_\gamma(m)$")
+    ax = diagram(fig, [.055, .14, .37, .522], (-1.35, 1.49), (-1.34, 1.34))
+    theta = THETA[::8]
+    unit = np.array([np.cos(theta), np.sin(theta)])
+    radius = 1 + .34 * np.exp(h * np.cos(theta)) / (i0(h) * RHO_MAX)
+    outer = unit * radius
+    ax.fill(*np.concatenate([outer, unit[:, ::-1]], axis=1),
+            color=BLUE, alpha=.115, linewidth=0)
+    ax.plot(*outer, color=BLUE, linewidth=1.05)
+    compass(ax, 0, 0, 1)
+    for x, y, label in [
+        (1.44, 0, r"$0$"), (0, 1.24, r"$\pi/2$"),
+        (-1.21, 0, r"$\pi$"), (0, -1.24, r"$3\pi/2$"),
+    ]:
+        ax.text(x, y, label, ha="center", va="center", color=SLATE, fontsize=11)
+    theta_sample = sample_angles(h, PHASE_Q)
+    sites = np.column_stack([np.cos(theta_sample), np.sin(theta_sample)])
+    ax.add_collection(LineCollection(np.stack([.942 * sites, sites], axis=1),
+                                     colors=BLUE, linewidths=.72, alpha=.82))
+    tip = sites.mean(axis=0)
+    if m > 0:
+        ax.add_patch(Circle((0, 0), m, fill=False, edgecolor=AXIS,
+                            linewidth=.55, linestyle=(0, (2, 2))))
+    arrow(ax, (0, 0), tip, RED)
+    ax.annotate(r"$\vec{m}_n$", tip, xytext=(-10, 5), textcoords="offset points",
+                ha="right", color=RED, fontsize=11)
+    fig.text(.060, .079, r"$n=64$ von Mises phases", color=SLATE, fontsize=10)
+    fig.text(.260, .079, rf"$m_n={np.linalg.norm(tip):.2f}$", color=RED, fontsize=11)
+
+    plot = chart(fig, [.529, .176, .361, .442], (0, .9), (-.49, 1.34),
+                 [0, .2, .4, .6, .8, .9], [-.4, 0, .5, 1],
+                 r"Order amplitude $m$", r"$V_\gamma(m)$")
+    log_term = np.log1p(M*M)
+    plot.axhline(0, color=AXIS, linewidth=.53, zorder=1)
+    for reference in (.5, 1., 2.):
+        ghost = RATE - reference * log_term
+        plot.plot(M, ghost, color="#B7AA9A", linewidth=.7, linestyle=(0, (3, 2)))
+        plot.annotate(rf"$\gamma={reference:.1f}$", (.9, ghost[-1]), xytext=(6, 0),
+                      textcoords="offset points", va="center", color=SLATE, fontsize=9)
+    potential = RATE - gamma * log_term
+    plot.plot(M, potential, color=BLUE, linewidth=1.6)
+    minimum = h*m - np.log(i0(h)) - gamma * np.log1p(m*m)
+    plot.vlines(m, -.49, minimum, color=RED, linewidth=.65, alpha=.55)
+    plot.scatter(m, minimum, s=25, facecolor=RED, edgecolor=PAPER, linewidth=.75,
+                 clip_on=False, zorder=6)
+    fade = np.exp(-((gamma - 1) / .17)**2)
+    if fade > .02:
+        inset = fig.add_axes([.553, .442, .134, .134], xlim=(0, 1.8), ylim=(0, .8))
+        inset.set_axis_off()
+        r = np.linspace(0, 1.8, 180)
+        radial_law = r * np.exp(-3*r**4/4)
+        inset.fill_between(r, 0, radial_law, color=PLUM, alpha=.16*fade, linewidth=0)
+        inset.plot(r, radial_law, color=PLUM, alpha=.92*fade, linewidth=.9)
+        inset.text(0, .78, r"$r\,\exp(-3r^4/4)$", va="bottom",
+                   color=PLUM, fontsize=10, alpha=fade)
+    fig.text(.491, .054, rf"$\gamma={gamma:.2f},\quad m_\gamma={m:.2f}$",
+             color=RED, fontsize=11)
+    fig.text(.491, .638, r"$V_\gamma(m)=I(m)-\gamma\log(1+m^2)$", color=SLATE, fontsize=10)
+    fig.text(.950, .054, r"$\gamma_c=1$", color=SLATE, fontsize=10, ha="right")
+    return fig
+
+
+LAW_N = 36
 BETA = np.log1p(.9**2 / 2)
 GC = 3 * np.log(3) / BETA
 
 
-def ordered(gamma):
-    def stationary(s):
-        return np.log(3*s / (1-s)) - gamma * BETA * (4*s-1)/3
+def ordered_fraction(gamma):
+    def stationarity(s):
+        return np.log(3*s / (1-s)) - gamma * BETA * (4*s - 1)/3
 
-    return brentq(stationary, .749999999, 1-1e-12)
-
-
-ORDER_X = np.linspace(GC, 14, 140)
-ORDER_Y = np.array([ordered(g) for g in ORDER_X])
+    return brentq(stationarity, .749999999, 1-1e-12)
 
 
-# The Gibbs mass of a count vector is its multinomial multiplicity times
-# exp(J sum_j counts_j²/(2n)). Include all permutations of each sorted vector.
-LAW_N = 36
-LAW_COUNTS = np.array([c for c in combinations_with_replacement(range(LAW_N+1), 4)
-                       if sum(c) == LAW_N])
-LAW_COUNTS = LAW_COUNTS[np.argsort(LAW_COUNTS[:, -1], kind="stable")]
-LAW_MULTIPLICITY = np.array([
-    factorial(4) / np.prod([factorial(n) for n in np.unique(c, return_counts=True)[1]])
-    for c in LAW_COUNTS
+# The multinomial mass includes every permutation of each sorted count vector.
+COUNTS = np.array(sorted(
+    (c for c in combinations_with_replacement(range(LAW_N + 1), 4) if sum(c) == LAW_N),
+    key=lambda c: c[-1],
+))
+ENTROPY = np.log([
+    factorial(4) / np.prod([factorial(k) for k in np.unique(c, return_counts=True)[1]])
+    for c in COUNTS
+]) - gammaln(COUNTS + 1).sum(axis=1)
+OVERLAP = np.square(COUNTS).sum(axis=1) / (2 * LAW_N)
+
+
+def gibbs_weights(gamma):
+    log_weights = ENTROPY + gamma * BETA * OVERLAP
+    weights = np.exp(log_weights - log_weights.max())
+    return weights / weights.sum()
+
+
+LAW_SITES = np.random.default_rng(502).permutation(LAW_N)
+GIBBS_GAMMAS = np.array([2., 4.5, 7., 8.5, 9.2, GC, 10.2, 11., 12., 13.5])
+LAW_STATES = np.array([
+    np.repeat([1, 2, 3, 0], COUNTS[np.searchsorted(np.cumsum(gibbs_weights(g)), .78)])
+    [LAW_SITES]
+    for g in GIBBS_GAMMAS
 ])
-LAW_ENTROPY = np.log(LAW_MULTIPLICITY) - gammaln(LAW_COUNTS+1).sum(axis=1)
-LAW_OVERLAP = np.square(LAW_COUNTS).sum(axis=1) / (2*LAW_N)
-LAW_RANDOM = np.random.default_rng(502)
-LAW_QUANTILE = LAW_RANDOM.uniform()
-LAW_LABELS = LAW_RANDOM.permutation(4)
-LAW_SITES = LAW_RANDOM.permutation(LAW_N)
+ORDER_X = np.linspace(GC, 14, 149)
+ORDER_Y = [ordered_fraction(g) for g in ORDER_X]
+FINITE_X = np.linspace(0, 14, 181)
+FINITE_Y = [gibbs_weights(g) @ COUNTS[:, -1] / LAW_N for g in FINITE_X]
+ANG = 2*np.pi*np.arange(LAW_N)/LAW_N + np.pi/2
+NODES = np.column_stack([np.cos(ANG), np.sin(ANG)])
+CHORD_I, CHORD_J = np.triu_indices(LAW_N, 1)
+CHORDS = [MplPath([NODES[i], (0, 0), NODES[j]],
+                  [MplPath.MOVETO, MplPath.CURVE3, MplPath.CURVE3])
+          for i, j in zip(CHORD_I, CHORD_J)]
 
 
-def unification(t, step):
-    gamma = 2 + 11.5 * step
-    best = .25 if gamma < GC else ordered(gamma)
-    f = base("HETEROGENEOUS LAWS  /  PAPER II", "Collective law agreement",
-             "36 interfaces · finite Gibbs sample", "Dominant law fraction",
-             "Dense independent bubbles  ·  Q = 4  ·  b = 0.90  ·  βeff = log(1 + b²/2)")
-    a = circle_axes(f, [.100, .242, .28, .417])
-    log_mass = LAW_ENTROPY + gamma * BETA * LAW_OVERLAP
-    cdf = np.cumsum(np.exp(log_mass - log_mass.max()))
-    counts = LAW_COUNTS[np.searchsorted(cdf, LAW_QUANTILE*cdf[-1])]
-    labels = np.repeat(LAW_LABELS, counts)[LAW_SITES]
-    angles = 2*np.pi*np.arange(36)/36 + np.pi/2 + .15*np.sin(t)
-    pts = np.c_[np.cos(angles), np.sin(angles)]
-    a.add_patch(Circle((0, 0), 1, fc="none", ec=GRID))
-    pairs = [(i, (i+d) % 36) for i in range(36) for d in (1, 7, 13)]
-    for i, j in pairs:
-        color = COLORS[labels[i]] if labels[i] == labels[j] else GRID
-        a.plot(*pts[[i, j]].T, color=color, alpha=.27 if labels[i] == labels[j] else .45, lw=.55)
-    a.scatter(*pts.T, c=np.array(COLORS)[labels], s=80, alpha=.15, linewidths=0)
-    a.scatter(*pts.T, c=np.array(COLORS)[labels], s=24, linewidths=0)
-    p = chart(f, [.521, .300, .405, .330], (0, 14), (.17, 1.03),
-              [0, 2, 4, 6, 8, 10, 12, 14], [.25, .5, .75, 1], "overlap density  γ", "Mlaw")
-    curve(p, [0, GC], [.25, .25], CYAN)
-    curve(p, ORDER_X, ORDER_Y, CYAN)
-    p.plot([GC, GC], [.25, .75], color=CORAL, lw=1.1, ls="--")
-    p.scatter([GC, GC], [.25, .75], s=17, facecolors=CARD, edgecolors=CYAN, zorder=5)
-    p.text(GC-.35, .59, "coexistence", color=CORAL, fontsize=8, ha="right")
-    glow(p, gamma, best, AMBER)
-    maxima = LAW_LABELS[counts == counts[-1]] + 1
-    j = f"j* {maxima[0]}" if len(maxima) == 1 else "tie"
-    readout(f, .065, f"Sample Mlaw {counts[-1]/LAW_N:.3f}   {j}", AMBER)
-    readout(f, .476, f"γ {gamma:5.2f}   γc {GC:.2f}   Mlaw {best:.3f}", CYAN)
-    return f
+def chord_state(ax, old_labels, new_labels, mix):
+    for j, color in enumerate(PIGMENTS):
+        old_nodes = old_labels == j
+        new_nodes = new_labels == j
+        old_chords = old_nodes[CHORD_I] & old_nodes[CHORD_J]
+        new_chords = new_nodes[CHORD_I] & new_nodes[CHORD_J]
+        opacity = (1-mix)*old_chords + mix*new_chords
+        active = np.flatnonzero(opacity > .002)
+        ax.add_collection(PathCollection([CHORDS[k] for k in active],
+                                         facecolors="none", linewidths=.7,
+                                         edgecolors=[(*to_rgb(color), .083*opacity[k]) for k in active]))
+    pigments = np.array([to_rgb(pigment) for pigment in PIGMENTS])
+    ax.scatter(*NODES.T, s=18, c=(1-mix)*pigments[old_labels] + mix*pigments[new_labels],
+               edgecolors=PAPER, linewidths=.35, zorder=6)
 
 
-def phasor(a, x, y, angle, color):
-    radius = .19
-    a.add_patch(Circle((x, y), radius, fc="none", ec=GRID, lw=.9))
-    a.plot([x-radius, x+radius], [y, y], color=GRID, lw=.45)
-    tip = x + radius*np.cos(angle), y + radius*np.sin(angle)
-    a.annotate("", xy=tip, xytext=(x, y),
-               arrowprops=dict(arrowstyle="-|>", color=color, lw=1.35, shrinkA=0, shrinkB=0))
+def unification(_, step):
+    # The bead traverses the coexistence segment at fixed gamma.
+    gamma = np.interp(step, [0, .603, .748, 1], [2, GC, GC, 13.5])
+    jump = np.clip((step - .603) / (.748 - .603), 0, 1)
+    best = ordered_fraction(gamma) if gamma > GC else .25 + .5 * (jump**2 * (3 - 2*jump))
+    fig = plate("H E T E R O G E N E O U S   L O C A L   L A W S",
+                "Collective Unification of Heterogeneous Local Laws",
+                r"(a)  Relational interfaces ($Q=4$, $b=0.90$)",
+                "(b)  First-order unification transition")
+    ax = diagram(fig, [.053, .155, .368, .49], (-1.07, 1.07), (-1.07, 1.07))
+    ax.add_patch(Circle((0, 0), 1, fill=False, edgecolor=AXIS, linewidth=.65))
+    # Crossfade discrete Gibbs quantile states at fixed node positions.
+    i = np.clip(np.searchsorted(GIBBS_GAMMAS, gamma, side="right") - 1, 0,
+                len(GIBBS_GAMMAS) - 2)
+    mix = (gamma - GIBBS_GAMMAS[i]) / (GIBBS_GAMMAS[i + 1] - GIBBS_GAMMAS[i])
+    mix = mix**2 * (3 - 2*mix)
+    chord_state(ax, LAW_STATES[i], LAW_STATES[i+1], mix)
+    key = fig.add_axes([.116, .058, .238, .051], xlim=(-.15, 4), ylim=(0, 1))
+    key.set_axis_off()
+    for j, color in enumerate(PIGMENTS):
+        key.scatter(j, .5, s=18, color=color)
+        key.text(j+.12, .5, r"$%d$" % (j+1), color=SLATE, fontsize=10, va="center")
+    key.text(3.59, .5, r"$j_u$", color=SLATE, fontsize=10, va="center")
+
+    plot = chart(fig, [.535, .176, .407, .407], (0, 14), (.15, 1.02),
+                 np.arange(0, 15, 2), [.25, .5, .75, 1],
+                 r"Overlap density $\gamma$", r"$M_{\mathrm{law}}$")
+    plot.plot(FINITE_X, FINITE_Y, color=AXIS, linewidth=.95, linestyle=(0, (3, 2)))
+    plot.text(.55, .382, r"Finite $n=36$ mean", color=SLATE, fontsize=9.5)
+    plot.plot([0, GC], [.25, .25], color=BLUE, linewidth=1.55)
+    plot.plot(ORDER_X, ORDER_Y, color=BLUE, linewidth=1.55)
+    plot.plot([GC, GC], [.25, .75], color=RED, linewidth=1.1, linestyle=(0, (3, 2)))
+    plot.scatter([GC, GC], [.25, .75], s=18, facecolor=PAPER,
+                 edgecolor=BLUE, linewidth=.85, zorder=4)
+    plot.annotate(rf"$\gamma_c={GC:.2f}$", (GC, .42), xytext=(8, 0),
+                  textcoords="offset points", ha="left", va="center", color=RED, fontsize=10)
+    plot.scatter(gamma, best, s=28, facecolor=RED, edgecolor=PAPER, linewidth=.75, zorder=6)
+    fig.text(.491, .633, r"$\beta_{\mathrm{eff}}(b)=\log(1+b^2/2)$", color=SLATE, fontsize=10)
+    fig.text(.491, .054, rf"$\gamma={gamma:.2f},\quad M_{{\mathrm{{law}}}}={best:.2f}$",
+             color=RED, fontsize=11)
+    return fig
+
+
+def plaquette_pair(fig, t):
+    ax = diagram(fig, [.515, .081, .433, .562], (-.02, 4.02), (.04, 2.42))
+    ax.plot([2, 2], [.24, 2.38], color=BORDER, linewidth=.65)
+    for center, sign, color, title in [
+        (1, 1, SAGE, r"Toric code ($|\Psi_+\rangle$)"),
+        (3, -1, RED, r"Signed loop witness ($|\Psi_-\rangle$)"),
+    ]:
+        ax.text(center, 2.30, title, ha="center", color=INK, fontsize=10.75)
+        for i, label in enumerate([r"$|0000\rangle$", r"$|1111\rangle$"]):
+            x = center + (i-.5)*.91
+            ax.add_patch(Rectangle((x-.16, 1.70), .32, .32, fill=False,
+                                   edgecolor=color if i else SLATE, linewidth=1,
+                                   linestyle="-" if i else (0, (2, 2))))
+            ax.text(x, 1.54, label, ha="center", va="center", color=SLATE, fontsize=10)
+            y, radius = 1.09, .27
+            angle = -sign*t + (np.pi if sign < 0 and i else 0)
+            compass(ax, x, y, radius)
+            arrow(ax, (x, y), (x + radius*np.cos(angle), y + radius*np.sin(angle)),
+                  color, width=1.1, head=7)
+            ax.plot([x-.26, x+.26], [.67, .67], color=BORDER, lw=3, solid_capstyle="butt")
+            ax.plot([x-.26, x], [.67, .67], color=color, lw=3, solid_capstyle="butt")
+            ax.text(x, .47, r"$0.50$", color=SLATE, ha="center", fontsize=10)
+        ax.text(center, 1.86, r"$\leftrightarrow$", ha="center", va="center",
+                color=SLATE, fontsize=13)
+        ax.text(center, .23, rf"$\langle B_p\rangle={sign:+d}$",
+                color=color, ha="center", fontsize=12)
+    fig.text(.731, .056, r"Amplitude evolution under $e^{-itB_p}$", ha="center",
+             color=SLATE, fontsize=10)
 
 
 def witten(t, step):
-    h = 3.2 * step
-    f = base("LOCALIZATION AND COHERENCE  /  MONOGRAPH", "Confinement and phase",
-             "Witten–Schrödinger operator", "Two-state plaquette flip", 
-             "Reference measure dθ/(2π)  ·  Hψ₀ = 0  ·  equal diagonal laws, opposite flip eigenvalues",
-             split=True)
-    a = chart(f, [.101, .300, .392, .302], (-np.pi, np.pi), (-1.8, 3),
-              [-np.pi, -np.pi/2, 0, np.pi/2, np.pi], [-1, 0, 1, 2, 3], "phase  θ", "value")
-    a.set_xticklabels(["−π", "−π/2", "0", "π/2", "π"])
-    theta = T[::8]
+    h = .1 + 2.9 * step
+    fig = plate("L O C A L I Z A T I O N   A N D   C O H E R E N C E",
+                "Witten–Schrödinger Confinement and Quantum Phase Obstruction",
+                r"(a)  Endogenous potential $V_{\mathrm{eff}}(\theta)$ & ground state $\psi_0(\theta)$",
+                r"(b)  Plaquette flip $B_p$ — identical diagonals, opposite phases",
+                split=.504, title_size=23)
+    ax = chart(fig, [.083, .176, .378, .395], (-np.pi, np.pi), (-1.82, 2.87),
+               [-np.pi, -np.pi/2, 0, np.pi/2, np.pi], [-1, 0, 1, 2],
+               r"Phase $\theta$", "Value")
+    ax.set_xticklabels([r"$-\pi$", r"$-\pi/2$", r"$0$", r"$\pi/2$", r"$\pi$"])
+    theta = THETA[::8]
     v = h*h/4 * np.sin(theta)**2 - h/2 * np.cos(theta)
-    psi = np.exp(h*np.cos(theta)/2)/np.sqrt(i0(h))
-    curve(a, theta, v, CYAN)
-    curve(a, theta, psi, AMBER)
-    a.fill_between(theta, v, -1.8, color=CYAN, alpha=.06)
-    q = np.random.default_rng(802).uniform(size=48)
-    a.scatter(tilt(h, q), np.full(q.size, -1.68), c=GREEN, s=7, alpha=.65, linewidths=0)
-    f.text(.104, .627, "Veff", color=CYAN, fontsize=9)
-    f.text(.157, .627, "ψ₀", color=AMBER, fontsize=9)
-    f.text(.205, .627, "unlabeled sample", color=GREEN, fontsize=9)
-    readout(f, .066, f"h {h:.2f}   Veff(0) {(-h/2):+.2f}   E₀ 0", CYAN)
-
-    b = f.add_axes([.565, .239, .368, .415], xlim=(0, 3.25), ylim=(0, 1.75))
-    b.axis("off")
-    b.plot([1.63, 1.63], [.07, 1.70], color=GRID, lw=.7)
-    for cx, sign, color, title in [(.80, 1, GREEN, "Toric code"), (2.45, -1, CORAL, "Signed witness")]:
-        b.text(cx, 1.57, title, color=color, ha="center", fontsize=10)
-        for i, label in enumerate(["|0000⟩", "|1111⟩"]):
-            x = cx + (i-.5)*.75
-            b.add_patch(Rectangle((x-.13, 1.06), .26, .26, fill=False, ec=color if i else MUTED,
-                                  lw=1.1, linestyle="-" if i else ":"))
-            b.text(x, .90, label, color=WHITE, ha="center", fontsize=8)
-            phasor(b, x, .58, -sign*t + (np.pi if sign == -1 and i else 0), color)
-            b.text(x, .25, "0.50", color=MUTED, ha="center", fontsize=8)
-        b.text(cx, 1.18, "⇄", color=MUTED, ha="center", va="center", fontsize=13)
-        b.text(cx, .005, f"⟨Bₚ⟩ = {sign:+d}", color=color, ha="center", fontsize=9)
-    readout(f, .562, "e⁻ⁱᵗᴮᵖ  ·  phase in each amplitude", WHITE)
-    return f
+    psi = np.exp(h*np.cos(theta)/2) / np.sqrt(i0(h))
+    ax.axhline(0, color=AXIS, linewidth=.6)
+    ax.fill_between(theta, 0, v, where=v < 0, interpolate=True, color=BLUE, alpha=.12, linewidth=0)
+    ax.fill_between(theta, 0, psi, color=RED, alpha=.065, linewidth=0)
+    ax.plot(theta, v, color=BLUE, linewidth=1.5)
+    ax.plot(theta, psi, color=RED, linewidth=1.5)
+    ax.vlines(sample_angles(h, RUG_Q), -1.77, -1.58, color=SAGE, linewidth=.6, alpha=.65)
+    fig.text(.071, .631, r"$V_{\mathrm{eff}}(\theta)=\frac{h^2}{4}\sin^2\theta-\frac{h}{2}\cos\theta$",
+             color=BLUE, fontsize=11.5)
+    fig.text(.303, .631, r"$\psi_0(\theta)=\sqrt{\rho_h(\theta)}$", color=RED, fontsize=11.5)
+    fig.text(.051, .054, rf"$h={h:.2f},\quad V_{{\mathrm{{eff}}}}(0)=-h/2={-h/2:.2f}$",
+             color=BLUE, fontsize=11)
+    fig.text(.462, .054, r"$E_0=0$", color=RED, fontsize=10, ha="right")
+    plaquette_pair(fig, t)
+    return fig
 
 
-def render(name, draw, preview):
+def render(name, draw, mid):
     frames = []
-    for idx in range(FRAMES):
-        t = 2*np.pi*idx/FRAMES
-        step = (1 - np.cos(t))/2
-        f = draw(t, step)
-        f.canvas.draw()
-        rgba = np.asarray(f.canvas.buffer_rgba())
-        rgb = Image.fromarray(rgba).convert("RGB")
-        frames.append(rgb.quantize(colors=192, method=Image.Quantize.MEDIANCUT))
-        if idx == preview:
-            rgb.save(Path("/tmp") / f"gif_preview_{name}.png")
-        plt.close(f)
+    for index in range(FRAMES):
+        t = 2*np.pi*index / FRAMES
+        fig = draw(t, (1 - np.cos(t))/2)
+        fig.canvas.draw()
+        rgb = Image.fromarray(np.asarray(fig.canvas.buffer_rgba())).convert("RGB")
+        rgb = rgb.resize((960, 440), Image.Resampling.LANCZOS)
+        if index in (mid, FRAMES//2):
+            state = "mid" if index == mid else "peak"
+            rgb.save(Path("/tmp") / f"elegant_preview_{name}_{state}.png")
+        frames.append(rgb.quantize(colors=128, method=Image.Quantize.MEDIANCUT,
+                                   dither=Image.Dither.NONE))
+        plt.close(fig)
+
     out = ROOT / "assets" / "animations" / f"{name}.gif"
     out.parent.mkdir(parents=True, exist_ok=True)
+    # GIF delays are centiseconds. Alternate 50/60 ms to average exactly 55 ms.
+    duration = [10*((i+1)*FRAME_MS//10 - i*FRAME_MS//10) for i in range(FRAMES)]
     frames[0].save(out, save_all=True, append_images=frames[1:],
-                   duration=[50 if i % 2 == 0 else 60 for i in range(FRAMES)],
-                   loop=0, optimize=True)
-    print(f"{out.relative_to(ROOT)}  {out.stat().st_size:,} bytes")
+                   duration=duration, loop=0, optimize=True)
+    print(f"{out.relative_to(ROOT)}  {out.stat().st_size:,} bytes", flush=True)
 
 
 if __name__ == "__main__":
     render("crystallization_phase_transition", crystallization, 12)
-    render("heterogeneous_law_unification", unification, 21)
-    render("witten_and_topological_phase", witten, 29)
+    render("heterogeneous_law_unification", unification, 19)
+    render("witten_and_topological_phase", witten, 15)

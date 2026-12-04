@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Build the static theorem index and audited summary from the repository."""
+"""Build the audited theorem data and deployable static site."""
 import json
 from pathlib import Path
 import re
+from shutil import copy2, copytree, rmtree
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {
@@ -13,12 +15,35 @@ FAMILIES = {
     "Quantum & Topology": r"Quantum|RelationalCycle|Hilbert|Spectral|Semigroup|CHSH|POVM|KleinGordon|Schrodinger|Dispersion|Spinor|Maxwell|ClassicalFields|TwoField|Tensor|PureState|Gaussian|FreeMode|Hermitian|RandomAccess",
 }
 FALLBACK = "Observers & Dynamics"
+PAPERS = ("OrderSelection", "ConfigurationStatisticalMechanics", "TongWorld")
+ANIMATIONS = ("crystallization_phase_transition", "heterogeneous_law_unification",
+              "witten_and_topological_phase")
 
 
 def write_json(directory, name, data):
     (directory / name).write_text(
         json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8"
     )
+
+
+def build_bundle():
+    target = ROOT / "build/site-dist"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="site-stage-", dir=target.parent) as staging:
+        bundle = Path(staging) / "site-dist"
+        copytree(ROOT / "site", bundle)
+        for folder, source, names, extension in (
+            ("animations", "assets/animations", ANIMATIONS, ".gif"),
+            ("papers", "paper", PAPERS, ".pdf"),
+        ):
+            destination = bundle / folder
+            destination.mkdir()
+            for name in names:
+                copy2(ROOT / source / (name + extension), destination)
+        if target.exists():
+            rmtree(target)
+        bundle.rename(target)
+    print(f"Static site staged at {target.relative_to(ROOT)}")
 
 
 def main():
@@ -52,6 +77,7 @@ def main():
     write_json(directory, "theorems.json", rows)
     write_json(directory, "summary.json", summary)
     print(f'{len(rows):,} public theorems across {summary["modules"]} modules')
+    build_bundle()
 
 
 if __name__ == "__main__":

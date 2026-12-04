@@ -4,11 +4,34 @@ const $ = (selector) => document.querySelector(selector);
 const repo = "https://github.com/tongmd/tongWorld";
 const source = `${repo}/blob/main/`;
 const TAU = 2 * Math.PI;
-const colors = {
-  cyan: "#38bdf8", amber: "#f59e0b", coral: "#fb7185", green: "#34d399",
-  violet: "#a78bfa", grid: "#25334b", ink: "#f2f5fa", muted: "#a9b8ce", bg: "#0a1120",
+const root = document.documentElement;
+const themeToggle = $("#theme-toggle");
+const canvasTokens = {
+  prussian: "--prussian", ochre: "--ochre", terracotta: "--terracotta",
+  sage: "--sage", plum: "--plum", clay: "--clay",
+  grid: "--grid", axis: "--axis", ink: "--ink", muted: "--muted", paper: "--deep",
+  serif: "--serif",
 };
-const lawColors = [colors.cyan, colors.amber, colors.coral, colors.violet, colors.green, "#f0abfc"];
+let colors, lawColors;
+
+function applyTheme(theme, persist = false) {
+  root.dataset.theme = theme;
+  const style = getComputedStyle(root);
+  colors = Object.fromEntries(Object.entries(canvasTokens).map(([name, token]) =>
+    [name, style.getPropertyValue(token).trim()]));
+  lawColors = [colors.prussian, colors.ochre, colors.terracotta, colors.sage, colors.plum, colors.clay];
+  const dark = theme === "dark";
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  document.querySelector('meta[name="theme-color"]').content = style.getPropertyValue("--bg").trim();
+  if (persist) {
+    try { localStorage.setItem("tongworld-theme", theme); } catch {}
+  }
+  dirty = true;
+}
+
+themeToggle.addEventListener("click", () => {
+  applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+});
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function element(tag, content) {
@@ -16,11 +39,6 @@ function element(tag, content) {
   if (content !== undefined) node.textContent = content;
   return node;
 }
-
-function math(node, tex) {
-  if (window.katex) window.katex.render(tex, node, { throwOnError: false, trust: false });
-}
-document.querySelectorAll("[data-tex]").forEach((node) => math(node, node.dataset.tex));
 
 const localPath = location.protocol === "file:" || location.pathname.startsWith("/site/");
 document.querySelectorAll("[data-local]").forEach((node) => {
@@ -134,26 +152,20 @@ const models = {
     fields: [["gamma", "Selection strength γ", 1.55, 0, 3, .01],
       ["n", "Number of phases n", 64, 16, 96, 1], ["sigma", "Noise σ", 0, 0, .7, .01]],
     plots: ["Phases on the unit circle", "Exact mean-field free energy"],
-    tex: String.raw`V_{\gamma,\sigma}(m)=I(m)-\gamma\log(1+e^{-\sigma^2}m^2)`,
-    formula: "Vγ,σ(m) = I(m) − γ log(1 + exp(−σ²) m²)",
-    note: "Random-site Metropolis samples the finite Haar ensemble weighted by (1 + exp(−σ²) mₙ²)^(γn). The filled amber point marks the theoretical minimum and the hollow cyan point marks the sample.",
+    note: "Random-site Metropolis samples the finite Haar ensemble weighted by (1 + exp(−σ²) mₙ²)^(γn). The filled terracotta point marks the theoretical minimum and the open blue point marks the sample.",
     measures: ["Sample mₙ", "Equilibrium m", "Critical γ"],
   },
   law: {
     fields: [["gamma", "Overlap density γ", 10.5, 0, 14, .01],
       ["b", "Attenuation b", .9, .2, 1, .01], ["q", "Candidate harmonics Q", 4, [2, 3, 4, 6]]],
     plots: ["36 interfaces · harmonic labels", "Dense mean-field equilibrium"],
-    tex: String.raw`J=\gamma\log(1+b^2/2),\qquad M_{\mathrm{law}}=\max_j p_j`,
-    formula: "J = γ log(1 + b²/2),  Mlaw = maxⱼ pⱼ",
-    note: "Random-site heat-bath updates use all unordered pairs with coupling J/36 from independent bubbles. The drawing shows a subset of these pairs. Finite samples can fluctuate or remain metastable. For Q > 2 both endpoints at γc are equilibrium values.",
-    measures: ["Sample Mlaw", "Equilibrium Mlaw", "Critical γ", "Sample dominant harmonic"],
+    note: "Random-site heat-bath updates use all unordered pairs with coupling J/36 from independent bubbles. Curved chords join interfaces that carry the same harmonic. Finite samples can fluctuate or remain metastable. For Q > 2 both endpoints at γc are equilibrium values.",
+    measures: ["Sample dominant fraction", "Equilibrium dominant fraction", "Critical γ", "Sample dominant harmonic"],
   },
   witten: {
     fields: [["h", "Crystallization field h", 2.4, 0, 4, .01],
       ["sign", "Plaquette witness", 1, [[1, "Toric code (+1)"], [-1, "Signed loop witness (−1)"]]]],
     plots: ["Density, potential and ground state", "Plaquette flip on the loop subspace"],
-    tex: String.raw`V_{\mathrm{eff}}(\theta)=\frac{h^2}{4}\sin^2\theta-\frac{h}{2}\cos\theta,\qquad \psi_0=\sqrt{\rho_h}`,
-    formula: "Veff(θ) = (h²/4) sin²θ − (h/2) cosθ,  ψ₀ = √ρₕ",
     note: "The density is defined with respect to dθ/(2π). The flip swaps |0000⟩ and |1111⟩. The toric-code and signed double-semion loop witnesses are its ±1 eigenvectors. Each acquires a global phase under exp(−itBₚ), with fixed relative sign and identical diagonal probabilities.",
     measures: ["Potential at θ = 0", "Ground energy", "Diagonal probabilities", "Flip eigenvalue"],
   },
@@ -233,13 +245,12 @@ function loadModel() {
   $("#plot-left-title").textContent = leftTitle;
   $("#plot-right-title").textContent = rightTitle;
   const equation = $("#lab-equation");
-  equation.textContent = model.formula;
-  math(equation, model.tex);
+  equation.replaceChildren($("#equation-" + selected).content.cloneNode(true));
   $("#lab-note").textContent = model.note;
   $("#measurements").replaceChildren(...model.measures.map((name) => {
     const row = element("div");
     row.append(element("dt", name), element("dd"));
-    if (name === "Sample Mlaw") {
+    if (name === "Sample dominant fraction") {
       const gauge = element("meter");
       Object.assign(gauge, { min: 0, max: 1, value: 0 });
       gauge.setAttribute("aria-label", "Sample dominant fraction");
@@ -320,7 +331,10 @@ function advanceLaw() {
   }
 }
 
-function paint(ctx) { ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height); }
+function paint(ctx) {
+  ctx.fillStyle = colors.paper;
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+}
 
 function path(ctx, points, color, width = 1, dash = []) {
   ctx.beginPath();
@@ -332,10 +346,22 @@ function path(ctx, points, color, width = 1, dash = []) {
   ctx.setLineDash([]);
 }
 
+function arrow(ctx, origin, tip, color) {
+  const dx = tip[0] - origin[0];
+  const dy = tip[1] - origin[1];
+  if (Math.hypot(dx, dy) < 1) return;
+  const angle = Math.atan2(dy, dx);
+  const head = Math.min(7, Math.hypot(dx, dy));
+  const wing = (offset) => [tip[0] - head * Math.cos(angle + offset),
+    tip[1] - head * Math.sin(angle + offset)];
+  path(ctx, [origin, tip], color, 1.7);
+  path(ctx, [wing(-.5), tip, wing(.5)], color, 1.7);
+}
+
 function dot(ctx, x, y, r, color, hollow = false) {
   ctx.beginPath();
   ctx.arc(x, y, r, 0, TAU);
-  ctx.fillStyle = hollow ? colors.bg : color;
+  ctx.fillStyle = hollow ? colors.paper : color;
   ctx.fill();
   if (hollow) {
     ctx.strokeStyle = color;
@@ -345,7 +371,7 @@ function dot(ctx, x, y, r, color, hollow = false) {
 }
 
 function text(ctx, content, x, y, color = colors.muted, align = "left", size = 12) {
-  ctx.font = `${size}px ui-monospace, monospace`;
+  ctx.font = `${size}px ${colors.serif}`;
   ctx.fillStyle = color;
   ctx.textAlign = align;
   ctx.fillText(content, x, y);
@@ -364,13 +390,14 @@ function chart(ctx, xRange, yRange, xTicks, yTicks, xlabel, ylabel) {
   const X = (x) => area.x + (x-xRange[0]) / (xRange[1]-xRange[0]) * area.w;
   const Y = (y) => area.y + (yRange[1]-y) / (yRange[1]-yRange[0]) * area.h;
   for (const [x, label] of xTicks) {
-    path(ctx, [[X(x), area.y], [X(x), area.y + area.h]], colors.grid);
+    path(ctx, [[X(x), area.y], [X(x), area.y + area.h]], colors.grid, .8, [3, 3]);
     text(ctx, label, X(x), area.y + area.h + 17, colors.muted, "center");
   }
   for (const [y, label] of yTicks) {
-    path(ctx, [[area.x, Y(y)], [area.x + area.w, Y(y)]], colors.grid);
+    path(ctx, [[area.x, Y(y)], [area.x + area.w, Y(y)]], colors.grid, .8, [3, 3]);
     text(ctx, label, area.x-8, Y(y)+4, colors.muted, "right");
   }
+  path(ctx, [[area.x, area.y], [area.x, area.y + area.h], [area.x + area.w, area.y + area.h]], colors.axis, .8);
   text(ctx, xlabel, area.x + area.w/2, 273, colors.muted, "center");
   text(ctx, ylabel, area.x, 16);
   return {
@@ -383,7 +410,6 @@ function chart(ctx, xRange, yRange, xTicks, yTicks, xlabel, ylabel) {
       ctx.restore();
     },
     point(x, y, color, hollow = false) {
-      dot(ctx, X(x), Y(y), 12, `${color}22`);
       dot(ctx, X(x), Y(y), 4.5, color, hollow);
     },
   };
@@ -402,19 +428,16 @@ function drawCircle() {
   const [cx, cy, r] = [210, 136, 105];
   path(left, [[cx-r-12, cy], [cx+r+12, cy]], colors.grid);
   path(left, [[cx, cy-r-12], [cx, cy+r+12]], colors.grid);
-  [r/2, r, r+5].forEach((radius) => ring(left, cx, cy, radius));
+  ring(left, cx, cy, r);
   for (const angle of theta) {
     const dx = r * Math.cos(angle);
     const dy = -r * Math.sin(angle);
-    path(left, [[cx+.74*dx, cy+.74*dy], [cx+dx, cy+dy]], "#38bdf865");
-    dot(left, cx+dx, cy+dy, 7, "#38bdf821");
-    dot(left, cx+dx, cy+dy, 2.7, colors.cyan);
+    path(left, [[cx+.74*dx, cy+.74*dy], [cx+dx, cy+dy]], colors.prussian);
+    dot(left, cx+dx, cy+dy, 2, colors.prussian);
   }
   const tip = [cx+r*x/n, cy-r*y/n];
-  path(left, [[cx, cy], tip], "#f59e0b43", 9);
-  path(left, [[cx, cy], tip], colors.amber, 2.7);
-  dot(left, ...tip, 4, colors.amber);
-  text(left, "unit circle · amber resultant", cx, 274, colors.muted, "center");
+  arrow(left, [cx, cy], tip, colors.terracotta);
+  text(left, "Unit circle · sample resultant", cx, 274, colors.muted, "center");
 
   const potential = (s, i) => i - gamma * Math.log1p(b*s*s);
   const maxM = Math.min(.99, Math.max(.93, m + .015));
@@ -424,9 +447,9 @@ function drawCircle() {
     [0, .2, .4, .6, .8].map((v) => [v, fixed(v, 1)]),
     [-.5, -.25, 0, .5, 1, 1.5, 2].filter((v) => v >= minV && v <= maxV).map((v) => [v, String(v)]),
     "order amplitude m", "Vγ,σ(m)");
-  p.line(rateGrid.map(([s, i]) => [s, potential(s, i)]), colors.cyan);
-  p.point(eq, potential(eq, rate(eq)), colors.amber);
-  if (m <= maxM) p.point(m, potential(m, rate(m)), colors.cyan, true);
+  p.line(rateGrid.map(([s, i]) => [s, potential(s, i)]), colors.prussian);
+  p.point(eq, potential(eq, rate(eq)), colors.terracotta);
+  if (m <= maxM) p.point(m, potential(m, rate(m)), colors.prussian, true);
   readMeasures(fixed(m, 3), fixed(eq, 3), fixed(1/b, 3));
 }
 
@@ -444,18 +467,22 @@ function drawLaw() {
   const { labels, counts } = state;
   const max = Math.max(...counts);
   ring(left, 210, 133, 106);
+  left.save();
+  left.globalAlpha = .13;
+  left.lineWidth = .7;
   for (let i = 0; i < labels.length; i++) {
-    for (const offset of [1, 7, 13]) {
-      const j = (i + offset) % labels.length;
-      const color = labels[i] === labels[j] ? `${lawColors[labels[i]]}49` : colors.grid;
-      path(left, [network[i], network[j]], color, .75);
+    for (let j = i + 1; j < labels.length; j++) {
+      if (labels[i] !== labels[j]) continue;
+      const [x, y] = network[i];
+      left.beginPath();
+      left.moveTo(x, y);
+      left.quadraticCurveTo(210, 133, ...network[j]);
+      left.strokeStyle = lawColors[labels[i]];
+      left.stroke();
     }
   }
-  network.forEach(([x, y], i) => {
-    const color = lawColors[labels[i]];
-    dot(left, x, y, 8, `${color}2b`);
-    dot(left, x, y, 4, color);
-  });
+  left.restore();
+  network.forEach(([x, y], i) => dot(left, x, y, 3.4, lawColors[labels[i]]));
   counts.forEach((count, i) => {
     const x = 210 + (i-(q-1)/2)*51;
     dot(left, x-12, 265, 3.5, lawColors[i]);
@@ -464,18 +491,18 @@ function drawLaw() {
 
   const ticks = [0, 1, 2, 3, 4].map((k) => [limit*k/4, String(+(limit*k/4).toFixed(2))]);
   const p = chart(right, [0, limit], [0, 1.05], ticks,
-    [0, .25, .5, .75, 1].map((v) => [v, String(v)]), "overlap density γ", "Mlaw");
+    [0, .25, .5, .75, 1].map((v) => [v, String(v)]), "Overlap density γ", "Dominant fraction");
   const jump = (q-1)/q;
-  p.line([[0, 1/q], [gc, 1/q]], colors.cyan);
+  p.line([[0, 1/q], [gc, 1/q]], colors.prussian);
   const ordered = Array.from({ length: 82 }, (_, i) => {
     if (i === 0) return [gc, jump];
     const g = gc+(limit-gc)*i/81;
     return [g, lawFraction(g*beta, q)];
   });
-  p.line(ordered, colors.cyan);
-  if (q > 2) p.line([[gc, 1/q], [gc, jump]], colors.coral, 1, [4, 4]);
-  p.point(gamma, eq, colors.amber);
-  p.point(gamma, max/labels.length, colors.cyan, true);
+  p.line(ordered, colors.prussian);
+  if (q > 2) p.line([[gc, 1/q], [gc, jump]], colors.terracotta, 1, [4, 4]);
+  p.point(gamma, eq, colors.terracotta);
+  p.point(gamma, max/labels.length, colors.prussian, true);
   $("#measurements meter").value = max/labels.length;
   const dominant = counts.flatMap((count, i) => count === max ? [String(i+1)] : []);
   readMeasures(fixed(max/labels.length, 3), fixed(eq, 3), fixed(gc, 3),
@@ -490,14 +517,14 @@ function drawWitten() {
     [-2, 0, 2, 4].map((v) => [v, String(v)]), "phase θ", "value");
   const theta = Array.from({ length: 150 }, (_, i) => TAU*i/149 - Math.PI);
   const density = (t) => Math.exp(h*Math.cos(t))/normalizer;
-  p.line(theta.map((t) => [t, density(t)]), colors.green, 2, [4, 4]);
-  p.line(theta.map((t) => [t, Math.sqrt(density(t))]), colors.amber);
-  p.line(theta.map((t) => [t, h*h/4*Math.sin(t)**2 - h/2*Math.cos(t)]), colors.cyan);
-  text(left, "Veff", 270, 16, colors.cyan);
-  text(left, "ψ₀", 323, 16, colors.amber);
-  text(left, "ρₕ", 367, 16, colors.green);
+  p.line(theta.map((t) => [t, density(t)]), colors.sage, 2, [4, 4]);
+  p.line(theta.map((t) => [t, Math.sqrt(density(t))]), colors.terracotta);
+  p.line(theta.map((t) => [t, h*h/4*Math.sin(t)**2 - h/2*Math.cos(t)]), colors.prussian);
+  text(left, "Potential", 270, 16, colors.prussian);
+  text(left, "ψ₀", 323, 16, colors.terracotta);
+  text(left, "ρₕ", 367, 16, colors.sage);
 
-  const color = sign === 1 ? colors.green : colors.coral;
+  const color = sign === 1 ? colors.sage : colors.terracotta;
   text(right, "Bₚ swaps the basis loops", 210, 23, colors.muted, "center");
   text(right, "⇄", 210, 80, colors.muted, "center", 23);
   [116, 304].forEach((x, i) => {
@@ -510,8 +537,7 @@ function drawWitten() {
     ring(right, x, y, r);
     path(right, [[x-r, y], [x+r, y]], colors.grid);
     const tip = [x+r*Math.cos(t), y-r*Math.sin(t)];
-    path(right, [[x, y], tip], color, 2.2);
-    dot(right, ...tip, 3.8, color);
+    arrow(right, [x, y], tip, color);
     text(right, "P = 0.50", x, 243, colors.ink, "center");
   });
   text(right, "amplitude phasors under exp(−itBₚ)", 210, 272, colors.muted, "center");
@@ -542,6 +568,9 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; })
     .observe($(".lab-display"));
 } else visible = true;
+applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+themeToggle.hidden = false;
+document.fonts.ready.then(() => { dirty = true; });
 loadModel();
 updatePlay();
 requestAnimationFrame(frame);
