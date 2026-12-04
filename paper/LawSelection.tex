@@ -29,7 +29,7 @@ pdftitle={The Statistical Emergence of Physical Laws from Configuration Space},p
 \maketitle
 
 \begin{abstract}
-Can the volume of compatible continuous configurations distinguish candidate interaction laws? We study a circle ensemble whose law label specifies a Fourier compatibility kernel. Joint maximization selects a pure harmonic in the ordered phase, although every pure harmonic has exactly the same noiseless partition function. Gaussian phase jitter lifts this degeneracy. Its effect on pairwise law odds is governed by the product of system size and noise variance. A distinct scaling window at the order transition has radial fluctuations with three times the quartic stiffness of the quadratic mean-field XY model. Two projectively consistent priors with identical one-coordinate marginals have different limiting order, and conditional normalization erases evidence after integration over an unobserved configuration. Fixed graphs separate tree neutrality from cycle sensitivity. Finite reflection kernels admit a positive semidefinite criterion for universal preservation under observer weighting. The results establish selection and obstructions within specified ensembles. Continuum locality, Lorentzian dynamics, and the physical identification of the selected interactions remain open.
+Can the volume of compatible continuous configurations distinguish candidate interaction laws? We study a circle ensemble whose law label specifies a Fourier compatibility kernel. Joint maximization selects a pure harmonic in the ordered phase, although every pure harmonic has exactly the same noiseless partition function. Gaussian phase jitter lifts this degeneracy. Its effect on pairwise law odds is governed by the product of system size and noise variance. A distinct scaling window at the order transition has radial fluctuations with three times the quartic stiffness of the quadratic mean-field XY model. Two projectively consistent priors with identical one-coordinate marginals have different limiting order, and conditional normalization erases evidence after integration over an unobserved configuration. Fixed graphs separate tree neutrality from cycle sensitivity. Bethe susceptibility gives different instability thresholds for Erd\H{o}s-R\'enyi and regular branching. A localized kernel yields a Witten-Schr\"odinger operator on the internal circle. Time-local observer weights admit a finite Hilbert-space reconstruction and a unitary group, while cross-time weights can preserve reflection positivity and break the semigroup law. Locality without an input manifold and continuum Lorentzian field dynamics remain open.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -47,8 +47,8 @@ The closest thermodynamic comparison is the mean-field XY model. Entropy constra
 Status & Statement & Scope \\ \midrule
 Primitive definitions & Circle configurations, pair kernels, compatibility weights and reflected halves & Specify the mathematical objects. \\
 Model assumptions & Product Haar reference, repeated annealed pairs, Fourier simplex and noise distribution & Supply the inputs to the selection calculation. \\
-Lean theorems & Prior countermodels, harmonic extremizers, finite-space noise window and matrix positivity & Hold under the hypotheses recorded in Section~\ref{sec:verification}. \\
-Analytic theorems & Critical radial law, continuous fixed-harmonic odds and finite graph comparison & Follow from the proofs below. \\
+Lean theorems & Prior countermodels, harmonic extremizers, continuous noise and cutoff limits, critical exponent estimates, tree susceptibility and finite reconstruction & Hold under the hypotheses recorded in Section~\ref{sec:verification}. \\
+Analytic theorems & Critical radial weak and moment convergence, concentration at unit attenuation and localized-kernel continuum limit & Use Fourier inversion, large deviations and the diffusion-map limit. \\
 Counterexamples & Symmetric dependent priors, erased marginal evidence, high-mode loss and non-PSD weights & Limit specific implication or preservation claims. \\
 Numerical evidence & Independent integration checks and finite graph, hierarchy and record controls & Measures the supplied model and parameter grid. \\
 Physical gaps & Quantum mechanics, spacetime, Lorentzian action and Einstein gravity & Their derivation from configuration selection remains open. \\
@@ -173,7 +173,7 @@ Write $s=m^2$ and $\widehat Z_n(b)=\E_{\mu_n}(1+bs)^{N_n}$. The shifted partitio
 \frac{\dd}{\dd b}\log\widehat Z_n(b)=N_n Q_n(b),
 \qquad Q_n(b)=\E_b\frac{s}{1+bs}.
 \end{equation}
-On a finite space this is a polynomial calculation verified in Lean. For circle configurations $0\leq s\leq1$ supplies domination on any compact nonnegative interval. The integrated derivative compares any two attenuations using the same reference distribution. The Haar multiplication identity ensures that this distribution of $s$ is the same for every harmonic.
+Lean verifies the derivative directly on $(S^1)^n$ in \texttt{ContinuousLawSelectionLimits}. For circle configurations $0\leq s\leq1$ supplies domination on compact positive attenuation intervals. The integrated derivative compares any two attenuations using the same reference distribution. The Haar multiplication identity ensures that this distribution of $s$ is the same for every harmonic.
 
 \begin{theorem}\label{thm:noise}
 Fix $\gamma>1$, set $N_n=\lfloor\gamma n\rfloor$ and let $m_\gamma$ maximize $F_{\gamma,1}$. For fixed $j>1$ and $\sigma_n\to0$, let
@@ -192,7 +192,7 @@ b_1(\sigma_n)-b_j(\sigma_n)=(j^2-1)\sigma_n^2+O_j(\sigma_n^4).
 This also covers exact zero noise by the identity $L_{n,j}=0$ there.
 \end{proof}
 
-The Lean result \texttt{joint\_noise\_size\_three\_regimes} is for finite probability spaces and takes uniform convergence of $Q_n$ as a hypothesis. The preceding analytic argument supplies the hypothesis for the continuous circle application. Prior odds add a log prior ratio to $L_{n,j}$. For fixed finite support and positive fixed law weights, pairwise collapse, finite discrimination and first-mode concentration follow in the three respective regimes.
+Lean checks the continuous normalized density comparison, uniform convergence of $Q_n$ and all three odds limits on $(S^1)^n$. The formal limit takes exponential concentration at $b=1$ as its input. The product-Haar Laplace argument above establishes that input analytically at the ordered maximizer. Prior odds add a log prior ratio to $L_{n,j}$. For fixed finite support and positive fixed law weights, pairwise collapse, finite discrimination and first-mode concentration follow in the three respective regimes.
 
 \subsection{A growing harmonic cutoff}\label{sec:uv}
 With a uniform pure-law prior on $1\leq j\leq J_n$, the posterior mass at the lowest mode is
@@ -201,7 +201,7 @@ P_n(1)=\left(1+\sum_{j=2}^{J_n}e^{-L_{n,j}}\right)^{-1}.
 \end{equation}
 A fixed-mode asymptotic does not control this sum. Some uniform statements follow directly from the derivative. In the regime $n\sigma_n^2\to0$, choose $k_n=\min(J_n,\lfloor(n\sigma_n^2)^{-1/2}\rfloor)$, taking the second entry infinite when the noise vanishes. For $j\leq k_n$, $L_{n,j}\leq N_n j^2\sigma_n^2\leq\gamma$ because $Q_n\leq1$ and $b_1-b_j\leq j^2\sigma_n^2$. If $J_n\to\infty$, the number of such competitors diverges and $P_n(1)\to0$.
 
-For the other regimes choose $b_*<1$ sufficiently close to one that the concentration estimate used in Theorem~\ref{thm:noise} gives $Q_n(b)\geq q_*>0$ uniformly on $[b_*,1]$ for large $n$. For instance, take a fixed neighborhood of $m_\gamma>0$ and choose $1-b_*$ small compared with the exponential concentration rate of its complement. If $b_j\geq b_*$, then $b_1-b_j\geq b_*(j^2-1)\sigma_n^2$. If $b_j<b_*$, the integral over $[b_*,b_1]$ gives $L_{n,j}\geq C n$ for some $C>0$. For $\log J_n=o(n)$ the latter competitors contribute a vanishing total. The former are controlled by a summable Gaussian in $j$ when $n\sigma_n^2$ is bounded away from zero. Hence when $n\sigma_n^2\to c>0$ and $J_n\to\infty$ the odds sum converges to $\sum_{j\geq2}e^{-c\alpha(j^2-1)}$. When $n\sigma_n^2\to\infty$ and $\sigma_n\to0$, the sum tends to zero. Conversely $\widehat Z_n(b_j)\geq1$ and $\widehat Z_n(b_1)\leq 2^{N_n}$. Thus $J_n/2^{N_n}\to\infty$ can defeat lowest-mode concentration even if each fixed competitor vanishes. These bounds distinguish pointwise law selection from a claim uniform over unrestricted ultraviolet cutoffs.
+For the other regimes choose $b_*<1$ sufficiently close to one that the concentration estimate used in Theorem~\ref{thm:noise} gives $Q_n(b)\geq q_*>0$ uniformly on $[b_*,1]$ for large $n$. For instance, take a fixed neighborhood of $m_\gamma>0$ and choose $1-b_*$ small compared with the exponential concentration rate of its complement. If $b_j\geq b_*$, then $b_1-b_j\geq b_*(j^2-1)\sigma_n^2$. If $b_j<b_*$, the integral over $[b_*,b_1]$ gives $L_{n,j}\geq C n$ for some $C>0$. For $\log J_n=o(n)$ the latter competitors contribute a vanishing total. The former are controlled by a summable Gaussian in $j$ when $n\sigma_n^2$ is bounded away from zero. Hence when $n\sigma_n^2\to c>0$ and $J_n\to\infty$ the odds sum converges to $\sum_{j\geq2}e^{-c\alpha(j^2-1)}$. When $n\sigma_n^2\to\infty$ and $\sigma_n\to0$, the sum tends to zero. Conversely $\widehat Z_n(b_j)\geq1$ and $\widehat Z_n(b_1)\leq 2^{N_n}$. Thus $J_n/2^{N_n}\to\infty$ can defeat lowest-mode concentration even if each fixed competitor vanishes. Lean verifies the vanishing first-mode mass when $n\sigma_n^2\to0$ and $J_n\to\infty$, the exponential cutoff overwhelm when $J_n/2^{N_n}\to\infty$, and convergence of the critical-window odds sum to the theta series under the stated concentration and subexponential cutoff assumptions. The growing-cutoff concentration as $n\sigma_n^2\to\infty$ follows from the analytic bounds above.
 \lsfigure{ls_fig2_joint_critical_window}{The attenuation derivative and pairwise odds are computed from finite partition polynomials. Rescaling by $n\sigma_n^2$ aligns the fixed-harmonic log odds. The cutoff control compares their sum with the fixed-window theta-series prediction and shows the effect of a growing number of nearly degenerate modes.}{noise}
 \FloatBarrier
 
@@ -255,8 +255,8 @@ The exponent corrections tend to zero uniformly on this disk. The odd term integ
 \subsection{The moderate-deviation coefficient}
 For small $m\geq0$ choose $h=h(m)$ such that $A(h)=m$. The exact change of measure gives $g_{n,0}(nm,0)=e^{-nI(m)}g_{n,h}(na_h)$. Both densities are continuous by Fourier inversion, so this holds pointwise. The series
 \begin{align}
-I_0(h)&=1+h^2/4+h^4/64+O(h^6),\
-\Lambda(h)&=h^2/4-h^4/64+O(h^6),\
+I_0(h)&=1+h^2/4+h^4/64+O(h^6),\\
+\Lambda(h)&=h^2/4-h^4/64+O(h^6),\\
 A(h)&=h/2-h^3/16+O(h^5)
 \end{align}
 give $h(m)=2m+m^3+O(m^5)$ and hence
@@ -316,29 +316,37 @@ Here $U$ is the Binder moment ratio in the stated convention.
 For the quadratic mean-field XY tilt $e^{n\gamma_n m^2}$ the corresponding density is proportional to $r e^{ur^2-r^4/4}$. For its tail bound, $h^2/4-\Lambda(h)>0$ at positive $h$ by strict coefficient comparison. Its ratio to $h^4$ extends continuously at zero with value $1/64$ and has positive minimum on $[0,2]$. The first bound in~\eqref{eq:tail} now supplies uniform quartic decay for the quadratic tilt. Both models have the mean-field $O(2)$ order exponent $\beta=1/2$ from the positive quartic term in the Landau cost, the $n^{-1/4}$ scale, and the same zero-window Binder ratio. In the logarithmic model the stationarity expansion is $0=2(\gamma-1)m-(2\gamma+1)m^3+O(m^5)$ near onset. This gives $m^2\sim 2(\gamma-1)/3$. The corresponding expansion for the quadratic tilt gives $m^2\sim 2(\gamma-1)$. At a common amplitude the logarithmic tilt has exactly three times the quartic stiffness.
 
 Non-Gaussian critical behavior has classical antecedents in scalar Curie-Weiss models \cite{en} and vector mean-field models \cite{kn}. Here the stiffness follows from the entropic $-r^4/4$ and the compatibility contribution $-r^4/2$. The Binder ratio is invariant under the amplitude rescaling relating the critical densities at $u=0$.
+Lean checks the Bessel sub-Gaussian bound and quartic expansion, the quartic gap for the log Bessel function, the Cram\'er lower bound and quartic expansion, and the quartic gap for $\log(1+x)$. It also checks the local critical exponent limit, its uniform exponent tail bound, the three quartic radial integrals and the zero-window moments and XY comparison. The full weak and moment convergence in Theorem~\ref{thm:critical} uses the analytic Kluyver formula and tilted Fourier inversion developed in this section. The kernel-checked exponent bounds enter after the density estimate.
+
 \lsfigure{ls_fig3_critical_fluctuations}{The finite radial law approaches the quartic density in the order-transition window. Kluyver quadrature, tilted Fourier inversion and sampling checks probe the critical distribution. The quadratic mean-field XY comparator shares the Binder limit and has a wider radial law.}{critical}
 \FloatBarrier
 
-\section{Observers and graph ensembles}\label{sec:graphs}
+\section{Continuous quenched graphs}\label{sec:graphs}
 \subsection{Trees and cycles}\label{sec:cycles}
 For a fixed graph $G$ define
 \[
 Z_G=\int \prod_{\{i,k\}\in E(G)}K(\theta_i,\theta_k)\,\mu_n(\dd X).
 \]
-This is a quenched partition function. Integrating a leaf replaces its edge factor by the Haar row integral $1/2$. Iterating until only the root remains gives $Z_G=2^{-|E|}$ for a tree, and the formula extends by independent integration to forests. On a finite state space the same recursion holds for any kernel with constant row mass relative to the base measure. Lean verifies that finite statement for rooted trees.
+This is a quenched partition function. Integrating a leaf replaces its edge factor by the Haar row integral $1/2$. Iterating until only the root remains gives $Z_G=2^{-|E|}$ for a tree, and the formula extends by independent integration to forests. On a finite state space the same recursion holds for any kernel with constant row mass relative to the base measure. Lean verifies both the finite-state recursion and the continuous circle identity for rooted trees.
 
 For a cycle of length $\ell$, the sum over cyclic assignments is the trace of the $\ell$th power of the transfer operator. On a finite space the operator matrix incorporates the reference weight in its columns. On the circle the identity follows by multiplying and integrating the finite Fourier expansion. For $K(\theta,\vartheta)=(1+b\cos(j(\theta-\vartheta)))/2$, the eigenvalues on the constant and sine-cosine span are $1/2,b/4,b/4$. Thus
 \begin{equation}\label{eq:circle-cycle}
  Z_{C_\ell}=2^{-\ell}\bigl[1+2(b/2)^\ell\bigr].
 \end{equation}
-At positive $b$ there is strictly positive cycle excess over the tree edge baseline. At negative $b$ odd cycles give a deficit. The trace detects certain changes in the kernel, including a change of the coefficient from zero to positive. Pure harmonics of the same strength have identical spectra and identical $Z_G$ for every fixed graph by Haar multiplication, so the trace does not identify their frequencies. The discrete Lean witness establishes detectability for two particular kernels with the same row mass.
+At positive $b$ there is strictly positive cycle excess over the tree edge baseline. At negative $b$ odd cycles give a deficit. The trace detects certain changes in the kernel, including a change of the coefficient from zero to positive. Pure harmonics of the same strength have identical spectra and identical $Z_G$ for every fixed graph by Haar multiplication, so the trace does not identify their frequencies. Lean proves the exact continuous cycle partition, pure-harmonic degeneracy and strict excess at positive $b$.
+
+Normalize the edge kernel to the Markov transition $2K$ with respect to Haar. This transition multiplies both sine and cosine at harmonic $j$ by $b/2$. On a tree the Gibbs measure is Haar at the root and follows this transition along each oriented edge. Integrating every subtree off the unique path from $u$ to $v$ cancels its partition factor against normalization. Iterating the normalized transition along the path therefore gives
+\[
+ \E_T[\cos(j(\theta_u-\theta_v))]=(b/2)^{\operatorname{dist}(u,v)}.
+\]
+The continuous Lean proof verifies this path formula and invariance when trees are grafted to the path.
 
 \subsection{Finite graph comparison}\label{sec:jensen}
 Let $G(n,M)$ be the fixed-edge Erd\H{o}s-R\'enyi ensemble with all simple graphs on $n$ labeled vertices with $M$ edges equally likely. Its quenched intensive log-partition is $n^{-1}\E_G\log Z_G$, and its matched annealed value is $n^{-1}\log\E_G Z_G$. At $0<b<1$ the edge kernel is strictly positive. Jensen gives
 \begin{equation}
  \frac1n\log\E_G Z_G\geq\frac1n\E_G\log Z_G,
 \end{equation}
-with strict inequality if $Z_G$ varies on the graph support. A simple sufficient condition is $M\geq3$, $n\geq4$ and $M-3\leq\binom{n-4}{2}$. Choose any common graph with $M-3$ edges on $n-4$ vertices. On the other four vertices append a three-edge path to one graph and a triangle plus an isolated vertex to the other. The path and triangle differ strictly by~\eqref{eq:circle-cycle}, so the full partitions differ. This proves strict matched Jensen dominance at both sizes in the $M/n=4$ rows of Table~\ref{tab:graphs}.
+with strict inequality if $Z_G$ varies on the graph support. A simple sufficient condition is $M\geq3$, $n\geq4$ and $M-3\leq\binom{n-4}{2}$. Choose any common graph with $M-3$ edges on $n-4$ vertices. On the other four vertices append a three-edge path to one graph and a triangle plus an isolated vertex to the other. The path and triangle differ strictly by~\eqref{eq:circle-cycle}, so the full partitions differ. This proves strict matched Jensen dominance at both sizes in the $M/n=4$ rows of Table~\ref{tab:graphs}. Lean proves the path-versus-triangle witness directly in the continuous circle ensemble and strict matched Jensen for $G(n,3)$ when $n\geq4$ and $0<b<1$.
 
 The analytic annealed comparator in the experiment independently draws ordered endpoint pairs with replacement and includes the diagonal. It has exactly the partition of Section~\ref{sec:fourier}. The simple graph uses distinct edges without replacement. A second comparator independently draws distinct endpoints but still allows repeated edges. Its one-pair compatibility replaces $m^2$ in $(1+bm^2)/2$ by $(nm^2-1)/(n-1)$. The strict Jensen statement applies within the matched ensemble. The with-replacement difference and the smaller matched estimate are recorded separately below.
 
@@ -356,7 +364,24 @@ $n$ & With-replacement gap & Matched gap estimate & Quenched $\E m^2$ & Comparat
 \end{tabular}
 \end{table}
 
-The sampled quenched means of $m^2$ exceed the with-replacement comparator across the tested grid. These finite runs give no evidence for delayed quenched ordering relative to that comparator. Even within a matched graph law, Jensen compares partition levels and supplies no general ordering of their parameter derivatives. A matched annealed observable averages graph-specific expectations with weights proportional to $Z_G$, whereas the quenched observable gives every graph equal weight. Their difference has the sign of a covariance with $Z_G$, which need not follow from the direction of the log-partition inequality. Locating a sparse thermodynamic threshold would require separate analysis.
+The sampled quenched means of $m^2$ exceed the with-replacement comparator across the tested grid. These finite runs give no evidence for delayed quenched ordering relative to that comparator. Even within a matched graph law, Jensen compares partition levels and supplies no general ordering of their parameter derivatives. A matched annealed observable averages graph-specific expectations with weights proportional to $Z_G$, whereas the quenched observable gives every graph equal weight. Their difference has the sign of a covariance with $Z_G$, which need not follow from the direction of the log-partition inequality. The sparse Bethe calculation uses the tree correlation to test the linear stability of the uniform cavity solution.
+
+\subsection{Bethe susceptibility thresholds}\label{sec:bethe}
+On a tree with mean excess branching $B$, the contribution to the branch susceptibility from distance $\ell$ scales as $B^\ell(b/2)^\ell$. Equivalently, one edge applies the eigenvalue $b/2$ to the harmonic perturbation of a cavity message, and incoming messages add at linear order. This is the Bethe-lattice linearization used for sparse angular spin models \cite{lupoxy}. For this edge kernel the branch sum is
+\[
+ \chi_{\mathrm{branch}}=\sum_{\ell\geq0}(Bb/2)^\ell
+   =\frac{1}{1-Bb/2}\qquad(Bb/2<1).
+\]
+It diverges from the threshold onward. If the root has degree $D$ and subsequent branching is $B$, the vertex susceptibility below threshold is $1+D(b/2)/(1-Bb/2)$. The root degree affects its prefactor while the branch criterion fixes its singularity.
+
+For the local Poisson tree of $G(n,\lfloor\gamma n\rfloor)$, $B=2\gamma$. For a $d$-regular tree $B=d-1$ and $\gamma=d/2$. Lean proves the summability criterion and both threshold identities,
+\[
+ \gamma_c^{\mathrm{ER}}(b)=1/b,\qquad
+ d_c(b)=1+2/b,\quad \gamma_c^{\mathrm{reg}}(b)=1/b+1/2.
+\]
+The ER cavity threshold coincides with the annealed transition. The exact regular-tree shift is $1/2$ in edges per vertex. These are tree susceptibility and linear-instability results. Establishing the thermodynamic quenched free energy and global ordering on sparse $G(n,\lfloor\gamma n\rfloor)$ requires a separate limit theorem.
+
+Figure~\ref{fig:complete}a shows finite-size trends consistent with ER order at the same edge density where the three-regular graphs remain paramagnetic. The four-regular graphs show ordered scaling. Here $\chi_n=n\E m_n^2$ and an approximately constant positive $\chi_n^{-1}$ is consistent with a paramagnetic limit. For the three-regular tree, the root correction predicts $\chi^{-1}=1/7$ at the tested attenuation. In a separate finite comparison (Figure~\ref{fig:complete}b), independent draws of distinct endpoints bring the annealed mean squared order closer to the quenched estimate. This comparator still permits repeat edges. The reported fraction closed is one minus the ratio of the distinct-pair absolute gap to the with-replacement absolute gap, using mean absolute gaps across the grid or the single gap at the stated density.
 
 \subsection{Conditioning on shared records}\label{sec:records}
 A record can be a variable generated from the internal states being measured. Write two binary states as $x,y\in\{-1,1\}$ with reference density $(1+\kappa xy)/4$. The shared record $r$ is emitted with $P(r\mid x,y)=(1+\lambda rxy)/2$. Bayes' rule changes the selected-record correlation at $r=1$ to $(\kappa+\lambda)/(1+\kappa\lambda)$, because each marginal remains symmetric. An independent bit flip on the record reduces its effective coefficient. In the local comparison two independent draws from the same emission rule are made conditional on the internal states. The record channel is supplied in every case, and the word endogenous refers to the dependence of its outcome on the states.
@@ -365,7 +390,7 @@ Conditioning the first channel at $r=1$ increases the parity correlation for pos
 \lsfigure{ls_fig4_annealed_quenched_robustness}{The fixed-edge graph controls compare annealed and quenched partitions and squared order. The remaining panels compare tree and cycle weights, subextensive and extensive prior tilts, two projective priors, and conditioning on shared or local records.}{robustness}
 \FloatBarrier
 
-\section{Geometry, scales, and clocks}\label{sec:geometry}
+\section{Geometry from localized compatibility}\label{sec:geometry}
 \subsection{A finite-rank obstruction}\label{sec:rank}
 On the angular circle the integral operator generated by $K_a$ has
 \[
@@ -377,6 +402,29 @@ Every Fourier mode above $J$ is annihilated. The Lean statement certifies the tr
 The obstruction has two forms. First, the local heat semigroup of the circle Laplacian has strictly positive eigenvalues $e^{-tk^2}$ on every Fourier mode at each finite $t>0$. A fixed truncated kernel cannot equal it or be recovered as the limit of time steps $T_{\varepsilon}$ all supported on the same truncated modes. In the latter case $T_{\varepsilon}f=0$ for every fixed high mode, so $T_{\varepsilon}f\to f$ at time zero fails. Replacing the kernel by its row-normalized version changes none of these zeros. A bounded generator constructed as identity minus the truncated operator would instead have a flat high-mode branch and cannot reproduce the unbounded Laplacian spectrum.
 
 Second, on the site index set any permutation-invariant covariance has the form $dI+c\mathbf1\mathbf1^\mathsf{T}$. It distinguishes the uniform vector and a single degenerate contrast subspace. A permutation-equivariant construction of a deterministic two-index distance likewise assigns one value to every distinct pair, because the permutation action on pairs is transitive. This argument allows random symmetry breaking but identifies the amount of structure available in permutation-invariant two-point summaries. The ring heat comparator in Figure~\ref{fig:controls} supplies adjacency explicitly, giving a dispersion $4\sin^2(k/2)$ at lattice wave number $k$. The low-wave-number quadratic law comes from that adjacency.
+
+\subsection{Localized continuum operator}\label{sec:witten}
+Consider an unordered sample from the selected first-harmonic density $\rho_h(\theta)=e^{h\cos\theta}/I_0(h)$ in a frame aligned with the ordered phase. Connect samples by
+\[
+ k_\varepsilon(\theta,\vartheta)
+ =\exp\!\left(\frac{\cos(\theta-\vartheta)-1}{\varepsilon}\right).
+\]
+Relabeling the samples conjugates the matrix of weights by a permutation. Each realized matrix depends on the realized angular differences. This equivariance is compatible with the flat contrast spectrum of a deterministic invariant matrix or averaged covariance.
+
+Let $q_\varepsilon$ denote the kernel row sum against the sampling measure. Divide $k_\varepsilon$ by $\sqrt{q_\varepsilon(\theta)q_\varepsilon(\vartheta)}$ and row-normalize to the Markov operator $P_\varepsilon$. This is the $\alpha=1/2$ normalization of Coifman and Lafon \cite{coifmanlafon}. The local Gaussian has variance $\varepsilon$ to leading order, so the positive graph generator uses $2(I-P_\varepsilon)/\varepsilon$. In the population calculation the normalized kernel acts by the ratio of smoothings of $gf$ and $g$, where $g=\rho_h/\sqrt{q_\varepsilon}$. Up to an angle-independent factor $g$ tends smoothly to $\sqrt{\rho_h}$. The normalized smoothing has expansion $v+\varepsilon v''/2+o(\varepsilon)$ on smooth periodic functions. Subtracting the denominator correction gives $f''+2(\log\sqrt{\rho_h})'f'$ for the Markov generator. Thus the positive continuum operator is
+\[
+ L_h f=-\rho_h^{-1}(\rho_h f')'.
+\]
+The empirical-to-population step requires enough sampling at the shrinking bandwidth. The diffusion-map limit supplies the continuum identification under sampling and bandwidth control. Figure~\ref{fig:complete}c measures the spectral approximation for randomly permuted stratified von Mises draws and an iid von Mises control with its own bandwidth schedule.
+
+Multiplication by $s=\sqrt{\rho_h}$ is unitary from $L^2(\rho_h\dd\mu)$ to $L^2(\dd\mu)$. The product rule gives $sL_h f=-(sf)''+(s''/s)(sf)$, so the Witten-Schr\"odinger operator on periodic functions is
+\[
+ H_h=-\partial_\theta^2+V_{\mathrm{eff}}(\theta),
+ \qquad V_{\mathrm{eff}}(\theta)=\frac{h^2}{4}\sin^2\theta-\frac h2\cos\theta.
+\]
+The quadratic form of $L_h$ is $\int |f'|^2\rho_h\dd\mu$. Its constant ground mode gives the exact zero-energy ground state $\psi_0=s$. The forward Fokker-Planck operator on densities uses the inverse multiplication by $s$. Lean verifies both conjugation identities, the potential and ground state, and failure of the opposite cosine sign at $h>0$. Lean also checks the uniform-density heat generator limit on Fourier modes, with dispersion $k^2$, and the permutation-invariant matrix and flat-variance identities.
+
+The metric topology enters through $S^1$, and $\varepsilon$ supplies the neighborhood scale. The differential operator, spectral dispersion and confining potential follow from the localized weights and selected density without a spatial lattice on the sample labels. The proof of the similarity identities and the numerical spectral estimates have different scopes from the diffusion-map sampling limit.
 
 \subsection{Coarse representations}\label{sec:hierarchy}
 For a normalized zero-sum Haar contrast $v$, an exchangeable covariance gives $v^\mathsf{T}(dI+c\mathbf1\mathbf1^\mathsf{T})v=d$. Reblocking or scrambling such a covariance leaves detail variances unchanged. Block averaging can still reduce variance, so a drop in the variance of means is insufficient evidence of scale structure. The hierarchical Gaussian control assigns independent block effects at successive dyadic scales and produces scale-dependent detail variances. Scrambling the coordinates provides a control on whether the imposed partition aligns with the covariance.
@@ -411,7 +459,7 @@ Nested, replacement probability $0.05$ & 0.99966 \\
 
 The score is invariant under separate permutations of the row and column indices. Consequently it cannot determine direction, ordering, or clock calibration by itself. Record inclusion supplies the precedence in the nested control. The operational question is whether two record channels share a dominant consistency coordinate. Identifying proper time would also require additivity, a stable calibration across systems, and a causal or metric interpretation. Page and Wootters start from quantum subsystems and conditional dynamics \cite{page}. The present score uses classical records.
 
-\section{Observer-weighted reflection positivity}\label{sec:rp}
+\section{Observer-weighted OS reconstruction}\label{sec:rp}
 \subsection{Finite matrix classification}
 Let a reflection exchange two finite halves labeled by $X$ and identify each half with the same index set. Let $P_{xy}$ be the joint probabilities after identifying the reflected configurations and assume $P$ is positive semidefinite (PSD). In this setting the reflection form is $f^*Pf$. A real weight $W_{xy}$ modifies the underlying joint entries by the Hadamard product $P\circ W$. When the entries of $W$ are nonnegative and the total mass $Z_W=\sum_{xy}P_{xy}W_{xy}$ is positive, the conditioned reflection form is $Z_W^{-1}f^*(P\circ W)f$.
 
@@ -425,6 +473,29 @@ A weight of the form $W_{xy}=\sum_a w_a(x)w_a(y)$ is PSD by its Gram representat
 
 When both halves condition on the same latent record category $a$, nonnegative factors $w_a(x)$ and $w_a(y)$ give the Gram weight after summation over $a$. The condition is universal over base matrices. For one fixed base matrix, its zeros and support can allow other weights. A nonnegative weight can fail even for the uniform base. For a two-element set the weight which accepts only opposite configurations has matrix $\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The unnormalized reflected quadratic form on $(1,-1)$ is $-1/2$, and positive normalization leaves its sign negative. This failure shows that probabilistic admissibility alone does not ensure reflection positivity.
 
+\subsection{OS quotient and transfer}\label{sec:local-os}
+For a finite real PSD reflection matrix $M$, let $\mathcal{N}_M=\{f:f^\mathsf{T}Mf=0\}$. Cauchy-Schwarz for $f^\mathsf{T}Mg$ makes every null vector pair to zero with every vector. Hence $f^\mathsf{T}Mg$ descends to a positive-definite inner product on $\mathcal{H}_M=\R^X/\mathcal{N}_M$. This finite-dimensional space is complete. The quotient identifies isometrically with $\operatorname{ran}M^{1/2}$ via $[f]\mapsto M^{1/2}f$. Lean checks the form inequality, the quotient positivity and completeness.
+
+Let $T$ be a symmetric PSD transfer, and apply the same nonnegative local likelihood $w(x)$ for a fixed record at each step. Write $D_w=\operatorname{diag}(w)$. Splitting the likelihood between adjacent endpoints weights each interior state once and gives the transfer
+\[
+ T_w=D_w^{1/2}T D_w^{1/2}\succeq0.
+\]
+Summing over intermediate states gives the exact integer-step law $T_w^{k+\ell}=T_w^kT_w^\ell$. Scalar normalization per step by $\lambda_{\max}>0$ preserves it. With a strictly positive spectrum, or on the positive spectral support of a nonzero $T_w$, take
+\[
+ H_w=-\log(T_w/\lambda_{\max})\succeq0,\qquad
+ S_w(s)=e^{-sH_w},\quad U_w(t)=e^{-itH_w}.
+\]
+For $M=T_w$ the positive spectral support is the isometric image of the OS quotient, and the unitary evolution acts on its complexification. $S_w(s)$ interpolates the normalized transfer powers and has the Euclidean semigroup law for $s\geq0$. The energies are $-\log(\lambda_i/\lambda_{\max})$. The complex phases have modulus one and multiply under addition, giving the exact finite-dimensional Lorentzian unitary group. Lean checks the PSD sandwich, integer semigroup law and spectral unitary construction with strictly positive eigenvalues. Figure~\ref{fig:complete}d reports numerical residuals for this construction.
+
+\subsection{Cross-time obstruction}\label{sec:nonmarkov}
+Let $T=\tfrac12\mathbf1\mathbf1^\mathsf{T}$ on two states, with observer weights $W_1=\mathbf1\mathbf1^\mathsf{T}$ and $W_2=I$ at separations one and two. The two-step observer accepts paths whose separated endpoints agree. With $M_W(k)=T^k\circ W_k$ the resulting matrices are $M_W(1)=T$ and $M_W(2)=I/2$. Each cut is PSD with minimum eigenvalues $0$ and $1/2$, respectively. But $M_W(1)^2=T$ and
+\[
+ \|M_W(2)-M_W(1)^2\|_F
+  =\left\|\begin{pmatrix}0&-1/2\\-1/2&0\end{pmatrix}\right\|_F
+  =1/\sqrt{2}.
+\]
+Lean verifies the PSD cuts and failure of the semigroup identity. The calculated norm and Figure~\ref{fig:complete}d quantify the defect even though each observed cut preserves reflection positivity.
+
 \subsection{Continuum reconstruction and action}
 The finite classification controls one reflection. The continuum Osterwalder-Schrader reconstruction concerns an entire family of Schwinger distributions \cite{os1,os2}. It requires appropriate Euclidean covariance, symmetry, regularity and reflection positivity for observables supported in positive Euclidean time, together with the relevant growth and clustering conditions for the desired reconstruction. A scaling limit must first exist on a consistent algebra of observables, with time translations and a meaningful reflection in that limit. Positivity can pass to limits of convergent finite reflection forms on a suitably identified observable class. The finite calculation supplies neither the convergence nor the geometry needed for that identification.
 
@@ -432,9 +503,16 @@ A positive transfer semigroup and a Hamiltonian generator require compatibility 
 \lsfigure{ls_fig5_geometry_clock_rp}{A local ring heat kernel retains all lattice modes, whereas a fixed Fourier compatibility has a strict cutoff. Exchangeable and hierarchical covariances differ in the detail modes. Nested records give a concentrated singular spectrum. A shared Gram weight preserves the finite reflection form, and a non-PSD off-diagonal weight gives a negative eigenvalue.}{controls}
 \FloatBarrier
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/ls_fig6_quenched_witten_os.pdf}
+\caption{Sparse thresholds, localized geometry and observer-weighted evolution. (a) At $b=0.8$ and $n=256,512$, $\chi_n^{-1}$ at $\gamma=1.5$ falls from $0.027994$ to $0.014408$ for ER and stays near $0.147$ for degree three. For degree four at $\gamma=2$, it falls from $0.010268$ to $0.005225$. (b) Tree correlations follow $(b/2)^\ell$. The distinct-pair comparator closes $44.9\%$ of the mean absolute order gap over the $n=32$, $b=0.65$ grid and $70.7\%$ at $M/n=1.5$. (c) For $h=2$ the eight-eigenvalue RMSE decreases from $1.8550$ to $1.1649$ to $0.5730$ at $n=256,512,1024$. The iid control at $n=1024$ has RMSE $1.5561$. (d) Unitarity and group residuals are below $7.3\times10^{-15}$. The cross-time cuts have minimum eigenvalues $0$ and $1/2$ and a semigroup defect of $1/\sqrt2\approx0.7071$.}\label{fig:complete}
+\end{figure}
+\FloatBarrier
+
 \section{Scope and verification}\label{sec:verification}
 \subsection{Physical scope}
-The analyzed phase transition fixes the scale of an angular order parameter. Its presence provides no spatial map for the sites. The annealed and quenched calculations isolate how normalization and graph structure affect volume and order. They do not derive a metric, signature, or causal cone. The monograph treats Lorentzian and field-theoretic consequences under additional geometric and operator premises. Those conditional results do not derive Einstein equations, diffeomorphism-invariant induced gravity, or quantum mechanics from the law-selection ensemble. The missing physical claim is a construction of nontrivial continuum locality and dynamics from data that do not already encode them.
+The transition fixes the scale of an angular order parameter. The Witten operator acts on the supplied internal circle. A spatial continuum constructed from sites without an input manifold remains open. The finite OS quotient and unitary group leave open continuum Schwinger functions, the full OS axioms and Lorentzian field dynamics. Induced gravity still requires a dynamical geometry, a justified action and control of its continuum limit.
 
 The synthetic tests can discriminate among versions of the mathematical model. Controlled jitter changes law odds, and prior scale changes the distribution of the order parameter. Testing a claim about nature would require independent calibration of the configuration variables, compatibility mechanism, and observer channel before measuring the distinguishing observable. In particular a channel chosen after viewing the target metric would supply the same structure the mechanism is meant to explain.
 
@@ -468,23 +546,25 @@ Only terms where each index occurs with identical multiplicity in the product an
 
 The critical-fluctuation group compares radial integration with importance and Markov-chain estimates. The graph group applies an annealed importance sampling schedule conditionally on each graph, then aggregates estimates over sampled graphs. The clock group computes a singular-value score across simulated record trials. These checks apply to the archived parameter settings. Sampling intervals describe finite estimators and do not certify the analytic limits.
 
+The driver \texttt{scripts/\allowbreak run\_complete\_\allowbreak derivation\_\allowbreak experiments.py} records the sparse graph, tree, localized-kernel and observer-transfer calculations in \texttt{experiments/\allowbreak complete\_derivation\_\allowbreak results.json}. It also generates Figure~\ref{fig:complete}. The sparse susceptibility intervals are based on graph means. The continuum comparison uses a Fourier representation of $H_h$. The transfer calculation reports matrix residuals for the Euclidean semigroup and unitary group.
+
 \subsection{Machine verification}
 
 \begin{table}[htbp]
 \centering\small
-\caption{Lean verification baseline. The package pins Lean and mathlib v4.19.0.}
+\caption{Lean verification baseline. The package pins Lean and mathlib v4.19.0. The four new modules contribute 60 public theorems.}
 \begin{tabular}{@{}l r@{}}
 \toprule
 Audit item & Count \\ \midrule
-Lean modules & 171 \\
-Public theorems & 1,350 \\
-Kernel theorem declarations & 3,580 \\
-Safe project declarations & 4,522 \\
+Lean modules & 175 \\
+Public theorems & 1,410 \\
+Kernel theorem declarations & 3,783 \\
+Safe project declarations & 4,792 \\
 \texttt{sorry} and custom axioms & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
-The declaration tables include named private proof lemmas as well as public theorem declarations from the three modules. Private lemmas inherit the scope of their enclosing argument. The critical radial theorem is proved analytically in Section~\ref{sec:critical}. The finite-space window theorem and the continuous concentration argument have different verification scopes.
+The first three tables include named private lemmas alongside public declarations. The next four tables map the additional public theorems to their mathematical scope. Section~\ref{sec:critical} gives the analytic local-density argument for critical weak and moment convergence. Section~\ref{sec:witten} uses the diffusion-map limit to identify the continuum generator before applying the verified conjugation identities.
 
 \subsubsection*{FoundationalIdentifiability}
 \begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.75\linewidth}l@{}}
@@ -586,6 +666,94 @@ The declaration tables include named private proof lemmas as well as public theo
 \texttt{non\_\allowbreak psd\_\allowbreak weight\_\allowbreak breaks\_\allowbreak reflection\_\allowbreak positivity} & \ref{sec:rp} \\
 \end{longtable}
 
+\subsubsection*{ContinuousLawSelectionLimits}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.83\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{orderParamSq\_\allowbreak mem\_\allowbreak Icc} & \ref{sec:noise} \\
+\texttt{circlePartition\_\allowbreak bounds} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak log\_\allowbreak partition\_\allowbreak attenuation\_\allowbreak derivative} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak log\_\allowbreak attenuation\_\allowbreak ratio\_\allowbreak bound} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak tilted\_\allowbreak density\_\allowbreak ratio\_\allowbreak bound} & \ref{sec:noise} \\
+\texttt{circle\_\allowbreak concentration\_\allowbreak radius\_\allowbreak bound} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak uniform\_\allowbreak tilted\_\allowbreak convergence} & \ref{sec:noise} \\
+\texttt{continuous\_\allowbreak joint\_\allowbreak noise\_\allowbreak size\_\allowbreak three\_\allowbreak regimes} & \ref{sec:noise} \\
+\texttt{uv\_\allowbreak cutoff\_\allowbreak exponential\_\allowbreak overwhelm} & \ref{sec:uv} \\
+\texttt{uv\_\allowbreak cutoff\_\allowbreak subcritical\_\allowbreak noise\_\allowbreak vanishes} & \ref{sec:uv} \\
+\texttt{circle\_\allowbreak theta\_\allowbreak summable} & \ref{sec:uv} \\
+\texttt{uv\_\allowbreak cutoff\_\allowbreak critical\_\allowbreak window\_\allowbreak theta\_\allowbreak bound} & \ref{sec:uv} \\
+\end{longtable}
+
+\subsubsection*{CriticalFluctuations}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.83\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{besselI0\_\allowbreak le\_\allowbreak exp\_\allowbreak sq\_\allowbreak div\_\allowbreak four} & \ref{sec:critical} \\
+\texttt{besselI0\_\allowbreak quartic\_\allowbreak expansion} & \ref{sec:critical} \\
+\texttt{log\_\allowbreak besselI0\_\allowbreak quartic\_\allowbreak gap} & \ref{sec:critical} \\
+\texttt{cramerRate\_\allowbreak ge\_\allowbreak sq} & \ref{sec:critical} \\
+\texttt{cramerRate\_\allowbreak of\_\allowbreak nonpos} & \ref{sec:critical} \\
+\texttt{cramerRate\_\allowbreak quartic\_\allowbreak expansion} & \ref{sec:critical} \\
+\texttt{log\_\allowbreak one\_\allowbreak add\_\allowbreak quartic\_\allowbreak gap} & \ref{sec:critical} \\
+\texttt{critical\_\allowbreak window\_\allowbreak tail\_\allowbreak bound} & \ref{sec:critical} \\
+\texttt{critical\_\allowbreak window\_\allowbreak local\_\allowbreak exponent\_\allowbreak limit} & \ref{sec:critical} \\
+\texttt{quarticRadialIntegral\_\allowbreak zero} & \ref{sec:critical} \\
+\texttt{quarticRadialIntegral\_\allowbreak two} & \ref{sec:critical} \\
+\texttt{quarticRadialIntegral\_\allowbreak four} & \ref{sec:critical} \\
+\texttt{critical\_\allowbreak log\_\allowbreak selection\_\allowbreak exact\_\allowbreak moments} & \ref{sec:critical} \\
+\texttt{log\_\allowbreak selection\_\allowbreak vs\_\allowbreak mean\_\allowbreak field\_\allowbreak xy\_\allowbreak comparison} & \ref{sec:critical} \\
+\end{longtable}
+
+\subsubsection*{QuenchedGraphSelection}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.83\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{continuous\_\allowbreak quenched\_\allowbreak tree\_\allowbreak neutral} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak cycle\_\allowbreak partition\_\allowbreak exact} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak cycle\_\allowbreak pure\_\allowbreak harmonic\_\allowbreak degeneracy} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak cycle\_\allowbreak strict\_\allowbreak excess\_\allowbreak over\_\allowbreak tree} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak tree\_\allowbreak two\_\allowbreak point\_\allowbreak exact} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak normalized\_\allowbreak graft\_\allowbreak neutral} & \ref{sec:cycles} \\
+\texttt{continuous\_\allowbreak tree\_\allowbreak two\_\allowbreak point\_\allowbreak graft\_\allowbreak invariance} & \ref{sec:cycles} \\
+\texttt{bethe\_\allowbreak susceptibility\_\allowbreak threshold} & \ref{sec:bethe} \\
+\texttt{er\_\allowbreak quenched\_\allowbreak threshold\_\allowbreak eq\_\allowbreak annealed} & \ref{sec:bethe} \\
+\texttt{regular\_\allowbreak quenched\_\allowbreak threshold\_\allowbreak shift} & \ref{sec:bethe} \\
+\texttt{er\_\allowbreak bethe\_\allowbreak susceptibility} & \ref{sec:bethe} \\
+\texttt{regular\_\allowbreak bethe\_\allowbreak susceptibility\_\allowbreak diverges} & \ref{sec:bethe} \\
+\texttt{strict\_\allowbreak matched\_\allowbreak jensen\_\allowbreak on\_\allowbreak nonconstant\_\allowbreak ensemble} & \ref{sec:jensen} \\
+\texttt{strict\_\allowbreak matched\_\allowbreak jensen\_\allowbreak with\_\allowbreak path\_\allowbreak triangle} & \ref{sec:jensen} \\
+\texttt{circleGraphPartition\_\allowbreak pos} & \ref{sec:jensen} \\
+\texttt{strict\_\allowbreak matched\_\allowbreak jensen\_\allowbreak Gn3} & \ref{sec:jensen} \\
+\end{longtable}
+
+\subsubsection*{EndogenousGeometryAndOS}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.83\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{permutation\_\allowbreak invariant\_\allowbreak matrix\_\allowbreak form} & \ref{sec:rank} \\
+\texttt{permutation\_\allowbreak invariant\_\allowbreak zero\_\allowbreak sum\_\allowbreak variance\_\allowbreak flat} & \ref{sec:rank} \\
+\texttt{witten\_\allowbreak schrodinger\_\allowbreak similarity\_\allowbreak identity} & \ref{sec:witten} \\
+\texttt{fokker\_\allowbreak planck\_\allowbreak schrodinger\_\allowbreak similarity\_\allowbreak identity} & \ref{sec:witten} \\
+\texttt{crystallized\_\allowbreak vonMises\_\allowbreak witten\_\allowbreak potential} & \ref{sec:witten} \\
+\texttt{crystallized\_\allowbreak witten\_\allowbreak ground\_\allowbreak state} & \ref{sec:witten} \\
+\texttt{crystallized\_\allowbreak opposite\_\allowbreak sign\_\allowbreak ground\_\allowbreak state\_\allowbreak counterexample} & \ref{sec:witten} \\
+\texttt{heat\_\allowbreak kernel\_\allowbreak continuum\_\allowbreak generator\_\allowbreak on\_\allowbreak fourier} & \ref{sec:witten} \\
+\texttt{os\_\allowbreak form\_\allowbreak cauchy\_\allowbreak schwarz} & \ref{sec:local-os} \\
+\texttt{mem\_\allowbreak os\_\allowbreak null\_\allowbreak space\_\allowbreak submodule} & \ref{sec:local-os} \\
+\texttt{os\_\allowbreak quotient\_\allowbreak pos\_\allowbreak def} & \ref{sec:local-os} \\
+\texttt{localObserverTransfer\_\allowbreak apply} & \ref{sec:local-os} \\
+\texttt{local\_\allowbreak observer\_\allowbreak transfer\_\allowbreak psd} & \ref{sec:local-os} \\
+\texttt{local\_\allowbreak observer\_\allowbreak transfer\_\allowbreak complex\_\allowbreak psd} & \ref{sec:local-os} \\
+\texttt{local\_\allowbreak observer\_\allowbreak semigroup\_\allowbreak law} & \ref{sec:local-os} \\
+\texttt{os\_\allowbreak quotient\_\allowbreak complete} & \ref{sec:local-os} \\
+\texttt{spectral\_\allowbreak unitary\_\allowbreak evolution\_\allowbreak from\_\allowbreak psd\_\allowbreak transfer} & \ref{sec:local-os} \\
+\texttt{non\_\allowbreak markov\_\allowbreak observer\_\allowbreak breaks\_\allowbreak semigroup} & \ref{sec:nonmarkov} \\
+\end{longtable}
+
 \subsection*{AI and automation disclosure}
 AI assisted with manuscript drafting and editing, mathematical cross-checks, and repository verification. Formal claims are tied to Lean declarations, and the numerical statements use the archived experiment data.
 
@@ -598,6 +766,8 @@ AI assisted with manuscript drafting and editing, mathematical cross-checks, and
 \bibitem{kn} K. Kirkpatrick and T. Nawaz. Asymptotics of mean-field $O(N)$ models. \textit{Journal of Statistical Physics} 165, 1114--1140 (2016). \href{https://doi.org/10.1007/s10955-016-1667-9}{DOI}.
 \bibitem{mackay} D. J. C. MacKay. \textit{Information Theory, Inference, and Learning Algorithms}. Cambridge University Press (2003). \href{https://www.inference.org.uk/mackay/itila/}{Author site}.
 \bibitem{mori} F. Mori and A. Mochizuki. Expected number of fixed points in Boolean networks with arbitrary topology. \textit{Physical Review Letters} 119, 028301 (2017). \href{https://doi.org/10.1103/PhysRevLett.119.028301}{DOI}.
+\bibitem{lupoxy} C. Lupo. Critical properties of disordered XY model on sparse random graphs. Ph.D. thesis (2017). \href{https://arxiv.org/abs/1706.08899}{arXiv}.
+\bibitem{coifmanlafon} R. R. Coifman and S. Lafon. Diffusion maps. \textit{Applied and Computational Harmonic Analysis} 21, 5--30 (2006). \href{https://doi.org/10.1016/j.acha.2006.04.006}{DOI}.
 \bibitem{gordon} A. Gordon, A. Banerjee, M. Koch-Janusz, and Z. Ringel. Relevance in the renormalization group and in information theory. \textit{Physical Review Letters} 126, 240601 (2021). \href{https://doi.org/10.1103/PhysRevLett.126.240601}{DOI}.
 \bibitem{page} D. N. Page and W. K. Wootters. Evolution without evolution: Dynamics described by stationary observables. \textit{Physical Review D} 27, 2885--2892 (1983). \href{https://doi.org/10.1103/PhysRevD.27.2885}{DOI}.
 \bibitem{os1} K. Osterwalder and R. Schrader. Axioms for Euclidean Green's functions. \textit{Communications in Mathematical Physics} 31, 83--112 (1973). \href{https://doi.org/10.1007/BF01645738}{DOI}.

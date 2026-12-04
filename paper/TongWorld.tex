@@ -782,27 +782,40 @@ reverse phase preferences.
 Optimization over nonnegative Fourier coefficients selects pure laws above
 the noiseless order threshold. Product Haar gives all pure harmonics equal
 partition functions at every finite size. Gaussian phase jitter favors the
-lowest harmonic above its threshold. At fixed ordered coupling, the joint
-size and noise limit separates degeneracy, finite log odds, and strict
-pairwise selection according to $n\sigma_n^2$. A growing law set also
-requires control of the total competing mass. Normalizing the configuration
-weight within each law erases marginal law evidence after integration over
-configurations. Observing a particular configuration can still distinguish the
-laws. At the order threshold $\gamma_n=1+u/\sqrt n$, the analytically proved
-radial limit is proportional to $r\exp(ur^2-3r^4/4)$.
+lowest harmonic above its threshold. The law-selection
+companion gives the following results \cite{lawselection}.
 
-In quenched controls, a constant row mass gives tree neutrality and cycles
-detect changes in the transfer spectrum. Jensen gives strict annealed
-dominance of log-partitions within the matched fixed-edge law at the tested
-high edge counts. The sampled quenched graphs have higher squared order
-than the annealed with-replacement comparator throughout the tested grid.
-Fixed finite Fourier rank excludes local heat flow on all angular modes.
-A PSD observer weight preserves every finite reflection-positive kernel by
-entrywise multiplication, and the uniform base proves necessity. Positive
-mass and nonnegative entries support probabilistic normalization. Continuum
-locality, the full Osterwalder--Schrader hypotheses, Lorentzian stationary
-action, and induced gravity remain open in the selection framework.
-The exact statements and tests appear in \cite{lawselection}.
+\begin{itemize}
+\item On the continuous product circle, Lean derives the joint size and noise
+odds regimes from exponential concentration at unit attenuation. For growing
+harmonic support it verifies first-mode mass loss at subcritical noise,
+the theta-series limit in the critical window, and exponential cutoff
+overwhelm. Conditional normalization still removes marginal law evidence
+when the configuration is unobserved.
+\item The analytic law at $\gamma_n=1+u/\sqrt n$ has radial density
+proportional to $r\exp(ur^2-3r^4/4)$. Lean checks the Bessel and Cram\'er
+estimates, local exponent and quartic tail, radial moments, and XY comparison.
+The full weak and moment limit uses analytic Kluyver and tilted Fourier inversion.
+\item The continuous graph proofs give tree neutrality, exact cycle weights
+and path correlations, and a strict matched Jensen gap for the three-edge
+ensemble. The Bethe instability is at $\gamma=1/b$ for Erd\H{o}s-R\'enyi
+branching and $\gamma=1/b+1/2$ for regular branching. Finite samples support
+this comparison. A sparse quenched free-energy limit remains open.
+\item Localized compatibility on the internal circle produces the reversible
+diffusion operator in the diffusion-map limit. Lean verifies its equivalence
+to the Witten-Schr\"odinger operator with
+$V_{\mathrm{eff}}=h^2\sin^2\theta/4-h\cos\theta/2$ and ground state
+$\sqrt{\rho_h}$. The circle supplies the topology and the shrinking kernel
+supplies the scale.
+\item Finite reflection positivity gives a complete OS quotient. A
+time-local observer transfer yields a Euclidean semigroup and, on positive
+spectral support, a nonnegative Hamiltonian and a real-time unitary group.
+A cross-time counterexample preserves positivity at each cut and breaks
+the semigroup law.
+\end{itemize}
+Locality without a supplied manifold, the continuum
+Osterwalder-Schrader axioms, Lorentzian field dynamics, and induced gravity
+remain open in the selection framework.
 
 \subsection{Testing universality}
 The next stage is to compare ensembles by their effective response operators. On a graph, the return kernel $P(s)=|V|^{-1}\tr(e^{-sL_G})$ defines a scale-dependent spectral dimension $d_s(s)=-2\,d\log P(s)/d\log s$. A regime $P(s)\propto s^{-D/2}$ indicates effective spectral dimension $D$; it does not establish a Lorentzian manifold. One should separately measure causal-order structure, reflection positivity of candidate transfer kernels, common limiting velocities, and approximate geometric locality. A test of Eq.~\eqref{eq:universality} requires demonstrating robustness across base ensembles, resource definitions and regulator choices, rather than tuning a single generator until it reproduces the desired laws.
@@ -863,8 +876,8 @@ A common logical order is one component of physical time. The remaining construc
 \clearpage
 \section{Formal proof companion}\label{app:lean}
 The companion library is pinned to Lean and mathlib v4.19.0. The audited baseline
-contains 1,350 public theorems across 171 Lean~4 modules, 3,580 kernel theorem
-declarations, and 4,522 safe declarations with zero proof placeholders and zero
+contains 1,410 public theorems across 175 Lean~4 modules, 3,783 kernel theorem
+declarations, and 4,792 safe declarations with zero proof placeholders and zero
 custom axioms. Its declarations
 cover probability laws and integrals, finite and continuous clocks, causal
 geometry, spectral operators with explicit domains, and differential field

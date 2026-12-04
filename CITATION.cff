@@ -9,8 +9,8 @@ repository-code: https://github.com/tongmd/tongWorld
 license: Apache-2.0
 abstract: >-
   TongWorld contains four manuscripts and a Lean 4 library with
-  1,350 public theorems across 171 modules, 3,580 kernel theorem declarations,
-  and 4,522 safe declarations. The audited baseline has zero sorry and zero custom axioms.
+  1,410 public theorems across 175 modules, 3,783 kernel theorem declarations,
+  and 4,792 safe declarations. The audited baseline has zero sorry and zero custom axioms.
 preferred-citation:
   type: article
   title: The Emergence of Order and Complexity from Computational Constraints

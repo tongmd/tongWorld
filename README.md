@@ -6,7 +6,7 @@ Tong Zhang studies order, effective scales, and variational structure in static 
 
 - **Focused paper.** [The Emergence of Order and Complexity from Computational Constraints](paper/OrderSelection.pdf) is the entry point for mathematics, computer science, and physics readers. It develops the finite intervention model, proofs, negative controls, and reproducible experiments. [LaTeX source](paper/OrderSelection.tex).
 - **Multiscale variational paper.** [The Emergence of Renormalization and Variational Principles from Multiscale Configuration Selection](paper/MultiscaleVariational.pdf) develops the continuous circle transition, Gaussian spectral renormalization, and exact conditional Gibbs reduction. [LaTeX source](paper/MultiscaleVariational.tex) · [Results](experiments/multiscale_variational_results.json) · [Experiment driver](scripts/run_multiscale_variational_experiments.py).
-- **Law-selection paper.** [The Statistical Emergence of Physical Laws from Configuration Space](paper/LawSelection.pdf) develops prior identifiability, Fourier law selection, the critical fluctuation theorem, and finite geometry and reflection controls. [LaTeX source](paper/LawSelection.tex) · [Results](experiments/law_selection_results.json) · [Experiment driver](scripts/run_law_selection_experiments.py).
+- **Law-selection paper.** [The Statistical Emergence of Physical Laws from Configuration Space](paper/LawSelection.pdf) develops prior identifiability, Fourier law selection, continuous noise and cutoff limits, the critical radial law, sparse Bethe thresholds, a Witten operator on the internal circle, and finite observer-weighted reconstruction. [LaTeX source](paper/LawSelection.tex) · [Results](experiments/law_selection_results.json) · [Experiment driver](scripts/run_law_selection_experiments.py) · [Figure 6 data](experiments/complete_derivation_results.json) · [Figure 6 driver](scripts/run_complete_derivation_experiments.py).
 - **Working monograph.** [TongWorld: A Computational and Anthropic Framework for Emergent Physics](paper/TongWorld.pdf) develops the wider research program on observer selection, clocks, causal geometry, and conditional quantum and gravitational reconstruction. [LaTeX source](paper/TongWorld.tex).
 - **Lean 4 library.** The [Lean sources](TongWorld/) cover order selection and the monograph's mathematical physics. [Formalization coverage](docs/FORMALIZATION.md) · [Axiom audit](Audit.lean).
 
@@ -41,7 +41,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1,350 public theorems across 171 modules.** The kernel audit covers **3,580 theorem declarations** within **4,522 safe declarations**, with zero proof placeholders and zero custom axioms.
+**1,410 public theorems across 175 modules.** The kernel audit covers **3,783 theorem declarations** within **4,792 safe declarations**, with zero proof placeholders and zero custom axioms.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

@@ -1,24 +1,24 @@
 # Build status
 
-The workspace pins Lean and mathlib **v4.19.0**. The Phase 3 baseline has
-**1,350 public theorems across 171 Lean 4 modules**, **3,580 kernel theorem
-declarations**, and **4,522 safe declarations**. The library supports
+The workspace pins Lean and mathlib **v4.19.0**. The Phase C baseline has
+**1,410 public theorems across 175 Lean 4 modules**, **3,783 kernel theorem
+declarations**, and **4,792 safe declarations**. The library supports
 four manuscripts. The Lean inputs and the two previously released independent
-manuscripts match the protected baseline at `04f99dc`.
+manuscripts match the protected baseline at `0c1844e`.
 
 | Check | Result |
 |---|---|
 | Verification commands | `bash scripts/check-lean.sh` and `make paper` both exited 0. |
-| Public axioms | All 1,350 public entries passed. The only observed axioms were `propext`, `Classical.choice`, and `Quot.sound`. |
+| Public axioms | All 1,410 public entries passed. The only observed axioms were `propext`, `Classical.choice`, and `Quot.sound`. |
 | Kernel and source policy | Zero `sorry` and zero custom axioms. The source check also rejects unsafe declarations and disabled kernel checks. |
-| Source and dependency integrity | All 181 proof-input SHA-256 hashes matched before and after the audit. All nine dependency checkouts were clean and matched their pins. |
+| Source and dependency integrity | All 185 proof-input SHA-256 hashes matched before and after the audit. All nine dependency checkouts were clean and matched their pins. |
 | [Order-selection paper](../paper/OrderSelection.pdf) | 24 pages. Released source and PDF match the baseline. |
 | [Multiscale variational paper](../paper/MultiscaleVariational.pdf) | 23 pages. Released source and PDF match the baseline. |
-| [Law-selection paper](../paper/LawSelection.pdf) | 25 pages. Includes the analytic critical law and the three-module theorem map. |
-| [Monograph](../paper/TongWorld.pdf) | 99 pages. Includes the law-selection companion and updated foundational and verification summaries. |
-| LaTeX and visual checks | The law-selection paper and monograph have zero LaTeX errors, undefined references or citations, overfull hboxes, and blank pages. |
+| [Law-selection paper](../paper/LawSelection.pdf) | 32 pages. Integrates the five derivations, Figure 6 and the map of 60 additional public theorems. |
+| [Monograph](../paper/TongWorld.pdf) | 100 pages. Summarizes all five derivations and the updated Lean baseline. |
+| LaTeX and visual checks | All four manuscripts have zero LaTeX errors, undefined references or citations, overfull hboxes, and blank pages. The two edited LaTeX sources passed the missing-backslash scan. |
 | Working files | Intermediate files live under `build/latex-intermediates/`. No LaTeX intermediates or `.aris/` exist under `paper/`. |
-| Law-selection reproduction | A scratch run reproduced the archived JSON and all five vector PDFs byte for byte. |
+| Law-selection reproduction | Scratch runs in earlier phases reproduced the original results and figures and the Figure 6 results and PDF byte for byte. Both data families match the committed artifacts in Phase C. |
 
 The [claim ledger](../paper/PROOF_SKELETON.md) links the manuscript claims to
 proofs and evidence. The [formalization guide](FORMALIZATION.md) and
@@ -43,6 +43,8 @@ distinguish the direct Haar ESS check from the exact moment polynomial,
 numerical quadrature and importance sampling. In the finite graph results
 the reported with-replacement gaps use a different sampler from the quenched
 graphs. The matched Jensen estimates have separate fields.
+
+The Figure 6 driver uses NumPy, SciPy, NetworkX and Matplotlib. Its JSON records finite sparse graph estimates, tree correlations, Witten spectra and observer-transfer residuals. [Driver](../scripts/run_complete_derivation_experiments.py) · [Results](../experiments/complete_derivation_results.json) · [Figure 6](../paper/figures/ls_fig6_quenched_witten_os.pdf)
 
 Run `python3 scripts/run_crystallization_experiments.py` with NumPy and
 Matplotlib to regenerate the census, simulation results and figures. The
