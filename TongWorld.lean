@@ -178,3 +178,10 @@ import TongWorld.ContinuousLawSelectionLimits
 import TongWorld.CriticalFluctuations
 import TongWorld.QuenchedGraphSelection
 import TongWorld.EndogenousGeometryAndOS
+
+import TongWorld.FourierFlowConservation
+import TongWorld.HeterogeneousLawUnification
+import TongWorld.JointCriticalWindows
+import TongWorld.RelationalCycleSpace
+import TongWorld.QuantumPhaseIdentifiability
+import TongWorld.ObserverDynamicsConsistency

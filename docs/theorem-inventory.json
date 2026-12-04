@@ -2190,6 +2190,51 @@
     "line": 485
   },
   {
+    "name": "TongWorld.fourier_flow_conservation_theorem",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 133
+  },
+  {
+    "name": "TongWorld.fourier_flow_orientation_invariant",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 164
+  },
+  {
+    "name": "TongWorld.hetero_tree_law_neutral",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 206
+  },
+  {
+    "name": "TongWorld.hetero_cycle_law_agreement",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 312
+  },
+  {
+    "name": "TongWorld.parallel_fourier_partition",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 359
+  },
+  {
+    "name": "TongWorld.sum_fin_functions_succ",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 377
+  },
+  {
+    "name": "TongWorld.theta_graph_integer_resonance_and_dominance",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 385
+  },
+  {
+    "name": "TongWorld.articulation_vertex_decoupling",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 464
+  },
+  {
+    "name": "TongWorld.hetero_partition_leaf_graft",
+    "source": "TongWorld/FourierFlowConservation.lean",
+    "line": 535
+  },
+  {
     "name": "TongWorld.free_mode_fourier",
     "source": "TongWorld/FreeModeFourier.lean",
     "line": 18
@@ -2515,6 +2560,71 @@
     "line": 125
   },
   {
+    "name": "TongWorld.marginalized_pair_bubble_exact",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.marginalized_pair_effective_potts_coupling",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 40
+  },
+  {
+    "name": "TongWorld.marginalized_independent_bubbles",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 52
+  },
+  {
+    "name": "TongWorld.binary_overlap_critical_value",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.noise_breaks_law_unification_symmetry",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.potts_q2_critical_threshold",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 158
+  },
+  {
+    "name": "TongWorld.potts_q_ge_3_exact_first_order_threshold",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 237
+  },
+  {
+    "name": "TongWorld.potts_coexistence_global_on_single_profiles",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 326
+  },
+  {
+    "name": "TongWorld.potts_subcritical_unique_on_single_profiles",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 378
+  },
+  {
+    "name": "TongWorld.potts_critical_coupling_bounds",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 396
+  },
+  {
+    "name": "TongWorld.potts_critical_coupling_asymptotic",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 414
+  },
+  {
+    "name": "TongWorld.growing_candidate_laws_threshold_dichotomy",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 443
+  },
+  {
+    "name": "TongWorld.subextensive_pair_posterior_disorder",
+    "source": "TongWorld/HeterogeneousLawUnification.lean",
+    "line": 460
+  },
+  {
     "name": "TongWorld.TemporalSelection.fvs_bounds_min_repair",
     "source": "TongWorld/HierarchicalPatternSelection.lean",
     "line": 16
@@ -2823,6 +2933,36 @@
     "name": "TongWorld.jacobi_geodesic_mechanical_trajectory",
     "source": "TongWorld/JacobiDynamics.lean",
     "line": 172
+  },
+  {
+    "name": "TongWorld.joint_critical_window_tail_bound",
+    "source": "TongWorld/JointCriticalWindows.lean",
+    "line": 14
+  },
+  {
+    "name": "TongWorld.joint_critical_window_local_exponent_limit",
+    "source": "TongWorld/JointCriticalWindows.lean",
+    "line": 54
+  },
+  {
+    "name": "TongWorld.joint_critical_Z_integrable_and_pos",
+    "source": "TongWorld/JointCriticalWindows.lean",
+    "line": 178
+  },
+  {
+    "name": "TongWorld.joint_critical_Z_strictMono",
+    "source": "TongWorld/JointCriticalWindows.lean",
+    "line": 195
+  },
+  {
+    "name": "TongWorld.joint_critical_posterior_limit",
+    "source": "TongWorld/JointCriticalWindows.lean",
+    "line": 213
+  },
+  {
+    "name": "TongWorld.joint_critical_lowest_harmonic_preferred",
+    "source": "TongWorld/JointCriticalWindows.lean",
+    "line": 231
   },
   {
     "name": "TongWorld.partialD_slice_eq_joint",
@@ -3930,6 +4070,36 @@
     "line": 79
   },
   {
+    "name": "TongWorld.two_state_stationary_and_contrast_modes",
+    "source": "TongWorld/ObserverDynamicsConsistency.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.stationary_distribution_generator_nonuniqueness",
+    "source": "TongWorld/ObserverDynamicsConsistency.lean",
+    "line": 61
+  },
+  {
+    "name": "TongWorld.enlarged_transfer_semigroup_exact",
+    "source": "TongWorld/ObserverDynamicsConsistency.lean",
+    "line": 93
+  },
+  {
+    "name": "TongWorld.enlarged_transfer_psd",
+    "source": "TongWorld/ObserverDynamicsConsistency.lean",
+    "line": 97
+  },
+  {
+    "name": "TongWorld.enlarged_transfer_stochastic",
+    "source": "TongWorld/ObserverDynamicsConsistency.lean",
+    "line": 104
+  },
+  {
+    "name": "TongWorld.enlarged_projection_recovers_non_markov_cuts",
+    "source": "TongWorld/ObserverDynamicsConsistency.lean",
+    "line": 117
+  },
+  {
     "name": "TongWorld.TemporalSelection.burnside_transitive_avg_fixCount",
     "source": "TongWorld/ObserverMeasureAndGroupUniversality.lean",
     "line": 51
@@ -4745,6 +4915,51 @@
     "line": 118
   },
   {
+    "name": "TongWorld.diagonal_statistics_identical",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 30
+  },
+  {
+    "name": "TongWorld.classical_vs_quantum_purity_gap",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.phaseSwap_hermitian",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 83
+  },
+  {
+    "name": "TongWorld.off_diagonal_phase_witness",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 87
+  },
+  {
+    "name": "TongWorld.toric_vs_double_semion_obstruction",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 109
+  },
+  {
+    "name": "TongWorld.ghz_fails_local_indistinguishability",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 142
+  },
+  {
+    "name": "TongWorld.wilson_loop_semionic_anticommutation",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 155
+  },
+  {
+    "name": "TongWorld.four_qubit_stabilizer_projector",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 307
+  },
+  {
+    "name": "TongWorld.repetition_phase_vs_toric_code_witness",
+    "source": "TongWorld/QuantumPhaseIdentifiability.lean",
+    "line": 320
+  },
+  {
     "name": "TongWorld.complex_conditional_product",
     "source": "TongWorld/QuantumStructure.lean",
     "line": 15
@@ -5203,6 +5418,61 @@
     "name": "TongWorld.uniform_record_match",
     "source": "TongWorld/RecordInformation.lean",
     "line": 43
+  },
+  {
+    "name": "TongWorld.finite_field_linear_constraint_card",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.f2_linear_constraint_card",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.graph_incidence_boundary_parity",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.isolated_single_defect_impossible",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 58
+  },
+  {
+    "name": "TongWorld.graph_boundary_even_support",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 75
+  },
+  {
+    "name": "TongWorld.graph_cycle_space_card",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 89
+  },
+  {
+    "name": "TongWorld.graph_dual_kernel_counts_components",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 191
+  },
+  {
+    "name": "TongWorld.connected_graph_incidence_rank",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 197
+  },
+  {
+    "name": "TongWorld.chain_complex_homology_card",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 213
+  },
+  {
+    "name": "TongWorld.constraint_rank_blindness_obstruction",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 249
+  },
+  {
+    "name": "TongWorld.constraint_rank_blindness_erasure_witness",
+    "source": "TongWorld/RelationalCycleSpace.lean",
+    "line": 285
   },
   {
     "name": "TongWorld.conditionalAmplitude_smul",
