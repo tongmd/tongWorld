@@ -10,19 +10,19 @@ Tong Zhang studies order, effective scales, and variational structure in static 
 
 ## Visual Highlights
 
-### Configuration-space crystallization
+### Tabula I — Crystallization on (S¹)ⁿ
 
 ![Circle phases, their resultant, and the free-energy minimum across the continuous transition](assets/animations/crystallization_phase_transition.gif)
 
 The von Mises sample follows the equilibrium tilt while the free-energy minimum leaves zero at $\gamma=1$, where the critical radial exponent has quartic stiffness $3/4$. [Paper II §§4–5](paper/ConfigurationStatisticalMechanics.pdf#page=5) · [Circle crystallization](TongWorld/ConfigurationSpaceCrystallization.lean) · [Critical fluctuations](TongWorld/CriticalFluctuations.lean)
 
-### Heterogeneous law unification
+### Tabula II — Collective Law Agreement
 
 ![Four-law interface network beside the equilibrium dominant-law fraction](assets/animations/heterogeneous_law_unification.gif)
 
 Independent bubbles induce the dense Potts coupling, with a dominant-fraction jump from $1/4$ to $3/4$ at $\gamma_c=3\log 3/\log(1+0.9^2/2)\approx9.69$. [Paper II §9](paper/ConfigurationStatisticalMechanics.pdf#page=21) · [Law unification](TongWorld/HeterogeneousLawUnification.lean)
 
-### Witten potential and phase obstruction
+### Tabula III — Confinement and Phase
 
 ![Witten potential and ground state beside plaquette states with equal diagonal probabilities and opposite flip signs](assets/animations/witten_and_topological_phase.gif)
 

@@ -21,6 +21,7 @@ function applyTheme(theme, persist = false) {
     [name, style.getPropertyValue(token).trim()]));
   lawColors = [colors.prussian, colors.ochre, colors.terracotta, colors.sage, colors.plum, colors.clay];
   const dark = theme === "dark";
+  themeToggle.textContent = dark ? "Parchment" : "Nocturne";
   themeToggle.setAttribute("aria-pressed", String(dark));
   document.querySelector('meta[name="theme-color"]').content = style.getPropertyValue("--bg").trim();
   if (persist) {
@@ -40,11 +41,10 @@ function element(tag, content) {
   return node;
 }
 
-const localPath = location.protocol === "file:" || location.pathname.startsWith("/site/");
+const localPath = /\/site\/(?:index\.html)?$/.test(location.pathname);
 document.querySelectorAll("[data-local]").forEach((node) => {
   if (node instanceof HTMLImageElement) {
     if (localPath) node.src = node.dataset.local;
-    else node.addEventListener("error", () => { node.src = node.dataset.local; }, { once: true });
   } else if (localPath) {
     node.href = node.dataset.local;
   }
@@ -54,7 +54,8 @@ const galleryImages = [...document.querySelectorAll(".gallery-card img")];
 const galleryToggle = $("#gallery-play");
 let galleryPlaying = !motion.matches;
 function updateGallery() {
-  galleryToggle.textContent = galleryPlaying ? "Pause animations" : "Play animations";
+  galleryToggle.textContent = galleryPlaying ? "Pause" : "Play";
+  galleryToggle.setAttribute("aria-label", galleryPlaying ? "Pause plates" : "Play plates");
   for (const img of galleryImages) {
     let still = img.nextElementSibling;
     if (still?.tagName !== "CANVAS") {
@@ -81,6 +82,7 @@ galleryToggle.addEventListener("click", () => {
   updateGallery();
 });
 updateGallery();
+galleryToggle.hidden = false;
 
 // Power series for I₀(h) and I₁(h); h is nonnegative and below 100 here.
 function bessel(h) {
@@ -149,30 +151,33 @@ function randomStream(seed) {
 
 const models = {
   circle: {
-    fields: [["gamma", "Selection strength γ", 1.55, 0, 3, .01],
-      ["n", "Number of phases n", 64, 16, 96, 1], ["sigma", "Noise σ", 0, 0, .7, .01]],
+    fields: [["gamma", "γ", 1.55, 0, 3, .01],
+      ["n", "n", 64, 16, 96, 1], ["sigma", "σ", 0, 0, .7, .01]],
     plots: ["Phases on the unit circle", "Exact mean-field free energy"],
-    note: "Random-site Metropolis samples the finite Haar ensemble weighted by (1 + exp(−σ²) mₙ²)^(γn). The filled terracotta point marks the theoretical minimum and the open blue point marks the sample.",
-    measures: ["Sample mₙ", "Equilibrium m", "Critical γ"],
   },
   law: {
-    fields: [["gamma", "Overlap density γ", 10.5, 0, 14, .01],
-      ["b", "Attenuation b", .9, .2, 1, .01], ["q", "Candidate harmonics Q", 4, [2, 3, 4, 6]]],
+    fields: [["gamma", "γ", 10.5, 0, 14, .01],
+      ["q", "Q", 4, 2, 6, 1], ["b", "b", .9, .2, 1, .01]],
     plots: ["36 interfaces · harmonic labels", "Dense mean-field equilibrium"],
-    note: "Random-site heat-bath updates use all unordered pairs with coupling J/36 from independent bubbles. Curved chords join interfaces that carry the same harmonic. Finite samples can fluctuate or remain metastable. For Q > 2 both endpoints at γc are equilibrium values.",
-    measures: ["Sample dominant fraction", "Equilibrium dominant fraction", "Critical γ", "Sample dominant harmonic"],
   },
   witten: {
-    fields: [["h", "Crystallization field h", 2.4, 0, 4, .01],
-      ["sign", "Plaquette witness", 1, [[1, "Toric code (+1)"], [-1, "Signed loop witness (−1)"]]]],
+    fields: [["h", "h", 2.4, 0, 4, .01],
+      ["sign", "Ψ", 1, [[1, "Toric"], [-1, "Signed"]]]],
     plots: ["Density, potential and ground state", "Plaquette flip on the loop subspace"],
-    note: "The density is defined with respect to dθ/(2π). The flip swaps |0000⟩ and |1111⟩. The toric-code and signed double-semion loop witnesses are its ±1 eigenvectors. Each acquires a global phase under exp(−itBₚ), with fixed relative sign and identical diagonal probabilities.",
-    measures: ["Potential at θ = 0", "Ground energy", "Diagonal probabilities", "Flip eigenvalue"],
   },
 };
 
-const left = $("#plot-left").getContext("2d");
-const right = $("#plot-right").getContext("2d");
+const PLOT_WIDTH = 420;
+const PLOT_HEIGHT = 285;
+const [left, right] = ["#plot-left", "#plot-right"].map((selector) => {
+  const canvas = $(selector);
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = PLOT_WIDTH * scale;
+  canvas.height = PLOT_HEIGHT * scale;
+  const context = canvas.getContext("2d");
+  context.scale(canvas.width / PLOT_WIDTH, canvas.height / PLOT_HEIGHT);
+  return context;
+});
 const tabButtons = [...document.querySelectorAll("[role=tab]")];
 let selected = "circle";
 let params, random, state;
@@ -230,7 +235,7 @@ function loadModel() {
       out.htmlFor = control.id;
       const format = (x) => fixed(x, step === 1 ? 0 : 2);
       out.textContent = format(value);
-      info.append(out);
+      label.append(out);
       control.addEventListener("input", () => { out.textContent = format(+control.value); });
     }
     control.addEventListener("input", () => {
@@ -242,22 +247,10 @@ function loadModel() {
   });
   $("#controls").replaceChildren(...fields);
   const [leftTitle, rightTitle] = model.plots;
-  $("#plot-left-title").textContent = leftTitle;
-  $("#plot-right-title").textContent = rightTitle;
+  left.canvas.setAttribute("aria-label", leftTitle);
+  right.canvas.setAttribute("aria-label", rightTitle);
   const equation = $("#lab-equation");
   equation.replaceChildren($("#equation-" + selected).content.cloneNode(true));
-  $("#lab-note").textContent = model.note;
-  $("#measurements").replaceChildren(...model.measures.map((name) => {
-    const row = element("div");
-    row.append(element("dt", name), element("dd"));
-    if (name === "Sample dominant fraction") {
-      const gauge = element("meter");
-      Object.assign(gauge, { min: 0, max: 1, value: 0 });
-      gauge.setAttribute("aria-label", "Sample dominant fraction");
-      row.append(gauge);
-    }
-    return row;
-  }));
   initializeSample();
 }
 
@@ -333,7 +326,7 @@ function advanceLaw() {
 
 function paint(ctx) {
   ctx.fillStyle = colors.paper;
-  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  ctx.fillRect(0, 0, PLOT_WIDTH, PLOT_HEIGHT);
 }
 
 function path(ctx, points, color, width = 1, dash = []) {
@@ -371,7 +364,7 @@ function dot(ctx, x, y, r, color, hollow = false) {
 }
 
 function text(ctx, content, x, y, color = colors.muted, align = "left", size = 12) {
-  ctx.font = `${size}px ${colors.serif}`;
+  ctx.font = `italic ${size}px ${colors.serif}`;
   ctx.fillStyle = color;
   ctx.textAlign = align;
   ctx.fillText(content, x, y);
@@ -385,23 +378,42 @@ function ring(ctx, x, y, r) {
   ctx.stroke();
 }
 
+function compass(ctx, x, y, r) {
+  ctx.save();
+  ctx.globalAlpha = .5;
+  for (const factor of [.49, .85, 1.09]) ring(ctx, x, y, r*factor);
+  for (let i = 0; i < 8; i++) {
+    const angle = i*TAU/8;
+    const c = Math.cos(angle), s = Math.sin(angle);
+    const tx = x + c*r*1.09, ty = y + s*r*1.09;
+    path(ctx, [[x, y], [tx, ty]], colors.grid, .6);
+    path(ctx, [[tx-4*s, ty+4*c], [tx+4*s, ty-4*c]], colors.grid, .6);
+  }
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, TAU);
+  ctx.strokeStyle = colors.muted;
+  ctx.lineWidth = .75;
+  ctx.stroke();
+}
+
 function chart(ctx, xRange, yRange, xTicks, yTicks, xlabel, ylabel) {
   const area = { x: 50, y: 27, w: 346, h: 209 };
   const X = (x) => area.x + (x-xRange[0]) / (xRange[1]-xRange[0]) * area.w;
   const Y = (y) => area.y + (yRange[1]-y) / (yRange[1]-yRange[0]) * area.h;
   for (const [x, label] of xTicks) {
-    path(ctx, [[X(x), area.y], [X(x), area.y + area.h]], colors.grid, .8, [3, 3]);
+    path(ctx, [[X(x), area.y+area.h], [X(x), area.y+area.h+4]], colors.axis, .75);
     text(ctx, label, X(x), area.y + area.h + 17, colors.muted, "center");
   }
   for (const [y, label] of yTicks) {
-    path(ctx, [[area.x, Y(y)], [area.x + area.w, Y(y)]], colors.grid, .8, [3, 3]);
+    path(ctx, [[area.x, Y(y)], [area.x + area.w, Y(y)]], colors.grid, .65, [1, 4]);
     text(ctx, label, area.x-8, Y(y)+4, colors.muted, "right");
   }
   path(ctx, [[area.x, area.y], [area.x, area.y + area.h], [area.x + area.w, area.y + area.h]], colors.axis, .8);
   text(ctx, xlabel, area.x + area.w/2, 273, colors.muted, "center");
   text(ctx, ylabel, area.x, 16);
   return {
-    line(values, color, width = 2, dash = []) {
+    line(values, color, width = 1.6, dash = []) {
       ctx.save();
       ctx.beginPath();
       ctx.rect(area.x-1, area.y-1, area.w+2, area.h+2);
@@ -409,14 +421,25 @@ function chart(ctx, xRange, yRange, xTicks, yTicks, xlabel, ylabel) {
       path(ctx, values.map(([x, y]) => [X(x), Y(y)]), color, width, dash);
       ctx.restore();
     },
+    wash(values, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.moveTo(X(values[0][0]), Y(0));
+      values.forEach(([x, y]) => ctx.lineTo(X(x), Y(y)));
+      ctx.lineTo(X(values.at(-1)[0]), Y(0));
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.restore();
+    },
     point(x, y, color, hollow = false) {
-      dot(ctx, X(x), Y(y), 4.5, color, hollow);
+      dot(ctx, X(x), Y(y), 3.6, color, hollow);
     },
   };
 }
 
-function readMeasures(...values) {
-  $("#measurements").querySelectorAll("dd").forEach((cell, i) => { cell.textContent = values[i]; });
+function readMeasures(readout) {
+  $("#measurements").textContent = readout;
 }
 
 function drawCircle() {
@@ -425,19 +448,39 @@ function drawCircle() {
   const b = Math.exp(-sigma*sigma);
   const m = Math.hypot(x, y)/n;
   const eq = circleMinimum(gamma, b);
-  const [cx, cy, r] = [210, 136, 105];
-  path(left, [[cx-r-12, cy], [cx+r+12, cy]], colors.grid);
-  path(left, [[cx, cy-r-12], [cx, cy+r+12]], colors.grid);
-  ring(left, cx, cy, r);
+  const [cx, cy, r] = [210, 137, 91];
+  const direction = Math.atan2(y, x);
+  const tilt = eq ? bisect((h) => tiltedMoment(h) - eq, 0, 6) : 0;
+  const normalizer = bessel(tilt)[0];
+  const polar = Array.from({ length: 121 }, (_, i) => {
+    const angle = i*TAU/120;
+    const radius = r + 7*Math.exp(tilt*Math.cos(angle-direction))/normalizer;
+    return [cx+radius*Math.cos(angle), cy-radius*Math.sin(angle)];
+  });
+  left.save();
+  left.beginPath();
+  polar.forEach(([px, py], i) => i ? left.lineTo(px, py) : left.moveTo(px, py));
+  left.closePath();
+  left.moveTo(cx+r, cy);
+  left.arc(cx, cy, r, 0, TAU);
+  left.fillStyle = colors.prussian;
+  left.globalAlpha = .14;
+  left.fill("evenodd");
+  left.restore();
+  compass(left, cx, cy, r);
+  path(left, polar, colors.prussian, .9);
   for (const angle of theta) {
     const dx = r * Math.cos(angle);
     const dy = -r * Math.sin(angle);
-    path(left, [[cx+.74*dx, cy+.74*dy], [cx+dx, cy+dy]], colors.prussian);
-    dot(left, cx+dx, cy+dy, 2, colors.prussian);
+    path(left, [[cx+.92*dx, cy+.92*dy], [cx+dx, cy+dy]], colors.muted, .75);
   }
   const tip = [cx+r*x/n, cy-r*y/n];
   arrow(left, [cx, cy], tip, colors.terracotta);
-  text(left, "Unit circle · sample resultant", cx, 274, colors.muted, "center");
+  text(left, "mₙ", tip[0], tip[1]-9, colors.terracotta, "center", 15);
+  text(left, "0", cx+128, cy+5, colors.muted, "center", 14);
+  text(left, "π", cx-128, cy+5, colors.muted, "center", 14);
+  text(left, "π/2", cx, cy-115, colors.muted, "center", 14);
+  text(left, "3π/2", cx, cy+120, colors.muted, "center", 14);
 
   const potential = (s, i) => i - gamma * Math.log1p(b*s*s);
   const maxM = Math.min(.99, Math.max(.93, m + .015));
@@ -446,29 +489,33 @@ function drawCircle() {
   const p = chart(right, [0, maxM], [minV, maxV],
     [0, .2, .4, .6, .8].map((v) => [v, fixed(v, 1)]),
     [-.5, -.25, 0, .5, 1, 1.5, 2].filter((v) => v >= minV && v <= maxV).map((v) => [v, String(v)]),
-    "order amplitude m", "Vγ,σ(m)");
+    "m", "Vγ,σ(m)");
+  for (const reference of [.5, 1, 2]) {
+    p.line(rateGrid.map(([s, i]) => [s, i-reference*Math.log1p(b*s*s)]), colors.grid, .8, [2, 3]);
+  }
   p.line(rateGrid.map(([s, i]) => [s, potential(s, i)]), colors.prussian);
+  p.line([[eq, minV], [eq, potential(eq, rate(eq))]], colors.terracotta, .8, [1, 3]);
   p.point(eq, potential(eq, rate(eq)), colors.terracotta);
   if (m <= maxM) p.point(m, potential(m, rate(m)), colors.prussian, true);
-  readMeasures(fixed(m, 3), fixed(eq, 3), fixed(1/b, 3));
+  readMeasures(`mₙ = ${fixed(m, 3)} · mγ = ${fixed(eq, 3)} · γc = ${fixed(1/b, 3)}`);
 }
 
 const network = Array.from({ length: 36 }, (_, i) => {
   const angle = TAU*i/36 - Math.PI/2;
-  return [210+106*Math.cos(angle), 133+106*Math.sin(angle)];
+  return [210+101*Math.cos(angle), 133+101*Math.sin(angle)];
 });
 
 function drawLaw() {
   const { q, b, gamma } = params;
   const beta = Math.log1p(b*b/2);
   const gc = criticalJ(q)/beta;
-  const limit = Math.max(14, Math.ceil(gc*1.08));
+  const limit = Math.max(14, Math.ceil(gc*1.15));
   const eq = lawFraction(gamma*beta, q);
   const { labels, counts } = state;
   const max = Math.max(...counts);
-  ring(left, 210, 133, 106);
+  compass(left, 210, 133, 101);
   left.save();
-  left.globalAlpha = .13;
+  left.globalAlpha = .10;
   left.lineWidth = .7;
   for (let i = 0; i < labels.length; i++) {
     for (let j = i + 1; j < labels.length; j++) {
@@ -491,7 +538,7 @@ function drawLaw() {
 
   const ticks = [0, 1, 2, 3, 4].map((k) => [limit*k/4, String(+(limit*k/4).toFixed(2))]);
   const p = chart(right, [0, limit], [0, 1.05], ticks,
-    [0, .25, .5, .75, 1].map((v) => [v, String(v)]), "Overlap density γ", "Dominant fraction");
+    [0, .25, .5, .75, 1].map((v) => [v, String(v)]), "γ", "Mₗₐw");
   const jump = (q-1)/q;
   p.line([[0, 1/q], [gc, 1/q]], colors.prussian);
   const ordered = Array.from({ length: 82 }, (_, i) => {
@@ -503,45 +550,47 @@ function drawLaw() {
   if (q > 2) p.line([[gc, 1/q], [gc, jump]], colors.terracotta, 1, [4, 4]);
   p.point(gamma, eq, colors.terracotta);
   p.point(gamma, max/labels.length, colors.prussian, true);
-  $("#measurements meter").value = max/labels.length;
-  const dominant = counts.flatMap((count, i) => count === max ? [String(i+1)] : []);
-  readMeasures(fixed(max/labels.length, 3), fixed(eq, 3), fixed(gc, 3),
-    dominant.length === 1 ? `j* = ${dominant[0]}` : `Tie · ${dominant.join(", ")}`);
+  readMeasures(`Mₙ = ${fixed(max/labels.length)} · Mₗₐw = ${fixed(eq)} · γc = ${fixed(gc)}`);
 }
 
 function drawWitten() {
   const { h, sign } = params;
   const normalizer = bessel(h)[0];
   const ticks = [[-Math.PI, "−π"], [-Math.PI/2, "−π/2"], [0, "0"], [Math.PI/2, "π/2"], [Math.PI, "π"]];
-  const p = chart(left, [-Math.PI, Math.PI], [-2.12, 5.1], ticks,
-    [-2, 0, 2, 4].map((v) => [v, String(v)]), "phase θ", "value");
-  const theta = Array.from({ length: 150 }, (_, i) => TAU*i/149 - Math.PI);
-  const density = (t) => Math.exp(h*Math.cos(t))/normalizer;
-  p.line(theta.map((t) => [t, density(t)]), colors.sage, 2, [4, 4]);
-  p.line(theta.map((t) => [t, Math.sqrt(density(t))]), colors.terracotta);
-  p.line(theta.map((t) => [t, h*h/4*Math.sin(t)**2 - h/2*Math.cos(t)]), colors.prussian);
-  text(left, "Potential", 270, 16, colors.prussian);
-  text(left, "ψ₀", 323, 16, colors.terracotta);
-  text(left, "ρₕ", 367, 16, colors.sage);
+  const p = chart(left, [-Math.PI, Math.PI], [-2.12, 4.4], ticks,
+    [-2, 0, 2, 4].map((v) => [v, String(v)]), "θ", "Veff(θ), ψ₀");
+  const theta = Array.from({ length: 151 }, (_, i) => TAU*i/150 - Math.PI);
+  const potential = theta.map((t) => [t, h*h/4*Math.sin(t)**2 - h/2*Math.cos(t)]);
+  const ground = theta.map((t) => [t, Math.exp(h*Math.cos(t)/2)/Math.sqrt(normalizer)]);
+  for (const t of [-Math.PI/2, 0, Math.PI/2]) p.line([[t, -2.12], [t, 4.4]], colors.grid, .65);
+  p.line([[-Math.PI, 0], [Math.PI, 0]], colors.muted, .75);
+  p.wash(ground, colors.terracotta, .08);
+  p.wash(potential.map(([t, v]) => [t, Math.min(0, v)]), colors.prussian, .15);
+  p.line(ground, colors.terracotta);
+  p.line(potential, colors.prussian);
+  text(left, "Veff", 330, 16, colors.prussian);
+  text(left, "ψ₀", 369, 16, colors.terracotta);
 
   const color = sign === 1 ? colors.sage : colors.terracotta;
-  text(right, "Bₚ swaps the basis loops", 210, 23, colors.muted, "center");
+  text(right, sign === 1 ? "|Ψ₊⟩ · Toric" : "|Ψ₋⟩ · Signed", 210, 23, colors.muted, "center");
   text(right, "⇄", 210, 80, colors.muted, "center", 23);
   [116, 304].forEach((x, i) => {
     const square = [[x-27, 50], [x+27, 50], [x+27, 100], [x-27, 100], [x-27, 50]];
-    path(right, square, i ? color : colors.muted, 2, i ? [] : [4, 4]);
+    path(right, square, colors.muted, 1, i ? [] : [3, 3]);
     text(right, i ? "|1111⟩" : "|0000⟩", x, 125, colors.ink, "center", 15);
     const t = -sign*state.time + (sign < 0 && i ? Math.PI : 0);
     const y = 180;
     const r = 32;
-    ring(right, x, y, r);
-    path(right, [[x-r, y], [x+r, y]], colors.grid);
+    compass(right, x, y, r);
     const tip = [x+r*Math.cos(t), y-r*Math.sin(t)];
     arrow(right, [x, y], tip, color);
-    text(right, "P = 0.50", x, 243, colors.ink, "center");
+    path(right, [[x-24, 226], [x+24, 226]], colors.grid, .75);
+    path(right, [[x-24, 226], [x, 226]], color, 1.15);
+    text(right, "0.50", x, 245, colors.ink, "center");
   });
-  text(right, "amplitude phasors under exp(−itBₚ)", 210, 272, colors.muted, "center");
-  readMeasures(fixed(-h/2), "0", "0.50 / 0.50", sign === 1 ? "+1" : "−1");
+  const eigenvalue = sign === 1 ? "+1" : "−1";
+  text(right, `⟨Bₚ⟩ = ${eigenvalue}`, 210, 271, color, "center", 15);
+  readMeasures(`Veff(0) = ${fixed(-h/2)} · E₀ = 0 · ⟨Bₚ⟩ = ${eigenvalue}`);
 }
 
 const draw = { circle: drawCircle, law: drawLaw, witten: drawWitten };
@@ -566,7 +615,7 @@ function frame(time) {
 
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; })
-    .observe($(".lab-display"));
+    .observe($(".plots"));
 } else visible = true;
 applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
 themeToggle.hidden = false;
@@ -575,28 +624,28 @@ loadModel();
 updatePlay();
 requestAnimationFrame(frame);
 
-const statuses = ["Rigorously Proved", "Conditional Theorem", "Numerical Evidence", "No-Go / Counterexample", "Open Problem"];
+const statuses = ["Proved", "Conditional", "Evidence", "Obstruction", "Open"];
 const questions = [
   ["Configuration Typicality", [
-    [0, "The homogeneous circle ensemble has a continuous transition at γ = 1 and a quartic critical window.", "paper/ConfigurationStatisticalMechanics.pdf#page=5", "Paper II"],
-    [3, "Uniform marginals and exchangeability permit a latent-angle mixture with persistent order.", "TongWorld/FoundationalIdentifiability.lean", "Lean counterexample"],
+    [0, "The circle ensemble has a quartic critical window at γ = 1.", "paper/ConfigurationStatisticalMechanics.pdf#page=5", "Paper II"],
+    [3, "Exchangeable phases with uniform marginals can retain order.", "TongWorld/FoundationalIdentifiability.lean", "Lean counterexample"],
   ]],
   ["Universal Laws", [
-    [0, "Independent bubbles induce the dense Potts interaction, with first-order coexistence for Q > 2.", "paper/ConfigurationStatisticalMechanics.pdf#page=21", "Paper II"],
-    [4, "Establish the quenched thermodynamic onset for sparse random comparison graphs.", "docs/RESEARCH_ROADMAP.md#sparse-quenched-critical-point", "Research roadmap"],
+    [0, "Independent bubbles yield Potts coexistence for Q > 2.", "paper/ConfigurationStatisticalMechanics.pdf#page=21", "Paper II"],
+    [4, "Find the quenched onset on sparse comparison graphs.", "docs/RESEARCH_ROADMAP.md#sparse-quenched-critical-point", "Research roadmap"],
   ]],
   ["Scale & Geometry", [
-    [1, "On the supplied circle, diffusion-map localization with sampling and bandwidth control gives the Witten operator.", "paper/TongWorld.pdf#page=42", "Monograph"],
-    [2, "Finite spectral comparisons test the selected-sample graph generator against its population prediction.", "experiments/complete_derivation_results.json", "Numerical results"],
-    [4, "Derive site locality and stable metric dimension from independently defined relational data.", "docs/RESEARCH_ROADMAP.md#endogenous-spatial-locality-and-metric-dimension", "Research roadmap"],
+    [1, "Diffusion maps recover the circle’s Witten operator under sampling and bandwidth conditions.", "paper/TongWorld.pdf#page=42", "Monograph"],
+    [2, "Finite graph spectra test the population prediction.", "experiments/complete_derivation_results.json", "Numerical results"],
+    [4, "Derive locality and metric dimension from relational data.", "docs/RESEARCH_ROADMAP.md#endogenous-spatial-locality-and-metric-dimension", "Research roadmap"],
   ]],
   ["Observers & Dynamics", [
-    [1, "Positive reflection form and compatible transfer composition support finite Hilbert and transfer reconstruction.", "TongWorld/EndogenousGeometryAndOS.lean", "Lean source"],
-    [3, "Two individually positive cross-time cuts can fail semigroup composition.", "paper/TongWorld.pdf", "Monograph · cross-time obstruction"],
+    [1, "Reflection positivity and compatible composition yield finite Hilbert and transfer reconstruction.", "TongWorld/EndogenousGeometryAndOS.lean", "Lean source"],
+    [3, "Positive cross-time cuts can fail semigroup composition.", "paper/TongWorld.pdf", "Monograph · cross-time obstruction"],
   ]],
   ["Physical Reconstruction", [
-    [3, "Identical diagonal loop probabilities admit opposite flip eigenvalues.", "TongWorld/QuantumPhaseIdentifiability.lean", "Lean phase witness"],
-    [4, "Establish continuum reflection and reconstruct Lorentzian dynamics from a candidate local limit.", "docs/RESEARCH_ROADMAP.md#continuum-reflection-and-lorentzian-dynamics", "Research roadmap"],
+    [3, "Equal loop probabilities admit opposite flip eigenvalues.", "TongWorld/QuantumPhaseIdentifiability.lean", "Lean phase witness"],
+    [4, "Pass reflection positivity to the continuum and reconstruct Lorentzian dynamics.", "docs/RESEARCH_ROADMAP.md#continuum-reflection-and-lorentzian-dynamics", "Research roadmap"],
   ]],
 ];
 
@@ -621,12 +670,12 @@ for (const [title, facts] of questions) {
   for (const [status, description, reference, label] of facts) {
     const claim = element("article");
     claim.dataset.status = status;
-    const badge = element("span", statuses[status]);
-    badge.className = "badge";
-    badge.dataset.status = status;
+    const annotation = element("span", statuses[status]);
+    annotation.className = "claim-status";
+    annotation.dataset.status = status;
     const link = element("a", label);
     link.href = source + reference;
-    claim.append(badge, element("p", description), link);
+    claim.append(annotation, element("p", description), link);
     section.append(claim);
   }
   mapItems.append(section);
@@ -640,10 +689,20 @@ const pageSize = 25;
 let inventory = [];
 let matches = [];
 let pageIndex = 0;
-for (const category of categories) {
-  const option = element("option", category);
-  option.value = category;
-  family.append(option);
+let familyFilter = "";
+for (const category of ["", ...categories]) {
+  const button = element("button", category || "All");
+  button.type = "button";
+  button.disabled = true;
+  button.setAttribute("aria-pressed", String(!category));
+  button.addEventListener("click", () => {
+    familyFilter = category;
+    for (const candidate of family.children) {
+      candidate.setAttribute("aria-pressed", String(candidate === button));
+    }
+    filterTheorems();
+  });
+  family.append(button);
 }
 
 function renderResults() {
@@ -668,13 +727,13 @@ function renderResults() {
 
 function filterTheorems() {
   const terms = query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  matches = inventory.filter((row) => (!family.value || row.category === family.value)
+  matches = inventory.filter((row) => (!familyFilter || row.category === familyFilter)
     && terms.every((term) => `${row.name} ${row.module}`.toLowerCase().includes(term)));
   pageIndex = 0;
   renderResults();
 }
 
-query.disabled = family.disabled = true;
+query.disabled = true;
 fetch("./data/theorems.json")
   .then((response) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -682,7 +741,8 @@ fetch("./data/theorems.json")
   })
   .then((rows) => {
     inventory = rows;
-    query.disabled = family.disabled = false;
+    query.disabled = false;
+    for (const button of family.children) button.disabled = false;
     filterTheorems();
   })
   .catch(() => {
@@ -692,7 +752,6 @@ fetch("./data/theorems.json")
   });
 
 query.addEventListener("input", filterTheorems);
-family.addEventListener("change", filterTheorems);
 $("#previous").addEventListener("click", () => { pageIndex--; renderResults(); });
 $("#next").addEventListener("click", () => { pageIndex++; renderResults(); });
 $("#copy").addEventListener("click", async () => {
@@ -700,6 +759,7 @@ $("#copy").addEventListener("click", async () => {
     await navigator.clipboard.writeText($("#bibtex").textContent);
     $("#copy-note").textContent = "Copied.";
   } catch {
+    $("#bibtex").hidden = false;
     const selection = window.getSelection();
     const range = document.createRange();
     range.selectNodeContents($("#bibtex"));

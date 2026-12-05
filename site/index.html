@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore TongWorld's configuration ensembles, three canonical manuscripts, and 1,464 Lean 4 theorems.">
   <link rel="canonical" href="https://world.stonezhang.com/">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="theme-color" content="#F3EBDC">
   <title>TongWorld · The Structure of Possible Worlds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script>
     try {
@@ -19,137 +22,144 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap mast-row">
-      <a class="brand" href="#main">TongWorld</a>
-      <nav aria-label="Main navigation">
-        <a href="#lab">Lab</a><a href="#gallery">Gallery</a><a href="#papers">Papers</a><a href="#map">Research map</a><a href="#theorems">Theorems</a>
-      </nav>
-      <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button>
-    </div>
+  <header class="masthead wrap">
+    <a class="brand" href="#main">TongWorld</a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="#gallery">Plates</a>
+      <a href="#lab">Folio</a>
+      <a href="#papers">Volumes</a>
+      <a href="#map">Questions</a>
+      <a href="#theorems">Index</a>
+      <a href="https://github.com/tongmd/tongWorld">GitHub</a>
+      <button id="theme-toggle" type="button" aria-pressed="false" hidden>Nocturne</button>
+    </nav>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="title">
-      <p class="eyebrow">TIMELESS CONFIGURATION SPACE · FORMALIZED IN LEAN 4</p>
-      <h1 id="title">TongWorld<br><em>The Structure of Possible Worlds</em></h1>
-      <p class="subtitle">What makes a relational structure statistically typical in the space of possible configurations?</p>
+      <svg class="emblem" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width=".65">
+          <circle cx="60" cy="60" r="46"/><circle cx="60" cy="60" r="39" opacity=".5"/>
+          <circle cx="60" cy="60" r="23" opacity=".5"/>
+          <path d="M60 14 100 37 100 83 60 106 20 83 20 37Z M27.5 27.5H92.5V92.5H27.5Z"/>
+          <path opacity=".44" d="M8 60H112 M60 8V112 M14 60A46 46 0 0 0 106 60 M14 60A46 46 0 0 1 106 60 M20 37Q60 88 100 37 M20 83Q60 32 100 83 M37 20Q88 60 37 100 M83 20Q32 60 83 100"/>
+          <path d="M10 57V63 M110 57V63 M57 10H63 M57 110H63"/>
+        </g>
+        <circle cx="60" cy="60" r="1.5" fill="currentColor"/>
+      </svg>
+      <h1 id="title">TongWorld</h1>
+      <p class="subtitle"><em>The Structure of Possible Worlds</em></p>
+      <p class="question">What makes a relational structure statistically typical in the space of possible configurations?</p>
       <div class="hero-equation">
         <math display="block">
-          <msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi>d</mi><mi>X</mi><mo>,</mo><mi>d</mi><mi>K</mi><mo>)</mo><mo>=</mo>
+          <msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi mathvariant="normal">d</mi><mi>X</mi><mo>,</mo><mi mathvariant="normal">d</mi><mi>K</mi><mo>)</mo><mo>=</mo>
           <msubsup><mi>Z</mi><mi>n</mi><mrow><mo>−</mo><mn>1</mn></mrow></msubsup>
           <msub><mi>W</mi><mi>n</mi></msub><mo>(</mo><mi>X</mi><mo>,</mo><mi>K</mi><mo>)</mo>
-          <msub><mi>μ</mi><mi>n</mi></msub><mo>(</mo><mi>d</mi><mi>X</mi><mo>)</mo>
-          <msub><mi>ν</mi><mi>n</mi></msub><mo>(</mo><mi>d</mi><mi>K</mi><mo>)</mo>
+          <msub><mi>μ</mi><mi>n</mi></msub><mo>(</mo><mi mathvariant="normal">d</mi><mi>X</mi><mo>)</mo>
+          <msub><mi>ν</mi><mi>n</mi></msub><mo>(</mo><mi mathvariant="normal">d</mi><mi>K</mi><mo>)</mo>
         </math>
       </div>
-      <div class="actions">
-        <a class="button primary" href="#lab">Try Interactive Lab</a>
-        <a class="button" href="#papers">Read Papers</a>
-        <a class="button" href="#theorems">Explore 1,464 Theorems</a>
-        <a class="button" href="https://github.com/tongmd/tongWorld">GitHub Repository</a>
-      </div>
-      <dl class="stats">
-        <div><dt>Lean 4 modules</dt><dd>181</dd></div>
-        <div><dt>Public theorems</dt><dd>1,464</dd></div>
-        <div><dt>Kernel theorem declarations</dt><dd>4,007</dd></div>
-        <div><dt><code>sorry</code> / custom axioms</dt><dd>0</dd></div>
-        <div><dt>Core papers + five-part monograph</dt><dd>2 + 1</dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap block" id="lab" aria-labelledby="lab-title">
-      <header class="section-head"><h2 id="lab-title">Interactive Lab</h2><p>Change the model parameters and compare finite samples with theoretical predictions.</p></header>
-      <div class="lab">
-        <div class="tabs" role="tablist" aria-label="Mathematical physics models">
-          <button role="tab" id="tab-circle" aria-controls="model" aria-selected="true" data-model="circle">Configuration Crystallization</button>
-          <button role="tab" id="tab-law" aria-controls="model" aria-selected="false" tabindex="-1" data-model="law">Heterogeneous Law Unification</button>
-          <button role="tab" id="tab-witten" aria-controls="model" aria-selected="false" tabindex="-1" data-model="witten">Witten–Schrödinger &amp; Phase Obstruction</button>
-        </div>
-        <div role="tabpanel" id="model" aria-labelledby="tab-circle">
-          <div class="lab-inner">
-            <aside class="lab-controls">
-              <h3>Parameters</h3>
-              <div id="controls"></div>
-              <div class="actions"><button id="play" class="primary">Pause</button><button id="reset">Reset</button></div>
-            </aside>
-            <div class="lab-display">
-              <div class="plots">
-                <figure><figcaption id="plot-left-title"></figcaption><canvas id="plot-left" width="420" height="285" role="img" aria-labelledby="plot-left-title" aria-describedby="lab-note"></canvas></figure>
-                <figure><figcaption id="plot-right-title"></figcaption><canvas id="plot-right" width="420" height="285" role="img" aria-labelledby="plot-right-title" aria-describedby="lab-note"></canvas></figure>
-              </div>
-              <dl class="measurements" id="measurements" aria-label="Live measurements"></dl>
-            </div>
-          </div>
-          <div class="lab-source"><div id="lab-equation"></div><p id="lab-note"></p></div>
-        </div>
-        <noscript><p class="noscript">Enable JavaScript to run the interactive simulations. The model derivations are in Paper II and the monograph below.</p></noscript>
-      </div>
+      <nav class="links title-links" aria-label="Works and verification">
+        <a href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">Paper I (PDF)</a>
+        <a href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">Paper II (PDF)</a>
+        <a href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">Monograph (PDF)</a>
+        <a href="#theorems">1,464 Verified Theorems</a>
+      </nav>
     </section>
 
     <section class="wrap block" id="gallery" aria-labelledby="gallery-title">
-      <header class="section-head"><h2 id="gallery-title">Visual Gallery</h2><button id="gallery-play" type="button">Pause animations</button></header>
+      <header class="section-head"><h2 id="gallery-title"><span>I.</span> Tabulae</h2><button id="gallery-play" type="button" hidden>Pause</button></header>
       <div class="gallery-plates">
         <figure class="gallery-card">
-          <img width="960" height="440" src="./animations/crystallization_phase_transition.gif" data-local="../assets/animations/crystallization_phase_transition.gif" loading="lazy" alt="A circle of phases and its resultant beside the free-energy landscape through the continuous transition.">
-          <figcaption><h3>Circle crystallization</h3><p>The minimum moves off zero at γ = 1, where the local quartic coefficient is 3/4.</p></figcaption>
+          <img width="960" height="440" src="./animations/crystallization_phase_transition.gif" data-local="../assets/animations/crystallization_phase_transition.gif" loading="lazy" alt="A circle of phases and its resultant beside the free-energy landscape.">
+          <figcaption>Tabula I — Circle crystallization and critical quartic stiffness on (S¹)ⁿ.</figcaption>
         </figure>
         <figure class="gallery-card">
-          <img width="960" height="440" src="./animations/heterogeneous_law_unification.gif" data-local="../assets/animations/heterogeneous_law_unification.gif" loading="lazy" alt="A four-color network beside a dominant-law curve with a discontinuous jump at coexistence.">
-          <figcaption><h3>Collective law agreement</h3><p>At Q = 4 and b = 0.9, the equilibrium dominant fraction jumps from 1/4 to 3/4 at γ<sub>c</sub> ≈ 9.69.</p></figcaption>
+          <img width="960" height="440" src="./animations/heterogeneous_law_unification.gif" data-local="../assets/animations/heterogeneous_law_unification.gif" loading="lazy" alt="A chord rosette beside a dominant-law curve with a jump at coexistence.">
+          <figcaption>Tabula II — Four competing laws and the jump at coexistence.</figcaption>
         </figure>
         <figure class="gallery-card">
-          <img width="960" height="440" src="./animations/witten_and_topological_phase.gif" data-local="../assets/animations/witten_and_topological_phase.gif" loading="lazy" alt="The confining potential and ground state beside two plaquette states with equal probabilities and opposite flip signs.">
-          <figcaption><h3>Confinement and phase</h3><p>The selected density gives the ground state √ρ<sub>h</sub>, and the two plaquette witnesses share diagonal probabilities with opposite flip eigenvalues.</p></figcaption>
+          <img width="960" height="440" src="./animations/witten_and_topological_phase.gif" data-local="../assets/animations/witten_and_topological_phase.gif" loading="lazy" alt="A potential well beside two plaquette states with equal probabilities and opposite flip signs.">
+          <figcaption>Tabula III — A confining well and two opposite plaquette phases.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="wrap block" id="papers" aria-labelledby="papers-title">
-      <header class="section-head"><h2 id="papers-title">Canonical Manuscripts</h2><p>Two research papers and a five-part monograph by Tong Zhang.</p></header>
-      <div class="cards publication-cards">
-        <article class="surface"><p class="eyebrow">PAPER I · 27 PAGES</p><h3>Order, Memory and Complexity in Constrained Systems</h3><p>Operational selection, finite memory and the tournament Poisson window.</p><div class="actions"><a class="button" href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">Read PDF</a><a class="text-link" href="https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.tex">LaTeX source</a></div></article>
-        <article class="surface"><p class="eyebrow">PAPER II · 32 PAGES</p><h3>Statistical Mechanics of Configuration Space</h3><p>Circle crystallization, critical fluctuations and competition among local laws.</p><div class="actions"><a class="button" href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">Read PDF</a><a class="text-link" href="https://github.com/tongmd/tongWorld/blob/main/paper/ConfigurationStatisticalMechanics.tex">LaTeX source</a></div></article>
-        <article class="surface"><p class="eyebrow">MONOGRAPH · 127 PAGES · 5 PARTS</p><h3>TongWorld: The Structure of Possible Worlds</h3><p>Foundations, scale and geometry, observer records and conditional physical reconstruction.</p><div class="actions"><a class="button" href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">Read PDF</a><a class="text-link" href="https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.tex">LaTeX source</a></div></article>
+    <section class="wrap block" id="lab" aria-labelledby="lab-title">
+      <header class="section-head"><h2 id="lab-title"><span>II.</span> Folio Interactivum</h2></header>
+      <div class="tabs links" role="tablist" aria-label="Interactive studies">
+        <button role="tab" id="tab-circle" aria-controls="model" aria-selected="true" data-model="circle">I. Crystallization</button>
+        <button role="tab" id="tab-law" aria-controls="model" aria-selected="false" tabindex="-1" data-model="law">II. Law Unification</button>
+        <button role="tab" id="tab-witten" aria-controls="model" aria-selected="false" tabindex="-1" data-model="witten">III. Confinement &amp; Phase</button>
       </div>
-      <nav aria-label="Manuscript companion documents" class="companion">
-        <a href="https://github.com/tongmd/tongWorld/tree/main/paper/archive">Release Archive</a>
+      <div role="tabpanel" id="model" aria-labelledby="tab-circle">
+        <div class="plots">
+          <canvas id="plot-left" width="420" height="285" role="img"></canvas>
+          <canvas id="plot-right" width="420" height="285" role="img"></canvas>
+        </div>
+        <div class="lab-controls">
+          <div id="controls"></div>
+          <div class="links"><button id="play" type="button">Pause</button><button id="reset" type="button">Reset</button></div>
+        </div>
+        <div class="lab-reading"><div id="lab-equation"></div><span id="measurements"></span></div>
+      </div>
+      <noscript><p>Enable JavaScript to use the interactive studies.</p></noscript>
+    </section>
+
+    <section class="wrap block" id="papers" aria-labelledby="papers-title">
+      <header class="section-head"><h2 id="papers-title"><span>III.</span> Volumina</h2></header>
+      <ol class="volumes">
+        <li>
+          <span class="numeral" aria-hidden="true">I.</span>
+          <h3>Order, Memory and Complexity in Constrained Systems</h3>
+          <p class="links"><span>27 pp.</span><a href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.tex">TeX</a></p>
+          <p>Finite memory and tournament structure emerge under operational selection.</p>
+        </li>
+        <li>
+          <span class="numeral" aria-hidden="true">II.</span>
+          <h3>Statistical Mechanics of Configuration Space</h3>
+          <p class="links"><span>32 pp.</span><a href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/ConfigurationStatisticalMechanics.tex">TeX</a></p>
+          <p>Configuration ensembles exhibit circle crystallization and competition among local laws.</p>
+        </li>
+        <li>
+          <span class="numeral" aria-hidden="true">III.</span>
+          <h3>TongWorld: The Structure of Possible Worlds</h3>
+          <p class="links"><span>127 pp., Five Parts</span><a href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.tex">TeX</a></p>
+          <p>From configuration ensembles to geometry, observer records, and conditional physical reconstruction.</p>
+        </li>
+      </ol>
+      <nav aria-label="Companion documents" class="links companion">
+        <a href="https://github.com/tongmd/tongWorld/tree/main/paper/archive">Archive</a>
         <a href="https://github.com/tongmd/tongWorld/blob/main/docs/INSIGHT_LEDGER.md">Insight Ledger</a>
-        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/MANUSCRIPT_MIGRATION.md">Manuscript Migration</a>
-        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/FOUNDATIONAL_ASSUMPTIONS.md">Foundational Assumptions</a>
-        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/TOPOLOGICAL_SELECTION_AUDIT.md">Topological Selection Audit</a>
+        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/MANUSCRIPT_MIGRATION.md">Migration Map</a>
+        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/FOUNDATIONAL_ASSUMPTIONS.md">Assumptions Audit</a>
       </nav>
     </section>
 
     <section class="wrap block" id="map" aria-labelledby="map-title">
-      <header class="section-head"><h2 id="map-title">Five Progressively Stronger Questions</h2><p>Each question adds hypotheses. The arrows show the order of inquiry.</p></header>
-      <div id="map-filters" class="filters" role="group" aria-label="Filter by epistemic status"></div>
+      <header class="section-head"><h2 id="map-title"><span>IV.</span> Quinque Quaestiones</h2></header>
+      <div id="map-filters" class="links filters" role="group" aria-label="Filter questions by status"></div>
       <ol class="map" id="map-items"></ol>
     </section>
 
     <section class="wrap block" id="theorems" aria-labelledby="theorems-title">
-      <header class="section-head"><h2 id="theorems-title">Lean 4 Theorem Explorer</h2><p>1,464 public theorems · 181 modules · 5,078 audited safe declarations</p></header>
-      <div class="surface explorer">
-        <div class="search-row">
-          <label>Search theorems<input type="search" id="query" placeholder="Theorem name or module" autocomplete="off"></label>
-          <label>Module family<select id="family"><option value="">All</option></select></label>
-        </div>
-        <p id="result-count" role="status">Loading theorem inventory…</p>
-        <ol id="results"></ol>
-        <nav class="pagination" aria-label="Theorem result pages"><button id="previous" disabled>← Previous</button><span id="page"></span><button id="next" disabled>Next →</button></nav>
-        <noscript><a href="https://github.com/tongmd/tongWorld/blob/main/docs/theorem-inventory.json">Read the raw theorem inventory</a></noscript>
-      </div>
+      <header class="section-head"><h2 id="theorems-title"><span>V.</span> Index Theorematum</h2></header>
+      <input type="search" id="query" aria-label="Search theorems" placeholder="Search 1,464 theorems across 181 modules…" autocomplete="off">
+      <div id="family" class="links filters" role="group" aria-label="Module family"></div>
+      <p id="result-count" role="status">Loading theorem index…</p>
+      <ol id="results"></ol>
+      <nav class="links pagination" aria-label="Theorem result pages"><button id="previous" disabled>← Previous</button><span id="page"></span><button id="next" disabled>Next →</button></nav>
+      <noscript><a href="https://github.com/tongmd/tongWorld/blob/main/docs/theorem-inventory.json">Theorem inventory on GitHub</a></noscript>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-grid">
-      <div><p class="eyebrow">CITATION</p><pre id="bibtex">@misc{zhang_tongworld,
+  <footer class="wrap colophon">
+    <p><em>Verified in Lean 4.19.0 · 181 modules · 1,464 public theorems · 0 sorry · <a href="https://github.com/tongmd/tongWorld/blob/main/LICENSE">Apache-2.0</a></em></p>
+    <button id="copy" type="button">Copy BibTeX</button><span id="copy-note" role="status"></span>
+    <pre id="bibtex" hidden>@misc{zhang_tongworld,
   author = {Zhang, Tong},
   title  = {{TongWorld}},
   url    = {https://github.com/tongmd/tongWorld}
-}</pre><button id="copy">Copy BibTeX</button><span id="copy-note" role="status"></span></div>
-      <div><p class="eyebrow">VERIFICATION</p><p>Lean v4.19.0 · 0 sorry · 0 custom axioms</p><a href="https://github.com/tongmd/tongWorld/blob/main/docs/BUILD_STATUS.md">Build and axiom audit</a><p><a href="https://github.com/tongmd/tongWorld/blob/main/LICENSE">Apache-2.0</a> · <a href="https://github.com/tongmd/tongWorld">GitHub</a></p></div>
-    </div>
+}</pre>
   </footer>
 
   <template id="equation-circle"><math>
