@@ -5,34 +5,16 @@ const repo = "https://github.com/tongmd/tongWorld";
 const source = `${repo}/blob/main/`;
 const TAU = 2 * Math.PI;
 const root = document.documentElement;
-const themeToggle = $("#theme-toggle");
 const canvasTokens = {
   prussian: "--prussian", ochre: "--ochre", terracotta: "--terracotta",
   sage: "--sage", plum: "--plum", clay: "--clay",
   grid: "--grid", axis: "--axis", ink: "--ink", muted: "--muted", paper: "--deep",
   serif: "--serif",
 };
-let colors, lawColors;
-
-function applyTheme(theme, persist = false) {
-  root.dataset.theme = theme;
-  const style = getComputedStyle(root);
-  colors = Object.fromEntries(Object.entries(canvasTokens).map(([name, token]) =>
-    [name, style.getPropertyValue(token).trim()]));
-  lawColors = [colors.prussian, colors.ochre, colors.terracotta, colors.sage, colors.plum, colors.clay];
-  const dark = theme === "dark";
-  themeToggle.textContent = dark ? "Parchment" : "Nocturne";
-  themeToggle.setAttribute("aria-pressed", String(dark));
-  document.querySelector('meta[name="theme-color"]').content = style.getPropertyValue("--bg").trim();
-  if (persist) {
-    try { localStorage.setItem("tongworld-theme", theme); } catch {}
-  }
-  dirty = true;
-}
-
-themeToggle.addEventListener("click", () => {
-  applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
-});
+const rootStyle = getComputedStyle(root);
+const colors = Object.fromEntries(Object.entries(canvasTokens).map(([name, token]) =>
+  [name, rootStyle.getPropertyValue(token).trim()]));
+const lawColors = [colors.prussian, colors.ochre, colors.terracotta, colors.sage, colors.plum, colors.clay];
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
 function element(tag, content) {
@@ -158,7 +140,7 @@ const models = {
   law: {
     fields: [["gamma", "γ", 10.5, 0, 14, .01],
       ["q", "Q", 4, 2, 6, 1], ["b", "b", .9, .2, 1, .01]],
-    plots: ["36 interfaces · harmonic labels", "Dense mean-field equilibrium"],
+    plots: ["36 interfaces", "Dense mean-field equilibrium"],
   },
   witten: {
     fields: [["h", "h", 2.4, 0, 4, .01],
@@ -497,7 +479,7 @@ function drawCircle() {
   p.line([[eq, minV], [eq, potential(eq, rate(eq))]], colors.terracotta, .8, [1, 3]);
   p.point(eq, potential(eq, rate(eq)), colors.terracotta);
   if (m <= maxM) p.point(m, potential(m, rate(m)), colors.prussian, true);
-  readMeasures(`mₙ = ${fixed(m, 3)} · mγ = ${fixed(eq, 3)} · γc = ${fixed(1/b, 3)}`);
+  readMeasures(`mₙ = ${fixed(m, 3)}    mγ = ${fixed(eq, 3)}    γc = ${fixed(1/b, 3)}`);
 }
 
 const network = Array.from({ length: 36 }, (_, i) => {
@@ -550,7 +532,7 @@ function drawLaw() {
   if (q > 2) p.line([[gc, 1/q], [gc, jump]], colors.terracotta, 1, [4, 4]);
   p.point(gamma, eq, colors.terracotta);
   p.point(gamma, max/labels.length, colors.prussian, true);
-  readMeasures(`Mₙ = ${fixed(max/labels.length)} · Mₗₐw = ${fixed(eq)} · γc = ${fixed(gc)}`);
+  readMeasures(`Mₙ = ${fixed(max/labels.length)}    Mₗₐw = ${fixed(eq)}    γc = ${fixed(gc)}`);
 }
 
 function drawWitten() {
@@ -572,7 +554,7 @@ function drawWitten() {
   text(left, "ψ₀", 369, 16, colors.terracotta);
 
   const color = sign === 1 ? colors.sage : colors.terracotta;
-  text(right, sign === 1 ? "|Ψ₊⟩ · Toric" : "|Ψ₋⟩ · Signed", 210, 23, colors.muted, "center");
+  text(right, sign === 1 ? "Toric  |Ψ₊⟩" : "Signed  |Ψ₋⟩", 210, 23, colors.muted, "center");
   text(right, "⇄", 210, 80, colors.muted, "center", 23);
   [116, 304].forEach((x, i) => {
     const square = [[x-27, 50], [x+27, 50], [x+27, 100], [x-27, 100], [x-27, 50]];
@@ -590,7 +572,7 @@ function drawWitten() {
   });
   const eigenvalue = sign === 1 ? "+1" : "−1";
   text(right, `⟨Bₚ⟩ = ${eigenvalue}`, 210, 271, color, "center", 15);
-  readMeasures(`Veff(0) = ${fixed(-h/2)} · E₀ = 0 · ⟨Bₚ⟩ = ${eigenvalue}`);
+  readMeasures(`Veff(0) = ${fixed(-h/2)}    E₀ = 0    ⟨Bₚ⟩ = ${eigenvalue}`);
 }
 
 const draw = { circle: drawCircle, law: drawLaw, witten: drawWitten };
@@ -617,8 +599,6 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; })
     .observe($(".plots"));
 } else visible = true;
-applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
-themeToggle.hidden = false;
 document.fonts.ready.then(() => { dirty = true; });
 loadModel();
 updatePlay();
@@ -641,7 +621,7 @@ const questions = [
   ]],
   ["Observers & Dynamics", [
     [1, "Reflection positivity and compatible composition yield finite Hilbert and transfer reconstruction.", "TongWorld/EndogenousGeometryAndOS.lean", "Lean source"],
-    [3, "Positive cross-time cuts can fail semigroup composition.", "paper/TongWorld.pdf", "Monograph · cross-time obstruction"],
+    [3, "Positive cross-time cuts can fail semigroup composition.", "paper/TongWorld.pdf", "Monograph, cross-time obstruction"],
   ]],
   ["Physical Reconstruction", [
     [3, "Equal loop probabilities admit opposite flip eigenvalues.", "TongWorld/QuantumPhaseIdentifiability.lean", "Lean phase witness"],
@@ -713,7 +693,7 @@ function renderResults() {
     const row = element("li");
     const citation = element("a", name);
     citation.href = `${source}TongWorld/${encodeURIComponent(module)}.lean#L${line}`;
-    row.append(citation, element("span", `${module} · line ${line}`));
+    row.append(citation, element("span", `${module}, line ${line}`));
     return row;
   });
   $("#results").replaceChildren(...resultList);

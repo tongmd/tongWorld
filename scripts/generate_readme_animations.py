@@ -139,7 +139,7 @@ RUG_Q = (np.arange(48) + np.random.default_rng(802).uniform(size=48)) / 48
 def crystallization(_, step):
     gamma = .35 + 2.15 * step
     m, h = circle_equilibrium(gamma)
-    fig = plate(r"Tabula I — Crystallization on $(S^1)^n$")
+    fig = plate(r"Crystallization on $(S^1)^n$")
     ax = diagram(fig, [.084, .113, .36, .675], (-1.42, 1.57), (-1.43, 1.43))
     theta = THETA[::8]
     unit = np.array([np.cos(theta), np.sin(theta)])
@@ -264,7 +264,7 @@ def unification(_, step):
     gamma = np.interp(step, [0, .603, .748, 1], [2, GC, GC, 13.5])
     jump = np.clip((step - .603) / (.748 - .603), 0, 1)
     best = ordered_fraction(gamma) if gamma > GC else .25 + .5 * (jump**2 * (3 - 2*jump))
-    fig = plate("Tabula II — Collective Law Agreement")
+    fig = plate("Collective Law Agreement")
     ax = diagram(fig, [.075, .163, .376, .617], (-1.23, 1.23), (-1.23, 1.23))
     compass(ax, 0, 0, 1)
     # Crossfade discrete Gibbs quantile states at fixed node positions.
@@ -299,8 +299,8 @@ def plaquette_pair(fig, t):
     ax = diagram(fig, [.503, .122, .444, .626], (-.02, 4.02), (.04, 2.42))
     ax.plot([2, 2], [.24, 2.38], color=BORDER, linewidth=.65)
     for center, sign, color, title in [
-        (1, 1, SAGE, r"$|\Psi_+\rangle$ · Toric"),
-        (3, -1, RED, r"$|\Psi_-\rangle$ · Signed"),
+        (1, 1, SAGE, r"Toric  $|\Psi_+\rangle$"),
+        (3, -1, RED, r"Signed  $|\Psi_-\rangle$"),
     ]:
         ax.text(center, 2.30, title, ha="center", color=INK, fontsize=10.75)
         for i, label in enumerate([r"$|0000\rangle$", r"$|1111\rangle$"]):
@@ -325,7 +325,7 @@ def plaquette_pair(fig, t):
 
 def witten(t, step):
     h = .1 + 2.9 * step
-    fig = plate("Tabula III — Confinement and Phase")
+    fig = plate("Confinement and Phase")
     ax = chart(fig, [.087, .222, .371, .454], (-np.pi, np.pi), (-1.72, 2.87),
                [-np.pi, -np.pi/2, 0, np.pi/2, np.pi], [-1, 0, 1, 2],
                r"$\theta$", "")
