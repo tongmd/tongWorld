@@ -5,6 +5,9 @@ title: TongWorld
 authors:
   - family-names: Zhang
     given-names: Tong
+    affiliation: Fudan University
+    email: tongzhang25@m.fudan.edu.cn
+url: https://world.stonezhang.com
 repository-code: https://github.com/tongmd/tongWorld
 license: Apache-2.0
 abstract: >-

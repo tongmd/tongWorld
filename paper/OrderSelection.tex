@@ -21,7 +21,11 @@
 \newcommand{\paperfig}[3]{\begin{figure}[!htp]\centering
   \includegraphics[width=.94\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure}\FloatBarrier}
 \title{\bfseries Order, Memory and Complexity in Constrained Systems}
-\author{Tong Zhang}
+\author{Tong Zhang\\[2pt]
+  {\small Fudan University}\\
+  {\small\href{mailto:tongzhang25@m.fudan.edu.cn}{\texttt{tongzhang25@m.fudan.edu.cn}}}\\[4pt]
+  {\small\textbf{Project:} \href{https://world.stonezhang.com}{\texttt{world.stonezhang.com}} \quad$\cdot$\quad
+  \textbf{Code \& Lean~4:} \href{https://github.com/tongmd/tongWorld}{\texttt{github.com/tongmd/tongWorld}}}}
 \date{}
 \begin{document}
 \maketitle
@@ -470,7 +474,8 @@ Module & Coverage \\
 \begin{sloppypar}
 The \href{https://github.com/tongmd/tongWorld/blob/main/scripts/run_crystallization_experiments.py}{experiment driver} generates the
 census, Monte Carlo counts, analytic curves and figures. It writes the
-\href{https://github.com/tongmd/tongWorld/blob/main/experiments/crystallization_results.json}{results JSON}. The Lean proofs, audits and
+\href{https://github.com/tongmd/tongWorld/blob/main/experiments/crystallization_results.json}{results JSON}. The interactive explorer is hosted at the
+\href{https://world.stonezhang.com}{TongWorld project page}, and the Lean proofs, audits and
 build instructions are available in the
 \href{https://github.com/tongmd/tongWorld}{TongWorld repository}.
 \end{sloppypar}
