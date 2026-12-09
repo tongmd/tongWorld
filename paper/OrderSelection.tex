@@ -28,6 +28,9 @@
 \begin{abstract}
 Feedback enables memory and can frustrate simultaneous local tasks. We study the resulting selection of ordered graphs with small cyclic modules through two principles. \emph{Operational Observer Selection} weights feasible task trials equally. Weighting by the number of solutions instead makes topology neutral in the transitive permutation model, and stronger solution weighting favors feedback. \emph{Computational Universality} identifies the derangement fraction $\kappa_\Gamma$ as the sole rule-group parameter for operational selection with independent single-parent permutation rules. For observer exponent $\alpha<1$, the effective cycle penalty $1-B_\alpha$ generalizes $\kappa_\Gamma$. The full tournament ensemble has a Poisson trimer window centered at $N_c=n^3\log n/(1-B_\alpha)$. The center diverges as $(1-\alpha)^{-1}$ with coefficient set by the fixed-point relative entropy. The modular ensemble has a hard-trimer equation of state. For arbitrary finite alphabets and multi-input rules, the feedback vertex number bounds autonomous memory. A per-edge cost selects isolated two-vertex latches in loopless graphs at fixed memory. Lean~4 verifies finite graph bounds, the critical divergence and ingredients of the Poisson window.
 \end{abstract}
+
+\noindent\textbf{Keywords:} directed graphs, causal partial orders, observer selection, tournaments, feedback vertex sets, statistical mechanics, formal verification (Lean~4).
+
 \setcounter{tocdepth}{2}
 \begingroup\small\tableofcontents\endgroup
 \FloatBarrier
@@ -45,6 +48,8 @@ Two selection mechanisms turn the tension into an exact ground state. In a compl
 
 \textbf{Principle II. Computational Universality.} At zero repair budget, independent single-parent permutation tasks give the same full-ensemble Poisson window for every fixed $\alpha<1$ and finite transitive action. The effective cycle penalty $1-B_\alpha$ sets the episode scale, and it reduces to the derangement fraction at $\alpha=0$.
 
+\subsection{Related work}
+The problem of selecting causal order and effective regularities from timeless or computational ensembles connects three lines of research. First, mathematical and algorithmic universe proposals weight candidate worlds by abstract existence \cite{tegmark2008}, generalized Kolmogorov complexity or the resource-bounded Speed Prior \cite{schmidhuber2000}, or first-person Solomonoff induction over observer states \cite{muller2020,muller2026}. Here we isolate a finite, explicitly computable operational mechanism: rather than relying on uncomputable universal measures or unconstrained anthropic counting \cite{hartle2007}, we fix a uniform graph prior and condition on feasible local interventions, proving exact finite-size thresholds and showing explicitly how the observer exponent $\alpha$ separates acyclic selection ($\alpha<1$) from topology neutrality ($\alpha=1$) and feedback dominance ($\alpha>1$). Second, discrete pregeometric models---including causal set theory \cite{bombelli}, hypergraph rewriting and rulial space \cite{wolfram2020,wolfram2021}, ruliological observer sampling \cite{rickles2023}, and algorithmic causal sets \cite{gorard2020}---study how Lorentzian partial orders emerge from elementary discrete events or rewrite histories. Whereas rewriting frameworks assume an exogenous update step that generates an acyclic causal graph, the present model begins from a static ensemble containing all directed cycles and derives acyclic condensation order and minimal cyclic memory modules statistically. Third, multiway causal rewriting has been linked to automated diagrammatic theorem proving \cite{gorard2021}; in the complementary direction, we use the Lean~4 kernel to audit our finite graph bounds, universality identities, and critical-window ingredients with zero custom axioms.
 
 \subsection{Joint configuration and law measure}
 \begin{center}\small
@@ -259,7 +264,7 @@ A common dependency order can coexist with local feedback because contraction an
 
 The selection protocol defines which architectural differences are visible. Signed tasks distinguish a cyclic world from a DAG only when a cycle is activated and a clamp is unavailable. A connection cost resolves sparse competitors even when that event is rare. Using a shared resource budget instead of a fresh draw per episode changes the distribution being conditioned on and can prevent an otherwise strict posterior limit. These distinctions matter when comparing the model with evolved biological networks, where the accessible rules, connection geometry and payoffs may differ from the static ensemble.
 
-The critical scale in Eq.~\eqref{eq:unified-critical} depends on an operational observer measure favoring feasibility ($\alpha<1$), which is postulated independently of bare existence. The exact universality class assumes independent single-parent permutation tasks with transitive actions. Multi-input rules and consistency under all local operations can change selection \cite{baumeler2016,baumeler2018}. The invariant $n^3\lambda_c=\kappa_\Gamma$ is a computational-structure prediction. Programmable networks or FPGAs can sample local actions, tune the DAG error rate and measure the crossing independently for each group.
+The critical scale in Eq.~\eqref{eq:unified-critical} depends on an operational observer measure favoring feasibility ($\alpha<1$), which is postulated independently of bare existence. The exact universality class assumes independent single-parent permutation tasks with transitive actions. Multi-input rules and consistency under all local operations can change selection \cite{baumeler2016,baumeler2018}. Compared with rewriting-generated algorithmic causal sets \cite{wolfram2020,gorard2020} and uncomputable algorithmic priors \cite{schmidhuber2000,muller2020,muller2026}, this model provides a finite, directly computable selection mechanism whose sharp invariant $n^3\lambda_c=\kappa_\Gamma$ yields a concrete computational-structure prediction: programmable networks or FPGAs can sample local actions, tune the DAG error rate and measure the crossing independently for each group.
 
 The order derived here organizes strongly connected components of the stipulated dependencies. The multiscale coupling thresholds specify a filtration of dependency structures. The hard-trimer system has a smooth equation of state at finite positive fugacity, while the nonanalytic zero-temperature selection comes from taking a large-episode or large-inverse-temperature limit in a constrained ensemble.
 
@@ -472,7 +477,7 @@ build instructions are available in the
 
 \paragraph{AI assistance.} AI tools assisted with the proof write-up, Lean development, census code and figure revision.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{25}
 \bibitem{lamport} Lamport, L. Time, clocks, and the ordering of events in a distributed system. Commun. ACM \textbf{21}, 558--565 (1978).
 \bibitem{bombelli} Bombelli, L., Lee, J., Meyer, D. \& Sorkin, R. D. Space-time as a causal set. Phys. Rev. Lett. \textbf{59}, 521--524 (1987).
 \bibitem{kauffman} Kauffman, S. A. Metabolic stability and epigenesis in randomly constructed genetic nets. J. Theor. Biol. \textbf{22}, 437--467 (1969).
@@ -486,5 +491,14 @@ build instructions are available in the
 \bibitem{hartle2007} Hartle, J. B. \& Srednicki, M. Are we typical? Phys. Rev. D \href{https://doi.org/10.1103/PhysRevD.75.123523}{\textbf{75}, 123523 (2007)}.
 \bibitem{baumeler2016} Baumeler, \"A. \& Wolf, S. The space of logically consistent classical processes without causal order. New J. Phys. \href{https://doi.org/10.1088/1367-2630/18/1/013036}{\textbf{18}, 013036 (2016)}.
 \bibitem{baumeler2018} Baumeler, \"A. \& Wolf, S. Computational tameness of classical non-causal models. Proc. R. Soc. A \href{https://doi.org/10.1098/rspa.2017.0698}{\textbf{474}, 20170698 (2018)}.
+\bibitem{schmidhuber2000} Schmidhuber, J. Algorithmic theories of everything (2000). \href{https://arxiv.org/abs/quant-ph/0011122}{arXiv:quant-ph/0011122}.
+\bibitem{tegmark2008} Tegmark, M. The mathematical universe. Found. Phys. \href{https://doi.org/10.1007/s10701-007-9186-9}{\textbf{38}, 101--150 (2008)}. \href{https://arxiv.org/abs/0704.0646}{arXiv:0704.0646}.
+\bibitem{muller2020} M\"uller, M. P. Law without law: from observer states to physics via algorithmic information theory. Quantum \href{https://doi.org/10.22331/q-2020-07-20-301}{\textbf{4}, 301 (2020)}. \href{https://arxiv.org/abs/1712.01826}{arXiv:1712.01826}.
+\bibitem{muller2026} M\"uller, M. P. Algorithmic idealism: what should you believe to experience next? Found. Phys. \href{https://doi.org/10.1007/s10701-026-00913-1}{\textbf{56}, 11 (2026)}. \href{https://arxiv.org/abs/2412.02826}{arXiv:2412.02826}.
+\bibitem{wolfram2020} Wolfram, S. A class of models with the potential to represent fundamental physics. Complex Syst. \href{https://doi.org/10.25088/ComplexSystems.29.2.107}{\textbf{29}(2), 107--536 (2020)}. \href{https://arxiv.org/abs/2004.08210}{arXiv:2004.08210}.
+\bibitem{wolfram2021} Wolfram, S. Exploring rulial space: the case of Turing machines (2021). \href{https://arxiv.org/abs/2101.10907}{arXiv:2101.10907}.
+\bibitem{gorard2020} Gorard, J. Algorithmic causal sets and the Wolfram model (2020). \href{https://arxiv.org/abs/2011.12174}{arXiv:2011.12174}.
+\bibitem{gorard2021} Gorard, J., Namuduri, M. \& Arsiwalla, X. D. Fast automated reasoning over string diagrams using multiway causal structure (2021). \href{https://arxiv.org/abs/2105.04057}{arXiv:2105.04057}.
+\bibitem{rickles2023} Rickles, D., Elshatlawy, H. \& Arsiwalla, X. D. Ruliology: linking computation, observers and physical law (2023). \href{https://arxiv.org/abs/2308.16068}{arXiv:2308.16068}.
 \end{thebibliography}
 \end{document}

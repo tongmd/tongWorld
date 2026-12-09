@@ -42,10 +42,17 @@ edge labels. Marginalizing independent pair checks induces a Potts overlap
 interaction on the labels. Counterexamples identify which conclusions require
 a product reference, a joint success likelihood, or a specified graph ensemble.
 \end{abstract}
+
+\noindent\textbf{Keywords:} statistical mechanics, configuration space, phase transitions, law selection, Fourier flow, Potts model, large deviations, formal verification (Lean~4).
+
 \setcounter{tocdepth}{2}
 \begingroup\small\tableofcontents\endgroup
 \FloatBarrier
 \section{Configuration Spaces and Compatibility}\label{sec:intro}
+Foundational programs that model physical reality as a timeless ensemble of mathematical or computational structures---including mathematical-universe proposals \cite{tegmark2008}, algorithmic theories of everything \cite{schmidhuber2000}, observer-centered algorithmic induction \cite{muller2020,muller2026}, and ruliological observer sampling \cite{rickles2023}---face two coupled statistical questions: how macroscopic order emerges from an initially symmetric reference ensemble, and when compatibility evidence can distinguish or unify competing candidate laws without smuggling the answer into an unconstrained prior.
+
+This paper investigates both questions in a concrete continuous setting on the $n$-torus $(S^1)^n$ with no assumed spatial metric or external time coordinate. Conditioning a product Haar reference on repeated pairwise compatibility tests produces a continuous crystallization transition with quartic critical fluctuations, selects pure Fourier kernels in the joint configuration--law variational problem, and---when local law labels are initially independent---induces an effective Potts overlap interaction that drives collective law unification across a first-order transition. Exact counterexamples delimit where these conclusions fail under non-product references or separately normalized conditionals. The glossary below summarizes the shared notation across this paper, companion Paper~I (finite discrete order and memory selection), and the TongWorld monograph.
+
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
 \toprule
@@ -755,6 +762,8 @@ Free-energy crossing slopes on log axes &
 \end{tabularx}
 \end{table}
 \subsection{Related work}
+Foundational ensemble frameworks ask how effective laws emerge from timeless mathematical or computational spaces, spanning Tegmark's mathematical universe \cite{tegmark2008}, Schmidhuber's algorithmic priors and Speed Prior \cite{schmidhuber2000}, M\"uller's observer-state induction and algorithmic idealism \cite{muller2020,muller2026}, and ruliological sampling of computational space \cite{rickles2023}. The continuous torus ensemble studied here isolates the statistical-mechanical core of that question: rather than positing an uncomputable universal prior or an unconstrained anthropic measure, it analyzes an explicitly integrable joint configuration--law distribution where symmetry degeneracies, conditional-normalization erasure, and first-order law unification can be proved and audited directly in Lean~4 (complementing automated diagrammatic reasoning in discrete foundations \cite{gorard2021}).
+
 Mean-field statistical mechanics treats entropy and empirical order through
 large deviations \cite{ellis,dz,kn}. The Fourier competition here adds a law
 variable to that variational problem. Joint evidence distinguishes that
@@ -1069,5 +1078,11 @@ Section~\ref{sec:joint-critical}.\\
 \bibitem{mori} F. Mori and A. Mochizuki. Expected number of fixed points in Boolean networks with arbitrary topology. \textit{Physical Review Letters} 119, 028301 (2017). \href{https://doi.org/10.1103/PhysRevLett.119.028301}{DOI}.
 \bibitem{lupoxy} C. Lupo. Critical properties of disordered XY model on sparse random graphs. Ph.D. thesis (2017). \href{https://arxiv.org/abs/1706.08899}{arXiv}.
 \bibitem{elliswang} R. S. Ellis and K. Wang. Limit theorems for the empirical vector of the Curie--Weiss--Potts model. \textit{Stochastic Processes and their Applications} 35, 59--79 (1990). \href{https://doi.org/10.1016/0304-4149(90)90122-9}{DOI}.
+\bibitem{schmidhuber2000} J. Schmidhuber. Algorithmic theories of everything (2000). \href{https://arxiv.org/abs/quant-ph/0011122}{arXiv:quant-ph/0011122}.
+\bibitem{tegmark2008} M. Tegmark. The mathematical universe. \textit{Foundations of Physics} 38, 101--150 (2008). \href{https://doi.org/10.1007/s10701-007-9186-9}{DOI}. \href{https://arxiv.org/abs/0704.0646}{arXiv:0704.0646}.
+\bibitem{muller2020} M. P. M\"uller. Law without law: from observer states to physics via algorithmic information theory. \textit{Quantum} 4, 301 (2020). \href{https://doi.org/10.22331/q-2020-07-20-301}{DOI}. \href{https://arxiv.org/abs/1712.01826}{arXiv:1712.01826}.
+\bibitem{muller2026} M. P. M\"uller. Algorithmic idealism: what should you believe to experience next? \textit{Foundations of Physics} 56, 11 (2026). \href{https://doi.org/10.1007/s10701-026-00913-1}{DOI}. \href{https://arxiv.org/abs/2412.02826}{arXiv:2412.02826}.
+\bibitem{rickles2023} D. Rickles, H. Elshatlawy, and X. D. Arsiwalla. Ruliology: linking computation, observers and physical law (2023). \href{https://arxiv.org/abs/2308.16068}{arXiv:2308.16068}.
+\bibitem{gorard2021} J. Gorard, M. Namuduri, and X. D. Arsiwalla. Fast automated reasoning over string diagrams using multiway causal structure (2021). \href{https://arxiv.org/abs/2105.04057}{arXiv:2105.04057}.
 \end{thebibliography}
 \end{document}

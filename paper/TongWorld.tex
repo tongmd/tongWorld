@@ -18,10 +18,11 @@
 \hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,pdftitle={TongWorld: The Structure of Possible Worlds},pdfauthor={Tong Zhang}}
 \pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{TongWorld}}\fancyhead[R]{\small Theoretical framework}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
 \setlength{\parindent}{1.2em}\setlength{\parskip}{2pt plus 1pt}\setlength{\textfloatsep}{15pt plus 3pt minus 4pt}
+\makeatletter\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}}\makeatother
 \allowdisplaybreaks[2]
 \newtheorem{proposition}{Proposition}[section]
 \newtheorem{theorem}[proposition]{Theorem}
-\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}\newtheorem{hypothesis}[proposition]{Hypothesis}
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}\newtheorem{hypothesis}[proposition]{Hypothesis}\newtheorem{example}[proposition]{Example}
 \theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
 \newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Prob}{\mathbb P}\newcommand{\tr}{\operatorname{Tr}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\KL}{D_{\mathrm{KL}}}\newcommand{\Ocal}{\mathcal O}\newcommand{\Wcal}{\mathcal W}\newcommand{\Fcal}{\mathcal F}\newcommand{\Hcal}{\mathcal H}\newcommand{\Dcal}{\mathcal D}
 \tikzset{nodebox/.style={draw=ink!65,fill=ink!4,rounded corners=2pt,align=center,inner sep=7pt,font=\small,minimum height=12mm},hypbox/.style={nodebox,draw=amber,fill=amber!7},resbox/.style={nodebox,draw=teal,fill=teal!7},arr/.style={-{Stealth[length=2mm]},thick,draw=slate},hyp/.style={arr,dashed,draw=amber}}
@@ -43,32 +44,25 @@
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-Compatibility and resource constraints select statistical structure in
-specified relational ensembles. Finite tasks distinguish acyclic order
-from feedback that supports memory. Continuous angular ensembles select
-ordered configurations and can correlate initially independent local law
-labels. Identifiability counterexamples delimit these conclusions.
-Reductions on supplied representations give spectral pruning, exact
-conditional variational identities and local generators under separate
-hypotheses. Internal records can change the selected measure, and persisting
-records can restore exact transfer composition on an enlarged space.
-Quantum phase, physical geometry and gravitational dynamics require
-additional structures. We state the mathematical implications and the
-conditions under which they hold.
+Why do observers embedded in a timeless ensemble of mathematical or relational structures encounter acyclic dependency order, unified effective laws, and low-dimensional physical geometry rather than unstructured noise? We formulate this inverse problem as conditional statistical mechanics over static relational ensembles weighted by operational compatibility and resource cost, without assuming an external clock or exogenous update rule. On the discrete side, finite local intervention tasks separate acyclic order from cyclic feedback: in the complete tournament ensemble, operational observer selection produces a sharp Poisson trimer window at $2n^3\log n$, generalizes across finite transitive permutation groups through the derangement fraction $\kappa_\Gamma$, exhibits a $(1-\alpha)^{-1}$ critical divergence near observer-measure neutrality controlled by Burnside relative entropy, and balances autonomous memory against consistency through an exact hard-trimer equation of state. On the continuous side, angular compatibility ensembles undergo circle crystallization with quartic critical fluctuations, select pure Fourier laws, and induce a Potts overlap coupling that unifies initially independent local law labels across a first-order transition. Alongside these positive mechanisms, exact no-go theorems delimit what conditioning cannot establish on its own, including anthropic non-identifiability under unconstrained priors, machine dependence of complexity costs, conditional-normalization erasure of law evidence, finite-rank geometric obstructions, and diagonal phase non-identifiability. Conditional reductions then specify the additional structures required for variational renormalization, shared clocks, Lorentzian causal geometry, Osterwalder--Schrader reflection positivity, quantum phase topology, and Einstein--Hilbert stationarity. The mathematical backbone is audited in Lean~4 (1,464 public theorems across 181 modules, 4,007 kernel theorem declarations, zero \texttt{sorry}, zero custom axioms), keeping proved theorems, conditional reconstructions, no-go bounds, and open physical conjectures explicitly separated.
 \end{abstract}
+
+\noindent\textbf{Keywords:} relational physics, observer selection, algorithmic priors, causal partial orders, statistical mechanics of configuration space, variational renormalization, reflection positivity, formal verification (Lean~4).
+
 \setcounter{tocdepth}{2}
 \begingroup\small\tableofcontents\endgroup
-\FloatBarrier
+\clearpage
 \part{Foundations}
 \section{Introduction and scope}
-A relational configuration specifies an assignment and its constraints.
-A probability law on configurations can be defined without an external
-clock. The question is which patterns support records, prediction and
-intervention under explicitly specified tasks and resources.
+A relational configuration specifies a collection of variables together with the constraints linking them, without presupposing an external time parameter or an exogenous update schedule. A central foundational question---shared by mathematical-universe proposals \cite{tegmark2008}, algorithmic theories of everything \cite{schmidhuber2000}, observer-centered algorithmic induction \cite{muller2020,muller2026}, and computational pregeometry \cite{wolfram2020,rickles2023}---is which structures within a timeless ensemble support persistent records, reliable prediction, and feasible local intervention, and which macroscopic regularities follow purely from conditioning on such operational capabilities.
 
-The mechanism studied here is the cost of maintaining consistency under local changes. A directed cycle can demand that a Boolean variable equal its own complement. Repairing that task requires replacing an equation. A common order supports forward evaluation without such a replacement. We turn this difference into an explicit selection theorem over all tournaments, including every cyclic orientation. The observer can choose any clamp set and any satisfying assignment. The proof derives the success difference from the equations and the available control resources.
+The core mechanism developed in this monograph is the competition between \emph{consistency} and \emph{memory} under finite local constraints. Before introducing general ensembles, a minimal three-vertex illustration exposes the entire phenomenon.
 
-Observer-based reconstructions already have a mathematical foundation. M\"uller derives the appearance of computable laws from universal induction over observer states \cite{muller2020}. TongWorld's finite selection result fixes a different operational experiment. It samples local mechanisms and budgets independently, then conditions the complete world ensemble on feasible interventions. The theory of cyclic structural causal models supplies the relevant distinction between graph structure and solvability \cite{bongers2021}. Our construction connects that distinction to an explicit world-selection bound and a recovered common rank.
+\begin{example}[Cyclic frustration versus acyclic evaluation]\label{ex:tri-frustration}
+Consider three binary variables $x_1,x_2,x_3\in\{0,1\}$ governed by directed local update equations $x_v = F_v(\mathrm{pa}(v))$. On an acyclic chain $1\to 2\to 3$, every choice of local Boolean rules admits a unique global assignment by forward evaluation, requiring zero external interventions (clamps), but the network cannot store an autonomous bit without an external input. On a directed three-cycle $1\to 2\to 3\to 1$, choosing copy rules $x_2=x_1,\ x_3=x_2,\ x_1=x_3$ yields two consistent fixed points and stores one autonomous bit; yet reversing a single sign to $x_1=\neg x_3$ produces the contradiction $x_1=\neg x_1$, which has no global solution unless the observer spends an intervention budget to clamp and replace an equation.
+\end{example}
+
+We turn this finite operational asymmetry into an explicit selection theory across complete ensembles of relational worlds, including every cyclic orientation, and then couple the resulting statistical selection to continuous law competition, multiscale coarse-graining, and conditional physical reconstructions. Rather than asserting that observer existence alone derives all of physics, we pair every positive theorem with sharp no-go obstructions so that the boundary between proved mathematical consequences and physical hypotheses remains transparent.
 
 \begin{figure}[htbp]
 \centering
@@ -85,12 +79,31 @@ The dashed link marks the hypothesis that observer selection favors the structur
 \label{fig:framework}
 \end{figure}
 
-Paper I \cite{orderselection} treats graph interventions, memory and
-the full tournament window. Paper II \cite{lawselection} develops
-prior identifiability, continuous crystallization, Fourier law selection
-and critical fluctuations. The present monograph develops the mathematical
-conditions for multiscale and physical reconstruction.
-The finite theorem provides a starting point for the broader inverse problem. Section~\ref{sec:temporal-selection} derives common-order selection under the stated task law. The later clock and geometry constructions ask which additional response laws turn that order into measurable duration and spacetime intervals. Quantum and gravitational reconstructions impose their own operator and geometric premises. The common question is which of those premises can themselves be selected by a specified observer task.
+\subsection{Related work and positioning}\label{sec:related-work}
+TongWorld sits at the intersection of three research programs that treat physical law, spacetime order, and observation as emergent properties of abstract mathematical or computational ensembles. Positioning the framework along these three axes clarifies what is inherited, what is replaced, and which new obstructions are resolved.
+
+\paragraph{Mathematical and algorithmic world ensembles.}
+Tegmark's Mathematical Universe Hypothesis (MUH) and Computable Universe Hypothesis (CUH) identify physical reality with abstract mathematical structures, distinguishing an external timeless ``bird's view'' from the internal ``frog's view'' of self-aware substructures \cite{tegmark2008}. However, assigning uniform statistical weight to infinitely many mathematical structures is ill-defined, and Theorem~\ref{thm:no-go} below formalizes the resulting identifiability failure: with an unconstrained base measure, anthropic conditioning can reproduce any target distribution on candidate worlds. Schmidhuber's \emph{Algorithmic Theories of Everything} narrows the ensemble to formally describable bitstrings and spans a spectrum of algorithmic priors---from nonhalting generalized Kolmogorov complexities and cumulatively enumerable measures to the resource-bounded \emph{Speed Prior} $S$ derived from Levin universal search \cite{schmidhuber2000}. TongWorld's resource-sensitive weights in Section~\ref{sec:resource-measures} adopt this resource-oriented spirit, while highlighting two obstructions: universal-machine invariance constants matter when comparing single laws (Section~\ref{sec:identifiability}), and defining a prior via execution runtime presupposes an external clock convention that static constraint graphs do not supply. M\"uller takes a complementary first-person turn in \emph{Law without law} \cite{muller2020} and \emph{Algorithmic idealism} \cite{muller2026}, replacing an objective external universe with Solomonoff induction over momentary observer states (``self states'') to derive emergent regularities and dissolve Boltzmann-brain measure paradoxes. TongWorld diverges in two concrete respects: it requires a \emph{joint intersubjective intervention interface} shared across embedded observers rather than private single-agent transitions (Section~\ref{sec:realization}), and it replaces uncomputable universal induction with finite, calculable operational likelihoods over static graph and configuration ensembles---connecting cyclic structural causal models \cite{bongers2021} to explicit finite-sample concentration bounds and sharp phase transitions.
+
+\paragraph{Discrete relational structures, rulial sampling, and emergent causal order.}
+A parallel line of work builds spacetime and physical law from discrete combinatorial substrates. Wolfram's Physics Project models fundamental evolution via hypergraph rewriting rules, multiway systems, and the \emph{Ruliad}---the entangled limit of all possible computations---explored concretely across Turing-machine rule space \cite{wolfram2020,wolfram2021}. Rickles, Elshatlawy, and Arsiwalla develop \emph{Ruliology} as a computational form of modal realism in which physical laws arise from how computationally bounded observers sample rulial space \cite{rickles2023}. Closer to Lorentzian geometry, Gorard's \emph{Algorithmic Causal Sets} bridges hypergraph rewriting to causal set theory \cite{surya2019}, showing how causal invariance and multiway evolution relate to conformal partial orders, dimension estimators, and discrete gravitational actions \cite{gorard2020}. TongWorld shares this pregeometric ambition and meets causal-set geometry at the partial-order interface in Section~\ref{sec:causal-geometry}, yet reverses the starting assumption: rewriting formalisms presuppose an exogenous discrete update step from which an acyclic causal graph is generated, whereas TongWorld starts from timeless constraint ensembles containing arbitrary directed cycles and \emph{derives} common dependency order and modular hierarchies via statistical selection under finite repair budgets.
+
+\paragraph{Formal verification and automated reasoning in foundations.}
+Gorard, Namuduri, and Arsiwalla connect multiway causal structure to automated theorem proving over categorical string diagrams \cite{gorard2021}, demonstrating how discrete causal structures can organize formal deduction. TongWorld engages formal methods in the complementary direction: rather than using multiway evolution as a prover, we use the Lean~4 proof kernel as an independent audit layer for foundational physics reconstructions. Every finite selection bound, continuous crystallization threshold, Potts law-unification identity, and no-go counterexample in the formal baseline is type-checked against standard logical axioms with zero \texttt{sorry} and zero custom axioms (Appendix~\ref{app:lean}), separating proved mathematics from physical conjecture at the declaration level.
+
+\subsection{Outline of main results and reader's guide}\label{sec:outline}
+TongWorld is organized as a five-part monograph accompanied by two focused standalone papers---Paper~I \cite{orderselection} (discrete order, memory, and the full tournament critical window) and Paper~II \cite{lawselection} (continuous configuration-space crystallization, Fourier law competition, and heterogeneous Potts unification). Readers with different backgrounds can navigate directly to their area of interest:
+
+\begin{itemize}
+\item \textbf{Foundations and no-go boundaries (Part~I, Sections~1--6):} Defines timeless relational worlds, resource-sensitive measures, operational observers, variational selection, and the Price covariance identity for world selection, followed by exact identifiability obstructions (anthropic non-identifiability, machine dependence, memory-capacity ambiguity, and Haar-symmetry degeneracy).
+\item \textbf{Discrete and continuous statistical selection (Part~II, Sections~7--10):} Develops finite operational order selection over tournaments and sparse graphs, hierarchical and modular memory crystallization, the $2n^3\log n$ full-tournament Poisson window and $(1-\alpha)^{-1}$ observer-measure universality from Paper~I \cite{orderselection}, and continuous $(S^1)^n$ crystallization, Fourier kernel competition, and Potts-coupled law unification from Paper~II \cite{lawselection}.
+\item \textbf{Multiscale reductions and geometry (Part~III, Sections~11--14):} Derives exact Gaussian variational renormalization semigroups, hierarchical conditional-Gibbs identities with myopic counterexamples, Witten-Laplacian localization on crystallized configuration spaces, and relational homology obstructions.
+\item \textbf{Observers, clocks, and causal geometry (Part~IV, Sections~15--21):} Studies endogenous nested records, minimal logical depth, ergodic and rank-one shared clock reconstruction, discrete causal diamonds, $1+1$ Lorentz order-volume rigidity, observer-weighted Osterwalder--Schrader (OS) reflection positivity, and persistent-record Markov dilation.
+\item \textbf{Conditional quantum, gauge, and gravitational reconstructions (Part~V, Sections~22--27):} Formulates reflection-positive transfer evolution, quantum predictive compression, Hermitian causal cones, phase-identifiability counterexamples and finite topological-code controls, endpoint-defect gauge structure, conditional Einstein--Hilbert stationarity, and open universality tests.
+\item \textbf{Derivations and Lean~4 audit (Appendices):} Supplies complete self-contained proofs, finite physical models, and the module-level Lean~4 verification map (Appendix~\ref{app:lean}).
+\end{itemize}
+
+The finite theorem provides a starting point for the broader inverse problem. Section~\ref{sec:temporal-selection} derives common-order selection under the stated task law. The later clock and geometry constructions ask which additional response laws turn that order into measurable duration and spacetime intervals. Quantum and gravitational reconstructions impose their own operator and geometric premises. The common question across all five parts is which of those premises can themselves be selected by a specified observer task, and where additional physical inputs are provably indispensable.
 
 \section{Relational foundations}
 \subsection{Timeless configurations}
@@ -105,7 +118,7 @@ The notation does not designate any variable as a physical time coordinate. Nor 
 
 Recursive programs, grammars, and fractals supply examples of descriptions with very large realizations and small specification length. Repeated subgraphs can share a code or a computational operation. This is a potential saving in description length, not automatically a saving in the physical cost of storing each instantiated copy. A digital description of a continuous process, for instance, may impose a precision cost that an idealized analog primitive does not. Conversely, ideal continuous variables may encode unbounded information unless finite precision and noise are imposed. A fair comparison must state these constraints explicitly.
 
-\subsection{Resource-sensitive measures}
+\subsection{Resource-sensitive measures}\label{sec:resource-measures}
 Let $U$ be a fixed description language or primitive machine, $K_U(W)$ a prefix description length in bits, $M_U(W)$ a specified memory measure, and $C_U(W)$ a specified operation count. We can assign a dimensionless cost
 \begin{equation}
  E_U(W)=(\ln 2)K_U(W)+\beta_M M_U(W)+\beta_C C_U(W),
@@ -116,11 +129,11 @@ where the coefficients convert resource units into log weights. The resource pri
  \pi_N(W)=Z_{0,N}^{-1}\mu_{0,N}(W)e^{-E_U(W)}.
  \label{eq:prior}
 \end{equation}
-A base measure and a complexity prior must not count the same code multiplicity twice. One option is to count each distinct description once before penalizing its length; another is to sum over prefix programs directly. The two choices need not agree. In this paper, Eq.~\eqref{eq:prior} is a model assumption, not a physical law or a consequence of anthropic reasoning. No physical time is needed to count nodes or gates in a finite constraint realization. A cost based on elapsed execution time, by contrast, would require an additional clock convention.
+Equation~\eqref{eq:cost} interpolates between pure description-length weighting ($\beta_M=\beta_C=0$, corresponding to Solomonoff--Kolmogorov algorithmic probability) and resource-penalized ensembles in the spirit of Schmidhuber's Speed Prior, which weights computable histories jointly by program length and runtime via Levin complexity \cite{schmidhuber2000}. A base measure and a complexity prior must not count the same code multiplicity twice. One option is to count each distinct description once before penalizing its length; another is to sum over prefix programs directly. The two choices need not agree. In this paper, Eq.~\eqref{eq:prior} is a model assumption, not a physical law or a consequence of anthropic reasoning. Crucially, no physical time is needed to count nodes, gates, or repair interventions in a finite constraint realization; a cost based on elapsed execution time, by contrast, already imports a clock convention.
 
-The intuition of a lazy world builder is therefore best formulated as a hypothesis about the measure on possible realizations, not as a claim that the physical action equals the number of computation steps. Different native instruction sets and resource weights can favor different worlds. The question is whether the macroscopic effective theory can be robust to these choices.
+The intuition of a resource-frugal world ensemble is therefore best formulated as an explicit hypothesis about the measure on possible realizations, not as a claim that the physical action equals a count of computation steps. Different native instruction sets and resource weights can favor different worlds. The mathematical question is whether macroscopic effective regularities remain robust across these choices.
 
-\subsection{Realization and consistency}
+\subsection{Realization and consistency}\label{sec:realization}
 Let $h$ be a record accessible to an observer, $a$ an admissible intervention, and $y$ a possible result. The relevant interface is a kernel $P(y\mid h,\mathrm{do}(a))$. A first-person simulator need only preserve this interface if it is to be indistinguishable to that observer at the chosen resolution. Two microstates $x,x'$ are observationally equivalent when all permitted experiments give identical probabilities:
 \begin{equation}
  x\sim x'\iff P(y\mid x,\mathrm{do}(a))=P(y\mid x',\mathrm{do}(a))\quad\forall a,y.
@@ -129,7 +142,7 @@ The experiments here may be complete finite protocols, not just single measureme
 \begin{equation}
  H(Z)\leq H(R).
 \end{equation}
-This is a basic minimal sufficient-state argument related to computational mechanics \cite{shalizi2001}. It does not prove optimality over arbitrary stochastic or quantum realizations. Furthermore, if many observers share a world, their joint predictions must be compatible. Preserving each marginal experience separately is insufficient to preserve later comparison of records, correlated experiments, and interventional consistency. TongWorld therefore requires a joint interface, not an independent private dream for every observer.
+This is a basic minimal sufficient-state argument related to computational mechanics \cite{shalizi2001}. It does not prove optimality over arbitrary stochastic or quantum realizations. Furthermore, if many observers share a world, their joint predictions must be compatible. Preserving each marginal experience separately---as in purely first-person transition laws over isolated observer states \cite{muller2020,muller2026}---is insufficient to preserve later comparison of records, correlated experiments, and interventional consistency. TongWorld therefore requires a joint intersubjective interface rather than an independent private dream for every observer.
 
 \section{Configuration and law measures}
 \begin{center}\small
@@ -319,16 +332,16 @@ Thus stronger resource penalties lower the mean cost, and variability controls t
 \end{equation}
 Appendix~\ref{app:statistical-structure} derives these relations, proves global monotonicity and convexity, and states the reference-measure condition needed for an entropy response law.
 
-\section{Probability and identifiability}
+\section{Probability and identifiability}\label{sec:identifiability}
 The inverse-weight construction identifies the role of the reference measure in the conditional ensemble.
 
 \begin{theorem}[Anthropic non-identifiability]\label{thm:no-go}
 Let a finite candidate class contain worlds $W_i$ with $L_i=P(\Ocal\mid W_i)>0$ and finite costs $E_i$. If the base measure is unconstrained, then every probability distribution $q_i$ on these worlds is the observer-conditioned distribution for some base measure, even at fixed costs.
 \end{theorem}
 \begin{proof} Choose $\mu_{0,i}=Z^{-1}q_i e^{E_i}/L_i$. In the observer posterior, the unnormalized weight $\mu_{0,i}e^{-E_i}L_i$ is proportional to $q_i$. Normalization gives the required distribution. \end{proof}
-For infinite classes, the analogous construction requires integrability. The finite counterexample already establishes that no unique physical laws follow from unspecified base measure, observer likelihood and cost. The inverse-weight construction permits changing the prior with the desired posterior. The selection limit in Theorem~\ref{thm:ts-main} instead fixes a prior with positive ordered mass and then lets the number of independent tasks grow. The two quantifier orders answer different questions. Further obstructions identify which resource assumptions need operational content.
+For infinite classes, the analogous construction requires integrability. The finite counterexample already establishes that no unique physical laws follow from bare existence or unspecified base measures---a precise obstruction to measure-free mathematical-universe proposals \cite{tegmark2008} as well as unspecified observer-sampling rules \cite{rickles2023}. Crucially, Theorem~\ref{thm:no-go} and the positive selection limit in Theorem~\ref{thm:ts-main} differ in quantifier order: the inverse-weight construction changes the prior after fixing the desired posterior, whereas Theorem~\ref{thm:ts-main} fixes a prior with positive ordered mass first and then lets the number of independent operational tasks grow. Further obstructions identify which algorithmic and resource assumptions need operational content.
 
-\paragraph{Machine dependence.} A universal prefix machine $U_*$ can be defined by $U_*(0)=W_*$ and $U_*(1p)=U(p)$ on valid programs $p$ of an existing prefix machine. A chosen finitely describable world then has a one-bit description under a universal machine. Appendix~\ref{app:computational-countermodels} constructs the partial recursive interpreter and its compiler explicitly. The invariance theorem for Kolmogorov complexity bounds differences between fixed machines by constants, but those constants can matter for choosing a single law. Treating a complex instruction as primitive similarly alters operation count unless the cost of the instruction set itself is charged. The apparent distinction between analog native operations and digital virtualization motivates a more principled resource model, rather than resolving this dependence by fiat.
+\paragraph{Machine dependence.} A universal prefix machine $U_*$ can be defined by $U_*(0)=W_*$ and $U_*(1p)=U(p)$ on valid programs $p$ of an existing prefix machine. A chosen finitely describable world then has a one-bit description under a universal machine. Appendix~\ref{app:computational-countermodels} constructs the partial recursive interpreter and its compiler explicitly. The invariance theorem for Kolmogorov complexity---which underpins algorithmic priors from Solomonoff induction to Schmidhuber's generalized complexities and Speed Prior \cite{schmidhuber2000}---bounds differences between fixed universal machines by additive constants, but those constants can decisively flip the ranking of individual finite laws. Treating a complex instruction as primitive similarly alters operation count unless the cost of the instruction set itself is charged. The apparent distinction between analog native operations and digital virtualization motivates a more principled resource model, rather than resolving this dependence by fiat.
 
 \paragraph{Memory capacity.} Suppose the answers to a complete query family distinguish worlds, and an observer has $m$ memory states. Exact retrieval on a set $S$ requires $|S|\leq m$ because the encoding must be injective there. Conversely, an unrestricted decoder can store a lookup table for any such subset. Every subset with $m$ worlds can be exactly the success set of a capacity-optimal code. A memory-state budget alone therefore leaves the semantic identity of the preferred subset undetermined when decoder description length and acquisition cost are uncharged. Appendix~\ref{app:memory-obstruction} proves both directions. The intervention task in Section~\ref{sec:temporal-selection} specifies a resource that the observer must use to change inconsistent equations.
 
@@ -919,7 +932,7 @@ A reversible copy operation $(X,M)\mapsto(X,M\oplus X)$ acting on an initially b
 
 If an involution $\Theta$ reverses all candidate orientations, and the prior, cost, and observer likelihood are invariant under $\Theta$, then $P(W\mid\Ocal)=P(\Theta W\mid\Ocal)$. The ensemble has no selected global orientation. It may nevertheless contain oriented observers in symmetry-related regions. Selection of one universal arrow requires a non-symmetric boundary or a specification of spontaneous symmetry breaking. The subjective feeling of passage remains a separate explanatory question.
 
-\section{Conditional causal geometry}
+\section{Conditional causal geometry}\label{sec:causal-geometry}
 \subsection{Local dependency order}
 Consider a static directed network of nodes $(n,j)\in\mathbb Z^2$ with edges from $(n,j)$ to $(n+1,j+\delta)$ for $\delta\in\{-1,0,1\}$. The coordinates initially label only dependencies. If each edge permits a possible information influence, the transitive closure yields
 \begin{equation}
@@ -991,7 +1004,7 @@ In $D=d+1$ dimensional Minkowski spacetime, write the proper interval length as 
  V_D(s)=2v_d\int_0^{s/2} r^d\,dr=\frac{v_d}{D2^{D-1}}s^D.
  \label{eq:volume}
 \end{equation}
-For a Poisson sprinkling of density $\rho$, $\E N=\rho V_D$ and $\mathrm{Var}(N)=\rho V_D$. In $D=4$, $V_4=\pi s^4/24$, so $s\simeq(24N/(\pi\rho))^{1/4}$ at large count. This extends the counting idea provided the Minkowski order and invariant density are given. Causal-set theory addresses how a causal order and volume may recover continuum geometry \cite{surya2019}; the causal order determines a conformal structure under suitable causality conditions, and volume fixes its conformal factor. It is not true that every partial order approximates a smooth Lorentzian manifold.
+For a Poisson sprinkling of density $\rho$, $\E N=\rho V_D$ and $\mathrm{Var}(N)=\rho V_D$. In $D=4$, $V_4=\pi s^4/24$, so $s\simeq(24N/(\pi\rho))^{1/4}$ at large count. This extends the counting idea provided the Minkowski order and invariant density are given. Causal-set theory addresses how a causal order and volume may recover continuum geometry \cite{surya2019}; the causal order determines a conformal structure under suitable causality conditions, and volume fixes its conformal factor. Algorithmic causal-set approaches further generate such partial orders dynamically from hypergraph rewriting and link causal invariance to conformal symmetry \cite{wolfram2020,gorard2020}. In TongWorld, by contrast, acyclic partial orders are selected statistically from timeless ensembles containing arbitrary cycles (Section~\ref{sec:temporal-selection}), and it remains a nontrivial requirement that a selected partial order approximate a smooth Lorentzian manifold.
 
 The local propagation speed of a physical field also requires a common geometry and field dynamics. Assume a massless unbroken $U(1)$ gauge field with the lowest-derivative Maxwell action on that metric (using $x^0=ct$):
 \begin{equation}
@@ -1462,11 +1475,11 @@ Universal convergence & Conjecture & Prove dominance of the required universalit
 \end{table}
 
 \subsection{Conclusions}
-Limited control resources select a common dependency order in the finite ensemble constructed here. The mechanism has an operational cause. Cyclic worlds admit local tasks whose equations contradict one another, and resolving those contradictions consumes intervention resources. Ordered worlds evaluate every task without repair. Independent successful tasks therefore concentrate the world distribution on the ordered class, overcoming its small initial fraction under the uniform prior. The selected rank applies to all supported tasks and is unchanged by renaming variables. At positive zero-budget mass, autonomous memory can favor disjoint cyclic triples while preserving a total macroscopic order. Recursive grouping adds nesting scales through a new tournament on the blocks at each scale.
+This monograph develops a concrete, falsifiable middle ground within the literature on mathematical and algorithmic ensembles \cite{tegmark2008,schmidhuber2000,muller2020,muller2026,wolfram2020,gorard2020,rickles2023}. Rather than assigning an ill-defined uniform measure to all mathematical structures, delegating physical regularity to uncomputable universal Turing priors, or presupposing exogenous discrete update steps, TongWorld analyzes what finite operational compatibility and resource constraints actually select inside explicitly specified timeless ensembles---and pairs every positive theorem with sharp identifiability obstructions.
 
-The result survives changes in positive intervention prices and independent local sampling probabilities. Its negative controls identify the roles of task diversity and scarce control. Sufficient resources for every task remove the advantage, as do local rules that always admit a common constant solution. Memory capacity alone also fails to identify which semantic world class should be favored.
+Three structural conclusions are established in full rigor and audited in Lean~4. First, limited control resources select a common dependency order in finite directed ensembles: cyclic worlds admit local tasks whose equations contradict one another and consume intervention budgets, whereas ordered worlds evaluate every local task without repair. Independent successful tasks therefore overcome the exponentially small prior fraction of acyclic graphs, yielding an exact $2n^3\log n$ Poisson trimer window and a $(1-\alpha)^{-1}$ critical divergence across finite transitive permutation groups \cite{orderselection}. Introducing autonomous memory stabilizes disjoint cyclic triples inside a total macroscopic condensation order, while sparse filtrations sustain nested cyclic quotients across scales. Second, in continuous angular ensembles, compatibility conditioning drives circle crystallization with quartic critical fluctuations, selects pure Fourier laws, and induces a dense Potts overlap interaction that unifies initially independent local law labels across a first-order transition \cite{lawselection}. Third, explicit no-go theorems---covering unconstrained anthropic priors, universal-machine constants, conditional-normalization erasure, finite-rank geometry, and diagonal quantum phases---delimit precisely where statistical selection stops and where additional structural inputs must enter.
 
-A common logical order supplies a coordinate for the stipulated dependencies. The remaining constructions show how calibrated responses, causal volume, and operator structure yield duration and conditional physical laws. Establishing that those additional structures are themselves typical requires further specified selection mechanisms. TongWorld now contains a proved finite case in which operational usefulness changes world structure, together with mathematical conditions for pursuing that question beyond the order model.
+A common dependency order supplies a coordinate for stipulated dependencies, while the conditional reconstructions in Parts~III--V specify how calibrated responses, causal-diamond volumes, reflection-positive transfer operators, persistent records, and local metric actions yield duration, Lorentzian causal geometry, unitary evolution, and Einstein--Hilbert stationarity. Turning those conditional bridges into endogenous selection theorems---and testing whether diverse microscopic ensembles converge to a common macroscopic universality class (Eq.~\eqref{eq:universality})---remains the central open program of TongWorld.
 \clearpage
 
 \appendix
@@ -1578,7 +1591,7 @@ Theorem declaration & Line \\ \midrule
 
 \clearpage
 \section{Formal proof companion}\label{app:lean}
-The companion library is pinned to Lean and mathlib v4.19.0. The audited baseline
+The companion library is pinned to Lean and mathlib v4.19.0. Whereas multiway causal rewriting has been applied to organize automated diagrammatic theorem proving \cite{gorard2021}, TongWorld uses an independent interactive proof kernel to certify the mathematical backbone of its selection theorems, statistical-mechanical phase transitions, and no-go obstructions. The audited baseline
 contains 1,464 public theorems across 181 Lean~4 modules, 4,007 kernel theorem
 declarations, and 5,078 safe declarations with zero proof placeholders and zero
 custom axioms. Its declarations
@@ -1652,7 +1665,15 @@ The finite intervention theorem establishes selection of common dependency order
 \bibitem{lovelock1971} D. Lovelock. The Einstein tensor and its generalizations. \emph{Journal of Mathematical Physics} 12, 498--501 (1971). \href{https://doi.org/10.1063/1.1665613}{doi:10.1063/1.1665613}.
 \bibitem{price1970} G. R. Price. Selection and covariance. \emph{Nature} 227, 520--521 (1970). \href{https://doi.org/10.1038/227520a0}{doi:10.1038/227520a0}.
 \bibitem{bongers2021} S. Bongers, P. Forr\'e, J. Peters, and J. M. Mooij. Foundations of structural causal models with cycles and latent variables. \emph{The Annals of Statistics} 49(5), 2885--2915 (2021). \href{https://doi.org/10.1214/21-AOS2064}{doi:10.1214/21-AOS2064}.
-\bibitem{muller2020} M. P. M\"uller. Law without law: from observer states to physics via algorithmic information theory. \emph{Quantum} 4, 301 (2020). \href{https://doi.org/10.22331/q-2020-07-20-301}{doi:10.22331/q-2020-07-20-301}.
+\bibitem{muller2020} M. P. M\"uller. Law without law: from observer states to physics via algorithmic information theory. \emph{Quantum} 4, 301 (2020). \href{https://doi.org/10.22331/q-2020-07-20-301}{doi:10.22331/q-2020-07-20-301}. \href{https://arxiv.org/abs/1712.01826}{arXiv:1712.01826}.
+\bibitem{muller2026} M. P. M\"uller. Algorithmic idealism: what should you believe to experience next? \emph{Foundations of Physics} 56, 11 (2026). \href{https://doi.org/10.1007/s10701-026-00913-1}{doi:10.1007/s10701-026-00913-1}. \href{https://arxiv.org/abs/2412.02826}{arXiv:2412.02826}.
+\bibitem{schmidhuber2000} J. Schmidhuber. Algorithmic theories of everything (2000). \href{https://arxiv.org/abs/quant-ph/0011122}{arXiv:quant-ph/0011122}.
+\bibitem{tegmark2008} M. Tegmark. The mathematical universe. \emph{Foundations of Physics} 38, 101--150 (2008). \href{https://doi.org/10.1007/s10701-007-9186-9}{doi:10.1007/s10701-007-9186-9}. \href{https://arxiv.org/abs/0704.0646}{arXiv:0704.0646}.
+\bibitem{wolfram2020} S. Wolfram. A class of models with the potential to represent fundamental physics. \emph{Complex Systems} 29(2), 107--536 (2020). \href{https://doi.org/10.25088/ComplexSystems.29.2.107}{doi:10.25088/ComplexSystems.29.2.107}. \href{https://arxiv.org/abs/2004.08210}{arXiv:2004.08210}.
+\bibitem{wolfram2021} S. Wolfram. Exploring rulial space: the case of Turing machines (2021). \href{https://arxiv.org/abs/2101.10907}{arXiv:2101.10907}.
+\bibitem{gorard2020} J. Gorard. Algorithmic causal sets and the Wolfram model (2020). \href{https://arxiv.org/abs/2011.12174}{arXiv:2011.12174}.
+\bibitem{gorard2021} J. Gorard, M. Namuduri, and X. D. Arsiwalla. Fast automated reasoning over string diagrams using multiway causal structure (2021). \href{https://arxiv.org/abs/2105.04057}{arXiv:2105.04057}.
+\bibitem{rickles2023} D. Rickles, H. Elshatlawy, and X. D. Arsiwalla. Ruliology: linking computation, observers and physical law (2023). \href{https://arxiv.org/abs/2308.16068}{arXiv:2308.16068}.
 \bibitem{multiscalevariational} T. Zhang. Archived pre-consolidation release. \href{https://github.com/tongmd/tongWorld/blob/main/paper/archive/MultiscaleVariational.pdf}{Multiscale variational manuscript}.
 \bibitem{lawselection} T. Zhang. \textit{Statistical Mechanics of Configuration Space}. \href{https://github.com/tongmd/tongWorld/blob/main/paper/ConfigurationStatisticalMechanics.pdf}{Paper II}.
 \bibitem{orderselection} T. Zhang. \textit{Order, Memory and Complexity in Constrained Systems}. \href{https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf}{Paper I}.
