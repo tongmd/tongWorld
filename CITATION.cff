@@ -22,14 +22,20 @@ preferred-citation:
   authors:
     - family-names: Zhang
       given-names: Tong
-  url: https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.pdf
+      affiliation: Fudan University
+      email: tongzhang25@m.fudan.edu.cn
+  doi: 10.5281/zenodo.25026111
+  url: https://doi.org/10.5281/zenodo.25026111
 references:
   - type: article
     title: Statistical Mechanics of Configuration Space
     authors:
       - family-names: Zhang
         given-names: Tong
-    url: https://github.com/tongmd/tongWorld/blob/main/paper/ConfigurationStatisticalMechanics.pdf
+        affiliation: Fudan University
+        email: tongzhang25@m.fudan.edu.cn
+    doi: 10.5281/zenodo.25026113
+    url: https://doi.org/10.5281/zenodo.25026113
   - type: book
     title: 'TongWorld: The Structure of Possible Worlds'
     authors:

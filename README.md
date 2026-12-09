@@ -30,8 +30,8 @@ The von Mises density gives the Witten ground state $\sqrt{\rho_h}$, and the two
 
 ## Papers and formalization
 
-- **Paper I.** [Order, Memory and Complexity in Constrained Systems](paper/OrderSelection.pdf) develops finite operational order selection, autonomous memory, modular architecture, and the full tournament Poisson window. [LaTeX](paper/OrderSelection.tex)
-- **Paper II.** [Statistical Mechanics of Configuration Space](paper/ConfigurationStatisticalMechanics.pdf) develops continuous crystallization, law identifiability and competition, critical fluctuations, sparse thresholds, and heterogeneous Fourier-flow selection. [LaTeX](paper/ConfigurationStatisticalMechanics.tex)
+- **Paper I.** [Order, Memory and Complexity in Constrained Systems](paper/OrderSelection.pdf) develops finite operational order selection, autonomous memory, modular architecture, and the full tournament Poisson window. [Zenodo DOI](https://doi.org/10.5281/zenodo.25026111) · [LaTeX](paper/OrderSelection.tex)
+- **Paper II.** [Statistical Mechanics of Configuration Space](paper/ConfigurationStatisticalMechanics.pdf) develops continuous crystallization, law identifiability and competition, critical fluctuations, sparse thresholds, and heterogeneous Fourier-flow selection. [Zenodo DOI](https://doi.org/10.5281/zenodo.25026113) · [LaTeX](paper/ConfigurationStatisticalMechanics.tex)
 - **Monograph.** [TongWorld: The Structure of Possible Worlds](paper/TongWorld.pdf) connects the foundations and statistical results to multiscale reductions, relational homology, observers, and conditional geometric, quantum and gravitational reconstructions. [LaTeX](paper/TongWorld.tex)
 - **Lean 4 library.** The [Lean sources](TongWorld/) verify statements under the hypotheses in their declarations. [Formalization guide](docs/FORMALIZATION.md) · [Axiom audit](Audit.lean)
 
