@@ -1,0 +1,169 @@
+# TongWorld research notes
+
+## What can an observation select?
+
+Let a world have prior law π and let an operational test have success likelihood ℓ(w). For an event A, conditioning gives
+
+$$
+P(A\mid S)=\frac{\int_A \ell(w)\,d\pi(w)}{\int \ell(w)\,d\pi(w)},
+\qquad P(S)>0.
+$$
+
+This identity identifies the quantity each model must derive. A likelihood constant in the world leaves the prior unchanged. If a good class has prior mass α>0 and passes all independent trials, and each competing world has per-trial success probability at most 1−ε, the posterior odds of the competitor class are at most ((1−α)/α)(1−ε)^N. Independence is conditional on the world. A budget drawn once and shared by every trial can invalidate the product.
+
+### General measurements and finite memory
+
+A reading may be a category, a real number or a vector. The number of distinct predictions available at each action is a separate modeling choice. For a compact prediction space with bounded loss uniformly continuous in the prediction, a finite grid can approximate every prediction to a prescribed loss error. The grid size determines the precision cost of a readout table. The number of context labels determines how many columns it can distinguish. [General theorem and proof](../paper/derivations/observer-general.tex)
+
+The [interactive test](https://world.stonezhang.com/#tab-observer) compares independent and shared rules. Write $p$ for the unrestricted pass probability. One rule samples unrestricted records and the other draws from the same law conditioned on passing. With equal prior weights, independently redrawing the rule gives the next record pass probability $(1+p)/2$. Sharing one rule gives $(1+p^2)/(1+p)$ after a pass and $p$ after a failure, for $0<p<1$. A test that always passes supplies no evidence.
+
+For $q$ categorical outcomes, three actions give $D=q^3$ possible profiles. Four contexts use exactly one, two, three or four distinct profiles in respectively $D$, $7D(D-1)$, $6D(D-1)(D-2)$ and $D(D-1)(D-2)(D-3)$ records. For four independent uniform readings on the unit interval, a single center fits every reading within tolerance $e$ precisely when the range is at most $t=2e$. Its probability is $4t^3-3t^4$ for $0\le t\le1$. This example uses maximum error. The general theorem treats mean loss. [Counts and exact probabilities](../experiments/observer_small_arrays_exact.json)
+
+### Observer constraints
+
+The [flagship manuscript](../paper/ObserverConstraints.tex) specifies an action–context array, how a local observer acquires its representation, and the observed and held-out coordinates. Under an independent product law a disjoint held-out block keeps its original distribution after any event measurable on the observed block. Under a mixture, disjoint row and column blocks may be independent *given the directing kernel* while the observation updates the distribution of that kernel. Predictions about new blocks require a bound on the competitor likelihood and a positive denominator for the conditioning event.
+
+Existence of a witness, counting every witness, and drawing a witness through a calibrated channel give different world likelihoods. Duplicating the encoding of just one state changes a raw witness count. A normalized channel with identical total mass for each original state is invariant under that refinement. The context register has at most 2^B states, while a binary readout table on m actions may contain m2^B further bits.
+
+A small average distortion bounds approximation error. Even one flipped bit can create a new distinct column, so exact cardinality requires zero error or a separate separation condition. A held-out test that refits a new codebook assesses representability. Transfer with a frozen readout needs a test on the same action coordinates and a declared procedure for assigning new contexts. If candidate patches overlap, the union upper bound survives but multiplying survival probabilities requires additional independence.
+
+The seeded [observer experiment](../experiments/v4_observer_constraints_results.json) uses a feasible fitted codebook. Passing certifies that a fit exists; failing a heuristic fit leaves the optimum undetermined. The five classes produced 0 successful fits among 1,500 independent-noise samples, so a conditional sample mean is unavailable. With zero successes, the exact one-sided 95% bound on the success probability is 1−0.05^(1/1500). This implies an information-cost lower bound of 6.217 nats for this fitting procedure. Its held-out reconstruction score chooses the nearest prototype using the outcomes on the probe rows.
+
+### What survives a local observer test
+
+For fixed prior and capacity, with both patch sides growing, subexponential multiplicity in the shorter side, positive prior mass strictly below the distortion threshold, and zero mass exactly on it, the posterior on the directing kernel converges in total variation to the prior restricted to the subthreshold kernels. The proof uses pointwise likelihood convergence followed by dominated convergence. A point mass at the threshold can have intermediate likelihood.
+
+For a square patch with a row-only kernel of the form $W=\delta+X\le 1/2$, the amount of near-threshold row mass determines the success scale. If $P(X\le s)=s^{\alpha+o(1)}$ with $\alpha>0$, the log cost of one passing patch is asymptotic to $(\alpha/2)L\log L$. If $-\log P(X\le s)$ is of order $s^{-\beta}$ with $\beta>0$, the log cost is of order $L^{2(\beta+1)/(\beta+2)}$. Both conclusions include selection over the allowed codebooks. A large family of independent patches has a nontrivial chance of success when the family size compensates that cost. The [observer paper](../paper/ObserverConstraints.tex) gives the finite upper and lower bounds.
+
+### Continuous configuration space
+
+The [continuous model](../paper/ConfigurationStatisticalMechanics.tex) supplies an internal circle, product Haar reference law, candidate kernels, and an observation likelihood. Single-site rotation invariance by itself permits perfectly correlated sites. The energy–entropy comparison therefore depends on the joint law. Agreement of fourth-order scalar expansion coefficients only compares fixed directions near the origin. For a five-state clock, an odd fifth-order term is possible. A sixth-order remainder requires an additional symmetry. Global phase selection and finite-size critical amplitudes require their own estimates.
+
+In the joint critical regime with positive scaled noise v and a uniform prior over Jₙ harmonics, each high label contributes a unit evidence baseline. The summable excess over these baselines gives an exact cutoff at scale √n. A cutoff asymptotic to a positive multiple of √n leaves a positive fraction of posterior mass escaping to arbitrarily high labels. This conclusion uses the product-Haar reference and the critical scaling in the continuous manuscript.
+
+### Geometric and dynamical reconstruction
+
+The [monograph](../paper/TongWorld.tex) develops conditional constructions after specifying a metric, operators, or a variational principle. Permutation invariance of a *fixed* affinity matrix forces all off-diagonal entries to agree. Invariance of a *law* is weaker: uniformly relabeling a fixed ring produces an exchangeable law with the original ring spectrum in every realization. The ring example takes adjacency as input. Low operational rank alone determines neither locality nor a unique scaling limit. A positive reflected cut supplies an inner product after quotienting by its null space. A compatible time semigroup and its continuity require further hypotheses.
+
+## Neutrality under biased permutation labels
+
+For solution-count weighting in the one-parent model, the expected contribution of an activated length-k cycle equals the trace of the k-th power of the mean permutation matrix P. Expected contributions multiply across disjoint active cycles. If J has all entries 1/q, exact neutrality over all finite oriented hosts is equivalent to nilpotence of P−J. It suffices to test one tournament containing a directed Hamiltonian cycle at each size from 3 through q+1. Isolated directed rings supply an alternative series of tests. Under inversion-symmetric label sampling this forces P=J. A nonsymmetric three-state example has (P−J)²=0 and P≠J. See [the criterion and explicit label law](../paper/OrderSelection.tex).
+
+## Finite task example
+
+现在证明的结果是：在一个包含全部候选依赖方向的有限模型里，要求观察者用有限的干预资源完成独立任务，会使条件分布逐渐集中到具有共同依赖顺序的世界。这个顺序由世界本身的关系构造出来。
+
+正文见论文第 5 节，完整证明见附录 B。[主定理的 Lean 源码](../TongWorld/TemporalSelectionMain.lean)连接实际任务、世界计数和后验集中，成功率差距在[任务模型](../TongWorld/TemporalSelectionModel.lean)里直接推导。
+
+## 一个具体例子
+
+想象三个开关 A、B、C，每个只能取 0 或 1。某次任务要求：
+
+- A 与 C 相反。
+- B 与 A 相反。
+- C 与 B 相反。
+
+前两个条件意味着 B 与 C 相同，第三个条件却要求它们相反。因此没有任何状态能够同时满足全部条件。这与寻找答案的算法有多聪明无关。
+
+观察者可以修改一个局部规则。例如把 A 的规则改为“A 固定为 0”，随后 B 取 1、C 取 0，所有剩余条件就满足了。这里付出的资源是一次局部干预。
+
+如果依赖关系有共同顺序，情况就不同。沿着顺序，先确定没有父节点的变量，再确定依赖它们的变量，每次都能得到一致状态，而且不需要修改规则。
+
+## 模型真正假设了什么
+
+每两个不同变量之间都有一个可能的依赖方向。允许全部方向组合，包括循环，不预先指定全局顺序。这样的图称为 tournament。
+
+每次任务在每个变量处独立选择一个候选父节点和一个二进制符号。方向允许时，变量复制父节点或者取反；方向不允许时，变量取一个规定的常数。任务还独立获得一份干预预算。每次都重新抽取任务和预算。
+
+成功指存在一个预算允许的修改方案以及满足修改后约束的状态。它允许多个解，也允许任何修改策略。这里的预算只支付修改局部规则的费用，不计算寻找解所需的运行时间。
+
+最后要求零预算有正概率，记为 q₀。这个条件确保有些矛盾确实无法靠资源消除。
+
+## 为什么所有循环世界都会受到影响
+
+在 tournament 中，只要不存在共同顺序，就一定有一个有向三角环。固定其中一个环，让这三个变量恰好选择环上的父节点，并且全部选择取反，发生概率是 1/(8n³)。其他变量怎么选都不影响这个环的矛盾。
+
+当这个事件遇到零预算，任何观察者都无法修复。因此每个循环世界的单次成功率都满足
+
+$$
+p(G)\leq 1-\frac{q_0}{8n^3}.
+$$
+
+有序世界则对所有任务都有 p(G)=1。这就是从任务本身推导出的优势，并没有先把“有序世界更好”写进假设。
+
+## 数量更多的循环世界会不会赢
+
+全部世界共有 2^{n(n−1)/2} 个，有序世界只有 n! 个。证明保留了全部世界的数量。
+
+同一个世界要同时满足 N 份独立任务时，其成功概率是 p(G)^N。N 是约束副本的数量，不是预先存在的物理时间。均匀先验下，有序世界的条件概率满足
+
+$$
+P_N(\mathrm{ordered})\geq
+\frac{n!}{n!+\left(2^{\binom n2}-n!\right)
+\left(1-\frac{q_0}{8n^3}\right)^N}.
+$$
+
+固定 n 和预算分布后，这个下界趋于 1。循环世界最初可以多得多，但每个循环世界都有一个由实际矛盾产生的成功率损失。独立任务的乘积最终克服了数量差距。
+
+对每个被选出的有序世界，定义一个变量的秩为指向它的变量数量。这个秩恰好从 0 排到 n−1，并且每条依赖都从小秩指向大秩。所有支持的任务共用这一个顺序。不同世界仍然可以有不同的排序，变量名字没有决定谁必须最先出现。
+
+## 什么改变以后结论仍成立
+
+每个位置的干预价格可以不同，只要都严格为正。各位置的任务分布也可以不同，只要局部选择相互独立，而且每一种选择都有正概率。若每种局部选择的概率至少为 ρ，那么失败概率下界变为 q₀ρ³，后验集中仍成立。
+
+循环世界没有被直接排除。所有变量都选自己作为候选父节点的事件，会让全部规则成为常数。这证明每个世界的单次成功率至少为 n^(−n)，所以任何有限次筛选后，正先验世界仍保留正概率。
+
+反例也完成了形式化。预算每次足够修改所有规则时，每个世界都成功。任务始终只允许复制时，全部变量取 0 就能成功。若预算只抽一次，之后永久沿用，则有一部分观察者永远资源充足，有序世界的条件概率可能始终无法趋近 1。
+
+## 这个结果推进了哪一步
+
+此前的集中公式回答的是“如果某类世界更有优势，它会不会被选择”。现在的定理给出了一个完整例子，说明这个优势如何由具体任务和有限资源产生，并构造了被选择出的共同顺序。
+
+得到的对象是逻辑依赖顺序。要把它变成可以比较时长的物理时钟，还需要过程速率和校准关系。论文后续的时长及几何推导分别说明了这些额外条件。这个有限定理没有把它们当成已经证明的结论。
+
+## Open extensions
+
+### Sparse quenched critical point
+
+For the pure harmonic on uniform simple graphs with $M=\lfloor\gamma n\rfloor$ edges, the continuous manuscript proves that annealed and quenched intensive pressures converge to $-\gamma\log 2$ when $0\le b\le1$ and $\gamma b\le1$. The graph-averaged Gibbs probability of any fixed nonzero amplitude decays exponentially in this region. Susceptibility is bounded for $\gamma b<1$. The Poisson-tree susceptibility diverges at $\gamma b=1$. For $d=\gamma\log(1+b/2)-\log6>0$, a deterministic arc bound and the matched graph average prove that typical graphs give exponentially small Gibbs mass to $m\le r$ whenever $\gamma\log(1+b r^2)<d$. The exact ordered-phase onset between this certified region and the tree threshold, and the full supercritical pressure, remain open. Specify the order of the thermodynamic and small-field limits when testing that claim.
+
+### Endogenous spatial locality and metric dimension
+
+Construct an exchangeable microscopic ensemble in which a typical selected configuration induces a random graph or metric with finite local complexity and a nontrivial scaling limit. Derive adjacency from independently defined relational data. Show that order and locality hold at the level of typical configurations rather than only in an averaged covariance. Localized diffusion maps give a Witten operator using the supplied spin circle. Extending this construction to locality without a pre-given manifold requires a microscopic relation that identifies neighbors among the sites.
+
+### Continuum reflection and Lorentzian dynamics
+
+After a candidate local limit is specified, establish consistent Schwinger functions and a reflection or time translation arising from the limit. Show convergence on positive-time observables, the required Euclidean covariance and regularity, and continuity of reconstructed transfers. Then identify a Lorentzian dynamics and independently derive any proposed stationary action. A finite PSD sandwich is a component of this program. No current result provides the full Osterwalder–Schrader axioms or Einstein dynamics from configuration selection.
+
+### Non-circular empirical discriminators
+
+Calibrate candidate interactions, priors and observer channels on independently defined variables. Use a held-out observable on which distinct ensemble mechanisms disagree, with a falsification criterion set before estimation. Prior equivalence at speed $n$ does not ensure equivalent finite-size predictions. Synthetic model discrimination and empirical tests of physical spacetime are distinct milestones.
+
+## Reading the verification results
+
+| Result | Assumptions that carry the conclusion | Check |
+| --- | --- | --- |
+| Posterior selection of compressible held-out blocks | Shared directing kernel, disjoint row and column sets, positive observation probability. The total-variation limit also excludes prior mass exactly at the threshold. | The continuous-prior Bayes split is formalized in [Lean](../TongWorld/ObserverWorldConstraints.lean). The concentration and approximation arguments are in the [paper](../paper/ObserverConstraints.tex). |
+| Noisy tournament window | Uniform labelled tournaments, independent episodes, and a recording channel that reports genuine success more often than failure. | The [order paper](../paper/OrderSelection.tex) proves the noisy extension by a binomial mixture of the unnormalized clean partition sums. A channel with equal reporting probabilities preserves the prior. |
+| Growing harmonic cutoff at criticality | Product Haar law, uniform prior over harmonics up to the cutoff, and the joint temperature and noise scaling stated in the proposition. | The [statistical mechanics paper](../paper/ConfigurationStatisticalMechanics.tex) bounds the entire mode sum after subtracting the uninformative unit contribution per mode. This gives the crossover at a cutoff of order the square root of system size. |
+| Recovering a graph from a heat response | Known diffusion time, combinatorial Laplacian, and specified probes. | The path with edge weights 3,3 and the triangle with weights 1,1,4 both have spectrum 0,3,9. The [monograph](../paper/TongWorld.tex) distinguishes the trace from the fully labelled heat matrix. |
+
+The initial independent review of the four drafts identified conditional versus marginal independence, a gap in the empirical-limit proof, a false covering implication for all columns, and a conflation of refitting and prediction. The observer paper now specifies the latent model, proves the limit by rectangular step approximation, bounds the exceptional column fraction, and gives a one-prototype prediction counterexample. Machine verification covers the declarations listed in the [inventory](theorem-inventory.json). A declaration that assumes probability bounds verifies only the subsequent implication. The [build receipt](verification/current-build.json) identifies the source and PDF hashes.
+
+A separate [exact-control suite](../scripts/run_observer_controls.py) records twelve controls, including shared versus independently redrawn kernels, overlapping patches, calibrated probes and zero-shot transfer. Its [seeded results](../experiments/observer_constraints_results.json) were rerun locally and matched the Gemini-supplied numerical output to floating-point tolerance. The support enumeration, grid sizes and comparison solver are recorded with the experiment. [Exact finite-size survival figure](../paper/figures/fig_obs_two_scale_and_phases.pdf) · [Transfer controls](../paper/figures/fig_obs_controls_and_transfer.pdf) · [Gibbs and geometry controls](../paper/figures/fig_obs_gibbs_and_geometry.pdf)
+
+## Third-party proof provenance
+
+The paths below are relative to [the third-party source directory](../TongWorld/ThirdParty/).
+
+`BirkhoffErgodic.lean` adapts the complete real-valued ergodic-case pointwise proof from [Atlas](https://github.com/Deicyde/atlas-lean/blob/035e1808ca0c8983682b74153a02628d616d77ce/MathlibExt/Dynamics/Ergodic/Birkhoff.lean), revision `035e1808ca0c8983682b74153a02628d616d77ce`. Its original source SHA-256, toolchain, and adaptation status are recorded in `Atlas-source.json`. The Meta copyright header is retained. `Atlas-LICENSE` preserves the entire supplied license, including its prefatory notice and Apache 2.0 text. This adaptation is used for mathematical application and theorem checking. It includes proof terms checked by Lean/mathlib 4.19.0; it does not introduce an axiom or trust an external certificate. The adapted proof uses Hopf's maximal inequality and ergodicity to prove almost-sure convergence to the integral. The API port is isolated in `TongWorld.ErgodicProof`.
+
+`BoundedSpectralMeasure.lean` adapts the complete bounded self-adjoint spectral multiplication proof from the same Atlas revision (`MathlibExt/Analysis/InnerProductSpace/BoundedSelfAdjointSpectral.lean`). It constructs scalar spectral measures, cyclic L² realizations, and a global unitary from a maximal orthogonal cyclic family. The original copyright header and full license are retained; `Atlas-source.json` records the source hash. `DenseIsometryExtension.lean` supplies a proved compatibility construction for the pinned mathlib API. The port compiled on Lean/mathlib 4.19.0; the final integrated axiom report records its transitive proof dependencies.
+
+`LatticeWalkKernel.lean` ports the dependency closure of the simple nearest-neighbor lattice kernel bound from [Lattice-Probability](https://github.com/nitromannitol/Lattice-Probability/tree/6dae8322ce1ae5750cac7058fd58bc3afb20d932), revision `6dae8322ce1ae5750cac7058fd58bc3afb20d932`. Copyright 2026 Ahmed Bou-Rabee. The complete supplied Apache 2.0 license and attribution notice are retained in `LatticeProbability-LICENSE` and `LatticeProbability-NOTICE`. `LatticeProbability-source.json` records each original file's SHA-256. The source modules are combined in dependency order and isolated in `TongWorld.LatticeWalk`; auxiliary theorems are made private. `LatticeWalkRecurrence.lean` additionally ports the exact planar path-count proof, while `LatticeWalkAsymptotics.lean` ports the selected diagonal lower-bound proof and its support declarations. `LatticeWalkTransience.lean` supplies the finite-word probability interpretation and summability consequences. These four modules compiled on the pinned Lean/mathlib 4.19.0 toolchain; the axiom audit of their public load-bearing theorems contains only the standard `propext`, `Classical.choice`, and `Quot.sound` axioms. Exact adapted source hashes and the retained audit path are recorded in `LatticeProbability-source.json`.
+
+Both upstream projects use newer Lean versions. The upstream repository's claims of verification are discovery evidence only; the adapted source must be checked against this repository's pinned toolchain. No upstream cache or theorem-summary claim substitutes for that check.
+
+## Exact one-bit check
+
+For a binary array with three actions and four contexts, a one-bit context label fits exactly when there are at most two distinct columns. Among the 4096 equally likely arrays there are eight single-profile arrays and 28 pairs of distinct profiles, each admitting 14 assignments using both profiles. Thus an i.i.d. fair block passes at zero tolerance with probability 400/4096 = 25/256. A disjoint i.i.d. block retains that probability after observing a pass. [The exhaustive check](../scripts/check_observer_small_arrays.py) also verifies the subgrid inequality on every table and counts exact register wirings including unused readouts. [Exact counts](../experiments/observer_small_arrays_exact.json)

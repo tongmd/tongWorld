@@ -11,11 +11,10 @@ url: https://world.stonezhang.com
 repository-code: https://github.com/tongmd/tongWorld
 license: Apache-2.0
 abstract: >-
-  TongWorld contains three canonical manuscripts and a Lean 4 library with
-  1,464 public theorems across 181 modules, 4,007 kernel theorem declarations,
-  and 5,078 safe declarations. The audited baseline has zero sorry and zero custom axioms.
-  The manuscript archive and scientific audit documents are indexed under
-  paper/archive and docs. The migration map locates all releases.
+  TongWorld contains four manuscripts and a Lean 4 formalization of mathematical
+  results on observer constraints, selection and statistical mechanics.
+  The repository records the verified declaration counts, proof source hashes
+  and manuscript builds in docs/verification/current-build.json.
 preferred-citation:
   type: article
   title: Order, Memory and Complexity in Constrained Systems
@@ -46,15 +45,17 @@ references:
     doi: 10.5281/zenodo.25026294
     url: https://doi.org/10.5281/zenodo.25026294
 
+  - type: article
+    title: Physical Regularities from Observer Constraints
+    authors:
+      - family-names: Zhang
+        given-names: Tong
+        affiliation: Fudan University
+        email: tongzhang25@m.fudan.edu.cn
+
   - type: generic
     title: Pre-consolidation manuscript releases
     url: https://github.com/tongmd/tongWorld/tree/main/paper/archive
   - type: generic
-    title: Scientific insight ledger
-    url: https://github.com/tongmd/tongWorld/blob/main/docs/INSIGHT_LEDGER.md
-  - type: generic
-    title: Manuscript migration map
-    url: https://github.com/tongmd/tongWorld/blob/main/docs/MANUSCRIPT_MIGRATION.md
-  - type: generic
-    title: Topological selection audit
-    url: https://github.com/tongmd/tongWorld/blob/main/docs/TOPOLOGICAL_SELECTION_AUDIT.md
+    title: TongWorld research notes
+    url: https://github.com/tongmd/tongWorld/blob/main/docs/RESEARCH_NOTES.md

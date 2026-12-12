@@ -129,7 +129,7 @@ Each independent episode assigns a potential parent uniformly to each vertex. If
 
 An independent memory task penalizes a graph that cannot represent the required symbols by multiplying its consistency score by $1-\lambda$. Let $p=1/(2n^3)$ and denote by $\HC_{n,m}$ the tournaments whose only nonsingleton SCCs are $m$ cyclic triples. They have consistency $(1-p)^m$ under a zero budget, and memory exactly $m$ by Eq.~\eqref{eq:memory}. A tournament with $m$-symbol capacity has at least $m$ triangles. Equality gives disjoint cyclic triples in a total SCC order. If it has more triangles, activating these local obstructions strictly reduces its zero-budget likelihood. The rigidity gap holds without computing the full distribution of longer cycles.
 
-The exact zero-budget switching weight against pure DAGs is $\lambda_c(n,m)=1-(1-p)^m$. At fixed positive weight above this threshold, the uniform-prior posterior selects $\HC_{n,m}$ as the episode count increases. At the threshold the two classes share the leading mass in proportion to their sizes. For graded demands, each missing symbol beyond the current capacity introduces an independent penalty. Within the modular classes the ratio between scores at successive module counts is $(1-p)/(1-\lambda_j)$. A decreasing graded schedule can select a prescribed stopping point without changing the task law.
+For $1\le m\le\lfloor n/3\rfloor$, the exact zero-budget switching weight against pure DAGs is $\lambda_c(n,m)=1-(1-p)^m$. At fixed positive weight above this threshold, the uniform-prior posterior selects $\HC_{n,m}$ as the episode count increases. At the threshold the two classes share the leading mass in proportion to their sizes. For graded demands, each missing symbol beyond the current capacity introduces an independent penalty. Within the modular classes the ratio between scores at successive module counts is $(1-p)/(1-\lambda_j)$. A decreasing graded schedule can select a prescribed stopping point without changing the task law.
 
 The budget changes the optimizer. For the one-symbol demand, a one-clamp floor allows every cyclic tournament whose maximum disjoint cycle packing is one. A floor of two can repair every tournament on six vertices. At a positive memory weight, the zero-, one- and two-clamp cases therefore produce different sets of maximizers. A nearly transitive tournament made by reversing the edge from the first to the last vertex is strongly connected. Every cycle passes through the first vertex, so one clamp always suffices. A positive zero-budget atom again distinguishes this graph from the minimal triangle class when the remaining budget law can repair the target class. Figure~\ref{fig:mechanism} displays the distinction between the positive-atom and zero-atom cases.
 
@@ -232,7 +232,23 @@ Conditionally on the parent choices, each active cycle contributes its own indep
  Z_\alpha(\HC_{n,1})=1+(B_\alpha-1)/n^3.
  \label{eq:observer-trimer}
 \end{equation}
-With a positive prior on both classes and $N$ independent episodes, the DAG mass tends to one for $\alpha<1$, and the trimer mass tends to one for $\alpha>1$. At $\alpha=1$ the posterior preserves the prior for every $N$. For cyclic translations, $B_\alpha=q^{\alpha-1}$.
+In the two-class experiment restricted to DAGs and single trimers, with positive prior mass on each and $N$ independent episodes, the DAG mass tends to one for $\alpha<1$, and the trimer mass tends to one for $\alpha>1$. At $\alpha=1$ the posterior preserves the prior for every $N$. For cyclic translations, $B_\alpha=q^{\alpha-1}$.
+
+\paragraph{Exactly which biased labels preserve neutrality?}
+The uniform group law can be weakened. Let $q=|\Omega|\ge2$ and draw the permutation labels independently from the same arbitrary law $\nu$, independently of the potential parents. Write $P_{ij}=\Pr_{g\sim\nu}[g(i)=j]$, let $J$ have every entry $1/q$, and put $A=P-J$. Consider loopless finite oriented host graphs with independent uniform potential-parent choices as above. At $\alpha=1$ the following conditions are equivalent:
+\begin{enumerate}
+\item $Z_1(G)=1$ for every such host graph.
+\item Every tournament has $Z_1=1$. In fact, it suffices to test one tournament containing a directed Hamiltonian cycle at each size $3\le\ell\le q+1$.
+\item $A$ is nilpotent.
+\end{enumerate}
+Indeed, each path ending at a constant has one assignment. On each active cycle of length $\ell$, the expected number of fixed symbols of the product of its labels is $\sum_i(P^\ell)_{ii}$. Distinct active cycles use disjoint labels, so, conditional on the parent map, the expected solution count is the product of these traces. For the tournament tests, orient a cycle through all $\ell$ vertices and fill the remaining chords arbitrarily. Induct on $\ell$. Shorter active cycles have unit expected factor by induction, with no cycles of lengths one or two. A length-$\ell$ cycle occupies all vertices and activates with positive probability. Thus neutrality of the test forces $\operatorname{tr}(P^\ell)=1$. The same identity follows directly on an isolated directed ring. Since $P$ is doubly stochastic, $PJ=JP=J$, so $\operatorname{tr}(P^\ell)=1+\operatorname{tr}(A^\ell)$. Nilpotence therefore suffices. Conversely, let $\lambda_1,\ldots,\lambda_d$ be the distinct nonzero complex eigenvalues of $A$ with multiplicities $m_j$. Since $A$ annihilates constants, $d\le q-1$. If $d>0$, the tests $\ell=3,\ldots,d+2$ give $\sum_j(m_j\lambda_j^3)\lambda_j^k=0$ for $0\le k<d$. Invertibility of the Vandermonde matrix contradicts $m_j\lambda_j^3\ne0$. All eigenvalues thus vanish.
+
+If the label law is invariant under inversion then $P$ is symmetric, so nilpotence of $A$ forces $A=0$. Thus each input symbol must reach every output with probability $1/q$ in one step. Without symmetry, one-step uniformity is stronger than necessary. On three symbols let
+\[
+ P=\frac1{12}\begin{pmatrix}5&5&2\\3&3&6\\4&4&4\end{pmatrix}
+   =J+\frac1{12}(1,-1,0)^{\mathsf T}(1,1,-2).
+\]
+This is realized by the permutations with image lists $123,132,213,231,312$ and respective weights $3,2,1,4,2$ divided by $12$. The two displayed vectors are orthogonal; consequently $A^2=0$ although $P\ne J$. All host graphs retain the same first-moment score under these biased labels. This characterization concerns solution counting and imposes no claim of neutrality for feasibility or for other moments.
 
 \subsection{Principle II. Computational Universality}
 At $\alpha=0$, the group enters the single-parent likelihood through one scalar. The monodromy is uniform for every positive cycle length because all but one label can be fixed arbitrarily and a prescribed product determines the remaining label. A cycle therefore fails with probability $\kappa_\Gamma$, conditional on activation. The Burnside--Jordan bound gives $(|\Omega|-1)/|\Gamma|\le\kappa_\Gamma<1$. For disjoint trimers the strict success score is $(1-p)^m$, where $p=\kappa_\Gamma/n^3$. The additional-triangle bound in the Methods leaves the same finite optimum under the memory constraint. With an independent memory demand of probability $\lambda$, DAGs have score $1-\lambda$ and the crossing is at $\lambda_c=1-(1-p)^m$. At the crossing the DAG and modular classes retain their prior mass ratio. Other tournaments have a strict likelihood deficit against the winning class. The exact single-trimer invariant is $n^3\lambda_c=\kappa_\Gamma$.
@@ -256,7 +272,22 @@ The same scalar controls the entire subcritical observer family. Set $\kappa_{\r
  \qquad \alpha\to1^-.
  \label{eq:unified-critical}
 \end{equation}
-Termwise differentiation gives $B'_1=H_\Gamma=\Expect_{\rm unif}[f\log f]>0$, with a zero term at $f=0$. The identity contributes $|\Omega|\log|\Omega|$. By Burnside's lemma $P_{\rm Fix}(g)=f(g)/|\Gamma|$ is a probability law, so $H_\Gamma=D_{\rm KL}(P_{\rm Fix}\|\operatorname{Unif}(\Gamma))$. The divergence exponent is one. The amplitudes for cyclic translations and $S_4$ are $\log q$ and $(5/6)\log2$, respectively. The limit in $n$ holds at fixed $\alpha$; Eq.~\eqref{eq:unified-critical} describes the subsequent approach to neutrality.
+Termwise differentiation gives $B'_1=H_\Gamma=\Expect_{\rm unif}[f\log f]>0$, with a zero term at $f=0$. The identity contributes $|\Omega|\log|\Omega|$. By Burnside's lemma $P_{\rm Fix}(g)=f(g)/|\Gamma|$ is a probability law, so $H_\Gamma=D_{\rm KL}(P_{\rm Fix}\|\operatorname{Unif}(\Gamma))$. The divergence exponent is one. The amplitudes for cyclic translations and $S_4$ are $\log q$ and $(5/6)\log2$, respectively. The Poisson window also holds along any $\alpha_n<1$ approaching neutrality
+if the episodes are centered using the exact $1-B_{\alpha_n}$.
+Indeed, writing $p_n=(1-B_{\alpha_n})/n^3$ and
+$N=\lfloor(\log n+t)/p_n\rfloor$, we have
+$Np_n=\log n+t+O(n^{-3})$ and $Np_n^2=O(n^{-3}\log n)$.
+Every large-component estimate in Appendix~\ref{sec:critical-proof} depends on
+the penalty through $Np_n$, so the same proof is uniform.
+Using just the first-order approximation can move the critical window.
+For a fixed action, let $\epsilon_n=1-\alpha_n\downarrow0$ and
+$M_2=|\Gamma|^{-1}\sum_{g:f(g)>0} f(g)(\log f(g))^2$.
+Taylor's formula gives
+$1-B_{1-\epsilon}=H_\Gamma\epsilon-M_2\epsilon^2/2+O(\epsilon^3)$.
+At $N=\lfloor n^3(\log n+t)/(H_\Gamma\epsilon_n)\rfloor$ and
+$\epsilon_n\log n\to\ell<\infty$, substitution gives
+$Np_n-\log n\to t-\ell M_2/(2H_\Gamma)$. The proof therefore gives
+a Poisson law with this shifted offset in Eq.~\eqref{eq:full-critical-window}.
 
 Above neutrality, differentiation gives $Z'_1(G)=H_\Gamma\Expect[C(G)]$. Every maximizer sufficiently close to one from above must maximize $\Expect[C(G)]=\sum_{\ell\ge3} c_\ell(G)/n^\ell$ in the finite tournament ensemble, where $c_\ell$ counts directed simple cycles. Dense feedback can beat all modular worlds at any fixed $\alpha>1$ for sufficiently large $n$. With $d=B_\alpha-1>0$, the modular score is at most $(1+d/n^3)^{\lfloor n/3\rfloor}$. A tournament with $c_3$ triangles has $\Expect[(1+d)^C]\ge1+d\Expect[C]\ge1+d\,c_3/n^3$ by Bernoulli's inequality and linearity of expectation. The triangle count $\binom n3-\sum_v\binom{d_v}{2}$ is of order $n^3$ for regular or near-regular tournaments. Cyclic orientations on odd $n$, and deletion of one vertex from the next odd order for even $n$, give examples with a spanning directed cycle for $n\ge4$. Their score exceeds the modular upper bound by a positive constant at large $n$. For any such fixed $n$, the uniform posterior mass of all modular worlds, including DAGs, decays exponentially in $N$ by the ratio of these scores.
 
@@ -286,7 +317,7 @@ For a tournament $C$ on $s$ vertices, order the outdegrees $d_0\le\cdots\le d_{s
 \end{equation}
 
 \paragraph{Renewal over all orientations.}
-Fix $\kappa_{\rm eff}=1-B_\alpha\in(0,1)$ and ambient size $n$. Write $a_k$ for the sum of scores $\Expect[(1-\kappa_{\rm eff})^C]$ raised to $N$, over tournaments on $k$ labelled vertices, divided by $k!$. In this definition each parent coordinate can choose any of the $n$ ambient vertices; a choice outside the given tournament is inactive for its internal cycle test. Define $w_s$ by the same normalized sum restricted to strongly connected tournaments of size $s$. All between-SCC edges point uniformly in one direction for each pair of components: otherwise the two components would be mutually reachable. The quotient is acyclic by maximality of the SCCs and hence is a total order. Every active cycle lies in one SCC. The active cycle counts in distinct components depend on disjoint parent coordinates, so the score factors across SCCs, including when a coordinate chooses a parent outside its own component. Peeling off the first SCC gives $a_0=1$ and $a_k=\sum_{s=1}^k w_s a_{k-s}$: the label choice contributes $\binom{k}{s}$, cancelled by the factorial normalizations.
+At each ambient size $n$, fix $\kappa_{\rm eff}=1-B_\alpha\in(0,1)$. Write $a_k$ for the sum of scores $\Expect[(1-\kappa_{\rm eff})^C]$ raised to $N$, over tournaments on $k$ labelled vertices, divided by $k!$. In this definition each parent coordinate can choose any of the $n$ ambient vertices; a choice outside the given tournament is inactive for its internal cycle test. Define $w_s$ by the same normalized sum restricted to strongly connected tournaments of size $s$. All between-SCC edges point uniformly in one direction for each pair of components: otherwise the two components would be mutually reachable. The quotient is acyclic by maximality of the SCCs and hence is a total order. Every active cycle lies in one SCC. The active cycle counts in distinct components depend on disjoint parent coordinates, so the score factors across SCCs, including when a coordinate chooses a parent outside its own component. Peeling off the first SCC gives $a_0=1$ and $a_k=\sum_{s=1}^k w_s a_{k-s}$: the label choice contributes $\binom{k}{s}$, cancelled by the factorial normalizations.
 
 Here $w_1=1$, $w_2=0$, and $z=w_3=(1-p)^N/3$ with $p=\kappa_{\rm eff}/n^3$, since two labelled directed triangles contribute and each activates with probability $n^{-3}$, incurring a score penalty $\kappa_{\rm eff}$ on activation. The signed model has $\kappa_\Gamma=1/2$. Restricting the recurrence to sizes one and three gives $Z_k(z)$. Let $S=\sum_{s=4}^n w_s$ and $R=1+z+S$. Nonnegative weights and the singleton term give monotonicity in $k$; by induction $a_k\le R^k$. Marking every occurrence of a large block counts every non-modular term at least once, and gives
 \[
@@ -295,7 +326,7 @@ Here $w_1=1$, $w_2=0$, and $z=w_3=(1-p)^N/3$ with $p=\kappa_{\rm eff}/n^3$, sinc
 \]
 
 \paragraph{Uniform control of large components.}
-Distinct intersecting cycles cannot be simultaneously active in a single-parent map. Disjoint cycles use independent coordinates. The score is bounded above by one minus $\kappa_{\rm eff}$ times the probability of any activation in a chosen set of $h$ triangles. Bonferroni therefore gives a score deficit of at least $\kappa_{\rm eff}(h/n^3-\binom{h}{2}/n^6)$. A strong tournament on four vertices has two overlapping triangles: if it has only one triangle, the fourth vertex must be mixed on that triangle by strong connectivity, and a change of its adjacency along the directed triangle gives another triangle. Thus $w_4\le (8/3)e^{-2Np}$. For $5\le s\le n$, split the strong tournaments by $c_3\ge s^2$. For the high part choose $s^2$ triangle events; their union probability is at least $s^2p/2$. Bounding the normalized count by $2^{s^2/2}$ gives weight at most $\exp[-s^2(Np/2-\log 2/2)]$.
+Distinct intersecting cycles cannot be simultaneously active in a single-parent map. Disjoint cycles use independent coordinates. The score is bounded above by one minus $\kappa_{\rm eff}$ times the probability of any activation in a chosen set of $h$ triangles. Bonferroni therefore gives a score deficit of at least $\kappa_{\rm eff}(h/n^3-\binom{h}{2}/n^6)$. A strong tournament on four vertices has two overlapping triangles: if it has only one triangle, the fourth vertex must be mixed on that triangle by strong connectivity, and a change of its adjacency along the directed triangle gives another triangle. Thus $w_4\le (8/3)e^{-2Np}$. For $5\le s\le n$, split the strong tournaments by $c_3\ge s^2$. For the high part choose $s^2$ triangles. The union of their activation events has probability at least $(s^2/n^3)(1-s^2/(2n^3))\ge s^2/(2n^3)$, so the score deficit is at least $s^2p/2$. Bounding the normalized count by $2^{s^2/2}$ gives weight at most $\exp[-s^2(Np/2-\log 2/2)]$.
 
 In the low part $c_3<s^2$, the same union estimate gives a deficit of at least $(7/8)c_3p$, since $c_3/(2n^3)\le1/(2n)\le1/10$. By Eq.~\eqref{eq:landau-span}, the likelihood is at most $q^L$ with $q=e^{-7Np/16}$ and $L\ge s-1$. Each isomorphism class contributes its likelihood divided by its automorphism count, at most its likelihood. Choose one score-sorted representative per class; its set of backward edges determines the full orientation, so distinct chosen classes give distinct subsets. For a subset $B$ of upper pairs, write $L(B)=\sum_{(i,j)\in B}(j-i)$. If $2q\le1$, then
 \[
@@ -308,6 +339,45 @@ At $N=\lfloor (\log n+t)/p\rfloor$, $Np=\log n+t+O(n^{-3})$. The size-four contr
 
 \paragraph{Poisson limit and sharpness.}
 The expansion $\log(1-p)=-p+O(p^2)$ and $Np^2=o(1)$ give $nz\to\mu$. For fixed $m$, the coefficient $\binom{n-2m}{m}z^m$ tends to $\mu^m/m!$ by the falling product for the binomial. It is bounded by $(nz)^m/m!$ on its support and vanishes outside it. Since $nz$ is bounded, the summable exponential series gives $Z_n(z)\to e^\mu$. The marked-block bound then gives $a_n-Z_n(z)\to0$. Normalizing by $a_n$ proves Eq.~\eqref{eq:full-critical-window} and shows that the non-modular mass vanishes. The corresponding point probabilities for the trimer count differ by at most that mass, and the limiting Poisson probabilities sum to one, giving convergence in distribution. At fixed $n$ the DAG posterior is nondecreasing in $N$, because its normalized numerator is one and every term of $a_n$ is nonincreasing. Compare any diverging offset sequence with each fixed $t$, then let $t\to+\infty$ or $-\infty$. This proves the two sharp-threshold assertions (with negative episode counts clipped at zero).
+
+\paragraph{A fallible observer of successful episodes.}
+In the zero-budget signed model let $s(G)$ denote one-episode success and $p=1/(2n^3)$. Suppose each independent episode generates a positive record with probability $a_n$ on success and $b_n$ on failure, with $0\le b_n<a_n\le1$; recorded bits are conditionally independent given the episode outcomes. Condition on $N$ positive records. Set $\rho_n=1-b_n/a_n$. The full Poisson window in Eq.~\eqref{eq:full-critical-window} persists with
+\[
+ N=\left\lfloor(\log n+t)/(\rho_n p)\right\rfloor ,
+\]
+even when $\rho_n\downarrow0$. If $a_n=b_n>0$, records preserve the prior.
+
+Indeed the factor $a_n^N$ cancels across graphs and the remaining likelihood is $(1-\rho_n+\rho_n s(G))^N=\mathbb E[s(G)^K]$ for $K\sim\mathrm{Bin}(N,\rho_n)$. For a graph class $A$ let $Z_A(k)=\sum_{G\in A}s(G)^k/n!$. Both $Z_A$ and the full sum are nonincreasing in $k$ and bounded by $2^{\binom n2}$. For any fixed $\epsilon>0$, a binomial Chernoff bound gives
+\[
+ \Pr\bigl(|pK-(\log n+t)|>\epsilon\bigr)
+ \le 2\exp[-c_\epsilon/(p\log n)]
+\]
+eventually, since $|p\mathbb EK-(\log n+t)|\le p$ and $\mathbb EK\asymp(\log n)/p$. The exceptional probability times $2^{\binom n2}$ vanishes. On the complementary event the sums are squeezed between their clean values at offsets $t\pm 2\epsilon$ (absorbing integer rounding). The clean full sum tends to $e^{\mu}$, and the class sums for $m$ trimers tend to $\mu^m/m!$, by the renewal proof above. Both limits are continuous in the offset. Sending $\epsilon\downarrow0$ and dividing the averaged class sum by the averaged full sum gives the assertion. The argument averages unnormalized weights before division; conditioning would otherwise change the distribution of $K$.
+
+\paragraph{Positions along the selected order.}
+At a fixed offset $t$, mark the locations of trimer components along the
+condensation order. Assign a trimer in component position $i$ the location
+$i/D$, where $D$ is the number of components. The marks converge to a
+homogeneous Poisson point process of intensity $\mu$ on $[0,1]$.
+To see this, condition first on $\HC_{n,m}$. The $m$ trimer positions form
+a uniform $m$-subset of $\{1,\ldots,n-2m\}$: each tile string admits the
+same $n!/3^m$ label assignments and has the same likelihood.
+For fixed $m$, independent sampling of these ranks with replacement has a
+collision with probability at most $\binom m2/(n-2m)$. Conditioned on
+distinctness its unordered ranks have exactly the required law. The
+rescaled independent ranks converge to $m$ independent uniforms.
+Equation~\eqref{eq:full-critical-window} and tightness of the count
+allow truncation at fixed $m\le M$, followed by $M\to\infty$; the
+non-modular mass tends to zero. A Poisson count of independently uniform
+points gives the claimed process. In particular, counts in disjoint
+subintervals have asymptotically independent Poisson laws with means
+proportional to their lengths.
+
+This location law refers to ranks within each sampled graph.
+Conditionally on any tile string, uniformly ordering labels within each
+trimer produces a uniform permutation of all $n$ labels by relabeling
+invariance. Thus aggregate success counts can select an ordered architecture
+while leaving its assignment to named vertices entirely undetermined.
 
 \subsection{Permutation tasks and observer moments}
 Fix the potential parents and discard edges absent from $G$. Each active vertex has at most one incoming edge. Following parents from any vertex reaches a root or a cycle. A root's constant and a chosen starting symbol for each cycle determine all other symbols by forward propagation. Around each cycle the starting symbol must be fixed by the ordered product of its labels. This gives a bijection between global solutions and the product of the monodromy fixed sets. The labels of vertex-disjoint cycles are independent, which proves the conditional factorization of $Z_\alpha$ including the zero-solution case.
@@ -442,9 +512,7 @@ Index vertices by ternary words of length $L$. Connect blocks within each parent
 For the plotted scale posterior, every quotient starts with a prescribed set of disjoint triples. Give each cyclic orientation equal prior mass. At that layer, allow one optional reverse edge per directed triple. Take these additions to be independent. Each reverse edge lies wholly inside a new SCC, and it cannot connect separate parent blocks. It is inherited in the underlying graph but is internal to a contracted SCC by the next level. Therefore each defect increases the total quotient energy by exactly one edge cost across the whole filtration, and the clean and decorated worlds have the same SCC partitions. The defect-free probability at scale $\ell$ is $(1+e^{-\beta\gamma})^{-3^{L-1-\ell}}$. The joint curve is the product of the scale masses. The exact SCC census checks the clean nested graphs directly through $L=5$.
 
 \subsection{Formal verification}
-Table~\ref{tab:lean} lists results checked in Lean~4. The source inventory lists 1,464 public theorems across 181 Lean~4 modules.
-The kernel audit covers 4,007 theorem declarations and 5,078 safe declarations,
-with zero \texttt{sorry} and zero custom axioms. Appendix~\ref{sec:critical-proof} proves the tournament-specific renewal identity and the large-component weight estimate. Lean checks the source SCC, the triangle Bonferroni bound, the abstract renewal estimates and the Poisson limits conditional on these inputs.
+Table~\ref{tab:lean} lists results checked in Lean~4. The public declaration inventory and whole-environment axiom audit cover the companion library, including \texttt{Exchangeable\allowbreak LocalityNoGo} and \texttt{Discrete\allowbreak ContinuousBridge}. Revision-specific counts and source hashes appear in \path{docs/verification/current-build.json} and its linked proof manifest. Appendix~\ref{sec:critical-proof} proves the tournament-specific renewal identity and the large-component weight estimate. Lean checks the source SCC, the triangle Bonferroni bound, the abstract renewal estimates and the Poisson limits conditional on these inputs.
 
 \begin{center}\begin{minipage}{\linewidth}\small\captionsetup{hypcap=false}
 \captionof{table}{Lean modules supporting the results. The full inventory covers the monograph library as well.}
@@ -467,6 +535,22 @@ Module & Coverage \\
 \texttt{ObserverMeasureAnd\allowbreak GroupUniversality} & Burnside--Jordan bounds, observer moments, modular selection and the rescaled modular limit \\
 \texttt{UnifiedCriticalWindow} & Entropy amplitude, critical divergence, observer derivative, source SCC, triangle bounds and conditional renewal limits \\
 \texttt{ComputationalCrystallization} & Finite-alphabet memory, minimum wiring, shift frustration, hard trimers and sparse SCC growth \\
+\texttt{DiscreteContinuousBridge} & Exact $\mathbb{Z}_q \to S^1$ character orthogonality, $q=2,3,4$ vs.\ $q\ge 5$ moment matching and quartic stiffness invariance \\
+\bottomrule
+\end{tabularx}
+\end{minipage}\end{center}
+
+\begin{center}\begin{minipage}{\linewidth}\small\captionsetup{hypcap=false}
+\captionof{table}{Exact Lean~4 versus analytic verification boundary for the headline theorems of Paper~I.}
+\label{tab:os-boundary}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Result & Kernel-checked in Lean~4 & Analytic proof (Appendix) \\
+\midrule
+Finite DAG selection, cycle gap, $O(n^5)$ scaling & \texttt{Temporal\allowbreak SelectionMain}, \texttt{GeneralGraph\allowbreak Selection}, \texttt{OrderSelection\allowbreak Scaling} (complete) & None \\
+Memory FVS bound, minimal wiring, hard-trimer EoS & \texttt{Computational\allowbreak Crystallization}, \texttt{Modular\allowbreak HierarchySelection} (complete) & None \\
+Full tournament Poisson window ($2n^3\log n$) & \texttt{ExactCriticalWindow}: Landau span identity, span tail bound, modular Poisson limit & Full-ensemble tournament renewal identity and large-SCC suppression \\
+Unified observer window ($N_c = n^3\log n/(1-B_\alpha)$) & \texttt{UnifiedCriticalWindow}: entropy amplitude, $\alpha \to 1^-$ divergence, source SCC, triangle bounds, conditional renewal limits & Tournament-specific renewal coupling feeding \texttt{renewal\_\allowbreak poisson\_\allowbreak limits} \\
 \bottomrule
 \end{tabularx}
 \end{minipage}\end{center}

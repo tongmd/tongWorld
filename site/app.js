@@ -237,11 +237,18 @@ function loadModel() {
 }
 
 function switchTab(tab) {
-  selected = tab.dataset.model;
   for (const button of tabButtons) {
     button.setAttribute("aria-selected", String(button === tab));
     button.tabIndex = button === tab ? 0 : -1;
   }
+  const observer = tab.dataset.model === "observer";
+  $("#observer").hidden = !observer;
+  $("#model").hidden = observer;
+  if (observer) {
+    updateObservation();
+    return;
+  }
+  selected = tab.dataset.model;
   $("#model").setAttribute("aria-labelledby", tab.id);
   loadModel();
 }
@@ -604,20 +611,137 @@ loadModel();
 updatePlay();
 requestAnimationFrame(frame);
 
+const alphabet = $("#alphabet");
+const capacity = $("#capacity");
+const tolerance = $("#tolerance");
+const initialRecord = [0, 2, 0, 2, 1, 0, 1, 0, 2, 1, 2, 1];
+const cells = initialRecord.map((value, index) => {
+  const cell = element("button", value);
+  cell.addEventListener("click", () => {
+    cell.textContent = (Number(cell.textContent) + 1) % Number(alphabet.value);
+    updateObservation();
+  });
+  cell.dataset.position = "Row " + (Math.floor(index / 4) + 1) + ", column " + (index % 4 + 1);
+  $("#cells").append(cell);
+  return cell;
+});
+const readings = [28, 34, 52, 42].map((value, i) => {
+  const label = element("label", "Reading " + (i + 1));
+  label.className = "field";
+  const slider = element("input");
+  slider.type = "range";
+  slider.defaultValue = value;
+  slider.addEventListener("input", updateObservation);
+  label.append(slider, element("output"));
+  $("#readings").append(label);
+  return slider;
+});
+
+function categoricalTest() {
+  const q = Number(alphabet.value);
+  const k = Number(capacity.value);
+  const columns = ["", "", "", ""];
+  cells.forEach((cell, i) => {
+    const value = Number(cell.textContent) % q;
+    cell.textContent = value;
+    cell.setAttribute("aria-label", cell.dataset.position + ", reading " + value);
+    columns[i % 4] += value;
+  });
+  const used = new Set(columns).size;
+  const profiles = q ** 3;
+  // S(4,j) partitions of the four contexts into j nonempty classes.
+  const partitions = [1, 7, 6, 1];
+  let count = 0;
+  let assignments = 1;
+  for (let j = 0; j < k; j++) {
+    assignments *= profiles - j;
+    count += partitions[j] * assignments;
+  }
+  const total = profiles ** 4;
+  $("#reference-rate").textContent = count.toLocaleString("en-US") + " of " +
+    total.toLocaleString("en-US") + " possible records pass.";
+  return { pass: used <= k, p: count / total, detail: used + (used === 1 ? " profile" : " profiles") };
+}
+
+function continuousTest() {
+  const values = readings.map((slider) => {
+    slider.nextElementSibling.value = fixed(slider.value / 100);
+    return Number(slider.value);
+  });
+  const width = Math.max(...values) - Math.min(...values);
+  const center = (Math.max(...values) + Math.min(...values)) / 200;
+  tolerance.nextElementSibling.value = fixed(tolerance.value / 100);
+  const t = tolerance.value / 50;
+  const p = 4 * t ** 3 - 3 * t ** 4;
+  $("#reference-rate").textContent = "Four independent uniform readings on [0, 1] pass with probability " +
+    percentage(p) + ". Their range must be at most " + fixed(t) + ".";
+  return { pass: width <= 2 * tolerance.value, p, detail: "Best center " + fixed(center, 3) };
+}
+
+function percentage(p) {
+  return (100 * p).toLocaleString("en-US", { maximumSignificantDigits: 4 }) + "%";
+}
+
+function updateObservation() {
+  const { pass, p, detail } = $("#discrete-record").hidden ? continuousTest() : categoricalTest();
+  const verdict = $("#test-result");
+  verdict.value = detail + (pass ? " · Pass" : " · Fail");
+  verdict.dataset.pass = pass;
+  $("#fresh").value = percentage((1 + p) / 2);
+  $("#shared").value = percentage(pass ? (1 + p * p) / (1 + p) : p);
+  let explanation = "A pass favors the rule that admits only passing records. A fresh toss removes that information.";
+  if (!pass) explanation = "A failure identifies the unrestricted rule. Only a shared toss carries this information forward.";
+  if (p === 1) explanation = "Every record passes. The two rules now give identical predictions.";
+  $("#test-explanation").textContent = explanation;
+}
+
+function setMeasurement(continuous) {
+  $("#categorical").setAttribute("aria-pressed", String(!continuous));
+  $("#continuous").setAttribute("aria-pressed", String(continuous));
+  $("#discrete-record").hidden = continuous;
+  $("#continuous-record").hidden = !continuous;
+  updateObservation();
+}
+$("#categorical").addEventListener("click", () => setMeasurement(false));
+$("#continuous").addEventListener("click", () => setMeasurement(true));
+for (const field of [alphabet, capacity, tolerance]) field.addEventListener("input", updateObservation);
+$("#record-reset").addEventListener("click", () => {
+  if ($("#continuous-record").hidden) {
+    alphabet.value = "3";
+    capacity.value = "2";
+    cells.forEach((cell, index) => { cell.textContent = initialRecord[index]; });
+  } else {
+    for (const slider of [...readings, tolerance]) slider.value = slider.defaultValue;
+  }
+  updateObservation();
+});
+
+function openLinkedStudy() {
+  if (location.hash === "#tab-observer") switchTab($("#tab-observer"));
+}
+window.addEventListener("hashchange", openLinkedStudy);
+document.querySelector('a[href="#tab-observer"]').addEventListener("click", () => switchTab($("#tab-observer")));
+openLinkedStudy();
+
 const statuses = ["Proved", "Conditional", "Evidence", "Obstruction", "Open"];
 const questions = [
+  ["Observer constraints", [
+    [0, "With a shared rule, passing the first test raises the next pass probability by (1 − p)² / (2 + 2p) in the two-rule experiment.", "paper/ObserverConstraints.pdf#page=2", "Two experiments"],
+    [1, "Under bounded loss and the stated sampling assumptions, local acceptance selects laws below the distortion threshold.", "paper/derivations/observer-general.tex", "General theorem"],
+    [2, "Three possible readings and two profiles admit 4,941 of the 531,441 records.", "experiments/observer_small_arrays_exact.json", "Exact counts"],
+  ]],
   ["Configuration Typicality", [
-    [0, "The circle ensemble has a quartic critical window at γ = 1.", "paper/ConfigurationStatisticalMechanics.pdf#page=5", "Paper II"],
+    [0, "The circle ensemble has a quartic critical window at γ = 1.", "paper/ConfigurationStatisticalMechanics.pdf#page=12", "Paper II"],
     [3, "Exchangeable phases with uniform marginals can retain order.", "TongWorld/FoundationalIdentifiability.lean", "Lean counterexample"],
   ]],
   ["Universal Laws", [
-    [0, "Independent bubbles yield Potts coexistence for Q > 2.", "paper/ConfigurationStatisticalMechanics.pdf#page=21", "Paper II"],
-    [4, "Find the quenched onset on sparse comparison graphs.", "docs/RESEARCH_ROADMAP.md#sparse-quenched-critical-point", "Research roadmap"],
+    [0, "Independent bubbles yield Potts coexistence for Q > 2.", "paper/ConfigurationStatisticalMechanics.pdf#page=26", "Paper II"],
+    [4, "Find the quenched onset on sparse comparison graphs.", "docs/RESEARCH_NOTES.md#sparse-quenched-critical-point", "Open extensions"],
   ]],
   ["Scale & Geometry", [
-    [1, "Diffusion maps recover the circle’s Witten operator under sampling and bandwidth conditions.", "paper/TongWorld.pdf#page=42", "Monograph"],
+    [1, "Diffusion maps recover the circle’s Witten operator under sampling and bandwidth conditions.", "paper/TongWorld.pdf#page=46", "Monograph"],
     [2, "Finite graph spectra test the population prediction.", "experiments/complete_derivation_results.json", "Numerical results"],
-    [4, "Derive locality and metric dimension from relational data.", "docs/RESEARCH_ROADMAP.md#endogenous-spatial-locality-and-metric-dimension", "Research roadmap"],
+    [4, "Derive locality and metric dimension from relational data.", "docs/RESEARCH_NOTES.md#endogenous-spatial-locality-and-metric-dimension", "Open extensions"],
   ]],
   ["Observers & Dynamics", [
     [1, "Reflection positivity and compatible composition yield finite Hilbert and transfer reconstruction.", "TongWorld/EndogenousGeometryAndOS.lean", "Lean source"],
@@ -625,7 +749,7 @@ const questions = [
   ]],
   ["Physical Reconstruction", [
     [3, "Equal loop probabilities admit opposite flip eigenvalues.", "TongWorld/QuantumPhaseIdentifiability.lean", "Lean phase witness"],
-    [4, "Pass reflection positivity to the continuum and reconstruct Lorentzian dynamics.", "docs/RESEARCH_ROADMAP.md#continuum-reflection-and-lorentzian-dynamics", "Research roadmap"],
+    [4, "Pass reflection positivity to the continuum and reconstruct Lorentzian dynamics.", "docs/RESEARCH_NOTES.md#continuum-reflection-and-lorentzian-dynamics", "Open extensions"],
   ]],
 ];
 
@@ -654,7 +778,9 @@ for (const [title, facts] of questions) {
     annotation.className = "claim-status";
     annotation.dataset.status = status;
     const link = element("a", label);
-    link.href = source + reference;
+    link.href = reference.startsWith("paper/") && reference.includes(".pdf")
+      ? reference.replace("paper/", localPath ? "../paper/" : "./papers/")
+      : source + reference;
     claim.append(annotation, element("p", description), link);
     section.append(claim);
   }
@@ -692,7 +818,7 @@ function renderResults() {
   const resultList = matches.slice(offset, offset + pageSize).map(({ name, module, line }) => {
     const row = element("li");
     const citation = element("a", name);
-    citation.href = `${source}TongWorld/${encodeURIComponent(module)}.lean#L${line}`;
+    citation.href = `${source}TongWorld/${module.split("/").map(encodeURIComponent).join("/")}.lean#L${line}`;
     row.append(citation, element("span", `${module}, line ${line}`));
     return row;
   });
@@ -721,6 +847,9 @@ fetch("./data/theorems.json")
   })
   .then((rows) => {
     inventory = rows;
+    const moduleCount = new Set(rows.map((row) => row.module)).size;
+    $("#audit-summary").textContent = rows.length.toLocaleString("en-US") +
+      " public theorems across " + moduleCount + " Lean modules";
     query.disabled = false;
     for (const button of family.children) button.disabled = false;
     filterTheorems();

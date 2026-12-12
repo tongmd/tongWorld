@@ -1,5 +1,25 @@
 [
   {
+    "name": "TongWorld.finite_cramer_chernoff_upper",
+    "source": "TongWorld/AnalyticBridges.lean",
+    "line": 16
+  },
+  {
+    "name": "TongWorld.product_mgf_factorization",
+    "source": "TongWorld/AnalyticBridges.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.large_scc_superexponential_suppression",
+    "source": "TongWorld/AnalyticBridges.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.exp_neg_nat_le_inv_succ",
+    "source": "TongWorld/AnalyticBridges.lean",
+    "line": 71
+  },
+  {
     "name": "TongWorld.continuous_multiplicative_clock_logarithmic",
     "source": "TongWorld/AnalyticClocks.lean",
     "line": 51
@@ -1480,6 +1500,66 @@
     "line": 43
   },
   {
+    "name": "TongWorld.sum_cos_mul_cyclicAngle_eq_zero",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.cyclicCosMoment_one",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 91
+  },
+  {
+    "name": "TongWorld.cyclicCosMoment_two_of_q2",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 98
+  },
+  {
+    "name": "TongWorld.cyclicCosMoment_two",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 105
+  },
+  {
+    "name": "TongWorld.cyclicCosMoment_three_of_q3",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 123
+  },
+  {
+    "name": "TongWorld.cyclicCosMoment_three",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 140
+  },
+  {
+    "name": "TongWorld.cyclicCosMoment_four_of_q2",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 157
+  },
+  {
+    "name": "TongWorld.cyclicCosMoment_four_of_q4",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 164
+  },
+  {
+    "name": "TongWorld.cyclicCosMoment_four",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 178
+  },
+  {
+    "name": "TongWorld.discrete_quartic_stiffness_q2",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 205
+  },
+  {
+    "name": "TongWorld.discrete_quartic_stiffness_q4",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 211
+  },
+  {
+    "name": "TongWorld.discrete_quartic_stiffness_ge_five",
+    "source": "TongWorld/DiscreteContinuousBridge.lean",
+    "line": 217
+  },
+  {
     "name": "TongWorld.TemporalSelection.disjoint_cylinders_avoid_mass",
     "source": "TongWorld/DisjointTriangleSelection.lean",
     "line": 93
@@ -1710,6 +1790,51 @@
     "line": 409
   },
   {
+    "name": "TongWorld.ringLaplacianEigenvalue_eq_two_sin_sq",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.ringLaplacianEigenvalue_nonneg",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 30
+  },
+  {
+    "name": "TongWorld.ringLaplacianEigenvalue_le_two",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.ringLaplacianEigenvalue_zero",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 43
+  },
+  {
+    "name": "TongWorld.hybridLaplacianEigenvalue_at_zero",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.hybridLaplacianEigenvalue_at_one",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 55
+  },
+  {
+    "name": "TongWorld.ring_escapes_spectral_collapse",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 62
+  },
+  {
+    "name": "TongWorld.hybrid_escapes_spectral_collapse",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 85
+  },
+  {
+    "name": "TongWorld.ring_diffusive_dispersion_upper",
+    "source": "TongWorld/EndogenousLocalityModel.lean",
+    "line": 93
+  },
+  {
     "name": "TongWorld.energyPhase_hasDerivAt",
     "source": "TongWorld/EnergyGeneratorDerivative.lean",
     "line": 11
@@ -1873,6 +1998,56 @@
     "name": "TongWorld.exact_quantum_memory_bound",
     "source": "TongWorld/ExactRetrieval.lean",
     "line": 47
+  },
+  {
+    "name": "TongWorld.exchangeable_affinity_eq_const_offDiag",
+    "source": "TongWorld/ExchangeableLocalityNoGo.lean",
+    "line": 24
+  },
+  {
+    "name": "TongWorld.exchangeable_degree_eq",
+    "source": "TongWorld/ExchangeableLocalityNoGo.lean",
+    "line": 65
+  },
+  {
+    "name": "TongWorld.exchangeable_normalizedLaplacian_eq_complete",
+    "source": "TongWorld/ExchangeableLocalityNoGo.lean",
+    "line": 82
+  },
+  {
+    "name": "TongWorld.completeNormalizedLaplacian_ones_eq_zero",
+    "source": "TongWorld/ExchangeableLocalityNoGo.lean",
+    "line": 105
+  },
+  {
+    "name": "TongWorld.completeNormalizedLaplacian_orth_eq_smul",
+    "source": "TongWorld/ExchangeableLocalityNoGo.lean",
+    "line": 118
+  },
+  {
+    "name": "TongWorld.exchangeable_dirichlet_collapse",
+    "source": "TongWorld/ExchangeableLocalityNoGo.lean",
+    "line": 141
+  },
+  {
+    "name": "TongWorld.quartic_amplification_factor_eq_three",
+    "source": "TongWorld/ExperimentalDiscriminators.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.discrete_quartic_strict_hierarchy",
+    "source": "TongWorld/ExperimentalDiscriminators.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.order_parameter_amplitude_ratio_eq_inv_sqrt_three",
+    "source": "TongWorld/ExperimentalDiscriminators.lean",
+    "line": 42
+  },
+  {
+    "name": "TongWorld.finite_os_reflection_positivity",
+    "source": "TongWorld/ExperimentalDiscriminators.lean",
+    "line": 58
   },
   {
     "name": "TongWorld.polarWave_hasDerivAt",
@@ -4360,6 +4535,181 @@
     "line": 193
   },
   {
+    "name": "TongWorld.ObserverConstraints.conditioning_kl_eq_neg_log",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 51
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.finite_log_sum_inequality",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 87
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.finiteKL_pushMarkov_le",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 137
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.binary_entropy_le_log_two",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 218
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.bernoulli_kl_implies_posterior_upper",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 254
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.gibbs_separator_marginal_lower_bound",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 278
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.gibbs_separator_kl_upper_bound",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 295
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.untouched_environment_posterior_invariance",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 345
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.screen_internal_rarity_cancels",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 367
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.screen_kl_le_neg_log_external_ratio",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 389
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.existence_invariant_under_representation_duplication",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 450
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.count_weighting_flips_world_odds",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 456
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.capacity_ge_contexts_zero_error_saturation",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 465
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.frozen_world_admits_all_state_wirings",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 474
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.frozen_world_full_domain_card_ge",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 483
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.full_diversity_forces_injective_state_map",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 498
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.full_diversity_full_domain_exact_card",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 517
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.embedded_counterfactual_survival_bound",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 579
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.heterogeneous_bernoulli_mgf_eq",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 652
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.heterogeneous_bernoulli_mgf_le_mean_pow",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 710
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.bernoulli_chernoff_kl_exponent",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 770
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.observer_architecture_card",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 830
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.step_kernel_unsplit_purification",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 841
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.distortion_implies_high_mass_ball_cover",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 898
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.approx_indistinguishability_not_transitive",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 927
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.low_average_distortion_unbounded_distinct_columns",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 936
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.permConj_preserves_eigenvector",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1021
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.uniform_permConj_distribution_exchangeable",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1030
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.calibrated_acquisition_cancels_wiring_degeneracy",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1043
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.realization_weight_posterior_bridge",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1074
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.reweighted_posterior_odds_oscillation_bound",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1134
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.multiplicity_saturation_reverts_to_prior",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1171
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.nonasymptotic_bayes_heldout_bound",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1216
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.calibrated_transfer_state_identification_bound",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1272
+  },
+  {
+    "name": "TongWorld.ObserverConstraints.integral_bayes_heldout_bound",
+    "source": "TongWorld/ObserverWorldConstraints.lean",
+    "line": 1343
+  },
+  {
     "name": "TongWorld.radialPotential_hasDerivAt",
     "source": "TongWorld/OrbitalDynamics.lean",
     "line": 14
@@ -5713,6 +6063,31 @@
     "name": "TongWorld.TemporalSelection.sharedBudgetPosterior_limit_lt_one",
     "source": "TongWorld/SharedBudgetControl.lean",
     "line": 221
+  },
+  {
+    "name": "TongWorld.quenched_le_annealed_free_energy",
+    "source": "TongWorld/SparseQuenchedBounds.lean",
+    "line": 16
+  },
+  {
+    "name": "TongWorld.tree_free_energy_per_site",
+    "source": "TongWorld/SparseQuenchedBounds.lean",
+    "line": 72
+  },
+  {
+    "name": "TongWorld.tree_free_energy_finite_size_gap",
+    "source": "TongWorld/SparseQuenchedBounds.lean",
+    "line": 79
+  },
+  {
+    "name": "TongWorld.exp_two_betheIsingCriticalBeta",
+    "source": "TongWorld/SparseQuenchedBounds.lean",
+    "line": 95
+  },
+  {
+    "name": "TongWorld.bethe_threshold_gt_dense_mf",
+    "source": "TongWorld/SparseQuenchedBounds.lean",
+    "line": 108
   },
   {
     "name": "TongWorld.positive_invertible_spectrum",

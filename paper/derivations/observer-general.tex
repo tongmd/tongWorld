@@ -1,0 +1,80 @@
+\section{What a finite observer can learn from general measurements}
+\label{sec:general-measurements}
+
+A spectrometer can return a wavelength, a camera a vector of intensities, and a classifier a category. The number of possible readings and the number of states available to the observer play different roles. A final decision to accept a record is a yes/no event even when the record contains real numbers.
+
+\subsection{Two experiments with the same inference rule}
+\label{sec:two-tests}
+
+Take a block of readings with reference law $P$ and a measurable test $A$ of probability $p\in(0,1)$. Flip a fair coin to choose between $P$ and $P(\cdot\mid A)$. Draw two blocks independently given their rules. Suppose the first block passes. What is the chance that the second passes? If each block gets a fresh coin, this chance stays at $(1+p)/2$. With one coin shared across the two blocks, it becomes
+\[
+  \Pr(A_2\mid A_1)=\frac{1+p^2}{1+p},
+  \qquad \Pr(A_2\mid A_1^c)=p .
+\]
+Indeed the joint pass probability is $(1+p^2)/2$ with a shared coin, and a failure identifies the unrestricted rule. A pass raises the probability by $(1-p)^2/[2(1+p)]$. Both experiments have the same marginal law on every single block. The two candidate laws are chosen to illustrate the effect of dependence. The test itself supplies no reason to prefer that particular prior.
+
+\paragraph{Categorical readings.}
+Probe $r$ actions in each of $c$ contexts. Let each cell be independent uniform on $q$ symbols. A column records one of $D=q^r$ profiles. With $K$ available profiles, zero error is possible exactly when at most $K$ different columns occur. Thus
+\[
+ p=\frac{1}{D^c}\sum_{j=1}^{\min(K,c,D)}
+    (D)_j\,S(c,j).
+\]
+Here $S(c,j)$ counts partitions of the $c$ contexts into $j$ nonempty classes. Assigning distinct profiles to the classes in order of first use gives $(D)_j=D(D-1)\cdots(D-j+1)$ choices. With three actions, four contexts and two profiles the count is $D+7D(D-1)$. Three outcomes give $4{,}941$ passing arrays among $531{,}441$. Two outcomes give $400$ among $4{,}096$. If $K\ge\min(c,D)$ the test always passes and there is no failure posterior.
+
+\paragraph{Continuous readings.}
+For one action and $c\ge2$ independent uniform readings on $[0,1]$, ask whether one center approximates every reading to within $\epsilon$, where $0<\epsilon<1/2$. The midpoint of the extremes minimizes maximum error. Acceptance means that the range is at most $t=2\epsilon$. Integrating over the minimum $x$ and choosing which reading realizes it gives
+\[
+ p=c\int_0^1\min(t,1-x)^{c-1}\,dx
+   =ct^{c-1}-(c-1)t^c .
+\]
+Ties have probability zero. Independent rows with a separate center per row pass this simultaneous test with probability $p^r$. At zero tolerance, an exact repeat under a diffuse law has probability zero. The tolerance and loss therefore form part of the observation protocol. This maximum-error example illustrates the two-block identity. We next study mean loss.
+
+\subsection{Selection with a bounded loss}
+\label{sec:general-selection}
+Let $\mathcal Y$ be a standard Borel observation space and $\mathcal D$ a nonempty compact metric space of predictions. Assume that $\ell:\mathcal Y\times\mathcal D\to[0,1]$ is measurable and uniformly continuous in its prediction argument, uniformly over outcomes. Examples include finite categorical mismatch and normalized distance on a compact metric space. For fixed integer $K\ge1$ define
+\[
+ H_{r,c}(Y)=\min_{s\in[K]^c,\;g\in\mathcal D^{r\times K}}
+ \frac1{rc}\sum_{i,j}\ell(Y_{ij},g_{i,s_j}).
+\]
+The minimum exists by compactness and equals the infimum over a countable dense set of readouts, so it is measurable. Here $K$ limits the number of context labels. An ideal real-valued readout may require unlimited precision. A finite grid of $N$ predictions instead uses at most $rK\lceil\log_2 N\rceil$ bits for the readout table, in addition to $c\lceil\log_2 K\rceil$ bits for the labels. A grid that approximates every prediction to uniform loss error $\xi$ raises the optimum by at most $\xi$, by rounding an optimizer.
+
+Draw a law parameter $z$ from $\Pi$. Conditional on $z$, generate $Y_{ij}=F(z,U_i,V_j,E_{ij})$ with jointly measurable $F$ and independent uniform row, column and cell variables on $[0,1]$. Write $P_z$ for this conditional law, $h_{r,c}(z)=\mathbb E_z H_{r,c}$ and
+\[
+ L_z(u,v,d)=\int_0^1 \ell(F(z,u,v,e),d)\,de,\qquad
+ h(z)=\inf_{s,g}\int_{[0,1]^2} L_z(u,v,g(u,s(v)))\,du\,dv ,
+\]
+where $s:[0,1]\to[K]$ and $g:[0,1]\times[K]\to\mathcal D$ range over measurable maps. Let $O$ mean that at least one of $M$ predetermined $r\times c$ patches has $H_{r,c}\le\delta$. Let $H'$ be the optimum on a fixed $a\times b$ block sharing no row or column with the candidates. Write $v_{r,c}=1/r+1/c+1/(rc)$.
+
+\begin{theorem}[Selection for categorical and continuous measurements]\label{thm:general}
+For every $z$, $h_{r,c}(z)$ increases weakly in each dimension and tends to $h(z)$ as both dimensions grow. For $a\le r$, $b\le c$, $\epsilon>0$ and $\Pr(O)>0$,
+\[
+ \Pr(H'>\delta+2\epsilon\mid O)
+ \le e^{-2\epsilon^2/v_{a,b}}+
+ \frac{M e^{-2\epsilon^2/v_{r,c}}}{\Pr(O)}.
+\]
+As both observed dimensions diverge, suppose $\log M=o(\min(r,c))$, $\Pi(h<\delta)>0$ and $\Pi(h=\delta)=0$. Then the conditional law of $z$ given $O$ tends in total variation to $\Pi(\cdot\mid h<\delta)$. If both held-out dimensions also diverge, $\Pr(H'\le\delta\mid O)\to1$ without a size ordering.
+\end{theorem}
+
+\begin{proof}
+Restrict an optimal code to a uniformly chosen subgrid. Its expected loss there equals the original loss, and reoptimizing can only decrease it. Averaging proves monotonicity. Conditional on $z$, replacing one row, column or cell variable changes the minimum by at most $1/r$, $1/c$ or $1/(rc)$, respectively, by testing the same code in both directions. The bounded differences inequality gives each one-sided tail at distance $t>0$ from $h_{r,c}$ the bound $\exp(-2t^2/v_{r,c})$.
+
+We identify the limit first for a finite prediction set of size $N$. Conditional on $U,V,z$, the empirical losses for each fixed code average independent bounded variables. The probability that any code differs from its conditional mean by more than $t$ is at most
+\[
+ 2K^c N^{rK}\exp(-2rct^2)
+\]
+by Hoeffding's inequality and a union bound. This tends to zero for every fixed $t>0$. The difference between the two minima is bounded by the maximum deviation and by one, so its expectation vanishes.
+
+For fixed $z$, approximate the finitely many functions $L_z(\cdot,\cdot,d)$ by functions $L'_d$ constant on one common finite rectangular partition into row and column types. The integral of $\max_d|L_z(\cdot,\cdot,d)-L'_d|$ can be made arbitrarily small by taking dyadic cell averages and summing the finitely many $L^1$ errors. This integral bounds both the change in population risk and the expected change in the sampled conditional optimum, by testing each code against the same pointwise envelope.
+
+For a rectangular loss table, keep the column assignment fixed and choose one minimizing prediction vector for each row type. Then keep those vectors fixed and choose one minimizing label for each column type. Both operations weakly decrease loss in the sample and in the population, since members of a type face the same costs. The remaining minimum is over finitely many type assignments, each with risk bilinear in the two type-frequency vectors. Empirical frequencies converge almost surely, so the bounded minima converge in expectation. Taking the approximation error to zero proves the finite case. For compact $\mathcal D$ choose a finite grid at uniform loss error $\xi$. Rounding changes both optima by at most $\xi$. Letting $\xi\downarrow0$ identifies the limit and also proves measurability of $h$.
+
+On $h_{r,c}\le\delta+\epsilon$, monotonicity and the upper tail bound control held-out failure. Conditional independence from $O$ given $z$ allows this bound to be multiplied by $P_z(O)$. On the complement, a union bound over the lower tails gives $P_z(O)\le M\exp(-2\epsilon^2/v_{r,c})$. Integrating and dividing by $\Pr(O)$ proves the finite bound.
+For each $z$ with $h(z)<\delta$ the first patch passes with probability tending to one. For $h(z)>\delta$, eventually $h_{r,c}>\delta+(h(z)-\delta)/2$, and the union bound tends to zero. Thus $P_z(O)$ converges in $L^1(\Pi)$ to the subthreshold indicator by dominated convergence. Normalizing by its integral gives total variation convergence. On the subthreshold set held-out failure tends to zero by the same concentration bound. Integrating against the limiting posterior and using total variation proves the last claim.
+\end{proof}
+
+\paragraph{A noise floor and the cost of precision.}
+If $\inf_d L_z(u,v,d)\ge\eta>\delta$ almost everywhere, choose a grid of size $N$ at uniform loss error $\xi<\eta-\delta$. Rounding a passing code and applying the conditional lower tail bound for each fixed grid code gives
+\[
+ P_z(O)\le M K^c N^{rK}\exp\{-2rc(\eta-\delta-\xi)^2\}.
+\]
+For example, under independent uniform readings on $[0,1]$ and absolute loss, the expected loss of $d\in[0,1]$ is $1/4+(d-1/2)^2$. A fixed tolerance below $1/4$ gives exponential suppression in area for fixed $K$ and $\log M=o(rc)$. For uniform categorical measurements under mismatch loss the floor is $1-1/q$. The next sections specialize to binary measurements to obtain sharper relative-entropy rates and explicit wiring counts. The general theorem concerns the existence of a good code on a fresh block, whose readouts may be fitted anew.

@@ -48,6 +48,7 @@ jobs:
           working_directory: paper
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -outdir=../build/latex-intermediates
           root_file: |
+            ObserverConstraints.tex
             OrderSelection.tex
             ConfigurationStatisticalMechanics.tex
             TongWorld.tex
@@ -56,6 +57,7 @@ jobs:
           name: TongWorld-papers
           if-no-files-found: error
           path: |
+            build/latex-intermediates/ObserverConstraints.pdf
             build/latex-intermediates/OrderSelection.pdf
             build/latex-intermediates/ConfigurationStatisticalMechanics.pdf
             build/latex-intermediates/TongWorld.pdf
@@ -67,6 +69,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install numpy scipy matplotlib
+      - name: Check categorical records and continuous tolerances
+        run: |
+          python scripts/check_observer_small_arrays.py > /tmp/observer-counts.json
+          diff -u experiments/observer_small_arrays_exact.json /tmp/observer-counts.json
       - name: Reproduce hierarchical census and phase diagram
         run: |
           python scripts/run_hierarchical_selection_experiments.py
@@ -120,3 +126,5 @@ jobs:
           sha256sum experiments/heterogeneous_and_topological_results.json paper/figures/csm_fig_heterogeneous_law_unification.pdf paper/figures/tw_fig_quantum_topological_controls.pdf > /tmp/heterogeneous-topological.sha256
           python scripts/run_heterogeneous_and_topological_experiments.py
           sha256sum --check /tmp/heterogeneous-topological.sha256
+      - name: Reproduce observer-constraint controls
+        run: python scripts/run_observer_constraints_experiments.py

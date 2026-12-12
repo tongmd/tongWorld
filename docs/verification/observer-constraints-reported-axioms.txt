@@ -1,0 +1,36 @@
+'TongWorld.ObserverConstraints.conditioning_kl_eq_neg_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TongWorld.ObserverConstraints.binary_entropy_le_log_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TongWorld.ObserverConstraints.bernoulli_kl_implies_posterior_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.untouched_environment_posterior_invariance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.screen_internal_rarity_cancels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.screen_kl_le_neg_log_external_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.existence_invariant_under_representation_duplication' depends on axioms: [propext,
+ Quot.sound]
+'TongWorld.ObserverConstraints.count_weighting_flips_world_odds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.frozen_world_admits_all_state_wirings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.full_diversity_forces_injective_state_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.embedded_counterfactual_survival_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.observer_architecture_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TongWorld.ObserverConstraints.permConj_preserves_eigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.ObserverConstraints.uniform_permConj_distribution_exchangeable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TongWorld.order_parameter_amplitude_ratio_eq_inv_sqrt_three' depends on axioms: [propext, Classical.choice, Quot.sound]

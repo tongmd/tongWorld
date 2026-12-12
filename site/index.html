@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TongWorld: The Structure of Possible Worlds.">
+  <meta name="description" content="Explore how observations change predictions, from continuous measurements to finite memory, order and statistical mechanics.">
   <link rel="canonical" href="https://world.stonezhang.com/">
   <link rel="icon" href="./favicon-96x96.png" type="image/png" sizes="96x96">
   <link rel="shortcut icon" href="./favicon.ico">
@@ -42,7 +42,7 @@
       </svg>
       <h1 id="title">TongWorld</h1>
       <p class="subtitle"><em>The Structure of Possible Worlds</em></p>
-      <p class="question">What makes a relational structure statistically typical in the space of possible configurations?</p>
+      <p class="question">When does a pattern in one observation tell us what to expect in the next?</p>
       <div class="hero-equation">
         <math display="block">
           <msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi mathvariant="normal">d</mi><mi>X</mi><mo>,</mo><mi mathvariant="normal">d</mi><mi>K</mi><mo>)</mo><mo>=</mo>
@@ -53,10 +53,12 @@
         </math>
       </div>
       <nav class="links title-links" aria-label="Works">
-        <a href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">Paper I</a>
-        <a href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">Paper II</a>
+        <a href="./papers/ObserverConstraints.pdf" data-local="../paper/ObserverConstraints.pdf">Observer constraints</a>
+        <a href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">Order</a>
+        <a href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">Statistical mechanics</a>
         <a href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">Monograph</a>
-        <a href="#theorems">Theorems</a>
+        <a href="#tab-observer">Try the observer test</a>
+        <a href="#project-video-title">Watch the video</a>
       </nav>
     </section>
 
@@ -84,6 +86,43 @@
         <button role="tab" id="tab-circle" aria-controls="model" aria-selected="true" data-model="circle">Crystallization</button>
         <button role="tab" id="tab-law" aria-controls="model" aria-selected="false" tabindex="-1" data-model="law">Law Unification</button>
         <button role="tab" id="tab-witten" aria-controls="model" aria-selected="false" tabindex="-1" data-model="witten">Confinement &amp; Phase</button>
+        <button role="tab" id="tab-observer" aria-controls="observer" aria-selected="false" tabindex="-1" data-model="observer">Observer test</button>
+      </div>
+      <div role="tabpanel" id="observer" aria-labelledby="tab-observer" hidden>
+        <div class="links filters" role="group" aria-label="Measurement type">
+          <button id="categorical" aria-pressed="true">Categorical</button>
+          <button id="continuous" aria-pressed="false">Continuous</button>
+        </div>
+        <div class="observation-study">
+          <div>
+            <h3>First record</h3>
+            <div id="discrete-record">
+              <div class="record-fields">
+                <label class="field">Outcomes <select id="alphabet"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label>
+                <label class="field">Profiles available <select id="capacity"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+              </div>
+              <div id="cells" role="group" aria-label="Three actions across four contexts"></div>
+              <p>Click a reading to change it. Each column is a profile. The record passes if all distinct profiles fit in memory.</p>
+            </div>
+            <div id="continuous-record" hidden>
+              <label class="field">Tolerance ε <input id="tolerance" type="range" min="1" max="50" value="15"><output for="tolerance"></output></label>
+              <div id="readings"></div>
+              <p>Adjust the four readings. The record passes if one center lies within ε of every reading.</p>
+            </div>
+            <div class="record-result"><output id="test-result"></output><button id="record-reset">Reset</button></div>
+          </div>
+          <div>
+            <h3>Will the next record pass?</h3>
+            <p id="reference-rate"></p>
+            <p>A fair coin selects a uniform draw from all records or just the passing ones. Draws are independent given the rule.</p>
+            <div class="odds" role="status">
+              <div>New coin toss each time <output id="fresh"></output></div>
+              <div>One toss for both records <output id="shared"></output></div>
+            </div>
+            <p id="test-explanation"></p>
+            <a href="./papers/ObserverConstraints.pdf#page=2" data-local="../paper/ObserverConstraints.pdf#page=2">Derivation in §2</a>
+          </div>
+        </div>
       </div>
       <div role="tabpanel" id="model" aria-labelledby="tab-circle">
         <div class="plots">
@@ -120,12 +159,16 @@
           <p class="links"><a href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.tex">TeX</a></p>
           <p>From configuration ensembles to geometry, observer records, and conditional physical reconstruction.</p>
         </li>
+        <li>
+          <span class="numeral" aria-hidden="true">IV</span>
+          <h3>Physical Regularities from Observer Constraints</h3>
+          <p class="links"><a href="./papers/ObserverConstraints.pdf" data-local="../paper/ObserverConstraints.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/ObserverConstraints.tex">TeX</a></p>
+          <p>How much can a finite observer infer from a local record? Categorical and continuous readings give two exact tests.</p>
+        </li>
       </ol>
       <nav aria-label="Companion documents" class="links companion">
         <a href="https://github.com/tongmd/tongWorld/tree/main/paper/archive">Archive</a>
-        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/INSIGHT_LEDGER.md">Insight Ledger</a>
-        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/MANUSCRIPT_MIGRATION.md">Migration Map</a>
-        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/FOUNDATIONAL_ASSUMPTIONS.md">Assumptions</a>
+        <a href="https://github.com/tongmd/tongWorld/blob/main/docs/RESEARCH_NOTES.md">Research notes</a>
       </nav>
     </section>
 
@@ -137,12 +180,21 @@
 
     <section class="wrap block" id="theorems" aria-labelledby="theorems-title">
       <header class="section-head"><h2 id="theorems-title">Theorems</h2></header>
+      <p id="audit-summary"></p>
       <input type="search" id="query" aria-label="Search theorems" placeholder="Search theorems…" autocomplete="off">
       <div id="family" class="links filters" role="group" aria-label="Module family"></div>
       <p id="result-count" role="status"></p>
       <ol id="results"></ol>
       <nav class="links pagination" aria-label="Theorem result pages"><button id="previous" disabled>Previous</button><span id="page"></span><button id="next" disabled>Next</button></nav>
       <noscript><a href="https://github.com/tongmd/tongWorld/blob/main/docs/theorem-inventory.json">Theorem inventory on GitHub</a></noscript>
+    </section>
+    <section class="wrap block" aria-labelledby="project-video-title">
+      <header class="section-head"><h2 id="project-video-title">Project video</h2>
+        <a href="https://www.youtube.com/watch?v=dEWQ7SQ2WwA">Watch on YouTube</a>
+      </header>
+      <iframe width="1280" height="720" src="https://www.youtube-nocookie.com/embed/dEWQ7SQ2WwA"
+        title="TongWorld — project video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+        allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
     </section>
   </main>
 

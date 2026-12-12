@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build the audited theorem data and deployable static site."""
+import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 from shutil import copy2, copytree, rmtree
 from tempfile import TemporaryDirectory
 
@@ -15,7 +17,7 @@ FAMILIES = {
     "Quantum & Topology": r"Quantum|RelationalCycle|Hilbert|Spectral|Semigroup|CHSH|POVM|KleinGordon|Schrodinger|Dispersion|Spinor|Maxwell|ClassicalFields|TwoField|Tensor|PureState|Gaussian|FreeMode|Hermitian|RandomAccess",
 }
 FALLBACK = "Observers & Dynamics"
-PAPERS = ("OrderSelection", "ConfigurationStatisticalMechanics", "TongWorld")
+PAPERS = ("ObserverConstraints", "OrderSelection", "ConfigurationStatisticalMechanics", "TongWorld")
 ANIMATIONS = ("crystallization_phase_transition", "heterogeneous_law_unification",
               "witten_and_topological_phase")
 
@@ -51,27 +53,36 @@ def main():
     rows = []
     for item in inventory:
         source = Path(item["source"])
-        if source.parent != Path("TongWorld") or not (ROOT / source).is_file():
+        if (source.parts[:1] != ("TongWorld",) or ".." in source.parts
+                or source.suffix != ".lean" or not (ROOT / source).is_file()):
             raise ValueError(f"Unexpected theorem source {source}")
-        module = source.stem
+        module = source.relative_to("TongWorld").with_suffix("").as_posix()
         category = next((label for label, pattern in FAMILIES.items()
                          if re.search(pattern, module)), FALLBACK)
         rows.append(dict(name=item["name"], module=module, line=item["line"], category=category))
-    report = (ROOT / "docs/BUILD_STATUS.md").read_text()
-    fields = {
-        "modules": "Lean 4 modules", "publicTheorems": "public theorems",
-        "kernelTheorems": "kernel theorem declarations", "safeDeclarations": "safe declarations",
-    }
-    summary = {key: int(re.search(r"\*\*([\d,]+) " + label, report.replace("\n", " "))
-                        .group(1).replace(",", "")) for key, label in fields.items()}
-    summary.update(lean=(ROOT / "lean-toolchain").read_text().strip().split(":")[-1],
+    verification = ROOT / "docs/verification"
+    record = verification / "current-build.json"
+    if not record.is_file():
+        raise ValueError("Current Lean audit record is missing")
+    lean = json.loads(record.read_text()).get("lean", {})
+    if lean.get("status", "").lower() not in {"pass", "passed"}:
+        raise ValueError("The current Lean kernel audit has not passed")
+    manifest = verification / "current-proof-source-hashes.json"
+    digest = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    if digest != lean["source_manifest_sha256"]:
+        raise ValueError("Proof manifest differs from the audited record")
+    proof_sources = runpy.run_path(str(ROOT / "scripts/proof-hashes.py"))["snapshot"]()
+    if json.loads(manifest.read_text()) != proof_sources:
+        raise ValueError("Lean inputs differ from the audited sources")
+    summary = dict(modules=lean["modules"], publicTheorems=lean["public_theorems"],
+                   kernelTheorems=lean["kernel_theorems"], safeDeclarations=lean["safe_declarations"],
+                   lean=(ROOT / "lean-toolchain").read_text().strip().split(":")[-1],
                    sorry=0, customAxioms=0)
-    if "zero `sorry` and zero\ncustom axioms" not in report:
-        raise ValueError("Check the audit status before publishing")
-    if (len(rows) != summary["publicTheorems"]
-            or len({row["name"] for row in rows}) != len(rows)
-            or len({row["module"] for row in rows}) != summary["modules"]):
-        raise ValueError("The theorem inventory disagrees with the build report")
+    modules = sum(name.startswith("TongWorld/") and name.endswith(".lean")
+                  for name in proof_sources)
+    if (len(rows) != summary["publicTheorems"] or modules != summary["modules"]
+            or len({row["name"] for row in rows}) != len(rows)):
+        raise ValueError("The theorem inventory disagrees with the kernel audit")
     directory = ROOT / "site/data"
     directory.mkdir(parents=True, exist_ok=True)
     write_json(directory, "theorems.json", rows)

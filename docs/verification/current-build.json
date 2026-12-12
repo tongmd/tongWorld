@@ -1,0 +1,166 @@
+{
+  "latex": {
+    "status": "passed",
+    "engine": "pdfLaTeX / TeX Live 2022",
+    "papers": [
+      {
+        "stem": "TongWorld",
+        "code": 0,
+        "pages": 134,
+        "pdf_sha256": "691b314240506868418ce36ce7d813f8af399355e2b640ff49ec6cd80ae8796d",
+        "source_inputs": {
+          "TongWorld.tex": "a7533eb72e30055c3327c38ca6043c7713965ae7eb5c192cb00dec80435e13d0",
+          "derivations/analytic-clocks-geometry.tex": "37555cbfe44e92812062f68aa08e80522fefab04ec971edbece0a5aa116be0cd",
+          "derivations/chsh-realization.tex": "8d0d49d82743fbae02151b7e523aa58b4151898424b7813562c2a50f0bf27099",
+          "derivations/computational-countermodels.tex": "917090b97fb724b5a22b0352e113ded3ebe5ec6e669198c705c4600cee5d5420",
+          "derivations/continuous-fields-metric.tex": "204fb97d3948b1792618e183bfab6d9accdfc0a40a07a202111423b9a9457ef0",
+          "derivations/continuum-reconstructions.tex": "0535dab89386b7db66fcc49828d97136bfefad330ccdcf61ad591cbb783e0d6f",
+          "derivations/continuum-resolvent.tex": "7f7951afe90888f6bc4d9475037bf1c6df0f157aac3a3e32f1fadc0d9312f195",
+          "derivations/eikonal-rays.tex": "200791ecbe0aec1936f8ba6df140bf7987de96b5ec13cf39534af9c36baf834c",
+          "derivations/entropy-rank-selection.tex": "4b4f63f76b6e66c280fa9d29f3a8ea2f049f70514fed6e05ef4cfc49c9f014cd",
+          "derivations/exact-memory.tex": "5a516003567915451e591bc2524ad1daa362c3aed5752d9d8b44244ae5ce35f3",
+          "derivations/general-diamond-volume.tex": "5f210dba1bff5cd6aae5a2bf3480c04fe24e593a3a60c776471d851f1d8b33ad",
+          "derivations/green-integral-asymptotics.tex": "3a25952431b448ac087a12754a14f580da4141f7e90c587b3e11b44764310c61",
+          "derivations/hermitian-cone.tex": "c00fa093e1df8572e6ed79f129487c2615414c1034d12463d73a5e55b0d8104b",
+          "derivations/hierarchical-selection-experiment.tex": "9642908ad4a953381a440c6efd5bbc906f11d00967449ae8adb2a840a9a815c5",
+          "derivations/hierarchical-selection.tex": "029eeb88498943880c5faf6069f8835c7a7d84d5a60a10545c0baec8b5d59858",
+          "derivations/information-bounds.tex": "58d5f8b3708b853e13c93e6e8ff341f18b28f5f01aa0081fc729976fe4c58ac5",
+          "derivations/jacobi-mechanical-clock.tex": "2bf3850f8c1960a1a7847eaccb74c61d695fc524123c6f1f3b5b3d06b9d3dec9",
+          "derivations/modular-hierarchy-experiment.tex": "fd1987146d117ce8c8e6a411c6e297f35f7a708212d6ca9c94deaacb444216b7",
+          "derivations/modular-hierarchy.tex": "7308bb2f43f28a67f34db227fd7a79c0402a4f02afb4d698d35de18a3c16fd7f",
+          "derivations/observer-selection.tex": "96b1b6f2484091e33d0f55c0e9ea9b66f60e34638a0f3cc002ec58901ebde6da",
+          "derivations/operator-quantum.tex": "b54b6eb4508042d00b13212090e4db44c236590b5e50fff28130401c3182bcf1",
+          "derivations/physical-consequences.tex": "bafb8255f51cdc85040e432180eac34d0446a6f3e6d6077ceea5b154dd9133c0",
+          "derivations/quantum-variational.tex": "9c9168bc20262b374749534100b69c03d01596e44b698c35259211edc83a2e1b",
+          "derivations/statistical-structure.tex": "8e48698be282f941e1a229bb0b2a8e6f166f04961d019e8f6cbce28d470e3783",
+          "derivations/temporal-selection-extensions.tex": "66d5f1cc371f64bccefc8088d4010b9bff85d02ff79b800b6e74fb02733767d1",
+          "derivations/temporal-selection-main.tex": "c5c7f463f7be091b95594ce87b5e436883068477e3081d4362cad8faff8edb28",
+          "derivations/temporal-selection-proof.tex": "26f9e4d6e8ebb1dbfd22b067d65a3883e71652f1774f074e8e538e8ed0d90c3d",
+          "derivations/time-geometry.tex": "8a93d8e074fd5839dfdbfec69ca150cf12489a51d68fa1dbf7cf22af53a5d958",
+          "derivations/two-field-action.tex": "d014ada19f27d18fbade2f9383dd9414a432f5c2b6c162f7b8fc6035787eb953",
+          "derivations/two-state-entropy.tex": "073d7546a4831c957958c0d18497b1b554d0b280dcc15ef31cfd73baa282bee8",
+          "derivations/unbounded-quantum.tex": "b633610a2f81f68ca84eb3d4d76c734f64b3715b4f440aeaa4657ed5c4cebb1a",
+          "figures/hierarchical_phase_diagram.pdf": "658880bfedeeb8a2c0c89cf83cf3dc00cf3122809432ce22cefe106e1a1f6b70",
+          "figures/ls_fig5_geometry_clock_rp.pdf": "1ce4edd48532f13d1361509e254513c316e62b27591b0d0c7c15174048d6306a",
+          "figures/ls_fig6_quenched_witten_os.pdf": "67b237fa31495d375a16a07953456d9b325f9775da6a2cafe5bfe1fe6e55beea",
+          "figures/modular_hierarchy_phase_transition.pdf": "cd28a737e9cb87c434f65cbad0cbbac53ff76fe089e37ee89584b264083a2dd7",
+          "figures/mv_fig2_emergent_rg.pdf": "492b4d7cc19ef84f127424dd9ebf02cd2e3f4b3b80f8982dfc87f2eb1b151dfd",
+          "figures/mv_fig3_greedy_vs_global.pdf": "fb0f1df708e5df069013f06f3684494ef03b063039f1891bae908d08856f3647",
+          "figures/mv_fig4_universality_robustness.pdf": "f7d5c083f195b1cf79570193ac1a097f7c52133e044a8a0b58b21c619d9c656d",
+          "figures/order_selection_experiments.pdf": "2080a324c404dab993f5fada389803453139bfeff56acb22c7ecdd6d9f74e0ad",
+          "figures/teaser.pdf": "8f0e7d1a49510febc4517c7eddad89db4e4acead9aa58d0ce620819202251326",
+          "figures/tw_fig_quantum_topological_controls.pdf": "c95c669db16bf7a43c7af91888269ce2fdbf99b73da1d0302ac3a65c10bebac9"
+        },
+        "warnings": [
+          "Underfull \\hbox (badness 4181) in paragraph at lines 1633--1633",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 1714--1715",
+          "Underfull \\hbox (badness 1742) in paragraph at lines 1715--1716"
+        ],
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "all_fonts_embedded": true
+      },
+      {
+        "stem": "ObserverConstraints",
+        "code": 0,
+        "pages": 21,
+        "pdf_sha256": "3c5d51aadbfec2fb164e7d519f191c2f8be4ad3bf91408aa928129f3990372b2",
+        "source_inputs": {
+          "ObserverConstraints.tex": "9c793c8041c62793d71d751dcb0b54ab9bcb931f9b86af2f29f66dc8126932db",
+          "derivations/observer-general.tex": "8e85a88172753f72d34b7a2a550c475f6f97f42671de94335e0a7694479322ff",
+          "derivations/observer-rates-transfer.tex": "c87e11f2a80bb73c418c16240a1d571c71ca5991ffc1ee97e6bdde046346ff2c",
+          "derivations/observer-stochastic-screen.tex": "bedf1daac7a7269dee7a086f2d685977371aa7d78b4bd0ba198db19a95c1e474",
+          "figures/fig_v4_heldout_and_universality.pdf": "adc0f681a173354fd98991bdb335d6551fff1c2673f8f14c71ff145ee3fc6c5b",
+          "figures/fig_v4_obstruction_and_scaling.pdf": "72f9c70d8632f9a5e1c8a2503a4af1f06a8f562a6775fd4eada53a52e1ac6aaa"
+        },
+        "warnings": [
+          "Underfull \\hbox (badness 1019) in paragraph at lines 372--372",
+          "Underfull \\hbox (badness 1442) in paragraph at lines 372--372",
+          "Underfull \\hbox (badness 3333) in paragraph at lines 372--372",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 372--372",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 372--372",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 372--372",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 461--461",
+          "Underfull \\hbox (badness 1902) in paragraph at lines 461--461",
+          "Underfull \\hbox (badness 2197) in paragraph at lines 472--473"
+        ],
+        "all_fonts_embedded": true,
+        "blank_pages": [],
+        "pages_with_text_outside_crop": []
+      },
+      {
+        "stem": "OrderSelection",
+        "code": 0,
+        "pages": 31,
+        "pdf_sha256": "c245bb62dcfd095cab7420bd6f4a980ed197b0aa0e36cad1d21eecf2c381fd44",
+        "source_inputs": {
+          "OrderSelection.tex": "f76f89197e156d03359bb5f34b5405ec21105030dacdc2b5f5f5d97bcfb44869",
+          "figures/fig1_crystallization_mechanism.pdf": "8e15587c28689377a857f4713dface8a83e94890ecc550724cf4ea695e309c7a",
+          "figures/fig2_statmech_eos_scaling.pdf": "1592d503cc5538bb3dcce9c44bc8127ab5b440ad9e9fa499935f9fff5717514b",
+          "figures/fig3_cross_model_universality.pdf": "261c0701aaeb7560918e675ed494323eb18114d209e029f4aac379f89a466750",
+          "figures/fig4_multiscale_dendrogram.pdf": "01c596332786fc78a3f5fd4cc2523b33f9513914c925be52fc01c5f2d1a34051",
+          "figures/fig5_observer_measure_universality.pdf": "454b020de3b0ffcc2669fabe3b2c1acf5f1ce16219ce2410dc0977236e7311c5",
+          "figures/hierarchical_phase_diagram.pdf": "658880bfedeeb8a2c0c89cf83cf3dc00cf3122809432ce22cefe106e1a1f6b70",
+          "figures/modular_hierarchy_phase_transition.pdf": "cd28a737e9cb87c434f65cbad0cbbac53ff76fe089e37ee89584b264083a2dd7"
+        },
+        "warnings": [
+          "Underfull \\hbox (badness 3375) in paragraph at lines 75--75"
+        ],
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "all_fonts_embedded": true
+      },
+      {
+        "stem": "ConfigurationStatisticalMechanics",
+        "code": 0,
+        "pages": 39,
+        "pdf_sha256": "e8df432517d6714b14812d503a7c54e4e92b268c0733c776e70acff34fe977fc",
+        "source_inputs": {
+          "ConfigurationStatisticalMechanics.tex": "d53475368029417269ff9d22fec64c40dc06709212c23326b59aa1b18ea396b4",
+          "figures/csm_fig_heterogeneous_law_unification.pdf": "c5261b7b8be83205052b5f99ccb04c964c14b086c5acbca27a31d56a4298c25b",
+          "figures/fig_gap_bridge_locality.pdf": "79302560b8ff8ac2267bf6a164c1eb1032525d450198b9b0bdbffaeddbf02e51",
+          "figures/ls_fig1_fourier_law_selection.pdf": "067fc09a58796472157f039b40d54f650f9da0f68f9a30751ee03477fc7d942f",
+          "figures/ls_fig2_joint_critical_window.pdf": "db402f255237fe2d6063934f464d2a2be3d04c79cdef75438ce56da3e3d4e0f6",
+          "figures/ls_fig3_critical_fluctuations.pdf": "7c01b87ac4ac5d6194c4bf148aca11030cffa70ff9712ea5295c4585134c02cc",
+          "figures/ls_fig4_annealed_quenched_robustness.pdf": "3e927a6b859b0f6ac6a8432d2611287385f4c66021520f197044d33920296f77"
+        },
+        "warnings": [
+          "Underfull \\hbox (badness 3138) in paragraph at lines 1297--1297"
+        ],
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "all_fonts_embedded": true
+      }
+    ]
+  },
+  "updated_utc": "2026-12-12T04:28:44.183204+00:00",
+  "lean": {
+    "status": "passed",
+    "public_theorems": 1539,
+    "modules": 188,
+    "kernel_theorems": 4131,
+    "safe_declarations": 5230,
+    "dependencies": 9,
+    "toolchain": "leanprover/lean4:v4.19.0",
+    "compiler": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "observed_public_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "source_policy": "No authored axiom, unsafe declaration or proof placeholder detected by the project check.",
+    "source_manifest_sha256": "fea7e2e3cd495c2eb47ae15ff89d1b6f55b52775759e321963b699a55953a8f2",
+    "evidence_sha256": {
+      "current-lean-build.log": "43c711c865ed641dc30814ef83f3b089c344c49cd9d9b155f8345ef5e3a172d0",
+      "current-proof-source-hashes.json": "fea7e2e3cd495c2eb47ae15ff89d1b6f55b52775759e321963b699a55953a8f2",
+      "current-axioms.log": "c9feb70e9e489c9369c3ffe2fd4fcfa7fc626fac975e38716bc87e7e2c5c322a",
+      "current-kernel-audit.log": "2618a068e99680d97f8764f7f29adb2e0274e0624541bb3fd83715598a3fd1d4",
+      "current-dependency-integrity.json": "255ac509ba822f1f3497aeb85c88e82a2ef9b020e226ad5b7677c10cb8a4e0b2"
+    }
+  }
+}

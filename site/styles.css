@@ -141,3 +141,43 @@ button:disabled { opacity: .45; cursor: default; }
   .volumes li p { grid-column: 2; }
   #results li { grid-template-columns: minmax(0, 1fr); }
 }
+
+iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; }
+#audit-summary { margin-bottom: .8rem; color: var(--muted); }
+#tab-observer { scroll-margin-top: 8rem; }
+#observer > .filters { justify-content: center; margin-bottom: 1rem; }
+.observation-study {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  border: 1px solid var(--inner-rule);
+  background: var(--deep);
+  gap: 1px;
+}
+.observation-study > div { min-width: 0; padding: clamp(1rem, 3vw, 2rem); }
+.observation-study h3 { font-size: 1.55rem; line-height: 1.15; margin-bottom: 1rem; }
+.observation-study p, .observation-study a { font-size: 1.04rem; color: var(--muted); }
+.observation-study p { margin-bottom: .7rem; }
+.record-fields, .record-result, .odds div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+.record-fields, .record-result, .odds { font-size: 1.05rem; }
+#cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 16rem);
+  margin: 1.15rem auto;
+  gap: 1px;
+  background: var(--inner-rule);
+  border: 1px solid var(--inner-rule);
+}
+#cells button { background: var(--deep); min-height: 2.8rem; font-size: 1.4rem; color: var(--prussian); }
+#cells button:hover { background: var(--edge); color: var(--terracotta); }
+#cells button:focus-visible { outline-offset: -3px; }
+#continuous-record .field { display: flex; justify-content: space-between; font-size: 1.02rem; }
+#continuous-record input { width: 42%; margin-inline: auto; }
+#readings { margin: .65rem 0; }
+#readings .field { min-height: 2.45rem; }
+.record-result, .odds div { border-top: 1px solid var(--inner-rule); padding-block: .65rem; }
+#test-result { color: var(--terracotta); }
+#test-result[data-pass="true"] { color: var(--sage); }
+#record-reset { font-style: italic; text-decoration: underline; }
+.odds { margin: 1.2rem 0; border-bottom: 1px solid var(--inner-rule); }
+.odds output { font-variant-numeric: tabular-nums; color: var(--prussian); font-weight: 500; }

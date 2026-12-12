@@ -21,15 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: Build static artifact
-        run: |
-          python3 scripts/build_site_data.py
-          mkdir -p _site/animations _site/papers
-          cp -R site/. _site/
-          cp assets/animations/*.gif _site/animations/
-          cp paper/{OrderSelection,ConfigurationStatisticalMechanics,TongWorld}.pdf _site/papers/
+        run: python3 scripts/build_site_data.py
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: build/site-dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

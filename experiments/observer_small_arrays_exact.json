@@ -1,0 +1,41 @@
+{
+  "categorical_pass_counts_by_capacity": {
+    "2": {
+      "1": 8,
+      "2": 400,
+      "3": 2416,
+      "4": 4096
+    },
+    "3": {
+      "1": 27,
+      "2": 4941,
+      "3": 110241,
+      "4": 531441
+    }
+  },
+  "four_uniform_readings_pass_probability_by_tolerance": {
+    "1/20": "37/10000",
+    "3/20": "837/10000",
+    "1/4": "5/16",
+    "1/2": "1"
+  },
+  "shape": [
+    3,
+    4
+  ],
+  "context_states": 2,
+  "tables": 4096,
+  "histogram_of_optimal_mismatch_count": {
+    "0": 400,
+    "1": 1728,
+    "2": 1920,
+    "3": 48
+  },
+  "zero_tolerance_fair_noise_pass_probability": "25/256",
+  "mean_subgrid_check": "all tables passed",
+  "exact_wiring_counts_2_by_4": [
+    22,
+    2,
+    0
+  ]
+}

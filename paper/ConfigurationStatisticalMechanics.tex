@@ -36,7 +36,7 @@ pdftitle={Statistical Mechanics of Configuration Space},pdfauthor={Tong Zhang}}
 
 
 \begin{abstract}
-Suppose a timeless continuous configuration space begins in complete rotational symmetry, with no spatial metric, no external clock, and no shared physical law---only independent local candidate laws attached to pairs of variables. Can repeated compatibility checks both crystallize macroscopic order and force those initially independent local laws to agree across the whole system? We analyze this question on the $n$-torus $(S^1)^n$ by separating configuration statistics from the integrated evidence for a candidate law. Repeated pairwise compatibility triggers a continuous crystallization transition at $\gamma_c=1$ with quartic critical fluctuations and selects pure Fourier kernels in the joint variational problem. At zero noise, Haar symmetry leaves every pure harmonic strictly degenerate at finite size; adding phase jitter breaks the degeneracy and shifts the critical radial law across three distinct size--noise regimes. On fixed graphs, exact conservation of signed integer Fourier flow explains both cycle-level law agreement and arithmetic resonance among unequal edge labels. Most strikingly, marginalizing out independent pairwise compatibility checks induces a dense Potts overlap interaction among initially uncoupled local law labels, driving collective global law unification across a first-order transition. Sharp counterexamples delimit every claim, showing when non-product priors break identifiability and when separately normalized conditionals quietly erase all marginal evidence for any law. All core continuous, spectral, Fourier-flow, and Potts theorems are machine-checked in Lean~4.
+Suppose a timeless continuous configuration space begins in complete rotational symmetry, with no spatial metric, no external clock, and no shared physical law---only independent local candidate laws attached to pairs of variables. Can repeated compatibility checks both crystallize macroscopic order and force those initially independent local laws to agree across the whole system? We analyze this question on the $n$-torus $(S^1)^n$ by separating configuration statistics from the integrated evidence for a candidate law. Repeated pairwise compatibility triggers a continuous crystallization transition at $\gamma_c=1$ with quartic critical fluctuations and selects pure Fourier kernels in the joint variational problem. At zero noise, Haar symmetry leaves every pure harmonic strictly degenerate at finite size; adding phase jitter breaks the degeneracy and shifts the critical radial law across three distinct size--noise regimes. On fixed graphs, exact conservation of signed integer Fourier flow explains both cycle-level law agreement and arithmetic resonance among unequal edge labels. Marginalizing independent angular pair checks induces an overlap reward on initially independent law labels. Under complete-pair mean-field scaling the dominant label fraction jumps at an explicit threshold for $Q\ge3$; the two-label transition is continuous. The competition between a growing harmonic cutoff and the evidence of the first mode determines its limiting posterior mass. Sharp counterexamples delimit every claim, showing when non-product priors break identifiability and when separately normalized conditionals quietly erase all marginal evidence for any law. Lean~4 checks the Fourier-flow identity and Potts coexistence inequalities. The critical density inversion and sharp harmonic-cutoff argument are analytic. On uniform fixed-edge random graphs, the quenched pressure equals the forest baseline through the tree threshold.
 \end{abstract}
 
 \noindent\textbf{Keywords:} statistical mechanics, configuration space, phase transitions, law selection, Fourier flow, Potts model, large deviations, formal verification (Lean~4).
@@ -47,7 +47,7 @@ Suppose a timeless continuous configuration space begins in complete rotational 
 \section{Configuration Spaces and Compatibility}\label{sec:intro}
 Why should distant regions of a timeless ensemble obey the \emph{same} physical law---and why should a completely symmetric configuration space crystallize into an ordered phase at all? Foundational programs that treat reality as an ensemble of mathematical or computational structures---including mathematical-universe proposals \cite{tegmark2008}, algorithmic theories of everything \cite{schmidhuber2000}, observer-centered algorithmic induction \cite{muller2020,muller2026}, and ruliological observer sampling \cite{rickles2023}---typically appeal to global simplicity priors or observer selection. Yet two stubborn obstacles immediately appear: without explicit control over the reference measure, symmetry alone leaves priors unidentified; and if a model normalizes its likelihood separately for each candidate law, integrating out the configurations quietly erases every bit of evidence distinguishing one law from another.
 
-This paper turns those obstacles into an exactly solvable statistical-mechanics laboratory on the $n$-torus $(S^1)^n$, with no assumed spatial metric and no external time coordinate. Conditioning a product Haar reference on repeated pairwise compatibility checks yields three coupled phenomena: continuous crystallization with quartic critical fluctuations, pure-Fourier law selection broken by finite-resolution noise, and---most counterintuitively---an emergent Potts overlap coupling generated purely by marginalizing out configurations, which locks initially independent local law labels into collective global agreement across a first-order phase transition. Every positive theorem is paired with an explicit counterexample marking where product references, joint success likelihoods, or graph structure are indispensable. The glossary below summarizes the shared notation across this paper, companion \href{https://doi.org/10.5281/zenodo.25026111}{Paper~I} (finite discrete order and memory selection), and the \href{https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.pdf}{TongWorld monograph}.
+This paper turns those obstacles into an exactly solvable statistical-mechanics laboratory on the $n$-torus $(S^1)^n$, with no assumed spatial metric and no external time coordinate. Conditioning a product Haar reference on repeated pairwise compatibility checks yields three coupled phenomena: continuous crystallization with quartic critical fluctuations, pure-Fourier law selection broken by finite-resolution noise, and---most counterintuitively---an emergent Potts overlap coupling generated purely by marginalizing out configurations, which selects a dominant label at a first-order transition under complete-pair mean-field scaling for $Q\ge3$. Counterexamples show where the conclusions depend on a product reference, a joint success likelihood, or the comparison graph. The glossary below summarizes the shared notation across this paper, companion \href{https://doi.org/10.5281/zenodo.25026111}{Paper~I} (finite discrete order and memory selection), and the \href{https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.pdf}{TongWorld monograph}.
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{@{}p{.29\linewidth}X@{}}
@@ -506,7 +506,100 @@ P_n(1)=\left(1+\sum_{j=2}^{J_n}e^{-L_{n,j}}\right)^{-1}.
 \end{equation}
 A fixed-mode asymptotic does not control this sum. Some uniform statements follow directly from the derivative. In the regime $n\sigma_n^2\to0$, choose $k_n=\min(J_n,\lfloor(n\sigma_n^2)^{-1/2}\rfloor)$, taking the second entry infinite when the noise vanishes. For $j\leq k_n$, $L_{n,j}\leq N_n j^2\sigma_n^2\leq\gamma$ because $Q_n\leq1$ and $b_1-b_j\leq j^2\sigma_n^2$. If $J_n\to\infty$, the number of such competitors diverges and $P_n(1)\to0$.
 
-For the other regimes choose $b_*<1$ sufficiently close to one that the concentration estimate used in Theorem~\ref{thm:noise} gives $Q_n(b)\geq q_*>0$ uniformly on $[b_*,1]$ for large $n$. For instance, take a fixed neighborhood of $m_\gamma>0$ and choose $1-b_*$ small compared with the exponential concentration rate of its complement. If $b_j\geq b_*$, then $b_1-b_j\geq b_*(j^2-1)\sigma_n^2$. If $b_j<b_*$, the integral over $[b_*,b_1]$ gives $L_{n,j}\geq C n$ for some $C>0$. For $\log J_n=o(n)$ the latter competitors contribute a vanishing total. The former are controlled by a summable Gaussian in $j$ when $n\sigma_n^2$ is bounded away from zero. Hence when $n\sigma_n^2\to c>0$ and $J_n\to\infty$ the odds sum converges to $\sum_{j\geq2}e^{-c\alpha(j^2-1)}$. When $n\sigma_n^2\to\infty$ and $\sigma_n\to0$, the sum tends to zero. Conversely $\widehat Z_n(b_j)\geq1$ and $\widehat Z_n(b_1)\leq 2^{N_n}$. Thus $J_n/2^{N_n}\to\infty$ can defeat lowest-mode concentration even if each fixed competitor vanishes. Lean verifies the vanishing first-mode mass when $n\sigma_n^2\to0$ and $J_n\to\infty$, the exponential cutoff overwhelm when $J_n/2^{N_n}\to\infty$, and convergence of the critical-window odds sum to the theta series under the stated concentration and subexponential cutoff assumptions. The growing-cutoff concentration as $n\sigma_n^2\to\infty$ follows from the analytic bounds above.
+\begin{proposition}[Sharp cutoff scale]\label{prop:cutoff}
+In Theorem~\ref{thm:noise}, suppose $J_n\to\infty$ and
+$a_n=n\sigma_n^2\to a\in(0,\infty]$. Write $H_n=\widehat Z_n(b_1)$,
+$\Theta_a=\sum_{j\ge2}\exp[-a\alpha(j^2-1)]$ for finite $a$, and
+$\Theta_\infty=0$. If $J_n/H_n\to\rho\in[0,\infty]$, then
+\[
+ P_n(1)\longrightarrow (1+\Theta_a+\rho)^{-1},
+\]
+with value zero at $\rho=\infty$. In particular, at $a=\infty$ the first
+mode concentrates exactly when $J_n=o(H_n)$.
+\end{proposition}
+
+\begin{proof}
+The ordered variational maximum at unit attenuation is positive:
+near zero the objective relative to the disordered value is
+$(\gamma-1)m^2+O(m^4)$. The Laplace principle and
+$|\log H_n-\log\widehat Z_n(1)|\le N_n(1-b_1)=o(n)$ give
+$H_n\ge e^{dn}$ eventually for some $d>0$.
+Set $K_n=\lceil\sqrt{3\log n}/\sigma_n\rceil=O(\sqrt{n\log n})$,
+using $\inf_{n\text{ large}}a_n>0$. For $j>K_n$ one has $b_j\le n^{-3}$.
+Since $0\le s\le1$, $1\le\widehat Z_n(b_j)\le\exp(N_n n^{-3})
+=1+O(n^{-2})$ uniformly, even if the cutoff grows superexponentially.
+These modes contribute $(J_n-K_n)_+/H_n$ times $1+O(n^{-2})$ to the odds.
+
+It remains to treat $2\le j\le\min(J_n,K_n)$. Exponential concentration
+at unit attenuation on a fixed neighborhood of $m_\gamma>0$ and the
+density ratio in Theorem~\ref{thm:noise} yield $Q_n(b)\ge q_*>0$ on
+$[b_*,1]$ for some fixed $b_*<1$ sufficiently close to one. For $b_j<b_*$,
+integration over $[b_*,b_1]$ gives $L_{n,j}\ge c n$ for a fixed $c>0$
+and large $n$. Their total contribution is bounded by $K_n e^{-cn}$.
+For $b_j\ge b_*$ the derivative bound and
+$b_1-b_j\ge b_*(j^2-1)\sigma_n^2$ give
+$L_{n,j}\ge c' a_n(j^2-1)$ for some $c'>0$.
+Each fixed $j$ eventually belongs to this range, and
+Theorem~\ref{thm:noise} gives its limiting term.
+Summable Gaussian domination gives total limit $\Theta_a$.
+Finally $K_n/H_n\to0$. Adding one for the lowest mode proves the formula.
+At $a=\infty$, every subsequence along which $J_n/H_n$ stays bounded
+away from zero has a further subsequence with a positive or infinite ratio
+limit. The formula yields the stated necessity.
+\end{proof}
+
+Lean checks the vanishing first-mode mass at $a_n\to0$, a sufficient
+overwhelm bound at $J_n/2^{N_n}\to\infty$, and the theta-series limit
+under concentration and a subexponential cutoff. Proposition~\ref{prop:cutoff}
+extends the analytic range to the actual finite-volume evidence scale $H_n$.
+\begin{proposition}[A growing spectrum in the joint critical window]\label{prop:joint-spectrum}
+Fix $u\in\mathbb R$ and $v>0$. Let $N_n=n+u\sqrt n+O(1)$,
+$b_{n,j}=\exp(-v j^2/\sqrt n)$, and give the positive harmonics
+$1\le j\le J_n$ equal prior mass, where $J_n\to\infty$.
+Write $H_{n,j}=\widehat Z_n(b_{n,j})$ and $S=\sum_{j\ge1}Z(u-vj^2)$
+using Eq.~\eqref{eq:critical}. Then $0<S<\infty$ and
+\[
+ \frac1{2\sqrt n}\sum_{j=1}^{J_n}H_{n,j}
+    =\frac{J_n}{2\sqrt n}+S+o(1).
+\]
+If $J_n/(2\sqrt n)\to\rho\in[0,\infty]$, each fixed label $j$ has limiting
+posterior probability $Z(u-vj^2)/(S+\rho)$, interpreted as zero
+when $\rho=\infty$. In particular the limiting fixed-label distribution
+retains its full mass exactly when $J_n=o(\sqrt n)$.
+\end{proposition}
+
+\begin{proof}
+Under product Haar let $m$ be the magnitude of the mean of $n$
+independent unit vectors. For $0\le a<1$ and an independent standard
+planar Gaussian $G$, its exponential moment and Tonelli's theorem give
+\[
+ \E e^{an m^2}
+   =\E_G I_0\bigl(\sqrt{2a/n}\,|G|\bigr)^n
+   \le\E_G e^{a|G|^2/2}=(1-a)^{-1}.
+\]
+Here the inequality uses $I_0(h)\le e^{h^2/4}$ as above.
+For all large $n$ choose a fixed $C>0$ with
+$0<N_n/n\le e^{C/\sqrt n}$. For $vj^2\ge 2C$, put
+$a=(N_n/n)b_{n,j}\le e^{-vj^2/(2\sqrt n)}<1$. Then
+$1\le H_{n,j}\le\E e^{an m^2}$, so
+\[
+ 0\le\frac{H_{n,j}-1}{2\sqrt n}
+ \le\frac{1}{2\sqrt n\,[\exp(vj^2/(2\sqrt n))-1]}
+ \le\frac1{vj^2}.
+\]
+For each fixed $j$, Section~\ref{sec:joint-critical} gives
+$H_{n,j}/(2\sqrt n)\to Z(u-vj^2)>0$. The summable tail bound and
+convergence on the remaining finite set allow dominated convergence
+for the sequence $(H_{n,j}-1)\mathbf 1_{j\le J_n}/(2\sqrt n)$ with
+counting measure on the positive integers. Adding back exactly $J_n$
+unit baseline terms gives the formula, even when $J_n/\sqrt n$ diverges.
+Division gives the posterior limit. If $J_n/\sqrt n$ does not tend to
+zero, it has a subsequence converging to a positive number or to infinity
+in the extended half-line. On that subsequence, sum the fixed-label limits
+up to $K$ and then let $K\to\infty$. The retained mass is $S/(S+\rho)<1$
+(with value zero at infinity), giving necessity.
+\end{proof}
+
 \lsfigure{ls_fig2_joint_critical_window}{The attenuation derivative and pairwise odds are computed from finite partition polynomials. Rescaling by $n\sigma_n^2$ aligns the fixed-harmonic log odds. The cutoff control compares their sum with the fixed-window theta-series prediction and shows the effect of a growing number of nearly degenerate modes.}{noise}
 \FloatBarrier
 
@@ -555,6 +648,91 @@ $n$ & With-replacement gap & Matched gap estimate & Quenched $\E m^2$ & Comparat
 
 The sampled quenched means of $m^2$ exceed the with-replacement comparator across the tested grid. These finite runs give no evidence for delayed quenched ordering relative to that comparator. Even within a matched graph law, Jensen compares partition levels and supplies no general ordering of their parameter derivatives. A matched annealed observable averages graph-specific expectations with weights proportional to $Z_G$, whereas the quenched observable gives every graph equal weight. Their difference has the sign of a covariance with $Z_G$, which need not follow from the direction of the log-partition inequality. The sparse Bethe calculation uses the tree correlation to test the linear stability of the uniform cavity solution.
 
+\paragraph{Matched annealed pressure at all finite edge densities.}
+For fixed $\gamma\ge0$, $M=\lfloor\gamma n\rfloor$ and $b\in[0,1]$,
+sampling distinct simple edges changes the log annealed partition by at most
+$O_\gamma(1)$ relative to sampling ordered endpoint pairs independently with
+replacement. This gives the same limiting annealed pressure on either graph
+ensemble, including in the ordered phase.
+
+At fixed angles let $D=\binom n2$, $w_e=2K_e\in[0,2]$ and
+$\bar w=D^{-1}\sum_e w_e=1+b(nm^2-1)/(n-1)$.
+For large $n$, $\bar w\ge1/2$ uniformly. Put $q_e=w_e/(D\bar w)$
+and let $u$ be uniform on the $D$ edges. Write $A$ for no repetitions in
+$M$ independent draws. Expanding over all ordered distinct edge lists gives
+\[
+ \E_G\prod_{e\in G}w_e=\bar w^M
+      \frac{\Pr_{q^{\otimes M}}(A)}{\Pr_{u^{\otimes M}}(A)} .
+\]
+Under either law the largest atom is at most $4/D$. Conditional on any
+previous list of $k$ distinct edges, the next draw avoids it with
+probability at least $1-4k/D$. For large $n$ all $4k/D\le1/2$, so
+the logarithm of the product of these lower bounds is at least
+$-8\sum_{k=0}^{M-1}k/D=-O_\gamma(1)$. Both probabilities also are at
+most one. Finally $|\bar w-(1+b m^2)|\le1/(n-1)$; the logarithms differ
+by $O(1/n)$ uniformly. Raising to $M$ and integrating against the common
+Haar measure preserves the two constant-factor bounds. The common edge
+factor $2^{-M}$ then gives the unshifted result.
+
+\begin{proposition}[Quenched pressure through the ER tree threshold]\label{prop:er-pressure}
+Let $G$ be uniform on the simple graphs with $n$ vertices and
+$M=\lfloor\gamma n\rfloor$ edges. For a fixed pure harmonic with
+$0\le b\le1$, if $\gamma b\le1$ then
+\[
+ \frac1n\log\E_G Z_G,\quad \frac1n\E_G\log Z_G,\quad
+ \frac1n\log Z_G
+ \ \longrightarrow\ -\gamma\log2 .
+\]
+The last convergence holds almost surely under any coupling of the graphs.
+For every $\delta>0$ the graph-averaged Gibbs probability that the selected
+harmonic has amplitude $m\ge\delta$ decays exponentially. If $\gamma b<1$,
+the graph-averaged susceptibility $n\E_G\E_{G,\mathrm{Gibbs}}m^2$ stays bounded.
+\end{proposition}
+
+\begin{proof}
+Shift each edge factor by multiplying it by two and put $Y_G=2^M Z_G$.
+The constant flow in Eq.~\eqref{eq:flow} contributes one, and all other
+terms are nonnegative, giving $Y_G\ge1$ for every graph. At fixed angles
+the graph average of the product of the $M$ shifted factors is the normalized
+elementary symmetric polynomial of degree $M$ in the $\binom n2$
+nonnegative complete-graph edge weights. Maclaurin's inequality bounds it by
+their arithmetic mean to power $M$. The mean is
+$1+b(nm^2-1)/(n-1)\le1+b m^2$.
+Thus the averaged unnormalized measure on any amplitude event is bounded by
+the product-Haar integral weighted by $(1+b m^2)^M$.
+The same upper bound applies to the averaged Gibbs probability since $Y_G\ge1$.
+
+By Eq.~\eqref{eq:tail}, the resulting radial density is at most
+$C n m\exp\{-n[m^2-\gamma\log(1+b m^2)]\}$ for large $n$.
+The bracket is nonnegative when $\gamma b\le1$ and strictly positive for
+$m>0$, even at equality. Integration gives $1\le\E_G Y_G\le C n$;
+on $[\delta,1]$ the compact minimum of the bracket gives exponential decay.
+For $\gamma b<1$ the bracket is at least $(1-\gamma b)m^2$;
+integrating the bound against $m^2$ gives $O(n^{-1})$.
+Finally $0\le\E_G\log Y_G\le\log\E_G Y_G$, and
+$\Pr_G(\log Y_G>n\eta)\le Cne^{-n\eta}$ for each $\eta>0$.
+Summability and Borel--Cantelli give the almost sure limit.
+\end{proof}
+
+\paragraph{A certificate above the forest pressure.}
+For any finite subgraph $H\subseteq G$, every divergence-free flow on $H$ extends by zero to $G$. The nonnegative flow expansion therefore gives $Y_G\ge Y_H$ for the shifted partition function $Y_G=2^{|E(G)|}Z_G$. Moreover, every flow is zero on a leaf edge; deleting leaves repeatedly shows $Y_G=Y_{G^{(2)}}$, where $G^{(2)}$ is the $2$-core. For any trial angle law $q$ absolutely continuous with respect to Haar measure $h$, a finite-graph lower bound is
+\[
+ \log Y_G\ \ge\ |E(H)|\!\iint \log(1+b\cos(x-y))\,dq(x)dq(y)
+                  -|V(H)|D(q\Vert h)
+\]
+whenever both terms are finite. For higher pure harmonics use the Haar-distributed harmonic angle. Restrict the integral for $Y_H$ to the support of the product trial density, change measure there, and apply Jensen to the exponential. Each edge then contributes the same two-angle integral and the density cost adds over vertices.
+
+For example, a uniform arc $[-a,a]$ with $0<a<\pi/4$ gives
+$\log Y_G\ge |E(H)|\log(1+b\cos(2a))-|V(H)|\log(\pi/a)$.
+Taking $H=G$, $a=\pi/6$ and $|E(G)|/n\to\gamma$ yields
+$\liminf n^{-1}\log Y_G\ge\gamma\log(1+b/2)-\log6$.
+This is strictly positive throughout an explicit part of the supercritical region, for every graph sequence with the stated edge density. Optimizing the arc or choosing a denser subgraph can improve the certificate. For the uniform fixed-edge graph law this deterministic lower bound can also certify macroscopic order. Write $d=\gamma\log(1+b/2)-\log6$ and suppose $d>0$. For any $r>0$ with $\gamma\log(1+b r^2)<d$,
+\[
+ \limsup_{n\to\infty}\frac1n\log\mathbb E_G\Pr_{G,\mathrm{Gibbs}}(m\le r)
+ \ \le\ \gamma\log(1+b r^2)-d < 0.
+\]
+Indeed the denominator $Y_G$ is at least $\exp(n[d+o(1)])$ for every graph. Maclaurin's inequality in Proposition~\ref{prop:er-pressure} bounds the graph-averaged shifted numerator restricted to $m\le r$ by $(1+b r^2)^M$. Dividing by the uniform lower bound proves the assertion. Markov's inequality and Borel--Cantelli give exponential suppression for almost every graph sequence under any coupling, at every fixed rate strictly below $d-\gamma\log(1+b r^2)$. This selects a nonzero amplitude without selecting a direction. The exact onset in the interval between this certificate and $\gamma b=1$ remains open.
+
 \subsection{Bethe susceptibility thresholds}\label{sec:bethe}
 On a tree with mean excess branching $B$, the contribution to the branch susceptibility from distance $\ell$ scales as $B^\ell(b/2)^\ell$. Equivalently, one edge applies the eigenvalue $b/2$ to the harmonic perturbation of a cavity message, and incoming messages add at linear order. This is the Bethe-lattice linearization used for sparse angular spin models \cite{lupoxy}. For this edge kernel the branch sum is
 \[
@@ -568,7 +746,7 @@ For the local Poisson tree of $G(n,\lfloor\gamma n\rfloor)$, $B=2\gamma$. For a 
  \gamma_c^{\mathrm{ER}}(b)=1/b,\qquad
  d_c(b)=1+2/b,\quad \gamma_c^{\mathrm{reg}}(b)=1/b+1/2.
 \]
-The ER cavity threshold coincides with the annealed transition. The exact regular-tree shift is $1/2$ in edges per vertex. These are tree susceptibility and linear-instability results. Establishing the thermodynamic quenched free energy and global ordering on sparse $G(n,\lfloor\gamma n\rfloor)$ requires a separate limit theorem.
+The ER cavity threshold coincides with the annealed transition. The exact regular-tree shift is $1/2$ in edges per vertex. These are tree susceptibility and linear-instability results. Proposition~\ref{prop:er-pressure} proves the quenched pressure and absence of macroscopic order through the ER tree threshold. The arc estimate gives positive amplitude at sufficiently large $\gamma$ on uniform fixed-edge graphs. The exact ordering threshold and the limiting pressure in the ordered phase remain open.
 
 The archived sparse graph dataset shows finite-size trends consistent with ER order at the same edge density where the three-regular graphs remain paramagnetic. The four-regular graphs show ordered scaling. Here $\chi_n=n\E m_n^2$ and an approximately constant positive $\chi_n^{-1}$ is consistent with a paramagnetic limit. For the three-regular tree, the root correction predicts $\chi^{-1}=1/7$ at the tested attenuation. In a separate finite comparison (the distinct-pair comparison in the same dataset), independent draws of distinct endpoints bring the annealed mean squared order closer to the quenched estimate. This comparator still permits repeat edges. The reported fraction closed is one minus the ratio of the distinct-pair absolute gap to the with-replacement absolute gap, using mean absolute gaps across the grid or the single gap at the stated density.
 
@@ -706,7 +884,7 @@ The remaining panels test the joint order and noise critical window.}
 For the periodic kernels let $\varphi=2\theta$ and expand
 $K(\theta,\vartheta)/p_0=1+\sum_{j\ge1}a_j\cos(2j(\theta-\vartheta))$. Write $M_j=\int e^{ij\varphi}\dd\rho$ in this nematic coordinate. The normalized compatibility is $1+\sum_j a_j|M_j|^2$. We use these three circle kernels.
 \begin{align*}
- K_{\rm circ}/p_0 &= 1+\cos(2(\theta-\vartheta)),\
+ K_{\rm circ}/p_0 &= 1+\cos(2(\theta-\vartheta)),\\
  K_{\rm VM}(\theta,\vartheta) &= \exp\{0.4\cos(2(\theta-\vartheta))\},\\
  K_{\rm poly}(\theta,\vartheta) &= [1+\cos(2(\theta-\vartheta))]^2.
 \end{align*}
@@ -757,6 +935,35 @@ Free-energy crossing slopes on log axes &
 \bottomrule
 \end{tabularx}
 \end{table}
+\subsection{Discrete-to-continuous \texorpdfstring{$\mathbb{Z}_q \to S^1$}{Zq to S1} bridge}
+\label{sec:zq-bridge}
+To connect finite-alphabet relational consistency (Paper~I) with the continuous circle ensemble on $(S^1)^n$, embed $\mathbb{Z}_q$ into $S^1$ via $\theta_q(k) = 2\pi k/q$ ($k \in \{0,\dots,q-1\}$) under the uniform product reference $\nu_{q,n} = \mathrm{Unif}(\mathbb{Z}_q)^{\otimes n}$ with compatibility kernel $K_q(x_i,x_j) = \tfrac{1}{2}(1 + \cos(\theta_q(x_i) - \theta_q(x_j)))$. Along a principal axis, the single-site partition function $Z_q(h) := \frac{1}{q}\sum_{k=0}^{q-1} e^{h\cos(2\pi k/q)}$ obeys the exact Jacobi--Anger identity
+\[
+ Z_q(h) - I_0(h) = 2\sum_{r=1}^{\infty} I_{rq}(h) \qquad (h \in \mathbb{R}),
+\]
+which converges super-exponentially to $I_0(h)$ as $q \to \infty$ (leading term $2I_q(h) \sim \frac{2}{q!}(h/2)^q$). By discrete character orthogonality, the centered moments $\mu_m(q) := \frac{1}{q}\sum_{k=0}^{q-1}\cos^m(2\pi k/q)$ match the continuous Haar moments identically for all $1 \le m < q$. The local expansion and the separate finite-alphabet transition calculations give the following comparison (\texttt{Discrete\allowbreak ContinuousBridge.lean}, 12 kernel-checked theorems):
+\begin{itemize}
+\item $q = 2$ ($\mathbb{Z}_2$ binary consistency): $\mu_2 = \mu_4 = 1$, giving a continuous Ising onset at $\gamma_c(2) = 1/2$ with quartic stiffness $c_4(2) = 1/3$.
+\item $q = 3$ ($\mathbb{Z}_3$ cubic resonance): $\mu_2 = 1/2$ and $\mu_3 = 1/4 > 0$, producing a discontinuous first-order jump ($m_{\mathrm{jump}} \approx 0.1944$) at $\gamma_c(3) \approx 0.96912$.
+\item $q = 4$ ($\mathbb{Z}_4$ quartic anisotropy): $\mu_2 = 1/2$, $\mu_3 = 0$, $\mu_4 = 1/2$, preserving $\gamma_c(4) = 1$ with shifted principal-axis stiffness $c_4(4) = 2/3$.
+\item $q \ge 5$ (exact continuous invariance): $\mu_1 = \mu_3 = 0$, $\mu_2 = 1/2$, and $\mu_4 = 3/8$ match $S^1$ Haar identically, so the quadratic instability threshold $\gamma_{\mathrm{sp}}(q) = 1$ and quartic stiffness $c_4(q) = 3/4$ ($3\times$ mean-field XY) agree at this order. A global transition and a finite-size radial limit require separate arguments.
+\end{itemize}
+
+\subsection{Spectral collapse under \texorpdfstring{$S_n$}{Sn}-exchangeability}
+\label{sec:locality-nogo}
+The companion roadmap asks whether an exchangeable microscopic ensemble can endogenously induce spatial locality without a supplied metric. For any $n \ge 2$, let $W \in \mathbb{R}^{n\times n}$ be a nonzero symmetric nonnegative $S_n$-equivariant site affinity matrix with zero diagonal ($W_{\pi(i)\pi(j)} = W_{ij}$ for all $\pi \in S_n$). By double transitivity of $S_n$, $W$ is necessarily constant off the diagonal: $W = a(J_n - I_n)$ for a unique $a > 0$, and the normalized graph Laplacian $L_{\mathrm{norm}} = I_n - D^{-1/2} W D^{-1/2}$ is independent of $a$ with exact spectrum
+\[
+ \mathrm{spec}(L_{\mathrm{norm}}) = \Bigl\{\, 0 \text{ (mult.\ } 1\text{)},\quad \frac{n}{n-1} \text{ (mult.\ } n-1\text{)} \,\Bigr\}.
+\]
+Every zero-mean observable $f \perp \mathbf{1}$ satisfies $L_{\mathrm{norm}} f = \frac{n}{n-1} f$ and $\langle f, L_{\mathrm{norm}} f \rangle = \frac{n}{n-1}\|f\|_2^2$, as verified by six kernel-checked theorems in \texttt{Exchangeable\allowbreak Locality\allowbreak NoGo}. Thus all orthogonal modes decay at a single rate and no finite spectral dimension $d_s \in (0,\infty)$ or strongly local continuum Dirichlet form can arise from site-averaged affinities of an $S_n$-exchangeable law. This collapse does not extend to the distribution of a randomly relabeled geometry. Alternative constructions include: quenched non-exchangeable adjacency (such as a sparse ring with $\lambda_k = 1 - \cos(2\pi k/n)$ and $d_s = 1$), single-realization geometry on an internal state space (as in the $S^1$ diffusion map), or asymmetric nested record inclusion (Figure~\ref{fig:gap-bridge}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_gap_bridge_locality.pdf}
+\caption{(a)~Super-exponential Jacobi--Anger convergence $|Z_q(h) - I_0(h)| = 2\sum_{r \ge 1} I_{rq}(h)$ linking $\mathbb{Z}_q$ discrete alphabets to $S^1$, with matching local quadratic and quartic coefficients for $q \ge 5$. (b)~Exact spectral collapse of an $S_n$-exchangeable normalized Laplacian ($\lambda_k = 32/31$ for $k=1,\dots,31$) contrasted with the minimally symmetry-broken 1D ring Weyl spectrum ($d_s = 1$).}
+\label{fig:gap-bridge}
+\end{figure}
+
 \subsection{Related work}
 Foundational ensemble frameworks ask how effective laws emerge from timeless mathematical or computational spaces, spanning Tegmark's mathematical universe \cite{tegmark2008}, Schmidhuber's algorithmic priors and Speed Prior \cite{schmidhuber2000}, M\"uller's observer-state induction and algorithmic idealism \cite{muller2020,muller2026}, and ruliological sampling of computational space \cite{rickles2023}. The continuous torus ensemble studied here isolates the statistical-mechanical core of that question: rather than positing an uncomputable universal prior or an unconstrained anthropic measure, it analyzes an explicitly integrable joint configuration--law distribution where symmetry degeneracies, conditional-normalization erasure, and first-order law unification can be proved and audited directly in Lean~4 (complementing automated diagrammatic reasoning in discrete foundations \cite{gorard2021}).
 
@@ -829,19 +1036,26 @@ AI tools assisted with writing, formalization and numerical code.
 
 \subsection{Machine verification}
 
+The package pins Lean and mathlib v4.19.0. The checked revision, public theorem count, whole-environment axiom audit and source manifest are recorded in \path{docs/verification/current-build.json}.
+
+Table~\ref{tab:csm-boundary} separates kernel-checked declarations from analytic bridges and open conjectures.
+
 \begin{table}[htbp]
 \centering\small
-\caption{Lean verification baseline. The package pins Lean and mathlib v4.19.0.}
-\begin{tabular}{@{}l r@{}}
+\caption{Exact Lean~4 versus analytic verification boundary for the headline theorems of Paper~II.}
+\label{tab:csm-boundary}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Audit item & Count \\ \midrule
-Lean modules & 181 \\
-Public theorems & 1,464 \\
-Kernel theorem declarations & 4,007 \\
-Safe project declarations & 5,078 \\
-\texttt{sorry} and custom axioms & 0 \\
+Result & Kernel-checked in Lean~4 & Analytic proof / open boundary \\
+\midrule
+Prior non-identifiability (Model A vs.\ B) and rate invariance & \texttt{Foundational\allowbreak Identifiability} (complete) & None \\
+Circle crystallization ($\gamma_c=1$), Fourier simplex, pure-law degeneracy & \texttt{ConfigurationSpace\allowbreak Crystallization}, \texttt{Configuration\allowbreak LawSelection} (complete) & None \\
+Discrete $\mathbb{Z}_q \to S^1$ bridge \& $S_n$-locality no-go & \texttt{Discrete\allowbreak ContinuousBridge} (12), \texttt{Exchangeable\allowbreak LocalityNoGo} (6) & Super-exponential tail $2\sum_{r\ge 1}I_{rq}(h)$ verified analytically \& numerically \\
+Continuous noise window ($n\sigma_n^2$) and UV cutoffs & \texttt{ContinuousLaw\allowbreak SelectionLimits}: derivative, density ratio, uniform convergence, 3 UV theorems & Product-circle Laplace principle and sharp cutoff at $J_n/ H_n$ \\
+Critical radial law ($r e^{ur^2-3r^4/4}$, Binder $\pi/2$) & \texttt{CriticalFluctuations}: Bessel/Cram\'er gaps, tail bound, exact radial moments, $3\times$ XY comparison & Analytic Kluyver \& tilted local Fourier inversion for weak/moment convergence \\
+Sparse quenched graphs \& Bethe thresholds & \texttt{QuenchedGraph\allowbreak Selection}: tree neutrality, cycle traces, path correlators, $G(n,3)$ Jensen, Bethe thresholds & ER pressure through the tree threshold (Proposition~\ref{prop:er-pressure}) and positive amplitude at large density. Exact onset open \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 The inventory below links machine-checked declarations to their use.
@@ -1060,7 +1274,32 @@ Section~\ref{sec:joint-critical}.\\
 \bottomrule
 \end{tabularx}
 \end{center}
-\href{https://github.com/tongmd/tongWorld/blob/main/docs/theorem-inventory.json}{Complete declaration inventory} and \href{https://github.com/tongmd/tongWorld/blob/main/docs/MANUSCRIPT_MIGRATION.md}{manuscript migration map}.
+\href{https://github.com/tongmd/tongWorld/blob/main/docs/theorem-inventory.json}{Complete declaration inventory} and \href{https://github.com/tongmd/tongWorld/blob/main/docs/RESEARCH_NOTES.md}{assumptions and open questions}.
+\subsubsection*{ExchangeableLocalityNoGo}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.75\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{exchangeable\_\allowbreak affinity\_\allowbreak eq\_\allowbreak const\_\allowbreak offDiag} & \ref{sec:locality-nogo} \\
+\texttt{exchangeable\_\allowbreak degree\_\allowbreak eq} & \ref{sec:locality-nogo} \\
+\texttt{exchangeable\_\allowbreak normalizedLaplacian\_\allowbreak eq\_\allowbreak complete} & \ref{sec:locality-nogo} \\
+\texttt{completeNormalizedLaplacian\_\allowbreak ones\_\allowbreak eq\_\allowbreak zero} & \ref{sec:locality-nogo} \\
+\texttt{completeNormalizedLaplacian\_\allowbreak orth\_\allowbreak eq\_\allowbreak smul} & \ref{sec:locality-nogo} \\
+\texttt{exchangeable\_\allowbreak dirichlet\_\allowbreak collapse} & \ref{sec:locality-nogo} \\
+\end{longtable}
+
+\subsubsection*{DiscreteContinuousBridge}
+\begin{longtable}{@{}>{\RaggedRight\arraybackslash}p{.75\linewidth}l@{}}
+\toprule Declaration & Section \\ \midrule \endfirsthead
+\toprule Declaration & Section \\ \midrule \endhead
+\bottomrule\endfoot
+\texttt{sum\_\allowbreak cos\_\allowbreak mul\_\allowbreak cyclicAngle\_\allowbreak eq\_\allowbreak zero} & \ref{sec:zq-bridge} \\
+\texttt{cyclicCosMoment\_\allowbreak one}, \texttt{cyclicCosMoment\_\allowbreak two\_\allowbreak of\_\allowbreak q2}, \texttt{cyclicCosMoment\_\allowbreak two} & \ref{sec:zq-bridge} \\
+\texttt{cyclicCosMoment\_\allowbreak three\_\allowbreak of\_\allowbreak q3}, \texttt{cyclicCosMoment\_\allowbreak three} & \ref{sec:zq-bridge} \\
+\texttt{cyclicCosMoment\_\allowbreak four\_\allowbreak of\_\allowbreak q2}, \texttt{cyclicCosMoment\_\allowbreak four\_\allowbreak of\_\allowbreak q4}, \texttt{cyclicCosMoment\_\allowbreak four} & \ref{sec:zq-bridge} \\
+\texttt{discrete\_\allowbreak quartic\_\allowbreak stiffness\_\allowbreak q2}, \texttt{discrete\_\allowbreak quartic\_\allowbreak stiffness\_\allowbreak q4}, \texttt{discrete\_\allowbreak quartic\_\allowbreak stiffness\_\allowbreak ge\_\allowbreak five} & \ref{sec:zq-bridge} \\
+\end{longtable}
+
 \begin{thebibliography}{99}
 \bibitem{ellis} R. S. Ellis. \textit{Entropy, Large Deviations, and Statistical Mechanics}. Springer (1985). \href{https://doi.org/10.1007/978-1-4613-8533-2}{DOI}.
 \bibitem{maier} W. Maier and A. Saupe, Eine einfache molekular-statistische Theorie der nematischen kristallinfl\"ussigen Phase. Teil I. \emph{Z. Naturforsch. A} \textbf{14}, 882--889 (1959). \href{https://doi.org/10.1515/zna-1959-1005}{doi:10.1515/zna-1959-1005}.

@@ -1,0 +1,486 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+
+\definecolor{primary}{RGB}{24,68,104}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textit{Physical Regularities from Observer Constraints}}
+\rhead{\small\textit{T.\ Zhang}}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.0em}\textbf{\Large Physical Regularities from Observer Constraints}}
+\author{Tong Zhang\\
+\small Fudan University\quad\href{mailto:tongzhang25@m.fudan.edu.cn}{\texttt{tongzhang25@m.fudan.edu.cn}}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+When does a compressible record make another record more likely to be compressible? Two experiments can produce exactly the same distribution on the first block while implying different predictions for the second. We derive a finite-sample bound and a limiting posterior for arbitrary measurable readings with compact prediction spaces and bounded losses uniformly continuous in the prediction. With a shared latent law, passing a local test selects laws whose population distortion lies below the threshold, provided this set has positive prior mass and the boundary has none. Independent blocks retain their original distribution. We give exact categorical and continuous examples, then derive sharper noise rates and calibration bounds for binary response arrays. Predicting the responses of unseen actions requires further information.
+
+\end{abstract}
+
+\section{The Inverse Problem of Embedded Observers}
+\label{sec:problem}
+
+A sensor measures the same sample under four conditions. Its readings fit a single value to within the instrument tolerance. Should we now expect a second sample to pass the same test? If both samples came from one unknown process, the first result may be informative. If the process is chosen afresh each time, even an exceptionally precise first record may tell us nothing about the second.
+
+Physical theories ordinarily postulate a state space, a geometric arena, and dynamical laws, and subsequently verify that solutions admit stable complex subsystems capable of recording and predicting events. Reversing this explanatory order poses a foundational inverse problem in mathematical physics and probability: if possible worlds are described by a primitive probability space $(\Omega, \mathcal{F}, \mu)$ in which observers, their physical memory registers, and their operational probes are themselves parts of a configuration $w \in \Omega$, what---if anything---must the external world be like simply because it contains finite, reliable, operationally consistent observers?
+
+To make this question non-circular, partition the relational degrees of freedom of $w$ into an observed or operationally probed domain $\mathcal{E}_{\mathrm{obs}}$, on which an embedded-observer compatibility event $O \in \mathcal{F}$ is defined, and a disjoint \textbf{held-out} domain $\mathcal{E}_{\mathrm{hold}}$, on which a candidate external regularity $L_{\mathrm{hold}} \in \mathcal{F}$ is evaluated without ever being inspected by $O$. One seeks the exact conditions under which
+\begin{equation}
+\label{eq:goal}
+\mu(L_{\mathrm{hold}} \mid O) \longrightarrow 1
+\end{equation}
+as the operational horizon grows, without presupposing spatial lattices, manifolds, chronological coordinates, Hilbert spaces, or Hamiltonians, and without importing a universal Turing machine weighted by Solomonoff's algorithmic simplicity prior $2^{-K(\cdot)}$ \cite{solomonoff1964,muller2020}.
+
+Any mathematically honest attack on~\eqref{eq:goal} must confront three foundational traps:
+\begin{enumerate}
+\item \textbf{The internal-complexity illusion}: Functioning observers require intricate internal organization, making $\mu(O)$ exceedingly small. Does a large raw conditioning budget $-\log \mu(O)$ actually constrain external variables beyond the sensory boundary?
+\item \textbf{Typicality, self-sampling, and microstate degeneracy} \cite{hartle2007}: Mere existence establishes compatibility with at least one observer-hosting configuration, not typicality under arbitrary microstate counting. Worse, neither internal record self-consistency against ``Boltzmann-brain'' fluctuations \cite{albrecht2004,rovelli2024} nor raw counting of compatible internal memory wirings behaves neutrally across worlds.
+\item \textbf{Tautology versus decoupling}: Demanding successful held-out predictions inside the definition of $O$ makes~\eqref{eq:goal} circular; removing all prior relational coupling across $\mathcal{E}_{\mathrm{obs}}$ and $\mathcal{E}_{\mathrm{hold}}$ makes~\eqref{eq:goal} impossible.
+\end{enumerate}
+
+Section~\ref{sec:general-measurements} treats general measurements and separates measurement resolution from memory capacity. Sections~\ref{sec:ontology} and~\ref{sec:obstructions} identify what enters the likelihood of a local record. Section~\ref{sec:main-theorem} bounds the resulting posterior failure probability. Section~\ref{sec:counterexamples} gives a criterion for local success, and Section~\ref{sec:universality} states the distortion guarantee on untouched columns.
+
+\input{derivations/observer-general}
+
+\section{Binary response arrays and sensory calibration}
+\label{sec:ontology}
+
+Let $(\Omega, \mathcal{F}, \mu)$ be a probability space of configurations $w \in \Omega$. Each configuration $w$ contains:
+\begin{enumerate}
+\item An externally accessible counterfactual outcome array $T(w) = (T_{a,c}(w))_{(a,c)\in\mathcal{A}\times\mathcal{C}} \in \{0,1\}^{\mathcal{A}\times\mathcal{C}}$, pairing abstract operational probes $a \in \mathcal{A}$ with environmental contexts $c \in \mathcal{C}$;
+\item An inaccessible spectator sector $Z(w)$; and
+\item Up to $M \ge 1$ candidate observer subsystems indexed by $m \in [M] := \{1,\dots,M\}$. Candidate $m$ interacts strictly with an $n_a \times n_c$ operational patch $\mathcal{E}_{\mathrm{obs}}^{(m)} = \mathcal{A}_{\mathrm{obs}}^{(m)} \times \mathcal{C}_{\mathrm{obs}}^{(m)}$ ($T_{\mathrm{obs}}^{(m)} := T|_{\mathcal{E}_{\mathrm{obs}}^{(m)}}$) and carries physical internal memory registers $(S^{(m)}(w), G^{(m)}(w)) \in \mathcal{H}_{B} := [2^B]^{n_c} \times \{0,1\}^{n_a \times 2^B}$ of state capacity $B \in \mathbb{N}$ bits ($K_s := 2^B$ distinguishable internal states), while a disjoint held-out block $\mathcal{E}_{\mathrm{hold}} = \mathcal{A}_{\mathrm{hold}} \times \mathcal{C}_{\mathrm{hold}}$ ($\mathcal{A}_{\mathrm{hold}} \cap \bigcup_m \mathcal{A}_{\mathrm{obs}}^{(m)} = \emptyset$, $\mathcal{C}_{\mathrm{hold}} \cap \bigcup_m \mathcal{C}_{\mathrm{obs}}^{(m)} = \emptyset$) of size $m_a \times m_c$ remains completely untouched.
+\end{enumerate}
+
+Given any register state $h = (s, g) \in \mathcal{H}_B$ and matrix $A \in [0,1]^{n_a \times n_c}$, define the operational mismatch and the minimal $B$-bit $L^1$ factorization deficit:
+\begin{equation}
+\label{eq:emp-deficit}
+\mathrm{Err}(s, g; A) := \frac{1}{n_a n_c}\sum_{i=1}^{n_a}\sum_{j=1}^{n_c} \big|A_{i,j} - g(i, s(j))\big|, \qquad \hat{e}_*^{(B)}(A) := \min_{(s,g)\in\mathcal{H}_B} \mathrm{Err}(s, g; A).
+\end{equation}
+Notice that six candidate sampling conventions must be distinguished: world-conditioned $\mu(\cdot\mid W_{\mathrm{macro}})$, observer-existence $P_{\mathrm{exist}} = \mu(\cdot\mid O)$, observer-count-weighted $P_{\mathrm{count}}(w) \propto \mu(w) N_{\mathrm{obs}}(w)$, record-conditioned $P_{\mathrm{rec}}(\cdot\mid R=r_0)$, observer-instance joint law $P_{\mathrm{inst}}(w,m,h)$, and operational-success-weighted $P_{\mathrm{succ}}$. Even for a single subsystem ($M=1$), how the physical registers $(S, G)$ are coupled to $T_{\mathrm{obs}}$ inside $\mu$ determines whether embedded conditioning is physically meaningful or pathologically degenerate:
+
+\begin{theorem}[Micro-Wiring Collapse vs.\ Sensory Calibration]
+\label{thm:calibration}
+\begin{enumerate}
+\item \textbf{Non-invariance of count weighting}: With the prior on worlds fixed, under redundant duplication of an internal representation into $m(w) \ge 1$ observationally equivalent microstates, existence conditioning $P_{\mathrm{exist}}$ is strictly invariant, whereas count weighting $P_{\mathrm{count}}$ scales world weights by $m(w)$ and can invert posterior odds between equally prior-probable worlds.
+\item \textbf{Counting exact wirings}: Write $K=2^B$. Under uniform independent registers, the frozen table admits at least $K^{n_c}$ exact pairs $(s,g)$. A table with exactly $K$ distinct columns admits exactly $K!$ pairs, and a table with more than $K$ admits none. The exact-survival likelihood ratio of the frozen table to a table with exactly $K$ types is at least $K^{n_c}/K!$.
+\item \textbf{Cancellation by physical sensory calibration}: Suppose instead that $(S, G)$ is acquired via a normalized calibration channel $\mathcal{K} : \{0,1\}^{n_a\times n_c} \to \Delta(\mathcal{H}_B)$ ($\sum_{h\in\mathcal{H}_B} \mathcal{K}(h \mid T_{\mathrm{obs}}) = 1$) supported on empirical-risk minimizers ($\mathcal{K}(h \mid T_{\mathrm{obs}}) > 0 \Rightarrow \mathrm{Err}(h; T_{\mathrm{obs}}) = \hat{e}_*^{(B)}(T_{\mathrm{obs}})$). Then for every tolerance $\delta \in [0, 1/2)$, marginalizing over the physical registers $(S, G)$ cancels all micro-wiring multiplicity identically:
+\begin{equation}
+\label{eq:cal-cancel}
+\sum_{h \in \mathcal{H}_B} \mathcal{K}(h \mid T_{\mathrm{obs}})\,\mathbf{1}\big\{\mathrm{Err}(h; T_{\mathrm{obs}}) \le \delta\big\} = \mathbf{1}\big\{\hat{e}_*^{(B)}(T_{\mathrm{obs}}) \le \delta\big\}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows from $\mathbf{1}\{m(w)\chi(w) > 0\} = \mathbf{1}\{\chi(w) > 0\}$ for $m(w) \ge 1$; on $\Omega = \{\mathrm{true},\mathrm{false}\}$ with uniform prior $1/2$, $\chi \equiv 1$, $m(\mathrm{true})=1$, and $m(\mathrm{false})=4$, $P_{\mathrm{count}}(\mathrm{true}) = 1/5 \neq 1/2 = P_{\mathrm{exist}}(\mathrm{true})$. For strict reversal, start with counts $(2,1)$ and duplicate the second representation fourfold. The first count-weighted probability falls from $2/3$ to $1/3$. For Part~(2), $g \equiv 0$ gives $g(i,s(j))=0$ for all $K_s^{n_c}$ maps $s$; if columns $j_1 \neq j_2$ differ at row $i$, $s(j_1)=s(j_2)$ implies $T_{i,j_1}=g(i,s(j_1))=g(i,s(j_2))=T_{i,j_2}$, a contradiction, forcing injectivity. With exactly $K$ distinct types, one context of each type consumes every state. Each remaining context must use its type's unique state and every entry of $g$ is determined. Each bijection of the types to the labels works. For Part~(3), if $\hat{e}_*^{(B)}(T_{\mathrm{obs}}) \le \delta$, every $h$ in the support of $\mathcal{K}(\cdot\mid T_{\mathrm{obs}})$ satisfies $\mathrm{Err}(h; T_{\mathrm{obs}}) = \hat{e}_*^{(B)}(T_{\mathrm{obs}}) \le \delta$, so the sum equals $\sum_h \mathcal{K}(h\mid T_{\mathrm{obs}}) = 1$; if $\hat{e}_*^{(B)}(T_{\mathrm{obs}}) > \delta$, no $h \in \mathcal{H}_B$ satisfies $\mathrm{Err}(h; T_{\mathrm{obs}}) \le \delta$, so every term vanishes.
+\end{proof}
+
+Here $B$ bounds the bits in a context label. A free action lookup table also costs $n_a2^B$ bits. Optimal register acquisition is a modeling assumption. Under the stated support condition, acceptance for $M$ candidate patches is precisely
+
+\begin{equation}
+\label{eq:O-def}
+O_{n_a, n_c}^{(M)}(B, \delta) := \bigcup_{m=1}^M \Big\{\hat{e}_*^{(B)}\!\big(T_{\mathrm{obs}}^{(m)}\big) \le \delta\Big\}, \qquad Q(\cdot) := \mu\!\big(\cdot \;\big|\; O_{n_a, n_c}^{(M)}(B, \delta)\big).
+\end{equation}
+
+\begin{proposition}[Imperfect calibration]
+Suppose that on each patch the conditional register law, given the entire external array, selects an empirical minimizer with probability at least $1-\rho$, $0\le\rho<1$. Let $C$ denote actual acceptance by at least one register and $O$ ideal acceptance by at least one patch. If $\mu(O)>0$, then for every external event $F$,
+\[
+ (1-\rho)\mu(O)\le\mu(C)\le\mu(O),\qquad
+ \mu(F\mid C)\le \min\{1,\mu(F\mid O)/(1-\rho)\}.
+\]
+More precisely, for an event determined by the external array, set $a=1-\rho$ and $q=\mu(F\mid O)$. Then
+\[
+  \frac{a q}{a q+1-q}\le \mu(F\mid C)\le \frac{q}{q+a(1-q)},\qquad
+  \|\mu_{T\mid C}-\mu_{T\mid O}\|_{\rm TV}\le\frac{1-\sqrt a}{1+\sqrt a}.
+\]
+\end{proposition}
+\begin{proof}
+Actual success implies ideal success. Given an array in $O$, take the least passing patch. Its minimizers pass and its register is optimal with conditional probability at least $1-\rho$. Integrating gives the first bounds and $\mu(F\cap C)\le\mu(F\cap O)$ gives the last. The registers may be dependent. The conditional calibration guarantee must hold after selecting the patch. On the ideal pass set the conditional weight $w(T)=\Pr(C\mid T)$ lies in $[a,1]$. Write the conditioned odds using the two integrals of $w$ over $F$ and $F^c$ under $\mu(\cdot\mid O)$. They are between $aq$ and $q$, and between $a(1-q)$ and $1-q$, respectively. The upper probability bound minus $q$ is $(1-a)q(1-q)/(a+(1-a)q)$. Its maximum is $(1-\sqrt a)/(1+\sqrt a)$ at $q=\sqrt a/(1+\sqrt a)$ when $a<1$; the lower deviation follows by complement. These constants are sharp for likelihoods subject only to the interval constraint: take two atoms and weights $1,a$.
+\end{proof}
+
+\input{derivations/observer-stochastic-screen}
+
+\section{Decisive Obstructions: Screen Cancellation and False Records}
+\label{sec:obstructions}
+
+Let $d_{\mathrm{Bern}}(q \Vert p) := q\log(q/p) + (1-q)\log((1-q)/(1-p))$ denote binary KL divergence in nats. Before introducing exchangeability, we establish the general limits on what observer conditioning can ever imply about an external world.
+
+\begin{theorem}[Markov Screen Cancellation, Untouched Sectors, and False-Record Dominance]
+\label{thm:obstruction}
+Take the coordinate spaces to be standard Borel so that regular conditional distributions exist. Let $(\Omega, \mu)$ decompose into internal observer degrees of freedom $W_{\mathrm{int}}$, conditioned boundary $W_{\mathrm{obs}}$, and held-out external variables $W_{\mathrm{hold}}$ satisfying the Markov conditional-independence condition $W_{\mathrm{int}} \perp\!\!\!\perp_\mu W_{\mathrm{hold}} \mid W_{\mathrm{obs}}$. For any observer event $O \subseteq \Omega_{\mathrm{int}} \times \Omega_{\mathrm{obs}}$ with $\mu(O) > 0$, define $g(x) := \mu(O \mid W_{\mathrm{obs}}=x)$, the external selection ratio $\kappa_{\mathrm{ext}}(O) := \frac{\mathbb{E}_\mu[g(W_{\mathrm{obs}})]}{\operatorname*{ess\,sup}_x g(x)} \in (0, 1]$, and posterior $Q := \mu(\cdot \mid O)$. Then:
+\begin{enumerate}
+\item \textbf{Cancellation of internal observer complexity}: Scaling $g(x) \mapsto c_{\mathrm{int}} g(x)$ by any pure internal rarity constant $c_{\mathrm{int}} \in (0, 1]$ leaves $Q_{\mathrm{hold}}$ and $\kappa_{\mathrm{ext}}(O)$ strictly invariant. For every held-out regularity event $L \in \sigma(W_{\mathrm{hold}})$ with $0 < \mu(L) < 1$,
+\begin{equation}
+\label{eq:screen-bound}
+d_{\mathrm{Bern}}\!\big(Q(L)\,\big\|\,\mu(L)\big) \le D_{\mathrm{KL}}\!\big(Q_{\mathrm{hold}}\,\big\|\,\mu_{\mathrm{hold}}\big) \le D_{\mathrm{KL}}\!\big(Q_{\mathrm{obs}}\,\big\|\,\mu_{\mathrm{obs}}\big) \le -\log \kappa_{\mathrm{ext}}(O) \le -\log \mu(O),
+\end{equation}
+which yields the explicit non-asymptotic upper bound
+\begin{equation}
+\label{eq:explicit-q}
+\mu(L \mid O) \le \frac{-\log \kappa_{\mathrm{ext}}(O) + \log 2}{-\log \mu(L)}.
+\end{equation}
+In particular, if $\mu_n(L_n) \le e^{-c n}$ ($c > 0$) while $-\log \kappa_{\mathrm{ext}}(O_n) = o(n)$, then $\mu_n(L_n \mid O_n) \to 0$ even when raw observer rarity satisfies $-\log \mu_n(O_n) = \Theta(n^2)$.
+\item \textbf{Independent-ensemble no-go}: Whenever $W_{\mathrm{obs}} \perp\!\!\!\perp_\mu W_{\mathrm{hold}}$ (including the uniform measure on $\{0,1\}^N$ when $O$ inspects any proper coordinate subset), $Q_{\mathrm{hold}} = \mu_{\mathrm{hold}}$ identically.
+\item \textbf{False-record multiplicity threshold}: In a binary mixture $\mu = (1-\pi)\mu_{\mathrm{noise}} + \pi\mu_{\mathrm{law}}$ ($\pi \in (0,1)$) where $M$ independent candidate slots each pass in $\mu_{\mathrm{noise}}$ with accidental probability $p_{\mathrm{acc}}$ while $\mu_{\mathrm{law}}(O) \le 1$,
+\begin{equation}
+\mu(\mathrm{noise} \mid O) \ge \frac{(1-\pi)\big(1 - (1 - p_{\mathrm{acc}})^M\big)}{\pi + (1-\pi)\big(1 - (1 - p_{\mathrm{acc}})^M\big)},
+\end{equation}
+Writing $a=1-(1-p_{\mathrm{acc}})^M$ and $b=\mu_{\mathrm{law}}(O)$, the exact noise posterior is $(1-\pi)a/[(1-\pi)a+\pi b]$ whenever the denominator is positive. Along a sequence with $(1-\pi)a>0$ it tends to one precisely when $\pi b/[(1-\pi)a]\to0$. Equal aggregate likelihoods $a=b>0$ preserve the prior. For fixed $\pi$ and $b=1$, taking $a\to1$ yields $1-\pi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By $W_{\mathrm{int}} \perp\!\!\!\perp_\mu W_{\mathrm{hold}} \mid W_{\mathrm{obs}}$, $\mu(W_{\mathrm{hold}} \in A \mid W_{\mathrm{obs}}=x, O) = \mu(W_{\mathrm{hold}} \in A \mid W_{\mathrm{obs}}=x)$, so $Q_{\mathrm{hold}}$ is the pushforward of $Q_{\mathrm{obs}}$ through the fixed Markov kernel $x \mapsto \mu_{W_{\mathrm{hold}}\mid W_{\mathrm{obs}}=x}$. Two applications of the KL data-processing inequality ($W_{\mathrm{obs}} \to W_{\mathrm{hold}} \to \mathbf{1}_L$) yield the first two inequalities in~\eqref{eq:screen-bound}. Because $\frac{\mathrm{d}Q_{\mathrm{obs}}}{\mathrm{d}\mu_{\mathrm{obs}}}(x) = \frac{g(x)}{\mu(O)}$ is invariant under $g \mapsto c_{\mathrm{int}} g$ and bounded above by $\kappa_{\mathrm{ext}}(O)^{-1}$, integrating its logarithm against $Q_{\mathrm{obs}}$ proves $D_{\mathrm{KL}}(Q_{\mathrm{obs}}\Vert\mu_{\mathrm{obs}}) \le -\log\kappa_{\mathrm{ext}}(O) \le -\log\mu(O)$. Setting $q = Q(L)$ and $p = \mu(L)$,
+\[
+d_{\mathrm{Bern}}(q \Vert p) = q\log\frac{1}{p} + (1-q)\log\frac{1}{1-p} + q\log q + (1-q)\log(1-q) \ge q\log\frac{1}{p} - \log 2,
+\]
+since $\log\frac{1}{1-p} > 0$ and binary Shannon entropy never exceeds $\log 2$; dividing by $\log(1/p) > 0$ gives~\eqref{eq:explicit-q}. Parts~(2) and~(3) follow directly from product marginalization and Bayes' rule.
+\end{proof}
+
+\begin{proposition}[Finite-energy boundary and a spatial example]
+Let a finite-alphabet Gibbs law on a finite graph have energy $H=\sum_D\Phi_D$ and single-site alphabet size $q$. Suppose a separator $S$ separates interior $I$ from exterior $J$ in the interaction hypergraph, with $I,S,J$ partitioning the vertices. If $\sum_{D:D\cap S\ne\varnothing}\operatorname{osc}(\Phi_D)\le A$, then for any positive-probability event $O$ determined by $I,S$,
+\[
+ D(\mu_{J\mid O}\Vert\mu_J)\le |S|\log q+A.
+\]
+Indeed, given the other spins, the weights of any two assignments on $S$ differ by a factor at most $e^A$. Each assignment has conditional and marginal probability at least $q^{-|S|}e^{-A}$. This bounds the divergence of any law on $S$ from its marginal by the displayed constant. No interaction joins $I$ to $J$, so $J$ given $S$ uses the same kernel before and after conditioning on $O$. Data processing proves the bound.
+
+In the open zero-field Ising chain with coupling $\beta\ge0$, the reference spin is fair at every site and the next spin has conditional mean $X_i\tanh\beta$. If conditioning changes the mean of the boundary spin to $u$ and uses no spins beyond it, the mean $k$ edges away is $u(\tanh\beta)^k$. The divergence from a fair spin at mean $u$ is $\sum_{j\ge1} u^{2j}/[2j(2j-1)]$, by integrating the series for $\operatorname{arctanh}$, with endpoints obtained by continuity. Its nonnegative coefficients show that the divergence $k$ edges away is at most $(\tanh\beta)^{2k}$ times the boundary divergence. Here geometry and the interaction law are supplied explicitly.
+\end{proposition}
+
+\section{Unconditional Non-Asymptotic Selection and the Three Phases}
+\label{sec:main-theorem}
+
+Theorem~\ref{thm:obstruction}(2) proves that any non-tautological link between observed and held-out domains requires some dependence across the split. We study one such model. The patches and their indices are fixed before sampling. Assume:
+\begin{itemize}
+\item \textbf{(A1) Separate Action--Context Exchangeability}: The reference measure $\mu$ on $T \in \{0,1\}^{\mathbb{N}\times\mathbb{N}}$ is invariant under separate finite permutations of action indices and context indices. By the Aldous--Hoover theorem \cite{hoover1979,aldous1981}, $\mu = \int_{\mathcal{W}} \mu_W\,\Pi(\mathrm{d}W)$ for a directing probability measure $\Pi$ over measurable kernels $W : ([0,1], \mathrm{Leb})^2 \to [0,1]$, where under $\mu_W$, $U_a, V_c \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Unif}([0,1])$ and $T_{a,c} \sim \mathrm{Bern}(W(U_a, V_c))$ independently given $W,U,V$. Disjoint row-and-column blocks are independent conditional on $W$; the mixture can couple them marginally.
+\end{itemize}
+All mixing integrals may equivalently be taken over a uniform global latent $z$ in a jointly measurable representation $W_z(u,v)$, with row, column and cell latents independent of $z$. Finite risks are minima of finitely many measurable functions; the limit in Appendix~\ref{app:limit} also gives a measurable version of the population deficit. The bounds impose no compactness or smoothness requirement on the directing prior. For any kernel $W \in \mathcal{W}$, define its infinite-horizon $B$-bit operational unpredictability
+\begin{equation}
+\label{eq:e-star}
+e_*^{(B)}(W) := \inf_{\substack{\pi : [0,1] \to [2^B] \\ G : [0,1] \times [2^B] \to \{0,1\}}} \big\| W - G(\cdot, \pi(\cdot)) \big\|_{L^1([0,1]^2)} = e_{\mathrm{aleat}}(W) + \Delta_{\mathrm{struct}}^{(B)}(W),
+\end{equation}
+where $e_{\mathrm{aleat}}(W) := \int_{[0,1]^2} \min(W, 1-W)\,\mathrm{d}u\,\mathrm{d}v$ and $\Delta_{\mathrm{struct}}^{(B)}(W) := e_*^{(B)}(W) - e_{\mathrm{aleat}}(W) \ge 0$, together with its finite-scale expected kernel deficit $\bar{e}_{n_a, n_c}(W) := \mathbb{E}_{U,V}[\hat{e}_*^{(B)}(W_{U,V})]$, where $(W_{U,V})_{i,j} := W(U_i, V_j)$.
+
+\begin{lemma}[Submatrix Monotonicity of Finite-Scale Deficit]
+\label{lem:monotone}
+For every measurable kernel $W : [0,1]^2 \to [0,1]$ and all integers $1 \le m_a \le n_a$ and $1 \le m_c \le n_c$,
+\begin{equation}
+\label{eq:monotone}
+\bar{e}_{m_a, m_c}(W) \le \bar{e}_{n_a, n_c}(W) \le e_*^{(B)}(W).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any realization $(U_1,\dots,U_{n_a}, V_1,\dots,V_{n_c})$, let $(s_*, g_*) \in \mathcal{H}_B$ attain $\hat{e}_*^{(B)}(W_{U,V})$. On every $m_a \times m_c$ index subgrid $I \times J \subseteq [n_a] \times [n_c]$ ($|I|=m_a, |J|=m_c$), restricting $(s_*, g_*)$ to $I \times J$ yields $\hat{e}_*^{(B)}((W_{U,V})_{I\times J}) \le \frac{1}{m_a m_c}\sum_{i\in I, j\in J} |W(U_i,V_j) - g_*(i, s_*(j))|$. Averaging over all $\binom{n_a}{m_a}\binom{n_c}{m_c}$ subgrids gives $\frac{1}{\binom{n_a}{m_a}\binom{n_c}{m_c}}\sum_{I,J} \hat{e}_*^{(B)}((W_{U,V})_{I\times J}) \le \hat{e}_*^{(B)}(W_{U,V})$; taking expectations over i.i.d.\ $(U,V)$ proves $\bar{e}_{m_a,m_c}(W) \le \bar{e}_{n_a,n_c}(W)$. Similarly, for any measurable $(\pi, G)$, $\hat{e}_*^{(B)}(W_{U,V}) \le \frac{1}{n_a n_c}\sum_{i,j}|W(U_i,V_j) - G(U_i,\pi(V_j))|$; taking expectations and the infimum over $(\pi, G)$ yields $\bar{e}_{n_a,n_c}(W) \le e_*^{(B)}(W)$.
+\end{proof}
+
+\begin{theorem}[Unconditional Non-Asymptotic Two-Scale Selection and Three-Phase Diagram]
+\label{thm:central}
+Let $\mu = \int_{\mathcal{W}} \mu_W\,\Pi(\mathrm{d}W)$ be any separately exchangeable array law satisfying~(A1), let $O_{n_a, n_c}^{(M)}(B, \delta)$ be given by~\eqref{eq:O-def} for $\delta \in [0, 1/2)$, and let $T_{\mathrm{hold}} \in \{0,1\}^{m_a \times m_c}$ be a disjoint held-out block.
+\begin{enumerate}
+\item \textbf{Quadratic area suppression of aleatoric noise}: For every kernel $W$ satisfying $\min(W(u,v), 1-W(u,v)) \ge \eta > \delta$ a.e.\ (including pure coin-flip noise $W \equiv 1/2$, $\eta = 1/2$),
+\begin{equation}
+\label{eq:quad-bound}
+\mu_W\!\big(O_{n_a, n_c}^{(M)}(B, \delta)\big) \le \min\!\Big\{1,\; M \exp\!\Big((B n_c + n_a 2^B)\log 2 - n_a n_c \, d_{\mathrm{Bern}}(\delta \,\|\, \eta)\Big)\Big\}.
+\end{equation}
+\item \textbf{Perimeter suppression of high-rank complexity}: For every $0<\varepsilon<1-\delta$ and every kernel $W$ with finite-scale deficit $\bar{e}_{n_a, n_c}(W) \ge \delta + 2\varepsilon$,
+\begin{multline}
+\label{eq:perim-bound}
+\mu_W\!\big(O_{n_a, n_c}^{(M)}(B, \delta)\big) \le \eta_{\mathrm{bad}}(n_a, n_c; \varepsilon, M) \\
+:= M \exp\!\left(-\frac{\varepsilon^2}{2(n_a^{-1} + n_c^{-1})}\right) + M \exp\!\Big((B n_c + n_a 2^B)\log 2 - n_a n_c \, d_{\mathrm{Bern}}(\delta \,\|\, \delta + \varepsilon)\Big).
+\end{multline}
+Moreover, the perimeter exponent $\Theta(\min(n_a, n_c))$ cannot in general be improved to $\Theta(n_a n_c)$.
+\item \textbf{Unconditional non-asymptotic held-out regularity bound}: For every held-out horizon $1 \le m_a \le n_a$ and $1 \le m_c \le n_c$, every $0<\varepsilon<1-\delta$, and \textbf{every} directing prior $\Pi$ with $\mu(O_{n_a, n_c}^{(M)}(B, \delta)) > 0$,
+\begin{multline}
+\label{eq:uncond-heldout}
+\mu\!\Big(\hat{e}_*^{(B)}(T_{\mathrm{hold}}) \ge \delta + 4\varepsilon \;\Big|\; O_{n_a, n_c}^{(M)}(B, \delta)\Big) \\
+\le \exp\!\left(-\frac{\varepsilon^2}{2(m_a^{-1} + m_c^{-1})}\right) + \exp(-2 m_a m_c \varepsilon^2) + \frac{\eta_{\mathrm{bad}}(n_a, n_c; \varepsilon, M)}{\mu\!\big(O_{n_a, n_c}^{(M)}(B, \delta)\big)}.
+\end{multline}
+If in addition $\pi_0 := \Pi(\{W : e_*^{(B)}(W) \le \delta_0\}) > 0$ for some $\delta_0 \in [0, \delta)$ \textbf{(Assumption~A2)}, then with $\Delta_0 := \delta - \delta_0 > 0$, the denominator satisfies at every finite $(n_a, n_c)$:
+\begin{equation}
+\label{eq:denom-lower}
+\mu\!\big(O_{n_a, n_c}^{(M)}(B, \delta)\big) \ge \pi_0 \left[1 - \exp\!\left(-\frac{\Delta_0^2}{8(n_a^{-1} + n_c^{-1})}\right) - \exp\!\left(-\tfrac{1}{2}n_a n_c \Delta_0^2\right)\right].
+\end{equation}
+\item \textbf{Three-phase asymptotic classification}: Under~(A1) take $n_a=n_c=m_a=m_c=L\to\infty$ and fixed $B$. The first two comparisons use row- and column-disjoint candidate patches. The posterior assertion in Phase~III additionally assumes (A2):
+\begin{itemize}
+\item \emph{Phase I (False-Record Chaos, $\log M \gg L^2$)}: Pure noise $W \equiv 1/2$ achieves $\mu_{1/2}(O_{L,L}^{(M)}) \to 1$ across row- and column-disjoint patches. Conditional on this fixed noise kernel, the held-out block stays i.i.d. fair.
+\item \emph{Phase II (Local Pocket Regularity, $L \ll \log M \ll L^2$)}: All uniformly noisy kernels ($\eta > \delta$) are exponentially eliminated by~\eqref{eq:quad-bound}, whereas kernels with a rectangle of mean constant-predictor error strictly below $\delta$ survive with probability tending to one across row- and column-disjoint patches. For $\delta=0$ a positive-measure exactly constant rectangle suffices. Proposition~\ref{prop:pocket} gives the criterion.
+\item \emph{Phase III (Global Held-Out Low-Rank Law, $\log M = o(L)$)}: For every $\varepsilon > 0$ and \textbf{every} prior $\Pi$ satisfying~(A2), substituting~\eqref{eq:denom-lower} into~\eqref{eq:uncond-heldout} yields $\mu(\hat{e}_*^{(B)}(T_{\mathrm{hold}}) \ge \delta + 4\varepsilon \mid O_{L,L}^{(M)}(B,\delta)) \le O(\pi_0^{-1} M e^{-c(\varepsilon) L}) \to 0$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1.} Conditioned on $(U, V)$ of one patch, for any fixed $(s, g) \in \mathcal{H}_B$, because $g(i,s(j)), T_{i,j} \in \{0,1\}$, the errors $Z_{i,j} := |T_{i,j} - g(i,s(j))| \in \{0,1\}$ are conditionally independent Bernoullis with exact conditional means $p_{i,j} := \mathbb{E}[Z_{i,j} \mid U, V] = |W(U_i, V_j) - g(i,s(j))|$ and average $\bar{p}(s,g) = \mathrm{Err}(s,g; W_{U,V}) \ge \hat{e}_*^{(B)}(W_{U,V})$. For any $t \ge 0$, concavity of $\log$ gives $\frac{1}{n_a n_c}\sum_{i,j}\log(1 - p_{i,j} + p_{i,j}e^{-t}) \le \log(1 - \bar{p}(s,g) + \bar{p}(s,g)e^{-t})$. Whenever $\hat{e}_*^{(B)}(W_{U,V}) \ge r > \delta$, for $0<\delta<r<1$, optimizing $t = \log\frac{r(1-\delta)}{\delta(1-r)} > 0$ gives $\Pr(\mathrm{Err}(s,g; T_{\mathrm{obs}}) \le \delta \mid U,V) \le \exp(-n_a n_c d_{\mathrm{Bern}}(\delta \Vert r))$. At $\delta=0$, take $t\to\infty$ using the continuous endpoint value of the divergence. A union bound over $|\mathcal{H}_B| = 2^{B n_c + n_a 2^B}$ architectures and $M$ slots proves~\eqref{eq:quad-bound} at $r = \eta$.
+
+\emph{Part 2.} Viewed as a function of the $n_a + n_c$ independent variables $(U_1,\dots,U_{n_a}, V_1,\dots,V_{n_c})$, changing one $U_i$ alters $\hat{e}_*^{(B)}(W_{U,V})$ by at most $1/n_a$ and changing one $V_j$ alters it by at most $1/n_c$. By McDiarmid's inequality \cite{mcdiarmid1989}, when $\bar{e}_{n_a,n_c}(W) \ge \delta + 2\varepsilon$,
+\begin{align*}
+\Pr_{U,V}\!\big(\hat{e}_*^{(B)}(W_{U,V}) \le \delta + \varepsilon\big)
+&\le \Pr_{U,V}\!\big(\hat{e}_*^{(B)}(W_{U,V}) \le \bar{e}_{n_a,n_c}(W) - \varepsilon\big) \\
+&\le \exp\!\left(-\frac{2\varepsilon^2}{n_a(1/n_a)^2 + n_c(1/n_c)^2}\right) \le \exp\!\left(-\frac{\varepsilon^2}{2(n_a^{-1} + n_c^{-1})}\right).
+\end{align*}
+Combining this with Part~1 at $r = \delta + \varepsilon$ on $\{\hat{e}_*^{(B)}(W_{U,V}) > \delta + \varepsilon\}$ yields~\eqref{eq:perim-bound}. Sharpness is proved by Example~\ref{ex:rare-fiber}.
+
+\emph{Part 3.} Partition $\mathcal{W}$ into $\mathcal{W}_{\mathrm{good}} := \{W : \bar{e}_{n_a,n_c}(W) < \delta + 2\varepsilon\}$ and $\mathcal{W}_{\mathrm{bad}} := \mathcal{W} \setminus \mathcal{W}_{\mathrm{good}}$. Because $\mathcal{E}_{\mathrm{hold}}$ is row- and column-disjoint from $\bigcup_m \mathcal{E}_{\mathrm{obs}}^{(m)}$, the event $F_{\mathrm{hold}} := \{\hat{e}_*^{(B)}(T_{\mathrm{hold}}) \ge \delta + 4\varepsilon\}$ and $O := O_{n_a,n_c}^{(M)}(B,\delta)$ are conditionally independent under $\mu_W$ for every $W$. For any $W \in \mathcal{W}_{\mathrm{good}}$, Lemma~\ref{lem:monotone} ensures $\bar{e}_{m_a,m_c}(W) \le \bar{e}_{n_a,n_c}(W) < \delta + 2\varepsilon$. On $T_{\mathrm{hold}}$ (generated by $(U', V')$ of size $m_a \times m_c$), McDiarmid's upper tail gives $\Pr_{U',V'}(\hat{e}_*^{(B)}(W_{U',V'}) \ge \delta + 3\varepsilon) \le \exp(-\frac{\varepsilon^2}{2(m_a^{-1}+m_c^{-1})})$. Moreover, letting $(s_*, g_*)$ minimize $\mathrm{Err}(\cdot; W_{U',V'})$ (determined solely by $(U', V')$), $\hat{e}_*^{(B)}(T_{\mathrm{hold}}) \le \mathrm{Err}(s_*, g_*; T_{\mathrm{hold}})$ is an average of $m_a m_c$ conditionally independent Bernoullis of mean $\hat{e}_*^{(B)}(W_{U',V'})$, so single-pair Hoeffding (requiring no union bound) yields $\Pr(\hat{e}_*^{(B)}(T_{\mathrm{hold}}) \ge \hat{e}_*^{(B)}(W_{U',V'}) + \varepsilon \mid U',V') \le \exp(-2 m_a m_c \varepsilon^2)$. Thus $\sup_{W\in\mathcal{W}_{\mathrm{good}}} \mu_W(F_{\mathrm{hold}}) \le \varepsilon_{\mathrm{hold}} := \exp(-\frac{\varepsilon^2}{2(m_a^{-1}+m_c^{-1})}) + \exp(-2 m_a m_c \varepsilon^2)$, while $\sup_{W\in\mathcal{W}_{\mathrm{bad}}} \mu_W(O) \le \eta_{\mathrm{bad}}$ by Part~2. Splitting $\mu(F_{\mathrm{hold}} \cap O) = \int_{\mathcal{W}_{\mathrm{good}}} \mu_W(O)\mu_W(F_{\mathrm{hold}})\,\mathrm{d}\Pi + \int_{\mathcal{W}_{\mathrm{bad}}} \mu_W(O)\mu_W(F_{\mathrm{hold}})\,\mathrm{d}\Pi \le \varepsilon_{\mathrm{hold}}\mu(O) + \eta_{\mathrm{bad}}$ and dividing by $\mu(O)$ proves~\eqref{eq:uncond-heldout}. Finally, whenever $e_*^{(B)}(W) \le \delta_0$, Lemma~\ref{lem:monotone} gives $\bar{e}_{n_a,n_c}(W) \le \delta_0$, so the same upper-tail McDiarmid + single-pair Hoeffding bound with $\varepsilon = \Delta_0/2$ on a single patch $m=1$ gives $\mu_W(\hat{e}_*^{(B)}(T_{\mathrm{obs}}^{(1)}) > \delta) \le \exp(-\frac{\Delta_0^2}{8(n_a^{-1}+n_c^{-1})}) + \exp(-\frac{1}{2}n_a n_c \Delta_0^2)$, proving~\eqref{eq:denom-lower}. For Part~4 a fixed zero predictor succeeds on an all-zero noise patch with probability $2^{-L^2}$. Conditional independence gives success probability at least $1-(1-2^{-L^2})^M$. The intermediate lower bound follows from Proposition~\ref{prop:pocket}. For the last regime fix $0<\varepsilon<1-\delta$; the entropy term grows as $O(L)$, the area penalty as $\Theta(L^2)$ and the bounded-difference penalty as $\Theta(L)$. Equation~\eqref{eq:denom-lower} eventually exceeds $\pi_0/2$. Larger thresholds follow by inclusion.
+\end{proof}
+
+\begin{corollary}[Which laws remain after conditioning]\label{cor:posterior-law}
+Fix the prior $\Pi$, the capacity $B$ and a tolerance $0<\delta<1/2$. Let both sides of the observed block grow, with $\log M=o(\min(n_a,n_c))$. Suppose the class $D=\{W:e_*^{(B)}(W)<\delta\}$ has positive mass and the threshold $\{e_*^{(B)}=\delta\}$ has zero mass. The posterior on the directing variable then converges in total variation to $\Pi(\cdot\mid D)$.
+\end{corollary}
+\begin{proof}
+Write $p_n(W)=\mu_W(O)$. At each fixed $W\in D$ the single-patch upper-tail argument in the proof of~\eqref{eq:denom-lower}, using the strictly positive gap $\delta-e_*^{(B)}(W)$, gives $p_n(W)\to1$. For each fixed $W$ above the threshold take $0<2\varepsilon<e_*^{(B)}(W)-\delta$. The rectangular-step approximation in Appendix~\ref{app:limit} implies $\bar e_{n_a,n_c}(W)\ge\delta+2\varepsilon$ eventually. Both terms of~\eqref{eq:perim-bound} then tend to zero: the harmonic-mean side length is at least half the shorter side, and area dominates $B n_c+2^B n_a$ when both sides diverge. Thus $p_n\to\mathbf1_D$ almost everywhere. Dominated convergence gives convergence in $L^1(\Pi)$ and $\int p_n\,\mathrm d\Pi\to\Pi(D)>0$. The posterior density $p_n/\int p_n\,\mathrm d\Pi$ therefore converges in $L^1$ to $\mathbf1_D/\Pi(D)$, giving the claimed total variation limit. Boundary mass may survive with an intermediate likelihood and is excluded here.
+\end{proof}
+
+\section{Sharpness Counterexamples and the Locality Barrier}
+\label{sec:counterexamples}
+
+\begin{proposition}[A low-noise pocket criterion]\label{prop:pocket}
+Let $q_0=W$, $q_1=1-W$ be the error probabilities of the two constant predictions. For $0<\delta<1/2$, if $\operatorname{ess\,inf}\min(W,1-W)<\delta$, there exist a bit $b$, a rectangle $A\times C$ of positive side masses $a,c$, and $s<\delta$ such that the mean of $q_b$ there is $s$. On an $n_a\times n_c$ patch the success probability is at least $(1-s/\delta)a^{n_a}c^{n_c}$. If $q_b=0$ a.e. on the rectangle, $a^{n_a}c^{n_c}$ is a lower bound even at zero tolerance.
+\end{proposition}
+\begin{proof}
+Some $q_b$ is below $\delta$ on a set of positive measure. Its averages on successively refined dyadic squares converge to $q_b$ almost everywhere, by martingale convergence for the generating dyadic partitions. Some finite square therefore has mean $s<\delta$. Conditioning every row and column latent to fall in its respective side costs $a^{n_a}c^{n_c}$. Conditional on this restriction, the expected fraction of mismatches with $b$ is $s$ by linearity. Markov's inequality yields the claimed lower bound. With $s=0$ the mismatch vanishes almost surely. For $M$ fully disjoint patches and a fixed $W$, a single-patch lower bound $p$ gives $1-(1-p)^M$. In particular every deterministic kernel has a pocket at positive tolerance. The next example treats the boundary.
+\end{proof}
+
+\begin{example}[Opposite outcomes at the critical noise floor]
+Fix $0<\delta<1/2$, $B$ fixed, square patches and $M=\lceil\exp(L^{3/2})\rceil$ disjoint candidate patches. For $W\equiv\delta$ the constant-zero readout passes a single patch with probability tending to $1/2$ by the binomial central limit theorem (rounding the threshold changes the standardized threshold by $o(1)$). Thus at least one patch passes with probability tending to one. Now choose $0<c<1/2-\delta$ and set
+\[
+ W(u,v)=\delta+c(1+\log(1/u))^{-1/10},\quad 0<u\le1.
+\]
+Its essential noise floor is again $\delta$. Write $t=L^{-1/5}$. For large $L$ the probability that a single row has $W<\delta+t$ equals $\exp(1-(c/t)^{10})$. A union bound over the $ML$ observed rows makes the probability of any such row $o(1)$. On the complementary event, conditional on all row latents, every fixed readout has mean mismatch at least $\delta+t$ since $W\le1/2$. Hoeffding and the union bound give an additional success probability at most
+$M 2^{(B+2^B)L}\exp(-2L^2t^2)=o(1)$. Thus even with identical floor, tolerance, capacity and candidate growth, one ensemble survives and the other disappears. Near-floor mass matters at equality.
+\end{example}
+
+\begin{proposition}[How near-floor mass sets the critical scale]\label{prop:floor-rate}
+Fix $0<\delta<1/2$ and a fixed $B$. On a square patch of side $L$ let
+$W(u,v)=\delta+X(u)$ with $0\le X\le 1/2-\delta$. Write $F(t)=\Pr(X(U)\le t)$ and let $p_L$ be the probability that the patch admits a codebook with error at most $\delta$. As $t\downarrow0$:
+\begin{enumerate}
+\item If $F(t)=t^{\alpha+o(1)}$ with $0<\alpha<\infty$, then
+$-\log p_L\sim (\alpha/2)L\log L$.
+\item If $-\log F(t)\asymp t^{-\beta}$ with $0<\beta<\infty$, then
+$-\log p_L\asymp L^{2(\beta+1)/(\beta+2)}$.
+\end{enumerate}
+Here $\asymp$ means bounded above and below by positive constant multiples. For disjoint patches the crossover is governed by $M p_L$, since their conditional-on-kernel success trials are independent. These rates apply to the row-only kernel specified above.
+\end{proposition}
+\begin{proof}
+Put $N=L^2$, $k=\lfloor\delta N\rfloor$ and $H=2^{(B+2^B)L}$. For $0<s<1/2-\delta$ and any fixed $h>1$,
+\begin{align}
+p_L &\ge F(s)^L (N+1)^{-1}
+       \exp\{-N d_{\mathrm{Bern}}(k/N\Vert\delta+s)\},\label{eq:floor-low}\\
+p_L &\le 2^L F(hs)^{(1-1/h)L}+H\exp(-2Ns^2).\label{eq:floor-high}
+\end{align}
+For the lower bound restrict all row latents to $X\le s$ and predict zero. By coupling the conditional error count to a binomial with parameter $\delta+s$, its probability of being at most $k$ is at least the binomial mass at $k$. The mass at $k$ for parameter $k/N$ is maximal among its $N+1$ masses, so is at least $(N+1)^{-1}$. Changing its parameter gives the displayed divergence factor. For the upper bound, if the average of the sampled $X_i$ is at most $s$, at least $(1-1/h)L$ rows have $X_i\le hs$; take a union bound over subsets of rows. Otherwise every fixed architecture has conditional mean error above $\delta+s$ (even a predicted one errs with probability $1-W\ge W$). Conditional Hoeffding and the $H$ architectures give the second term.
+
+For small $s$, Taylor's formula on a compact subinterval of $(0,1)$ gives $d_{\mathrm{Bern}}(k/N\Vert\delta+s)=O((s+1/N)^2)$. In the power-law case, use $s=L^{-1/2}$ in~\eqref{eq:floor-low} for the upper limit on $-\log p_L/(L\log L)$. In~\eqref{eq:floor-high} use $s=C\sqrt{\log L/L}$ with $2C^2>\alpha/2$ and fixed $h$. The two exponential rates on the $L\log L$ scale are $(1-1/h)\alpha/2$ and $2C^2$. Taking $h\to\infty$ after the lower limit proves the first assertion. In the stretched-exponential case take $s=L^{-1/(\beta+2)}$ and $h=2$. The terms $Ls^{-\beta}$ and $L^2s^2$ have the same order and dominate $\log H=O(L)$, proving the second assertion.
+\end{proof}
+
+The second regime has a leading constant when the row tail itself has one. If $-\log F(t)\sim\kappa t^{-\beta}$ for $\kappa>0$, put $V=\delta(1-\delta)$ and $S_L=L^{2(\beta+1)/(\beta+2)}$. Then
+\[
+ \lim_{L\to\infty}\frac{-\log p_L}{S_L}
+ =\min_{x>0}\left(\kappa x^{-\beta}+\frac{x^2}{2V}\right).
+\]
+For the upper limit use~\eqref{eq:floor-low} with $s=x L^{-1/(\beta+2)}$ and the expansion $d_{\rm Bern}(k/N\Vert\delta+s)\sim s^2/(2V)$. For the lower limit write $t=1-e^{-\lambda}$, $\phi(y)=\mathbb E e^{-y X}$. Conditional on a row latent, every predicted bit mismatches with probability at least $\delta+X$. Thus the row's negative exponential moment at any fixed readout is bounded by
+$(1-\delta t-tX)^L\le(1-\delta t)^L\exp[-LtX/(1-\delta t)]$.
+Independence of rows in this model, the Chernoff bound and the architecture count yield
+\[
+ p_L\le H\exp\{L^2[\lambda\delta+\log(1-\delta t)]\}
+            \phi(Lt/(1-\delta t))^L .
+\]
+As $y\to\infty$, $-\log\phi(y)\sim\inf_{z>0}(yz+\kappa z^{-\beta})$. For an elementary check, $\phi(y)\ge e^{-yz}F(z)$. Conversely $\phi(y)=\int_0^\infty ye^{-yz}F(z)\,dz$. On a sufficiently small fixed interval bound $F(z)\le e^{-(\kappa-\epsilon)z^{-\beta}}$ and retain a factor $e^{-d yz}$ in the integral for any $d\in(0,1)$; the rest is bounded by $\exp[-\inf_z((1-d)yz+(\kappa-\epsilon)z^{-\beta})]$. The remaining tail of the integral decays exponentially in $y$. Sending $d,\epsilon$ to zero proves the equivalence.
+
+Let $x_*=(\beta\kappa V)^{1/(\beta+2)}$ and set $\lambda=(x_*/V)L^{-1/(\beta+2)}$. The bracket in the exponential equals $V\lambda^2/2+O(\lambda^3)$, while $t/(1-\delta t)\sim\lambda$. After division by $S_L$, the lower bound on $-\log p_L$ becomes
+$\inf_{x>0}[(x_*/V)x+\kappa x^{-\beta}]-x_*^2/(2V)$. The minimizer is $x_*$, giving the same constant as the upper limit.
+
+\begin{example}[Sharpness of Perimeter Decay and Origin of Phase II]
+\label{ex:rare-fiber}
+Let $W \in \{0,1\}^{R \times R}$ be a deterministic kernel with $R > 2^B$ pairwise distinct columns and uniform $\nu_A, \nu_C$ on $[R]$. With probability $(2^B / R)^{n_c}$, all $n_c$ sampled contexts land in a specified subset of $2^B$ column types, yielding $\hat{e}_*^{(B)}(W_{U,V}) = 0$ identically for \textbf{all} $n_a \ge 1$. On square patches this example rules out a uniform area exponent even when its population deficit is positive and $\delta=0$. Positivity follows from finiteness and the need to merge two distinct positive-mass columns. Across $M$ disjoint patches in the intermediate window $L \ll \log M \ll L^2$, pure coin-flip chaos vanishes ($\exp(-c' L^2 + \log M) \to 0$) while $1 - (1 - (2^B/R)^L)^M \to 1$: under a two-point prior with positive mass on both kernels the posterior mass of the deterministic kernel therefore tends to one.
+\end{example}
+
+\begin{example}[Operational Rank Compression Does Not Imply Spatial Locality]
+\label{ex:nonlocal-rank1}
+The deterministic kernel $W(u,v) = \mathbf{1}\{u > 1/2 \wedge v > 1/2\}$ satisfies $e_*^{(1)}(W) = 0$ (exact $1$-bit predictive sufficiency), yet couples half of all probes and contexts in an infinite-range all-to-all bipartite clique with zero spatial decay. Thus Theorem~\ref{thm:central} explains low predictive state complexity of accessible relations, \textbf{not} finite-dimensional spatial locality (see also Appendix~\ref{app:limit} on exchangeable random geometries).
+\end{example}
+
+\input{derivations/observer-rates-transfer}
+
+\section{Operational Coarse-Graining and Literature Comparison}
+\label{sec:universality}
+
+For a binary held-out array, equip column profiles with normalized Hamming distance. A radius threshold alone need not define an equivalence relation.
+
+\begin{corollary}[Approximate covering and plateau odds]
+\label{cor:universality}
+If an array has empirical deficit $d$, then for any $t>0$ at most a fraction $d/t$ of its columns lie farther than $t$ from a set of at most $2^B$ prototypes. The prototypes may be arbitrary binary columns. If centers must be observed columns, radius $2t$ covers the same fraction. For every kernel with $e_*^{(B)}(W)=0$, every finite patch has zero deficit almost surely. Posterior odds between two positive-prior-mass subsets of this plateau therefore equal their prior odds.
+\end{corollary}
+\begin{proof}
+Take an optimal finite codebook and apply Markov's inequality to the distances of columns from their assigned prototypes. For each occupied prototype ball choose an observed column in it and use the triangle inequality. For the plateau, Lemma~\ref{lem:monotone} gives zero expected finite kernel deficit, hence it vanishes almost surely. A zero kernel deficit forces each sampled probability to be its assigned binary prediction, so the sampled outcomes coincide with the predictions almost surely. Bayes' rule gives the odds identity.
+\end{proof}
+
+A small exceptional set may contain arbitrarily many distinct columns. Even zero deficit does not learn the decoder on new row labels. For example take $W(u,v)=\mathbf{1}_{u<1/2}$, independently sampled row latents, and no observable row features. One prototype fits every realized patch exactly, but conditional on the entire training patch a new row's first entry is still a fair bit. Its minimum prediction error is $1/2$. The held-out claim permits a fresh codebook and measures compressibility on the new block. Spectator coordinates invisible to all observed outcomes can neither improve this fitted loss nor be identified by measuring it.
+
+This distinction has an exact prediction-risk formulation. For a held-out bit $Y$, let $\mathcal F$ contain the available training records and $\mathcal G=\sigma(\mathcal F,Z)$ include a side observation about the new row. Under any fixed probability law (including a well-defined observer-conditioned law), write $m_{\mathcal H}=\mathbb E[Y\mid\mathcal H]$. The improvement in optimal mean squared error from measuring $Z$ is
+\[
+ \inf_{f\in L^2(\mathcal F)}\mathbb E(Y-f)^2-
+ \inf_{g\in L^2(\mathcal G)}\mathbb E(Y-g)^2
+ =\mathbb E(m_{\mathcal G}-m_{\mathcal F})^2 .
+\]
+Indeed $Y-m_{\mathcal G}$ is orthogonal to every square-integrable $\mathcal G$-measurable variable. Expanding both squares gives the identity. In the one-prototype example above, seeing the new row's latent threshold bit therefore changes the optimal risk from $1/4$ to zero. Observing an independent bit leaves it at $1/4$.
+
+Table~\ref{tab:comparison} situates Theorems~\ref{thm:calibration}--\ref{thm:central} relative to foundational physics and learning-theoretic benchmarks. In contrast to M\"uller's algorithmic idealism \cite{muller2020}---which drops objective external worlds in favor of Solomonoff's universal-machine prior $2^{-K(y|x)}$---Theorem~\ref{thm:central} establishes external held-out constraints in objective exchangeable ensembles even under priors heavily weighted against simplicity ($\pi_0 \ll 1$). In contrast to PAC/mutual-information generalization \cite{blumer1987,xu2017} and single-system predictive state representations \cite{jaeger2000,littman2001,forster2002}, it resolves embedded register degeneracy, candidate multiplicity $M$, and the area-vs.-perimeter bifurcation producing Phase~II.
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Core Postulate / Prior} & \textbf{Relation to Present Theorems} \\
+\midrule
+Bell (1964) \cite{bell1964} & Local hidden variables + measurement independence & Methodological model for Theorem~\ref{thm:obstruction}: sharp operational inequalities excluding naive observer-conditioning claims. \\
+Wilson (1971) \cite{wilson1971}; B\'eny--Osborne \cite{beny2015} & Spatial RG / operational distinguishability & Motivates $\mathcal{Q}_{\mathrm{op}}$ in Corollary~\ref{cor:universality}: a distortion guarantee coexists with $\mathcal{W}_0^{(B)}$ plateau non-universality is explicit. \\
+Jacobson (1995) \cite{jacobson1995} & Lorentzian Rindler horizons + $\delta Q = T\,\mathrm{d}S$ & Reverse-inference standard ($O \Rightarrow \text{external structure}$); no unproved spacetime or gravity claims are made here. \\
+M\"uller (2020) \cite{muller2020} & Solipsistic observer states + Solomonoff $2^{-K}$ prior & Eliminates Turing machines and simplicity priors; bounds held-out failure at positive evidence, with explicit prior dependence through that evidence. \\
+Hartle--Srednicki (2007) \cite{hartle2007} & Critique of self-sampling typicality & Extended in Theorem~\ref{thm:calibration}: proves $2^{B n_c}$ frozen-world wiring collapse and its cancellation by sensory calibration. \\
+PAC / Xu--Raginsky \cite{xu2017}; PSRs \cite{littman2001} & Fixed external data law $P$ or single fixed system & Uncovers the joint world-observer area ($n_a n_c$) vs.\ perimeter ($\min(n_a,n_c)$) split and three-phase multiplicity diagram. \\
+\bottomrule
+\end{tabularx}
+\caption{Comparison with foundational physics and mathematical benchmarks.}
+\label{tab:comparison}
+\end{table}
+
+\section{Numerical Experiments}
+\label{sec:experiments}
+
+The accompanying simulations (seed $20261212$) illustrate Theorems~\ref{thm:obstruction}--\ref{thm:central}. The deficit optimizer uses alternating minimization with restarts. A fitted deficit is an upper bound on the optimum; a failed fit is not a certificate of infeasibility. The reported quotient is a greedy radius-$0.18$ cover, and the finite-sample estimates describe this implementation:
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_v4_obstruction_and_scaling.pdf}
+\caption{\textbf{False-record multiplicity threshold and two-scale operational suppression.} \emph{(a)} Exact Bayesian crossover between true structured worlds (Class~A, prior $\pi = 10^{-4}$) and false-record noise worlds (Class~B) across $M \in \{10^0,\dots,10^4\}$ candidate observer slots versus independent external checks $K$. \emph{(b)} Fraction of fits passing the empirical threshold ($B=1$, $\delta=0.10$, 1,200 trials per point) for noise and two finite block kernels. No fit passes for the noise example for $L\ge8$ in these trials.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Exact 4,096-state false-record enumeration}: On a 12-bit mixture ($\pi = 0.02$), a 2-bit internal record syntax check leaves false-record probability unchanged at $0.9800 = 1 - \pi$, whereas $K=1,\dots,4$ independent external checks suppress false records ($0.9608 \to 0.7538$) and raise held-out regularity ($0.0813 \to 0.2933$), with multiplicity crossover at $K \approx \log_2(M/\pi)$ (Fig.~\ref{fig:scaling}a).
+\item \textbf{Two-scale area vs.\ perimeter decay}: Across $L = n_a = n_c \in \{4,\dots,14\}$ ($B=1, \delta=0.10, 1,200$ trials), the measured pass fraction for pure noise falls ($0.220 \to 0.0058 \to 0$), whereas the fitted pass fraction falls more slowly for the deterministic $R=6$ example ($0.533 \to 0.350 \to 0.238 \to 0.146 \to 0.0825 \to 0.0350$; Fig.~\ref{fig:scaling}b).
+\item \textbf{Held-out deficit and observed cover sizes}: Conditioning on a $12\times 12$ patch ($B=1, \delta=0.08, 1,500$ trials) leaves a planted local-record noise world unstructured on a disjoint $12\times 12$ held-out block ($\hat{e}_*^{(1)} = 0.2705 \pm 0.0004$ vs.\ pure noise $0.2719 \pm 0.0004$). In an adversarial mixture ($90\%$ noise, $9\%$ $R=8$, $1\%$ $R=2$), $R=2$ rises from $1\%$ prior to $76.2\%$ posterior with within-probe agreement of $91.1\%$ within the accepted $R=2$ subgroup (about $88.0\%$ across the accepted mixture) (Fig.~\ref{fig:universality}a). Across three distinct priors ($R \sim \mathrm{Unif}\{1..8\}$ binary blocks, $\mathrm{Beta}(0.12,0.12)$ graphons, and Gaussian latent halfspaces, $1,600$ trials each), $14\times 14$ conditioning collapses the disjoint $14\times 14$ operational quotient $|\mathcal{Q}_{\mathrm{op}}(T_{\mathrm{hold}})|$ toward $2^B = 2$ ($2.05 \pm 0.04$, $2.48 \pm 0.08$, $1.97 \pm 0.04$) in these samples. Exact odds preservation is proved separately inside $\mathcal{W}_0^{(1)}$ (Fig.~\ref{fig:universality}b).
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_v4_heldout_and_universality.pdf}
+\caption{\textbf{Held-out external regularity and operational coarse-graining collapse.} \emph{(a)} Disjoint $12\times 12$ held-out $L^1$ deficit across five world classes ($1,500$ trials each): independent noise supplied no conditional mean ($0/1500$ fits passed); its prior mean is shown. The planted-record case retains a large held-out deficit, while shared low-rank worlds (with or without incompressible spectator sectors) maintain $\hat{e}_*^{(1)} \approx 0.030$. \emph{(b)} Collapse of untouched $14\times 14$ quotient size $|\mathcal{Q}_{\mathrm{op}}(T_{\mathrm{hold}})|$ toward $2^B = 2$ across three distinct microscopic priors.}
+\label{fig:universality}
+\end{figure}
+
+\paragraph{Exact optimization and transfer controls.}
+In a separate fixed-seed run we enumerated all canonical partitions of context labels and minimized the binary readout in each cluster by a row-wise majority. Mixtures of finite type, independently resampled kernels, overlapping candidate patches and fresh rows can then be compared with the exact optimum on the tested grids. A mixed-integer cross-check differed by less than $5\times10^{-14}$ on the solver comparison. In 1,000 deterministic six-type trials, one restart of alternating minimization missed 22 passes; eight restarts missed none on this particular sample. In a different control with 800 trials, four states fit the held-out table with zero mean deficit, yet zero-shot prediction on previously unseen rows averaged $49.45\%$ correct. Four calibration probes in that construction raised the measured accuracy to $100\%$. The probes reveal information unavailable under zero-shot testing; these percentages refer to the specified construction. Full trial counts, split definitions and interval estimates are available in the accompanying experiment outputs.
+
+\section{Boundaries of Inference and Open Problems}
+\label{sec:limitations}
+
+Four strict boundaries delimit what has and has not been established:
+\begin{enumerate}
+\item \textbf{Coupling across the split}: Separate exchangeability supplies one model for a shared kernel. The independent-ensemble result alone establishes no necessity for this particular symmetry.
+\item \textbf{Plateau non-universality}: Capacity conditioning bounds approximate covering up to a distortion-dependent exceptional fraction. Conditional weights remain prior-dependent inside $\mathcal{W}_0^{(B)}$.
+\item \textbf{Absence of derived spatial locality or metric time}: Low operational rank permits global cliques (Example~\ref{ex:nonlocal-rank1}), and state-update maps define logical automata without physical clock duration. Bounded one-step disturbance alone cannot force polynomial volume growth: a single-site flip can affect only its three adjacent edge records on the infinite $3$-regular tree, while the radius-$r$ ball has $1+3(2^r-1)$ vertices. This graph example distinguishes bounded influence from a volume-growth assumption; it does not equip a countably infinite regular tree with a uniform vertex law.
+\item \textbf{Absence of quantum phases or gravity}: Real probability kernels $W(u,v) \in [0,1]$ leave complex quantum phases undetermined without non-commuting sequential interference constraints, and static observer conditioning provides no derivation of Einstein's field equations.
+\end{enumerate}
+
+\appendix
+
+\section{Infinite-Horizon Limit and Exchangeable Random-Geometry Control}
+\label{app:limit}
+
+\begin{proposition}[Infinite-Horizon Convergence]
+For every measurable kernel $W : [0,1]^2 \to [0,1]$, the monotone sequence $\bar{e}_{n_a,n_c}(W)$ of Lemma~\ref{lem:monotone} satisfies $\lim_{\min(n_a,n_c)\to\infty} \bar{e}_{n_a,n_c}(W) = e_*^{(B)}(W)$.
+\end{proposition}
+\begin{proof}
+Both the population optimum and the expected sampled optimum are $1$-Lipschitz in $\|W-W'\|_1$. Indeed any fixed prediction changes its loss by at most the pointwise absolute difference, and the sample average of that difference has expectation $\|W-W'\|_1$. It suffices to prove convergence for a finite rectangular step kernel $W'$; dyadic step kernels approximate every bounded measurable $W$ in $L^1$.
+
+Write the row and column type weights of $W'$ as $p_i,q_j$ and its entries as $w_{ij}$. For a fixed assignment of columns to labels, every row of type $i$ may use the same minimizing binary readout, by additivity. Holding these readouts fixed, every column of a given type can in turn use one common minimizing label. This replacement never increases risk, and applies both to finite sampled arrays and to measurable within-type allocations in the population (first average losses within each type). Thus both optima are given by the same function
+\[
+ H(p,q)=\min_{g,s}\sum_{ij}p_i q_j|w_{ij}-g(i,s(j))|,
+\]
+over finitely many binary readouts and type assignments. The sampled optimum is $H(\hat p,\hat q)$, with empirical histograms. For any pair of probability vectors,
+$|H(p,q)-H(p',q')|\le\|p-p'\|_1+\|q-q'\|_1$, by expanding the product difference. The empirical histograms converge in mean in these fixed finite dimensions as both side lengths grow. Hence $\mathbb E H(\hat p,\hat q)\to H(p,q)$. Approximating $W$ on both sides costs at most $2\|W-W'\|_1$ and finishes the proof. No rate uniform over $W$ is used.
+\end{proof}
+
+\begin{remark}[Deterministic Permutation Invariance vs.\ Exchangeable Random Geometry]
+\label{rem:random-ring}
+Although Example~\ref{ex:nonlocal-rank1} shows that low operational rank does not force spatial locality, permutation symmetry of a reference measure $\mu$ does \emph{not} forbid spatial geometry in individual realizations. While a single deterministic $S_n$-invariant zero-diagonal affinity matrix collapses all $n-1$ nonzero normalized Laplacian eigenvalues to $n/(n-1)$, the conjugated $n$-cycle ensemble $\mathbf{A} := \Pi A_{\mathrm{ring}} \Pi^{\mathsf{T}}$ ($\Pi \sim \mathrm{Unif}(S_n)$) has an $S_n$-exchangeable distribution whose mean $\mathbb{E}[\mathbf{A}] = \frac{2}{n-1}(J-I)$ for unweighted adjacency ($n\ge3$), or $(J-I)/(n-1)$ for the degree-normalized adjacency, collapses, yet every realization $\mathbf{A}$ is unitarily equivalent to $A_{\mathrm{ring}}$ and preserves the exact 1D spatial spectrum $2\sin^2(\pi k/n)$.
+\end{remark}
+
+\section{Formal Verification Correspondence Summary}
+\label{app:lean}
+
+The table lists the scope of selected Lean declarations. Their inputs matter: the Bayes-split lemma takes the good- and bad-class bounds as hypotheses, and the architecture union bound takes a fixed-architecture probability bound as an input. The declaration \texttt{integral\_bayes\_heldout\_bound} also proves this posterior split for an arbitrary directing probability space assuming integrability, positive evidence, and the two conditional bounds. Theorem~\ref{thm:general}, the exchangeable representation, concentration steps, rectangle argument, graph example and measurable-kernel limit are mathematical proofs in this manuscript.
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Manuscript Result} & \textbf{Lean~4 Theorem Identifier} & \textbf{Verified Finite-Space Scope} \\
+\midrule
+Theorem~\ref{thm:calibration}(1) & \texttt{existence\_invariant\_under\_...} / \texttt{count\_weighting\_flips\_...} & Invariance of $P_{\mathrm{exist}}$ vs.\ odds inversion under $P_{\mathrm{count}}$. \\
+Theorem~\ref{thm:calibration}(2) & \texttt{frozen\_world\_admits\_...} / \texttt{full\_diversity\_forces\_...} & Exact $K_s^{n_c}$ frozen-world count vs.\ core state injectivity. \\
+Theorem~\ref{thm:calibration}(3) & \texttt{calibrated\_acquisition\_cancels\_wiring\_degeneracy} & Exact cancellation of wiring multiplicity by ERM channels. \\
+Theorem~\ref{thm:obstruction}(1) & \texttt{conditioning\_kl\_eq\_neg\_log} / \texttt{screen\_internal\_rarity\_...} & Exact KL identity, $c_{\mathrm{int}}$ cancellation, and $-\log\kappa_{\mathrm{ext}}$ bound. \\
+Eq.~\eqref{eq:explicit-q} & \texttt{bernoulli\_kl\_implies\_posterior\_upper} & Explicit finite-sample bound $q \le (D + \log 2)/(-\log p)$. \\
+Theorem~\ref{thm:obstruction}(2) & \texttt{untouched\_environment\_posterior\_invariance} & Product-ensemble invariance $Q_{\mathrm{hold}} = \mu_{\mathrm{hold}}$. \\
+Theorem~\ref{thm:central}(1,3) & \texttt{embedded\_counterfactual\_...} / \texttt{nonasymptotic\_bayes\_...} & Architecture count $K_s^{n_c}2^{n_a K_s}$, union--Chernoff \& Bayes split. \\
+Remark~\ref{rem:random-ring} & \texttt{permConj\_preserves\_...} / \texttt{uniform\_permConj\_...} & Realization isospectrality \& $S_n$ distributional invariance. \\
+\bottomrule
+\end{tabularx}
+\caption{Correspondence between manuscript theorems and kernel-verified Lean~4 declarations.}
+\label{tab:lean}
+\end{table}
+
+\begin{thebibliography}{20}
+\bibitem{bell1964} J.\ S.\ Bell, On the Einstein Podolsky Rosen paradox, \emph{Physics} \textbf{1}, 195--200 (1964).
+\bibitem{wilson1971} K.\ G.\ Wilson, Renormalization group and critical phenomena.\ I.\ Renormalization group and the Kadanoff scaling picture, \emph{Phys.\ Rev.\ B} \textbf{4}, 3174--3183 (1971).
+\bibitem{jacobson1995} T.\ Jacobson, Thermodynamics of spacetime: The Einstein equation of state, \emph{Phys.\ Rev.\ Lett.} \textbf{75}, 1260--1263 (1995).
+\bibitem{solomonoff1964} R.\ J.\ Solomonoff, A formal theory of inductive inference, \emph{Inf.\ Control} \textbf{7}, 1--22 (1964).
+\bibitem{muller2020} M.\ P.\ M\"uller, Law without law: from observer states to physics via algorithmic information theory, \emph{Quantum} \textbf{4}, 301 (2020), \href{https://doi.org/10.22331/q-2020-07-20-301}{doi:10.22331/q-2020-07-20-301}.
+\bibitem{hartle2007} J.\ B.\ Hartle and M.\ Srednicki, Are we typical?, \emph{Phys.\ Rev.\ D} \textbf{75}, 123523 (2007), \href{https://doi.org/10.1103/PhysRevD.75.123523}{doi:10.1103/PhysRevD.75.123523}.
+\bibitem{albrecht2004} A.\ Albrecht and L.\ Sorbo, Can the universe afford inflation?, \emph{Phys.\ Rev.\ D} \textbf{70}, 063528 (2004).
+\bibitem{rovelli2024} C.\ Rovelli and D.\ Wolpert, Why you do not need to worry about the standard argument that you are a Boltzmann brain (2024), \href{https://arxiv.org/abs/2407.13197}{arXiv:2407.13197}.
+\bibitem{hoover1979} D.\ N.\ Hoover, Relations on probability spaces and arrays of random variables, Institute for Advanced Study preprint (1979).
+\bibitem{aldous1981} D.\ J.\ Aldous, Representations for partially exchangeable arrays of random variables, \emph{J.\ Multivar.\ Anal.} \textbf{11}, 581--598 (1981).
+\bibitem{mcdiarmid1989} C.\ McDiarmid, On the method of bounded differences, in \emph{Surveys in Combinatorics}, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{141}, 148--188 (1989).
+\bibitem{beny2015} C.\ B\'eny and T.\ J.\ Osborne, Information-geometric approach to the renormalization group, \emph{Phys.\ Rev.\ A} \textbf{92}, 022330 (2015).
+\bibitem{blumer1987} A.\ Blumer, A.\ Ehrenfeucht, D.\ Haussler, and M.\ K.\ Warmuth, Occam's razor, \emph{Inf.\ Process.\ Lett.} \textbf{24}, 377--380 (1987).
+\bibitem{xu2017} A.\ Xu and M.\ Raginsky, Information-theoretic analysis of generalization capability of learning algorithms, \emph{Adv.\ Neural Inf.\ Process.\ Syst.} \textbf{30} (2017).
+\bibitem{jaeger2000} H.\ Jaeger, Observable operator models for discrete stochastic time series, \emph{Neural Comput.} \textbf{12}, 1371--1398 (2000).
+\bibitem{littman2001} M.\ L.\ Littman, R.\ S.\ Sutton, and S.\ Singh, Predictive representations of state, \emph{Adv.\ Neural Inf.\ Process.\ Syst.} \textbf{14}, 1555--1561 (2001).
+\bibitem{forster2002} J.\ Forster, A linear lower bound on the unbounded error probabilistic communication complexity, \emph{J.\ Comput.\ Syst.\ Sci.} \textbf{65}, 612--625 (2002).
+\end{thebibliography}
+
+\end{document}

@@ -1,4 +1,4 @@
-PAPER_SOURCES := OrderSelection.tex ConfigurationStatisticalMechanics.tex TongWorld.tex
+PAPER_SOURCES := ObserverConstraints.tex OrderSelection.tex ConfigurationStatisticalMechanics.tex TongWorld.tex
 LATEX_BUILD := build/latex-intermediates
 
 .PHONY: lean paper check clean

@@ -1,0 +1,132 @@
+\subsection{Exact survival rates and the two crossover scales}
+Let $K=2^B$ be fixed, and let $p_L(W)$ denote the probability that one
+$r\times c$ block admits a $K$-prototype codebook with average binary
+distortion at most $\delta$. Assume $r/L\to\kappa_r>0$ and
+$c/L\to\kappa_c>0$.
+
+\begin{proposition}[Finite types and constant noise]\label{prop:finite-type-survival}
+Let the deterministic kernel $A\in\{0,1\}^{P\times Q}$ have fixed finite
+type sets and strictly positive row and column masses $a,b$. Draw the row
+and column types independently with these laws. For two probability
+vectors $x,y$ on the type sets define
+\[
+ \Phi(x,y)=\min_{h:[Q]\to[K],\;g:[P]\times[K]\to\{0,1\}}
+       \sum_{i,j}x_i y_j |A_{ij}-g(i,h(j))|,
+ \qquad
+ D(x,y)=\kappa_r D_{\rm KL}(x\Vert a)+\kappa_c D_{\rm KL}(y\Vert b).
+\]
+At each $0<\delta<1/2$ for which the infimum of $D$ on $\{\Phi<\delta\}$
+equals its infimum on $\{\Phi\le\delta\}$, one has
+$-L^{-1}\log p_L(A)\to I_1:=\inf_{\Phi\le\delta}D$.
+At $\delta=0$ the limit is the minimum of
+$-\kappa_r\log a(S)-\kappa_c\log b(T)$ over nonempty subsets $S,T$ for
+which $A_{S,T}$ has at most $K$ distinct columns.
+For a constant kernel $W=q\in(0,1)$ with independent Bernoulli cells,
+$\eta=\min(q,1-q)>\delta\ge0$ gives
+$-(rc)^{-1}\log p_L(q)\to I_2:=d_{\rm Bern}(\delta\Vert\eta)$.
+\end{proposition}
+\begin{proof}
+Let $x,y$ be the empirical type frequencies. Given any fitted column
+assignments, rows of the same type can use identical minimizing readouts
+in each state. Keeping these common readouts fixed, columns of the same
+type can then use a common minimizing state. These replacements cannot
+increase the loss, and every type-based choice is allowed, so the
+empirical optimum equals $\Phi(x,y)$. The minimum of finitely many
+continuous functions is continuous. For each pair of empirical types
+the multinomial mass is
+$\exp[-rD_{\rm KL}(x\Vert a)-cD_{\rm KL}(y\Vert b)+O(\log(rc))]$,
+uniformly for fixed $P,Q$, by the factorial bounds for multinomial
+coefficients. There are at most $(r+1)^P(c+1)^Q$ pairs. The closed
+sublevel set thus gives a lower bound on the limiting cost, and
+approximating each point of the strict sublevel by empirical types gives
+the reverse bound under the displayed equality of infima. At zero
+distortion, success is the union, over the stated support pairs, of
+the events that all types lie in $S,T$. Their probabilities are
+$a(S)^r b(T)^c$; the largest term and the sum differ by at most a
+fixed multiplicative factor.
+For constant noise, a constant majority predictor gives the binomial
+lower tail with parameters $rc,\eta$; the single mass at
+$\lfloor rc\delta\rfloor$ already has the claimed exponential rate.
+Any fixed codebook has independent mismatch bits of means at least
+$\eta$. Its lower tail is at most the same binomial lower tail by
+coupling. The union over $K^c2^{rK}$ codes adds $o(rc)$ to the log scale.
+\end{proof}
+
+Take square blocks and a fixed prior with positive masses on three
+classes. The first has population distortion strictly below $\delta$,
+the second is a finite-type kernel with the preceding rate $I_1>0$, and
+the third has noise rate $I_2>0$. Given the class, sample $M$ independent
+blocks and accept the first feasible one if any exists. The three
+acceptance probabilities are $1-(1-p_L)^M$. For any fixed margin $s>0$,
+their limiting values in the order just given are
+\[
+\begin{array}{ll}
+(1,0,0), & \log M\le(I_1-s)L,\\
+(1,1,0), & (I_1+s)L\le\log M\le(I_2-s)L^2,\\
+(1,1,1), & \log M\ge(I_2+s)L^2.
+\end{array}
+\]
+Indeed the first class passes one block with probability tending to one.
+For the others $1-e^{-Mp_L}\le1-(1-p_L)^M\le\min(1,Mp_L)$.
+The posterior in each regime is the prior restricted and normalized on
+the classes with limiting likelihood one.
+A rate alone leaves the boundary undetermined. If the second class
+additionally satisfies $p_L=C L^{-h}e^{-I_1L}(1+o(1))$ with $C>0$,
+then $\log M=I_1L+h\log L-\log C+\log\lambda+o(1)$,
+$0<\lambda<\infty$, gives limiting likelihood $1-e^{-\lambda}$:
+$Mp_L\to\lambda$ and $Mp_L^2\to0$. Its posterior mass follows by
+weighting this likelihood with the same prior.
+
+\subsection{Predicting uninspected actions with a frozen codebook}
+Condition on training data and a new context's state. Let $g(i,k)$ be
+a frozen binary readout on $r$ previously seen action labels, with
+$K\ge2$ prototypes and pairwise normalized Hamming distances at least
+$\gamma>0$. Suppose the new response bits $Y_i$ are independent under
+this conditional law, and some true state $k_*$ has mean mismatch
+$\eta=r^{-1}\sum_i\Pr(Y_i\ne g(i,k_*))<\gamma/2$.
+Choose $1\le t<r$ probes independently of the response vector. Select
+the state $\widehat k$ with smallest observed Hamming loss, breaking
+ties arbitrarily, and write $d=\gamma-2\eta>0$.
+
+\begin{proposition}[Calibration on known actions]\label{prop:frozen-calibration}
+With $t$ distinct probes sampled uniformly without replacement,
+$\Pr(\widehat k\ne k_*)\le (K-1)e^{-td^2/2}$. The same bound holds
+with uniform independent indices if each read draws a fresh independent
+response from that action's conditional law. For uniform draws with
+replacement from a single fixed realization of the response vector,
+\[
+ \Pr(\widehat k\ne k_*)\le (K-1)
+   \exp\!\left[-\frac{d^2}{2(1/t+1/r)}\right].
+\]
+In each case the error on an action sampled uniformly from uninspected
+labels is at most $r\eta/(r-t)+\Pr(\widehat k\ne k_*)$.
+\end{proposition}
+\begin{proof}
+For a fixed rival $k$ set $D_i=|Y_i-g(i,k_*)|-|Y_i-g(i,k)|\in[-1,1]$.
+The triangle inequality gives $r^{-1}\sum_i\mathbb E D_i\le-d$.
+For $t$ distinct random indices and $z>0$, independence of the bits
+makes the exponential moment of the probe sum the normalized elementary
+symmetric polynomial of degree $t$ in $\mathbb E e^{zD_i}$.
+Maclaurin's inequality bounds it by
+$(r^{-1}\sum_i\mathbb E e^{zD_i})^t$, the exact moment for fresh
+independent reads. Hoeffding's lemma on a uniform single index bounds
+this by $e^{t(-zd+z^2/2)}$. Take $z=d$ and sum over the $K-1$ rivals.
+For repeated reads of fixed cells, conditional on all $D_i$ the probe
+mean has exponential moment bounded by
+$\exp(z\bar D+z^2/(2t))$, where $\bar D=r^{-1}\sum_i D_i$.
+Independence across the original $r$ cells gives
+$\mathbb E e^{z\bar D}\le\exp(-zd+z^2/(2r))$.
+Optimizing the combined exponent yields the stated bound.
+Finally a wrong predicted bit requires a wrong state or a mismatch with
+the true prototype. There are at least $r-t$ uninspected labels; the
+expected count of true-prototype mismatches on them is at most $r\eta$.
+\end{proof}
+
+Repeated inspection of one realized bit is a substantive distinction.
+For the constant zero and one prototypes with $r=501$ independent
+Bernoulli$(2/5)$ bits and $t=499$ draws with replacement, the number of
+ones in the realized vector has law $X\sim\mathrm{Bin}(501,2/5)$.
+The probability of choosing the wrong state equals
+$\mathbb E[\Pr(\mathrm{Bin}(499,X/501)\ge250\mid X)]$.
+Just the terms $X=226,227$ in this finite sum exceed $0.00006$ together,
+whereas the fresh-read bound is $e^{-499/50}<0.00005$.
