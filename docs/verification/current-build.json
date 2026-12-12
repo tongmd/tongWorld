@@ -64,10 +64,10 @@
         "stem": "ObserverConstraints",
         "code": 0,
         "pages": 21,
-        "pdf_sha256": "c67bb1ebbf6e5309204518d5d6cfa140f497625d9f69754dca43c52cba0162ad",
+        "pdf_sha256": "4eca69a610c5b2fe9add2c964228c178592666481cfaf6c5b13abb4c318afe77",
         "source_inputs": {
           "ObserverConstraints.tex": "9c793c8041c62793d71d751dcb0b54ab9bcb931f9b86af2f29f66dc8126932db",
-          "derivations/observer-general.tex": "b1a5925fd6ae87ecc8c0f738dbdef99f2ec2dc9994b259d06f81c1125e3d8b1b",
+          "derivations/observer-general.tex": "3493969c1491db5b242af44e40eac5b6aab8e1769753f10725027238c64b6d1f",
           "derivations/observer-rates-transfer.tex": "c87e11f2a80bb73c418c16240a1d571c71ca5991ffc1ee97e6bdde046346ff2c",
           "derivations/observer-stochastic-screen.tex": "bedf1daac7a7269dee7a086f2d685977371aa7d78b4bd0ba198db19a95c1e474",
           "figures/fig_v4_heldout_and_universality.pdf": "adc0f681a173354fd98991bdb335d6551fff1c2673f8f14c71ff145ee3fc6c5b",
@@ -133,7 +133,7 @@
       }
     ]
   },
-  "updated_utc": "2026-12-12T04:31:22.761338+00:00",
+  "updated_utc": "2026-12-12T04:33:41.827141+00:00",
   "lean": {
     "status": "passed",
     "public_theorems": 1539,
