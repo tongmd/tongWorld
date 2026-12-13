@@ -685,7 +685,7 @@ function percentage(p) {
 function updateObservation() {
   const { pass, p, detail } = $("#discrete-record").hidden ? continuousTest() : categoricalTest();
   const verdict = $("#test-result");
-  verdict.value = detail + (pass ? " · Pass" : " · Fail");
+  verdict.value = detail + (pass ? " — Pass" : " — Fail");
   verdict.dataset.pass = pass;
   $("#fresh").value = percentage((1 + p) / 2);
   $("#shared").value = percentage(pass ? (1 + p * p) / (1 + p) : p);
