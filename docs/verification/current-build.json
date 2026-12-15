@@ -158,6 +158,19 @@
         "warnings": []
       },
       {
+        "stem": "ExactDenominators",
+        "source_inputs": {
+          "verified/ExactDenominators.tex": "21b7ec1c88de0ac872d252a29b8917c9af946cb9880ce9c2a8fed638d72b412e"
+        },
+        "code": 0,
+        "pages": 12,
+        "pdf_sha256": "dd25ee6b8df5b68f65e15ca23bbc72d2e7937061c63ac359ce7c288c68b6f517",
+        "all_fonts_embedded": true,
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "warnings": []
+      },
+      {
         "stem": "RecordGeometry",
         "source_inputs": {
           "verified/RecordGeometry.tex": "83e87554185aaffe060bc70156856b52cfba6995534e66d3c606b375e9576258"
@@ -198,13 +211,13 @@
       }
     ]
   },
-  "updated_utc": "2026-12-15T15:09:53Z",
+  "updated_utc": "2026-12-15T15:54:03Z",
   "lean": {
     "status": "passed",
-    "public_theorems": 2400,
-    "modules": 368,
-    "kernel_theorems": 5935,
-    "safe_declarations": 7389,
+    "public_theorems": 2516,
+    "modules": 425,
+    "kernel_theorems": 6273,
+    "safe_declarations": 7752,
     "dependencies": 9,
     "toolchain": "leanprover/lean4:v4.19.0",
     "compiler": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
@@ -219,12 +232,12 @@
       "propext"
     ],
     "source_policy": "No authored axiom, unsafe declaration or proof placeholder detected by the project check.",
-    "source_manifest_sha256": "a466e711071791fa260c71225b88e494138c7cef75d714389cd9c92ae3c58dbb",
+    "source_manifest_sha256": "5a988d29596db4636676621c00bcbf952c2529e9a11463142d33d0b57f4516b8",
     "evidence_sha256": {
-      "current-lean-build.log": "a618a6e6d162690762e7d3f1a8fc8476eb7cf76e55be933a451e80c583bdd5d5",
-      "current-proof-source-hashes.json": "a466e711071791fa260c71225b88e494138c7cef75d714389cd9c92ae3c58dbb",
-      "current-axioms.log": "683bdffbb303ecc11b2797d17fcfc5082554edbeaf0109942f3de5b44f7340f8",
-      "current-kernel-audit.log": "c1bd730a01381bff46db891e10e330f8a30b5ff13bad6339d05f7568540c4994",
+      "current-lean-build.log": "0d437f7c63084c15259b449472909ab3cde5bed067f8775ff4d8448b3eea6707",
+      "current-proof-source-hashes.json": "5a988d29596db4636676621c00bcbf952c2529e9a11463142d33d0b57f4516b8",
+      "current-axioms.log": "498b8d5b349b6388b3794ee2947068d828a3c27c477b56cb5c376bff5df2bc65",
+      "current-kernel-audit.log": "0bf6d320b02031be6c920cead564afa03fae3f1fee79bf86ee8cf7f1294db691",
       "current-dependency-integrity.json": "255ac509ba822f1f3497aeb85c88e82a2ef9b020e226ad5b7677c10cb8a4e0b2"
     },
     "commands": [

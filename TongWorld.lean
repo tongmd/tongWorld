@@ -383,3 +383,70 @@ import TongWorld.SplitUpper
 import TongWorld.SplitMinimum
 import TongWorld.SharpRounding
 import TongWorld.RoundingExamples
+
+-- Matrix loss beyond the first integral level and single-cut rounding.
+import TongWorld.ResidualPrune
+import TongWorld.ResidualCount
+import TongWorld.ResidualRank
+import TongWorld.ResidualSplit
+import TongWorld.ResidualGap
+import TongWorld.SingleRounding
+import TongWorld.SplitBudget
+import TongWorld.MatrixThreshold
+import TongWorld.RoundNeighbors
+import TongWorld.OneCut
+import TongWorld.TensorChoice
+import TongWorld.ManyBlocks
+import TongWorld.PrimeRounding
+
+-- Three-label identity matrices and quadratic congruence tests.
+import TongWorld.ThreeCorner
+import TongWorld.ThreeGrid
+import TongWorld.ThreeResidue
+import TongWorld.ThreeTest
+import TongWorld.ThreeWitness
+import TongWorld.ThreeLevels
+import TongWorld.SmallQuadratic
+import TongWorld.SevenWitness
+import TongWorld.TripleBudget
+import TongWorld.ThreePrecision
+
+-- Simultaneous loss levels and the sharp prime-power threshold.
+import TongWorld.DiagonalDivisor
+import TongWorld.DiagonalCost
+import TongWorld.DiagonalExcess
+import TongWorld.ThreeBlocks
+import TongWorld.BlockCosts
+import TongWorld.NeighborFactors
+import TongWorld.MixedUpper
+import TongWorld.MixedLevels
+import TongWorld.OffsetUpper
+import TongWorld.HalfBudget
+import TongWorld.HalfEndpoint
+import TongWorld.TripleRounding
+import TongWorld.DiagonalThree
+import TongWorld.ThreeContrast
+
+-- The prime denominator formula and independent diagonal blocks.
+import TongWorld.ManyCost
+import TongWorld.FamilyEnergy
+import TongWorld.ManyGap
+import TongWorld.ManyDiagonal
+import TongWorld.ManyBudget
+import TongWorld.PrimeProfile
+
+-- Finite reduction for all moduli and executable integer search.
+import TongWorld.CleanCapacity
+import TongWorld.CleanUpper
+import TongWorld.FamilyAverage
+import TongWorld.FamilyClean
+import TongWorld.RowReplacement
+import TongWorld.CapacityTest
+import TongWorld.CapacityReduction
+import TongWorld.ShortBudget
+import TongWorld.CapacityMinimum
+import TongWorld.LevelDecision
+import TongWorld.CapacityDecision
+import TongWorld.RationalBudget
+import TongWorld.RationalMinimum
+import TongWorld.TenExample

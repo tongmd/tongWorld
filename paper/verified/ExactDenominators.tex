@@ -1,0 +1,778 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors},pdfauthor={Tong Zhang}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathrm F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
+\title{Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors}
+\author{Tong Zhang\\[2pt]\small Fudan University}
+\date{}
+\begin{document}
+\maketitle
+\enlargethispage{\baselineskip}
+\begin{abstract}
+A low-rank tensor is allowed two errors, one small in Frobenius norm and
+one an unrestricted integral multiple of a modulus $m$. What is the least
+common denominator of its entries? For an indicator of $N$ words we give
+a finite arithmetic test at all positive tolerances when $1\le s=N-R\le R$
+and sufficiently many rank-$R$ cuts distinguish the words. Their occupied
+blocks must meet pairwise only on the support. At a fixed denominator $d$,
+$d^2$ such blocks suffice to reduce feasibility to $N$ bounded integers
+and a counting constraint at each prime power dividing $md$. The
+minimum is the same for CP rank and for simultaneous flattening rank.
+For primes $m\ge5$ and at least $\lfloor m/2\rfloor^2$ blocks we give
+a closed formula. For prime powers $m\ge3$, three blocks suffice for signed rounding
+when $\sqrt{s/N}/\epsilon>(m-2)/2$. At equality the rule fails for
+every odd prime power $m\ge5$.
+A three-label example separates matrices and tensors even when both
+denominators must be coprime to $m$. The proofs and the integer algorithm
+for rational squared tolerance are formalized in Lean.
+\end{abstract}
+
+\section{One output for several cuts}
+
+Let $e(1),\ldots,e(N)$ be distinct words in a product of finite alphabets
+$\prod_{v\in V} A_v$ with $V$ finite. Write $T$ for their indicator.
+A cut $U\subset V$ is separating if the restrictions to $U$
+are distinct and the restrictions to $V\setminus U$ are also distinct.
+Its occupied block $B_U$ consists of the $N^2$ words $e_U(i,j)$ formed
+from $e(i)$ on $U$ and $e(j)$ elsewhere. On this block the flattening
+of $T$ is $I_N$. Call a family of separating cuts independent
+if distinct blocks in the indexed family intersect exactly in the
+$N$ original words. We require this intersection condition for every
+pair of different indices.
+\claim{TensorBudget.supportTensor}
+\claim{TensorBudget.Separates}
+\claim{TensorSplice.splice}
+\claim{TensorSplice.splice_injective}
+\claim{TensorSplice.splice_support}
+\claim{TensorRounding.IndependentBlock}
+
+For integers $m\ge2$, $d\ge1$ and tolerance $\epsilon>0$ we seek
+\begin{equation}\label{eq:problem}
+ T=Z+mG+E,\qquad dZ,G\text{ integral},\qquad
+ \|E\|_{\F}^2\le\epsilon^2 N .
+\end{equation}
+All cuts use the same $d,Z,G,E$. A constraint $P$ on the real tensor
+$Z$ must admit all sums of at most $R$ products of one-variable
+functions and force rank at most $R$ on each of the specified cuts.
+Both CP rank at most $R$ and rank at most $R$ on every flattening
+satisfy these conditions. In fact each product flattens to rank at
+most one. Write $D_P(T)$ for the least feasible denominator, either
+unrestricted or with $\gcd(d,m)=1$. Unless specified, results on
+minima hold under both conventions. Fixed-$d$ tests address
+\eqref{eq:problem} before any coprimality filter.
+\claim{TensorBudget.CPBound}
+\claim{TensorBudget.EveryCut}
+\claim{TensorBudget.cp_every_cut}
+\claim{TensorBudget.TensorFeasible}
+\claim{TensorBudget.tensorMinimum}
+
+Take $1\le s=N-R\le R$ throughout, except where an individual result
+allows any $0\le R\le N$. Set
+\[
+ F=dE,\qquad L=\|F\|_{\F}^2,\qquad W(d)=d^2\epsilon^2 N .
+\]
+The tensor $F$ is integral. For $s>0$ put $u=\sqrt{s/N}/\epsilon$,
+so $W(d)=s(d/u)^2$. Write $d_\pm$ for the least integer at
+least $u$ congruent to $1$ or $-1$ modulo $m$, and $d_{0,\pm}$ for
+the analogous quantity allowing zero as well. With a constrained separating cut, the elementary bounds
+are $u\le D_P(T)\le d_\pm<u+m$. We recall their proof below.
+\claim{TensorBudget.support_energy}
+\claim{RoundBudget.roundedBudget}
+\claim{TensorVarying.tensor_high_rank_bounds}
+
+\begin{theorem}\label{thm:main}
+Suppose $P$ enforces the rank bound on $K$ independent cuts.
+Use the following test $\mathcal C(d)$ on a positive integer $d$.
+There must exist integers $0\le c_i\le2d$ such that
+\begin{equation}\label{eq:capacity}
+ \sum_{i=1}^N(d-c_i)^2\le W(d),\qquad
+ \#\{i:b\nmid c_i\}\le R\quad
+ \text{for each prime power }b\mid md,\ b>1 .
+\end{equation}
+\begin{enumerate}
+\item For $0\le R\le N$, if $K\ge d^2$ or $K>W(d)$, feasibility
+at $d$ is equivalent to $\mathcal C(d)$.
+\item For $1\le s\le R$, put
+\[
+ K_0=\min\{(3m-2)^2,\ \max\{(m-2)^2,4s\}\}.
+\]
+For $K\ge K_0$, the minimum is the least of $d_\pm$ and all positive
+$d<d_\pm$ with $d\le3m-2$ passing $\mathcal C(d)$ and any imposed
+coprimality test.
+\end{enumerate}
+\end{theorem}
+\claim{CapacityTest.CapacityTest}
+\claim{CapacityReduction.capacity_iff}
+\claim{CapacityMinimum.sufficientCuts}
+\claim{CapacityMinimum.capacityMinimum}
+\claim{CapacityMinimum.capacity_minimum}
+
+For the diagonal tensor on $r+1$ coordinates use the constant word
+$(i,\ldots,i)$ for each label $i$. Reserve one coordinate outside all
+cuts. Every nonempty subset of the other $r$ coordinates gives a
+separating cut. Two spliced words that agree must have the same
+outside label by the reserved coordinate. A coordinate where the
+cuts differ forces an inside label to equal that outside label.
+The common word is constant. This gives $K=2^r-1$ independent cuts.
+In particular the two rank constraints in the abstract have identical
+minima whenever $2^r-1\ge K_0$.
+\claim{ManyDiagonal.manyDiagonalWords}
+\claim{ManyDiagonal.manyPartCut}
+\claim{ManyDiagonal.many_part_separates}
+\claim{ManyDiagonal.many_part_independent}
+\claim{ManyDiagonal.many_parts_card}
+\claim{CapacityMinimum.diagonal_capacity_minimum}
+
+\paragraph{Relation to prior work.}
+The two-error model comes from arithmetic tensor geometry
+\cite[Section~2]{atg}. Nilsson~\cite[Lemma~8 and Theorem~9]{nilsson}
+gives the minimum matrix rank in an integral congruence class via
+Smith factors and characterizes the first loss level of the identity.
+His work on simultaneous cuts \cite{simultaneous} studies logarithmic
+order. Huang~\cite[Theorem~A.16]{huang} uses the Chinese remainder
+theorem on individual factors to obtain shared products. We use
+that construction for sufficiency. The key step for necessity is to
+replace all erroneous rows of one carefully selected block without
+increasing the total error. A companion paper~\cite{companion} gives
+asymptotics and the sharp two-cut uniform threshold. Here we use
+the latter bound to make the candidate list independent of precision.
+Sections~\ref{sec:levels} and~\ref{sec:prime} analyze three cuts and
+prime moduli. Section~\ref{sec:single} gives the single-cut comparison.
+
+\section{The finite reduction}
+
+\subsection{From coefficients to a common product expansion}
+
+Suppose \eqref{eq:capacity} holds. Work separately modulo each maximal
+prime power $b$ in $md$. At most $R$ coefficients are visible modulo
+$b$. Pad their index set to size $R$ and order it. At each slot use
+the coefficient $c_i$ and the product of the coordinate indicators
+of $e(i)$. The orders at different prime powers may differ.
+Lift the scalar at each slot and each entry of each mode factor
+by the Chinese remainder theorem. The resulting integral sum $B$
+of $R$ products satisfies
+\[
+ B\equiv\sum_i c_i\,\mathbf1_{\{e(i)\}}\pmod{md}.
+\]
+Thus $Z=B/d$ has the required CP rank and an integral correction
+leaves just $(d-c_i)/d$ at $e(i)$ as error. The corrected numerator
+is supported on the words, while $B$ itself may have other entries.
+\claim{TensorCRT.tensor_crt}
+\claim{CleanUpper.clean_upper}
+
+In particular, when $\gcd(m,d)=1$ put a multiple $q$ of $m$ on
+$s$ words and $d$ elsewhere. Modulo $m$ there are at most $R$ visible
+labels and modulo $d$ at most $s$. The same construction costs
+$s(d-q)^2$ units of squared grid error, with no size restriction on
+$q\ge0$. At $d_\pm$ take $q=d_\pm\mp1$ with the appropriate sign.
+This proves the signed upper bound. Conversely on any separating
+block $I_N=Z_U+mG_U+F_U/d$. The integral matrix $I_N-mG_U$
+has nonzero determinant modulo $m$, hence rank $N$. The residual
+$F_U$ has rank at least $s$, at least $s$ nonzero entries and energy
+at least $s$. Thus $d\ge u$. The strict upper bound $d_\pm<u+m$
+follows from the spacing of a single signed class.
+\claim{OffsetUpper.support_offset_upper}
+\claim{TensorSignedUpper.support_signed_upper}
+\claim{TensorSplice.splice_rank}
+\claim{CutIntegral.identity_integral_energy}
+\claim{TensorChoice.tensor_budget_bounds}
+\claim{RoundBudget.roundedBudget_lt}
+
+\subsection{From an arbitrary solution to bounded coefficients}
+
+Write $H=\sum_i F(e(i))^2$ and
+$L_U=\sum_{i,j}F(e_U(i,j))^2$. Off the support each point belongs
+to at most one block. Consequently
+\[
+ \sum_U (L_U-H)\le L-H .
+\]
+If $K\ge d^2$, choose a block minimizing $L_U-H$. If $K>W(d)$,
+some block has $L_U-H=0$ by integrality. In both cases we obtain
+\begin{equation}\label{eq:average}
+ H+d^2(L_U-H)\le L .
+\end{equation}
+\claim{FamilyEnergy.splice_family_energy}
+\claim{FamilyAverage.family_average}
+\claim{FamilyClean.family_clean}
+
+Fix this block and abbreviate its residual by $F_{ij}$.
+For each row containing a nonzero off-diagonal error set $c_i=0$.
+In other rows take $c_i=|d-F_{ii}|$ if this is at most $2d$,
+and zero otherwise. In a row of the second kind the new squared
+error is at most $F_{ii}^2$, by taking absolute values and replacing
+values above $2d$ by zero. In a row of the first kind the cost $d^2$
+is paid by a single nonzero off-diagonal integer in \eqref{eq:average}.
+The total is at most $L\le W(d)$.
+\claim{RowReplacement.rowCoefficient}
+\claim{RowReplacement.row_coefficient_bound}
+\claim{RowReplacement.row_replacement}
+
+For a prime power $b\mid md$ take $S=\{i:b\nmid c_i\}$.
+These rows have no off-diagonal error. On $S\times S$ the numerator
+$dZ_U$ equals $\operatorname{diag}(d-F_{ii})-mdG_U$.
+If $S$ is nonempty, the least common multiple $a$ of the absolute
+diagonal numerators $|d-F_{ii}|$ on $S$ is not divisible by $b$.
+Multiply each row by the signed integer $a/(d-F_{ii})$. This gives
+$aI-mdK'$ for an integer matrix $K'$. Divide by $\gcd(a,md)$.
+The determinant is a unit modulo $md/\gcd(a,md)>1$ since the
+reduced scalar is a unit. Hence the original block has rank $|S|$
+and $|S|\le R$. This proves the first part of Theorem~\ref{thm:main}.
+\claim{RowReplacement.row_coefficient_support}
+\claim{ResidueRank.residue_rank}
+\claim{CleanCapacity.clean_rows_capacity}
+\claim{CapacityReduction.capacity_necessary}
+
+\subsection{Bounding the search independently of tolerance}
+
+We give the two-cut argument from \cite{companion} to make the
+reduction self-contained. Suppose $d$ is outside both signed classes.
+For each sign $\sigma=\pm1$ take the rows in one block with
+$F_{ii}\in\{0,\sigma\}$ and all off-diagonal errors zero.
+There are at most $R$ such rows. Indeed, in the corresponding
+principal block of $Z$, multiply the rows with $F_{ii}=0$ by
+$d-\sigma$ and the others by $d$. The result is $(d-\sigma)I-mK'$,
+which has full rank by the same common-divisor argument as above.
+At least $2s$ rows are excluded counting both signs. A row with
+an off-diagonal error costs at most two exclusions, and every
+other row costs at most $F_{ii}^2$. Hence $2s\le2L_U-H$.
+Adding the inequalities for two independent blocks gives $L\ge2s$.
+\claim{ResidueRank.residue_rows_rank}
+\claim{RowEnergy.sign_row_energy}
+\claim{BlockOverlap.splice_pair_energy}
+\claim{DoubleEnergy.two_cut_energy_gap}
+
+Any feasible $d<d_\pm$ is outside both signed classes, since
+$d\ge u$. For $u\ge3m/\sqrt2$ such a $d$ is impossible. If
+$u\le3m-1$ then $d\le3m-2<\sqrt2\,u$. Otherwise
+$u>3m-1\ge(1+\sqrt2)m$ and $d<u+m\le\sqrt2\,u$.
+In either case $W(d)<2s$. Thus whenever a feasible $d<d_\pm$
+exists, $u<3m/\sqrt2\le3m-1$, so $d\le3m-2$.
+\claim{DoubleBudget.below_rounded_optimal}
+\claim{DoubleEnergy.two_cut_exact_rounding}
+\claim{ShortBudget.short_budget}
+\claim{ShortBudget.short_candidate}
+
+The first choice $K\ge(3m-2)^2$ now permits the fixed-$d$ test
+for every improving candidate. For the other choice,
+$K\ge\max\{(m-2)^2,4s\}$, if $u\le m-1$ then $d<d_\pm\le m-1$.
+If $u>m-1$ then $d+1\le d_\pm<u+m$, so $d<2u$ and $W(d)<4s$.
+Both choices supply at least two cuts. Conversely any passing
+candidate gives a feasible CP approximation by the lifting argument,
+regardless of the number of cuts. This proves Theorem~\ref{thm:main}.
+\claim{ShortBudget.short_energy}
+\claim{CapacityMinimum.capacity_minimum}
+
+\subsection{Integer evaluation}
+
+Assume the hypotheses of Theorem~\ref{thm:main}(2).
+For $\epsilon^2=a/b$ with $a,b$ positive integers, compute
+\[
+ t=\left\lfloor\sqrt{\left\lfloor(sb-1)/(aN)\right\rfloor}\right\rfloor,\qquad
+ d_\pm=\min\left\{m\left\lceil t/m\right\rceil+1,\
+ m\left\lceil(t+2)/m\right\rceil-1\right\}.
+\]
+Indeed $d>t$ means $d^2aN\ge sb$. Scan the candidate list in increasing
+order below $d_\pm$, enforcing the chosen coprimality convention.
+For each $d$, enumerate the vectors in $\{0,\ldots,2d\}^N$ and test
+\eqref{eq:capacity} with the integer bound $\lfloor d^2aN/b\rfloor$.
+Return the first passing denominator, or $d_\pm$ if none passes.
+The search may be exponential in $N$. No matrix or tensor entries
+are enumerated. The implementation takes $s,R,m,a,b$ and a Boolean
+for the coprimality requirement.
+\claim{RationalBudget.signedSearch}
+\claim{RationalBudget.signedSearch_spec}
+\claim{RationalBudget.signed_search}
+\claim{RationalBudget.integer_allowance}
+\claim{LevelDecision.level_decision}
+\claim{CapacityDecision.capacity_decision}
+\claim{RationalMinimum.denominatorSearch}
+\claim{RationalMinimum.tensor_search}
+\claim{RationalMinimum.diagonal_search}
+
+\paragraph{An example with a common factor.}
+Consider the eight-way diagonal on three labels, $R=2$, $m=10$,
+$\epsilon=1/\sqrt6$. Here $K=127$, $K_0=64$ and $W(d)=d^2/2$.
+Each prime power in $10d$ must divide at least one coefficient.
+For $d=1,2,4,5$ respectively, the prime powers $5,5,8,25$ force
+a cost of at least $d^2$. At $d=3$ a multiple of five costs at
+least four. With an integer budget of four the only possibility
+is a five and two threes, which fails the test at two.
+The vectors $(4,6,5)$ for $d=6$ and $(6,5,7)$ for $d=7$ pass.
+The unrestricted minimum is six and the coprime minimum is seven,
+for either rank constraint.
+\claim{TenExample.ten_capacity}
+\claim{TenExample.ten_diagonal}
+
+\section{The cost of a second unit on one block}\label{sec:double}
+
+We next develop a bound useful when only a few cuts are available.
+Take a feasible solution on a single occupied block of size $N=s+R$
+with output rank at most $R$. Write $F$ for its integral
+residual and $L_U$ for its energy.
+\begin{lemma}\label{lem:single}
+If $m$ divides none of $d,d-1,d+1$, then $L_U\ge2s$.
+The proof permits $s>R$ and allows $m$ and $d$ to share factors.
+\end{lemma}
+\claim{ResidualGap.residual_energy_gap}
+\claim{ResidualGap.identity_double_energy}
+\begin{proof}
+Delete a row and its matching column whenever their total squared
+error, counting their intersection once, is at least two. On the
+remaining principal block $S$ every incident sum is less than two.
+Thus each diagonal is $0$ or $\pm1$. Each nonzero off-diagonal
+entry starts at a zero diagonal and points to a zero row.
+\claim{ResidualPrune.residual_prune}
+
+Choose multipliers $a,b$ by
+\[
+ (a,b)=
+ \begin{cases}
+ (d(d-1),d+1),&m\nmid d(d-1),\\
+ (d,(d-1)(d+1)),&m\mid d(d-1).
+ \end{cases}
+\]
+Neither is divisible by $m$. In the second case the difference
+$(d-1)(d+1)-d(d-1)=d-1$ rules out divisibility of $b$.
+Also $d\mid a$. For $a$ retain rows $i$ with $d-F_{ii}\mid ad$.
+For $b$ retain rows with $d-F_{ii}\mid bd$ and no off-diagonal
+error on $S$. Every row is retained at least once and every zero
+row twice.
+\claim{ResidualSplit.residual_split}
+
+Each retained principal submatrix has at most $R$ rows.
+Since $m\nmid d-1$, we have $d\ge2$. For $a$, form an integral matrix $M$ with diagonal
+$k_i=ad/(d-F_{ii})$ and off-diagonal entries $(a/d)F_{ij}$.
+Off-diagonal entries of $F$ point to zero rows. In a row with
+such an entry $k_i=a$. Hence $M(dI-F)=adI$ on the submatrix.
+For multiplier $b$ use just the diagonal $bd/(d-F_{ii})$.
+The resulting left multiples of $Z$ are $aI-mK'$ or $bI-mK'$.
+Each has full rank by the common-divisor argument.
+\claim{ResidualRank.residual_rank}
+
+The two row counts total at most $2R$. Each row counted just once
+has at least one unit of energy. Thus the remaining energy is at
+least $2|S|-2R$. The deletions cost at least $2(N-|S|)$, as required.
+\end{proof}
+\claim{ResidualCount.residual_count}
+
+Nilsson~\cite[Theorem~9]{nilsson} already implies this bound when
+$s=1$ by integrality. The length-two chain in
+\cite[proof of Theorem~11]{nilsson} also gives prior examples at the second
+level when $m\mid d^2$ and $2s\le R$. The deletion argument gives a
+lower bound proportional to $s$ throughout the excluded classes.
+
+\section{Two and three independent cuts}\label{sec:levels}
+
+Write $\ell_d=\operatorname{lcm}(d-1,d+1)$, with $\ell_1=0$.
+The condition $m\mid\ell_d$ allows different prime powers in $m$
+to choose different signs. An individual prime power must choose
+one sign in full.
+
+\begin{theorem}\label{thm:mixed}
+For a fixed positive $d$ the following tests are exact.
+\begin{enumerate}
+\item With two independent cuts and $s\le W(d)<2s$, feasibility is
+equivalent to $m\mid d-1$ or $m\mid d+1$.
+\item With two independent cuts, $2s\le R$, $m\nmid d$ and
+$2s\le W(d)<3s$, feasibility is equivalent to $m\mid\ell_d$.
+\item With three independent cuts and $2s\le R$, the latter equivalence
+holds for $2s\le W(d)<3s$ without any condition on $d$.
+If $m\nmid d$, the range extends to $2s\le W(d)<4s$.
+\end{enumerate}
+\end{theorem}
+\claim{MixedLevels.two_cut_signed_iff}
+\claim{MixedLevels.two_cut_mixed_iff}
+\claim{MixedLevels.three_cut_mixed_iff}
+
+\begin{proof}
+The first assertion follows from the two-cut argument in Section~2
+and the signed construction. If $m\mid\ell_d$, assign each maximal
+prime power of $m$ to a neighbor it divides. This yields $m=pq$
+with $\gcd(p,q)=1$, $p\mid d-1$, $q\mid d+1$. Both factors are
+coprime to $d$. For $2s\le R$ take $s$ disjoint triples of labels
+with numerators $(d-1,d+1,d)$ and give all other labels numerator
+$d$. Modulo each of $p,q,d$ at least one coefficient per triple
+vanishes. The lift costs $2s$.
+\claim{NeighborFactors.neighbor_factors}
+\claim{MixedUpper.mixed_upper}
+
+For necessity suppose $m\nmid\ell_d$. Let $r$ count the labels
+with $|F(e(i))|\ge2$, so $H\ge4r$. On a block $U$, at most $R$
+rows have both $|F_{ii}|<2$ and zero off-diagonal errors.
+On their principal submatrix, multiplication of row $i$ of $Z$
+by $\ell_d d/(d-F_{ii})$ gives the scalar $\ell_d$ modulo $m$.
+Here $d>1$, so all multipliers are defined and integral.
+The resulting matrix has full rank. Therefore
+\begin{equation}\label{eq:cost}
+ s+H\le r+L_U .
+\end{equation}
+If $m\nmid d$ as well, delete the $r$ large diagonal entries and
+their rows and columns. Lemma~\ref{lem:single} on the remainder
+gives $L_U\ge4r+2(s-r)=2s+2r$ when $r\le s$. For $r>s$ the
+same bound follows from $4r$ alone.
+\claim{DiagonalDivisor.diagonal_block_cap}
+\claim{DiagonalCost.diagonal_cost}
+\claim{DiagonalExcess.large_diagonal_charge}
+\claim{DiagonalExcess.diagonal_excess}
+
+Equation~\eqref{eq:cost} gives $3L_U\ge3s+2H$.
+Under $m\nmid d$, adding the second bound to one or two copies
+of \eqref{eq:cost} gives
+\[
+ 2L_U\ge3s+H,\qquad 3L_U\ge4s+2H .
+\]
+Average over two or three blocks and use
+$\sum_U L_U\le L+(K-1)H$. Two cuts give $L\ge3s$ when $m\nmid d$.
+Under $m\nmid\ell_d$ three give $L\ge3s$, improved to $L\ge4s$ if $m\nmid d$.
+These lower bounds do not require $2s\le R$.
+\end{proof}
+\claim{BlockCosts.matrix_block_cost}
+\claim{BlockCosts.splice_block_cost}
+\claim{BlockCosts.two_cut_third_level}
+\claim{ThreeBlocks.splice_triple_energy}
+\claim{BlockCosts.three_cut_gap}
+
+\begin{theorem}\label{thm:half}
+Suppose $K\ge3$ and $m\ge3$ is a prime power. Then
+\[
+ u>(m-2)/2\quad\Longrightarrow\quad D_P(T)=d_\pm .
+\]
+At $u=(m-2)/2$ for odd prime powers $m\ge5$ the two values are
+$D_P(T)=m-2$ and $d_\pm=m-1$.
+For any fixed admissible support, constraints and ranks, and either
+convention, the least $c$ for which $u\ge cm$ suffices uniformly
+over all sufficiently large primes is $1/2$.
+\end{theorem}
+\claim{TripleRounding.triple_rounding}
+\claim{TripleRounding.triple_endpoint}
+\claim{TripleRounding.triple_threshold_iff}
+
+\begin{proof}
+A feasible $d<d_\pm$ cannot satisfy $m\mid\ell_d$, since a prime
+power would divide one of the two neighbors. If $u\le m-1$,
+then $d\le m-2<2u$. If $m-1<u<m$ then $d\le m<2u$ using $m+1$.
+If $u\ge m$, then $d<u+m\le2u$. Thus $W(d)<4s$.
+If $m\mid d$ then $d\ge3$ and $d-1<u$ by the signed class just
+below $d$. This gives $d<3u/2$, hence $W(d)<3s$. The three-cut
+bounds exclude every possibility.
+\claim{OffsetUpper.prime_power_sign}
+\claim{HalfBudget.below_half_budget}
+
+At the stated endpoint $m-2$ is coprime to $m$. The offset construction
+with $q=m$ costs exactly $4s=W(m-2)$. Every smaller feasible candidate
+would be below the first signed denominator, would be strictly below
+$m$, and would have $W(d)<4s$. This is impossible.
+Finally $(m-2)/(2m)$ exceeds any $c<1/2$ for arbitrarily large primes.
+\end{proof}
+\claim{HalfEndpoint.half_endpoint}
+\claim{TripleRounding.tensor_offset_minimum}
+\claim{HalfBudget.half_budget_prime}
+
+\section{All precisions for prime moduli}\label{sec:prime}
+
+\begin{theorem}\label{thm:prime}
+If $m\ge5$ is prime and $K\ge\lfloor m/2\rfloor^2$, then
+\[
+ D_P(T)=
+ \begin{cases}
+ 1,& u\le1,\\
+ \lceil mu/(u+1)\rceil,&1<u\le m-1,\\
+ d_\pm,&u>m-1 .
+ \end{cases}
+\]
+In particular this holds for either rank constraint on the diagonal
+with $r+1$ coordinates when $2^r-1\ge\lfloor m/2\rfloor^2$.
+\end{theorem}
+\claim{PrimeProfile.primeProfile}
+\claim{PrimeProfile.prime_profile}
+\claim{PrimeProfile.diagonal_prime_profile}
+
+\begin{proof}
+For $u\le1$ use the signed construction at one. For $u>m-1$
+apply Theorem~\ref{thm:half}. In the middle range the proposed
+denominator is positive and at most $m-1$, hence coprime to $m$.
+It satisfies $(m-d)u\le d$. The offset construction with numerator
+$m$ on $s$ labels gives the required approximation.
+\claim{PrimeProfile.unit_minimum}
+\claim{ManyBudget.manyBudget}
+\claim{ManyBudget.many_budget_upper}
+
+For a smaller positive $d$, put $q=\min(d,m-d)$. Then
+$d<qu$ and $q^2\le K$. We show $L\ge q^2s$, contradicting
+$W(d)<q^2s$. Let $r_q$ count support entries of $F$ with
+absolute value at least $q$. Each block has at most $R$ rows
+with both $|F_{ii}|<q$ and zero off-diagonal error. On that
+principal submatrix none of the diagonal numerators $d-F_{ii}$
+is divisible by $m$. Their product is a unit modulo the prime,
+so scaling the rows as in Section~2 gives full rank. Consequently
+\[
+ L_U-H\ge s-r_q,\qquad H\ge q^2r_q .
+\]
+If $r_q\ge s$ the support alone suffices. Otherwise
+$L\ge H+K(s-r_q)\ge q^2s$.
+\end{proof}
+\claim{ManyBudget.many_budget_lower}
+\claim{ManyCost.many_diagonal_cap}
+\claim{ManyCost.many_diagonal_cost}
+\claim{ManyCost.many_diagonal_charge}
+\claim{ManyGap.many_cut_gap}
+
+\section{What changes on a single cut?}\label{sec:single}
+
+Write $D_R(I_N)$ for the least denominator when the output is an
+$N$ by $N$ matrix of rank at most $R$. This is exactly the tensor
+minimum if $P$ imposes only rank at most $R$ on one separating cut. Restricting to the
+occupied rows and columns proves one inequality. Extending the
+matrix solution by zeros and undoing the flattening proves the other.
+\claim{OneCut.one_cut_feasible}
+\claim{OneCut.one_cut_minimum}
+
+\begin{theorem}\label{thm:matrix}
+If $u>(3m-2)/\sqrt2$, then $D_R(I_N)$ is $d_{0,\pm}$ in the
+unrestricted case and $d_\pm$ in the coprime case. The least
+uniform coefficient $c$ for the sufficient condition $u\ge cm$
+is $3/\sqrt2$, already for $N=3$, $R=2$.
+\end{theorem}
+\claim{SingleRounding.identity_uniform_rounding}
+\claim{MatrixThreshold.identity_threshold_iff}
+
+\begin{proof}
+The signed construction applies. For $m\mid d$ use $s$ disjoint
+pairs. On each pair put
+\[
+ Z=\begin{pmatrix}1&d\\1/d&1\end{pmatrix},\qquad
+ mG=\begin{pmatrix}0&-d\\0&0\end{pmatrix}.
+\]
+This has rank one for $Z$ and grid error one per pair. On the
+$R-s$ remaining indices take the identity. Thus the stated
+candidates are feasible. Any smaller feasible $d$ must avoid all
+three residue classes. The argument in Section~2 gives
+$d<\sqrt2\,u$ under the present strict threshold as well, using
+$d\le3m-2$ when $u\le3m-1$. Lemma~\ref{lem:single} excludes it.
+\claim{TensorDiagonal.identity_signed_upper}
+\claim{MatrixZeroUpper.identity_zero_factors}
+\claim{MatrixZeroUpper.identity_zero_upper}
+\claim{SingleRounding.identity_budget_upper}
+\claim{SingleRounding.identity_below_budget}
+\claim{DoubleBudget.below_rounded_three_minus_two}
+
+For sharpness use the family of \cite{companion}. For $n\ge0$ set
+$q=2n+15$, $p=q+2$, $m=pq$, $d=3m-q-1$ and $u=d/\sqrt2$.
+Here $d\equiv1\bmod p$, $d\equiv-1\bmod q$ and $p,q$ are coprime.
+The mixed construction on three labels has cost two at $d$.
+Both rounded budgets equal $3m-1$ since $2m+1<u<d<3m-1$.
+Any smaller feasible denominator would have energy less than two
+outside all three classes. Thus the matrix minimum is $d$ for both
+conventions, and $u/m\to3/\sqrt2$.
+\end{proof}
+\claim{SplitScale.split_parameters}
+\claim{SplitScale.split_scale_limit}
+\claim{SplitBudget.split_budget}
+\claim{MatrixThreshold.split_identity}
+
+With just one constrained separating cut and arbitrary additional
+conditions compatible with $P$, the minimum lies between $D_R(I_N)$
+and $d_\pm$. Above the same threshold, coprimality therefore forces
+$d_\pm$. Without coprimality the only possible alternative is
+$d_{0,\pm}$ divisible by $m$, in which case $d_\pm=d_{0,\pm}+1$.
+Indeed the successor of a multiple is signed. In this case deciding
+the single candidate $d_{0,\pm}$ resolves the minimum.
+\claim{RoundNeighbors.rounded_neighbors}
+\claim{TensorChoice.tensor_uniform_coprime}
+\claim{TensorChoice.tensor_uniform_choice}
+\claim{TensorChoice.tensor_zero_criterion}
+
+For $m=2,3$ the three classes cover every integer, so the
+unrestricted matrix minimum is $\lceil u\rceil$ at every tolerance.
+For $m=2,3,4,6$ all units are signed. The coprime matrix minimum
+and the coprime tensor minimum with at least one separating cut
+are then the first integer at least $u$ coprime to $m$.
+\claim{PrimeRounding.identity_small_unrestricted}
+\claim{PrimeRounding.roundedBudget_first_coprime}
+\claim{PrimeRounding.identity_small_coprime}
+\claim{PrimeRounding.tensor_small_coprime}
+
+\subsection{A quadratic test for the three-by-three identity}\label{sec:quadratic}
+
+Take $N=3$, $R=2$, $m\ge2$, $\epsilon>0$ and $d\in\Z_{>0}$.
+Write $u=\sqrt{1/3}/\epsilon$ and $W(d)=3d^2\epsilon^2=(d/u)^2$.
+Let $\mathcal L(d)$ and $\mathcal Q(d)$ mean that $m$ divides at least
+one entry in the respective list
+\[
+ \begin{array}{ll}
+ \mathcal L & d,\ d-1,\ d+1,\\
+ \mathcal Q & d^2,\ d(d-1),\ d(d+1),\ d^2-1,\ d^2+1 .
+ \end{array}
+\]
+The tests apply to composite $m$ as written.
+\claim{ThreeLevels.linearResidueTest}
+\claim{ThreeTest.quadraticResidueTest}
+
+\begin{theorem}\label{thm:quadratic}
+For $W(d)<3$, feasibility on $I_3$ at a fixed denominator $d$, before
+any coprimality restriction, is equivalent to
+\begin{equation}\label{eq:quadratic}
+ \bigl(W(d)\ge1\ \land\ \mathcal L(d)\bigr)
+ \quad\text{or}\quad
+ \bigl(W(d)\ge2\ \land\ \mathcal Q(d)\bigr).
+\end{equation}
+For $m\in\{5,7\}$ the test at every tolerance is the first alternative
+or $W(d)\ge (m-1)/2$.
+Under either denominator convention, $D_2(I_3)$ is the least $d$
+satisfying \eqref{eq:quadratic} and the chosen coprimality condition
+whenever $u>(2m-2)/\sqrt3$ or $m=5$.
+\end{theorem}
+\claim{ThreeLevels.three_below_three}
+\claim{ThreePrecision.three_five_iff}
+\claim{ThreePrecision.three_seven_iff}
+\claim{ThreePrecision.quadraticBudget}
+\claim{ThreePrecision.three_precision}
+
+\begin{proof}
+Clearing denominators gives $F=dE$ and $dZ=B-mdK$, where
+$B=dI_3-F$ and $K=G$. Thus we seek integral $F,K$ with
+$\det(B-mdK)=0$ and $\|F\|_{\F}^2\le W(d)$.
+Zero energy is impossible since $I_3-mK$ is invertible modulo $m$.
+At energy one, divide the two error-free rows of $B-mdK$ by $d$.
+Expansion modulo $m$ gives $m\mid d-F_{ii}$ for the remaining row $i$,
+so $\mathcal L(d)$ holds.
+\claim{ThreeGrid.three_grid}
+\claim{ThreeLevels.three_thresholds}
+
+At energy at most two, $F$ has a zero row.
+Since $md\mid\det B$, expansion along this row and cancellation of $d$
+give $m\mid d^2-d\,\mathrm{tr}(H)+\det H$ for the complementary principal
+submatrix $H$ of $F$. It has at most two nonzero entries, each a
+signed unit. Opposite diagonal signs or a pair of off-diagonal units
+give trace zero and determinant $\pm1$. If the determinant vanishes,
+the trace is $0$ or $\pm1$. In each case the characteristic polynomial
+is in the quadratic list.
+\claim{ThreeCorner.three_corner}
+\claim{ThreeResidue.three_residue}
+
+Only $H=\sigma I_2$, $\sigma=\pm1$, remains. All other errors vanish. Multiply the two affected
+rows of $Z$ by $d$ and its remaining row by $d-\sigma$. The result is
+singular and has the form $(d-\sigma)I_3-mK'$ for integral $K'$.
+If $m\nmid d-\sigma$, divide by $g=\gcd(m,d-\sigma)$. The determinant
+is now a unit modulo $m/g>1$, a contradiction. Hence $m\mid d-\sigma$
+and $\mathcal Q(d)$ follows here too.
+\claim{ThreeCorner.three_diagonal}
+\claim{ResidueRank.residue_rows_rank}
+\claim{ThreeTest.three_necessary}
+
+For the converse let $e_i$ be the coordinate vectors, $U_{ij}=e_i e_j^\top$
+and $\sigma\in\{-1,1\}$. Whenever $P=mt$, use $K=txy^\top$ from the table.
+For each row direct expansion gives $\det(B-mdK)=d(P-mt)=0$.
+\begingroup\small\setlength{\arraycolsep}{4pt}
+\[
+\begin{array}{clll}
+ P & F & x & y\\ \hline
+ d^2 & U_{12}+U_{23} & e_3 & e_1\\
+ d(d-\sigma) & U_{12}+\sigma U_{33} & e_2+e_3 & e_3-(d+\sigma)e_1\\
+ d^2-\sigma & \sigma U_{12}+U_{21} & e_1+e_3 & \sigma(e_1-e_3)\\ \hline
+ d^2-\sigma d+1 & \sigma U_{11}-U_{12}+U_{21} & e_1+e_3 & -e_1+\sigma e_2+e_3
+\end{array}
+\]
+\endgroup
+The linear cases at energy one follow from the signed and paired
+constructions above. The first three rows here have energy two. Thus
+$\mathcal Q(d)$ is equivalent to the existence of a singular corrected
+numerator at energy exactly two, even if energy one is attainable.
+Integrality of the energy now gives \eqref{eq:quadratic} below three.
+\claim{ThreeLevels.three_linear}
+\claim{ThreeWitness.three_witness}
+\claim{ThreeLevels.three_two_iff}
+\claim{ThreeLevels.three_quadratic}
+
+Modulo five the two residues outside $0,\pm1$ square to $-1$.
+Modulo seven the quadratic test reduces to $\mathcal L(d)$, since $-1$
+is not a square. The last row has energy three and works modulo seven
+with $\sigma=-1$ on residues $2,4$ and $\sigma=1$ on $3,5$.
+This proves both all-tolerance tests.
+\claim{SmallQuadratic.five_quadratic}
+\claim{SmallQuadratic.seven_quadratic_iff}
+\claim{SevenWitness.seven_witness}
+
+Finally let $b=d_{0,\pm}$ in the unrestricted case and $b=d_\pm$
+in the coprime case. It satisfies the first alternative.
+If $(2m-2)/\sqrt3<u\le2m-1$, then $b\le2m-1$, so $d<b$ implies
+$d\le2m-2<\sqrt3\,u$. If $u>2m-1$, then $u>3m/2$ and
+$b<u+m<5u/3<\sqrt3\,u$. Thus all smaller candidates have $W(d)<3$,
+where the test is exact. For $m=5$ it is already exact everywhere.
+\end{proof}
+\claim{RoundBudget.roundedBudget_lt}
+\claim{TripleBudget.below_rounded_triple}
+
+\subsection{A separation with coprime denominators}
+
+At $N=3$, $R=2$, $m=5$ and $\epsilon=1/\sqrt6$ we have
+$W(d)=d^2/2$. Denominator one fails the integral lower bound.
+The matrix accepts two since $5\mid2^2+1$. For the three-way
+diagonal, the three singleton cuts are independent.
+At $d=2$ the least common multiple of the neighbors is three,
+so Theorem~\ref{thm:mixed} excludes two. At $d=3$ the offset
+$q=5$ costs four and $W(3)=9/2$. Hence under either convention
+\[
+ D_2(I_3)=2,\qquad D_{\mathrm{CP}}(T)=D_{\mathrm{all\ cuts}}(T)=3 .
+\]
+\claim{DiagonalThree.diagonal_three_blocks}
+\claim{ThreeContrast.three_contrast}
+
+\section{Verification}
+
+The references above give the file stem under \path{TongWorld/} and
+the Lean declaration. The main reduction is in
+\path{CapacityReduction.lean} and \path{CapacityMinimum.lean}.
+The integer implementation is specified by
+\path{RationalMinimum.tensor_search}. To check the library with the
+pinned toolchain, run
+\begin{verbatim}
+lake build TongWorld
+lake env lean scripts/KernelAudit.lean
+lake env lean scripts/PublicAudit.lean
+\end{verbatim}
+For the example in Section~2 a Lean file can use
+\begin{verbatim}
+import TongWorld.RationalMinimum
+open TongWorld.ArithmeticCuts
+#eval denominatorSearch 1 2 10 1 6 false
+#eval denominatorSearch 1 2 10 1 6 true
+\end{verbatim}
+The two results are also proved in \path{TenExample.lean} directly
+from the capacity inequalities. AI tools assisted with the derivations,
+formal proofs and exposition.
+
+\begin{thebibliography}{5}
+\setlength{\itemsep}{3pt}
+\bibitem{atg}
+OpenAI. Arithmetic tensor geometry. December 2026.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Preprint source}, Section~2.
+\bibitem{nilsson}
+Willy Nilsson. Rank with unrestricted divisible errors.
+\href{https://certxiv.org/abs/certxiv:2612.00081/rank-with-unrestricted-divisible-errors}{certXiv 2612.00081}, December 2026.
+\bibitem{simultaneous}
+Willy Nilsson. Simultaneous tensor cuts through logarithmic order.
+\href{https://certxiv.org/abs/certxiv:2612.00078/simultaneous-tensor-cuts-through-logarithmic-order}{certXiv 2612.00078}, December 2026.
+\bibitem{huang}
+Wanhong Huang. Arithmetic Tensor Fields for Formal and Computational Language.
+\href{https://huang-wanhong.com/pdfs/huang2026_g8s5p_npd88.pdf\#page=81}{Preprint}, December 2026, Appendix~A.4.1.
+\bibitem{companion}
+Tong Zhang. Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors.
+\href{https://github.com/tongmd/tongWorld/blob/ae3d60689582db535962719b29b3dca1f4ef5827/paper/verified/ArithmeticMerge.pdf}{Companion manuscript}, Section~9.
+\end{thebibliography}
+\end{document}
