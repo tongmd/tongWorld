@@ -787,7 +787,7 @@ for (const [title, facts] of questions) {
   mapItems.append(section);
 }
 
-const categories = ["Law & Unification", "Critical & Quenched", "Order & Tournaments",
+const categories = ["Arithmetic Tensor Geometry", "Law & Unification", "Critical & Quenched", "Order & Tournaments",
   "Multiscale & Geometry", "Quantum & Topology", "Observers & Dynamics"];
 const query = $("#query");
 const family = $("#family");

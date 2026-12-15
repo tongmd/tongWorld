@@ -12,7 +12,7 @@ Seven self-contained notes give mathematical arguments and the Lean declarations
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
-| When does coprimality cost one more power of precision for an exact endpoint merge? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [Residue classes](TongWorld/ClassExponent.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
+| Can a denominator constraint distinguish addition tables of the same order? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [Residue classes](TongWorld/ClassExponent.lean) · [Prime planes](TongWorld/PlaneDivergence.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -26,7 +26,7 @@ Seven self-contained notes give mathematical arguments and the Lean declarations
 
 ### The cost of merging two endpoint records
 
-Two operations start at the same origin. A decoder sees their endpoints and must predict the endpoint of their composition in either order. If every record is reachable and the rule is exact, [the records form an abelian group](TongWorld/AbelianRecords.lean) under this rule. Different operations may give the same record.
+Two elements of a group act on the same starting point. A decoder sees their endpoints and must predict the endpoint of their composition in either order. If every record is reachable and the rule is exact, [the records form an abelian group](TongWorld/AbelianRecords.lean) under this rule. Different operations may give the same record.
 
 Fix the group of $N\ge2$ records and $m\ge2$. Approximate the whole addition table $T_{ijk}=\mathbf 1_{i+j=k}$ by one product $Z_{ijk}=a_i b_j c_k$ with $dZ$ integral. Allow $T=Z+mG+E$ with arbitrary integral $G$ and $\lVert E\rVert_F\le N\epsilon$. The [least denominator](TongWorld/AdditionRecords.lean) as $\epsilon\to0^+$ has the following orders.
 
@@ -41,7 +41,22 @@ $$\gcd(D,m)=\gcd(N,m).$$
 
 In fact, every feasible $d$ with $d(\sqrt N\epsilon)^N<1$ is divisible by $\gcd(N,m)$. The [proof](paper/verified/RecordDenominators.pdf) uses primitive integer relations on the rows of two flattenings of the same residual. The upper bound uses an adjugate column of an integral group matrix.
 
-For cyclic addition, impose $d\equiv r\pmod L$ for any fixed $L\ge1$. The [exponent](TongWorld/ClassExponent.lean) is $N-1$ if $\gcd(N,m,L)$ divides $r$, and $N$ otherwise. This holds for arbitrary finite abelian groups when $L$ divides $m$. The residue condition concerns the grid size chosen to clear the product.
+For cyclic addition, impose $d\equiv r\pmod L$ for any fixed $L\ge1$. The [exponent](TongWorld/ClassExponent.lean) is $N-1$ if $\gcd(N,m,L)$ divides $r$, and $N$ otherwise. The [same rule](TongWorld/OrderClasses.lean) holds for arbitrary finite abelian groups when $\gcd(N,L)$ divides $m$. The residue condition concerns the chosen grid size, so every positive multiple of a feasible denominator is allowed before imposing the residue.
+
+### Distinguishing two groups of the same order
+
+Fix a prime $p$ and put $N=p^2$. For [addition on the plane](TongWorld/PlaneClasses.lean) $\mathbb F_p^2$, the exponent is $N$ if $p$ divides $m$ and $\gcd(N,L)$ fails to divide $r$. In every other class it is $N-1$.
+
+| Addition table at $m=p$ | Unrestricted | Coprime to $p$ | $d\equiv p\pmod{p^2}$ |
+|---|---|---|---|
+| $\mathbb Z/p^2\mathbb Z$ | $p^2-1$ | $p^2$ | $p^2-1$ |
+| $\mathbb F_p^2$ | $p^2-1$ | $p^2$ | $p^2$ |
+
+For arbitrary $m,L,r$, the [ratio of the plane minimum to the cyclic minimum](TongWorld/PlaneDivergence.lean) diverges exactly when $p^2$ divides $L$ and both $m$ and $r$ are divisible by $p$ only once. The ratio then has [order $1/\epsilon$](TongWorld/PlaneSeparation.lean). Otherwise it stays between positive constants. For instance, at $m=2$ and $d\equiv2\pmod4$, the cyclic exponent is three and the Klein four exponent is four.
+
+The [commutation theorem](TongWorld/AdditionCommute.lean) gives an integral lift $H=T-mG$ with commuting matrices $H_i\operatorname{adj}(H_0)$ when $2d(N^2\epsilon)^N<1$. On the plane with $p$ dividing $m$, two independent translations [force $p^2$ to divide $d$](TongWorld/PlaneObstruction.lean). This also holds [eventually for the unrestricted minimum](TongWorld/PlaneMinimum.lean).
+
+### Exact costs on two labels
 
 For two labels, [rounding](TongWorld/BinaryRounding.lean) gives the first positive integer at least $\sqrt2/\epsilon$ congruent to $\pm2$ modulo $m$ whenever $0<m\epsilon\le1/8$. The same rule works for the coprime minimum if $m$ is odd. At even $m$ the [two leading constants](TongWorld/BinaryEvenLeading.lean) are
 
@@ -53,7 +68,7 @@ $$a\equiv\pm1\pmod m,\qquad 3a^2+m^2\le4a^4\epsilon^2.$$
 
 The [cluster points](TongWorld/BinaryExcess.lean) of $(\epsilon^2D_{\mathrm{cop}}-3/4)/\epsilon$ fill the interval $[0,\sqrt3\max(2,m-2)]$. At $\epsilon=1/n$, dropping the corner cost $m^2$ changes the predicted minimum at [logarithmically many](TongWorld/BinaryLogCount.lean) integer scales up to $X$ as $X$ grows. For example, at $m=2$ and $n=21728$ the first odd root above the leading threshold is $18817$. The [actual minimum](TongWorld/BinaryExamples.lean) is $18819^2$.
 
-At $m=2$, [every even integer](TongWorld/BinaryOscillation.lean) $d\ge24$ occurs as the minimum at $\epsilon=\sqrt2/d$. Thus the gcd with $m$ stabilizes while the exponent of two in the minimum takes every positive integer value at arbitrarily small tolerances.
+At $m=2$, [every even integer](TongWorld/BinaryOscillation.lean) $d\ge24$ occurs as the unrestricted minimum at $\epsilon=\sqrt2/d$. Thus the gcd with $m$ stabilizes while the exponent of two in the minimum takes every positive integer value at arbitrarily small tolerances.
 
 ### The leading constant for a cut
 
@@ -83,7 +98,7 @@ The [same calculation](TongWorld/CoordinateGap.lean) applies to a small example 
 
 ### Exact arithmetic tests
 
-For three pairwise independent cuts and a prime power $m\ge3$, [signed rounding holds for $u>(m-2)/2$](TongWorld/TripleRounding.lean). At equality every odd prime power $m\ge5$ gives $m-2$ instead of $m-1$. For primes $m\ge5$, [two cuts suffice](TongWorld/PrimeLarge.lean) above the same threshold.
+Assume $1\le N-R\le R$ and constrained separating cuts whose occupied blocks intersect pairwise only on the supported words. For three such cuts and a prime power $m\ge3$, [signed rounding holds for $u>(m-2)/2$](TongWorld/TripleRounding.lean). At equality every odd prime power $m\ge5$ gives $m-2$ instead of $m-1$. For primes $m\ge5$, [two cuts suffice](TongWorld/PrimeLarge.lean) above the same threshold.
 
 For $m\ge5$ a prime power, the [full formula](TongWorld/PowerProfile.lean) holds with $K\ge\lceil m/2\rceil^2$ independent cuts. For [primes](TongWorld/PrimeProfile.lean) it suffices that $2K\ge\lfloor m/2\rfloor^2$. The minimum is $1$ for $u\le1$ and follows signed rounding for $u>m-1$. In between, take $c=\lceil mu/(u+1)\rceil$ if $\gcd(c,m)=1$, and $c+1$ otherwise. The answer is unchanged by imposing coprimality.
 
@@ -144,7 +159,7 @@ Finite-alphabet fixed-point memory is bounded by the feedback vertex number. A p
 
 ## Full tournament critical window
 
-For a uniform labelled tournament, independent signed single-parent tasks and zero repair budget, take $N=\lfloor 2n^3(\log n+t)\rfloor$ and no memory weight. The probability of an acyclic tournament tends to $\exp(-e^{-t}/3)$. The number of three-vertex strong components converges in total variation to $\operatorname{Poisson}(e^{-t}/3)$. The [Boolean experiment](TongWorld/SignedTournamentWindow.lean), [labelled recurrence](TongWorld/TournamentWindow.lean), [large-component bound](TongWorld/StrongComponentTail.lean) and [event probabilities](TongWorld/TournamentPosterior.lean) are checked together.
+Start with a uniform prior on labelled tournaments. Condition on success in independent signed single-parent tasks with zero repair budget. Take $N=\lfloor 2n^3(\log n+t)\rfloor$ and no memory weight. The probability of an acyclic tournament tends to $\exp(-e^{-t}/3)$. The number of three-vertex strong components converges in total variation to $\operatorname{Poisson}(e^{-t}/3)$. The [Boolean experiment](TongWorld/SignedTournamentWindow.lean), [labelled recurrence](TongWorld/TournamentWindow.lean), [large-component bound](TongWorld/StrongComponentTail.lean) and [event probabilities](TongWorld/TournamentPosterior.lean) are checked together.
 
 For a finite transitive action on at least two symbols, the exact penalty is $\kappa_n=1-B_{\alpha_n}$ for $\alpha_n<1$. The [action theorem](TongWorld/SharpTournamentWindow.lean) allows varying exponents. [Fallible records](TongWorld/NoisyTournamentWindow.lean) multiply the penalty in the episode scale by the recording contrast. [First-order calibration](TongWorld/BurnsideDrift.lean) can move the Poisson window when the exponent approaches neutrality.
 
@@ -152,20 +167,20 @@ The [critical-window figure](paper/figures/fig2_statmech_eos_scaling.pdf) distin
 
 ## Order selection theorem
 
-The focused paper and Section 7 of the monograph prove a finite mechanism for common dependency order. The ensemble contains every tournament on n vertices. Independent local Boolean tasks must be satisfied with a freshly sampled intervention budget. Ordered worlds need no repair; every cyclic world has failure probability at least q₀/(8n³), where q₀ is the chance of zero budget. Conditioning on N successful tasks gives
+The focused paper and Section 7 of the monograph prove a finite mechanism for common dependency order. The prior is uniform on all tournaments on $n$ vertices. Independent local Boolean tasks must be satisfied with a freshly sampled intervention budget. Ordered worlds need no repair; every cyclic world has failure probability at least q₀/(8n³), where q₀ is the chance of zero budget. Conditioning on N successful tasks gives
 
 $$
 P(\mathrm{ordered}\mid\mathrm{successes})\geq
 \frac{n!}{n!+(2^{\binom n2}-n!)(1-q_0/(8n^3))^N}.
 $$
 
-The posterior tends to one at fixed n. On sparse graphs the selected class is the set of DAGs. Disjoint triangles strengthen the certified elimination rate, and the uniform tournament prior admits an explicit O(n⁵) sufficient sample size at fixed budget mass and target error. Conditioning on a failure fraction below the one-task gap preserves exponential concentration. Shared budgets, full budgets and all-copy rules give explicit controls.
+For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the selected class is the set of DAGs. Disjoint triangles strengthen the certified elimination rate, and the uniform tournament prior admits an explicit O(n⁵) sufficient sample size at fixed budget mass and target error. Conditioning on a failure fraction below the one-task gap preserves exponential concentration. Shared budgets, full budgets and all-copy rules give explicit controls.
 
 [中文证明说明](docs/RESEARCH_NOTES.md#finite-task-example) · [Main formal theorem](TongWorld/TemporalSelectionMain.lean) · [Operational model](TongWorld/TemporalSelectionModel.lean) · [Robustness](TongWorld/TemporalSelectionRobustness.lean) · [Shared-budget counterexample](TongWorld/SharedBudgetControl.lean).
 
 ## Verification status
 
-**2,790 public theorems in 525 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,001 theorem declarations among 8,535 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,877 public theorems in 558 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,159 theorem declarations among 8,720 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

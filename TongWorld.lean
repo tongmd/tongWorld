@@ -574,3 +574,44 @@ import TongWorld.BinaryPellGap
 import TongWorld.BinaryExceptions
 import TongWorld.BinaryCount
 import TongWorld.BinaryLogCount
+
+-- Residue classes and avoidance of prime factors at arbitrary periods.
+import TongWorld.OrderClasses
+import TongWorld.ScaleGrid
+import TongWorld.SupportedOrder
+import TongWorld.SupportedClasses
+import TongWorld.SupportedAvoidance
+
+-- Arithmetic commutation of integral lifts of the addition slices.
+import TongWorld.BorderDivisibility
+import TongWorld.BorderSmall
+import TongWorld.KernelCompression
+import TongWorld.SliceGrid
+import TongWorld.SliceTransfer
+import TongWorld.SliceCommute
+import TongWorld.FeasibleSlices
+import TongWorld.AdditionCommute
+
+-- Two independent translations and the extra prime in the denominator.
+import TongWorld.PrimePlane
+import TongWorld.PrimePairing
+import TongWorld.PrimeDirections
+import TongWorld.NormalizedSlices
+import TongWorld.PlaneObstruction
+import TongWorld.PlaneMinimum
+import TongWorld.PlaneClasses
+import TongWorld.PlaneResidue
+import TongWorld.ExponentRatio
+import TongWorld.PlaneSeparation
+import TongWorld.PlaneDivergence
+
+-- The parity proof and an explicit cubic grid for odd moduli.
+import TongWorld.KleinPairing
+import TongWorld.KleinShift
+import TongWorld.KleinObstruction
+import TongWorld.KleinCharacters
+import TongWorld.FourFactorCRT
+import TongWorld.FourLift
+import TongWorld.KleinGrid
+import TongWorld.KleinParameter
+import TongWorld.KleinExplicit

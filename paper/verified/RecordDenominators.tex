@@ -25,23 +25,21 @@ pdftitle={Denominator Exponents for Finite Abelian Addition under Divisible Erro
 \begin{document}
 \maketitle
 \begin{abstract}
-How accurately can one product of three vectors represent the addition
-table of a finite abelian group, if every entry can be corrected by an
-arbitrary multiple of an integer $m$? We measure precision by the least
-common denominator of the product at relative Frobenius error $\epsilon$.
-For a fixed group of order $N\ge2$ and fixed $m\ge2$, the minimum has
-order $\epsilon^{-(N-1)}$. Requiring the denominator to be coprime to $m$
-raises the exponent to $N$ exactly when $N$ and $m$ have a common prime.
-For sufficiently small error the unrestricted minimum has exactly
-the same gcd with $m$ as $N$. We prove this using two common integer
-kernels of the residual, and construct products from an adjugate
-column of an integral group matrix. For cyclic groups we determine
-the exponent in every residue class of the denominator. For two labels we obtain exact rounding rules.
-At even modulus the coprime minimum is eventually a square.
-Rounding its leading term alone fails at logarithmically many
-reciprocal integer scales, detected by a Pell equation with bounded
-right side. The results apply to exact endpoint merges of transitive
-group actions and are formalized in Lean.
+We approximate the addition tensor of a finite abelian group by one
+product of three vectors, allowing an arbitrary integral multiple of
+$m$ at each entry and relative Frobenius error $\epsilon$. For fixed
+order $N\ge2$ and modulus $m\ge2$ the least common denominator grows
+as $\epsilon^{-(N-1)}$. Requiring coprimality with $m$ raises the
+exponent to $N$ exactly when $\gcd(N,m)>1$. Prescribing a residue
+class can distinguish groups of the same order. For every prime $p$,
+at $m=p$ and $d\equiv p\pmod{p^2}$, the exponent is $p^2-1$ for
+cyclic addition and $p^2$ for addition on $\Fp^2$. We classify all
+periods and residues for these two groups. A determinant estimate
+forces commutation of normalized integral slices. Two independent
+translations then force a second factor of $p$ in the denominator.
+For two labels we give exact rounding rules and count the exceptional
+reciprocal scales by a Pell equation. The results apply to exact
+endpoint merges and are formalized in Lean.
 \end{abstract}
 
 \section{The approximation problem}
@@ -116,10 +114,23 @@ $\gcd(d,s)=1$ exists exactly when $\gcd(N,s)=1$.
 \claim{RecordPrimes.record_factored_upper}
 \claim{RecordPrimes.record_avoidance_iff}
 
-In Sections~\ref{sec:classes} and \ref{sec:binary} we refine these
-results in two directions. If $I$ is cyclic, we allow an arbitrary
-condition $d\equiv r\pmod L$. For two labels we give exact rounding
-rules for both minima. When $m$ is even the coprime minimum has
+The unrestricted and coprime exponents depend on the group only
+through its order. Sections~\ref{sec:classes} to~\ref{sec:plane} show
+what changes under a condition $d\equiv r\pmod L$. At modulus two,
+the class $d\equiv2\pmod4$ has the following exponents.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Group & Unrestricted & Coprime & $d\equiv2\pmod4$\\
+\midrule
+$\Z/4\Z$ & 3 & 4 & 3\\
+$\Z/2\Z\times\Z/2\Z$ & 3 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Theorem~\ref{thm:plane} gives the general separation.
+In Section~\ref{sec:binary} we give exact rounding
+rules for both minima on two labels. When $m$ is even the coprime minimum has
 leading term $3/(4\epsilon^2)$. We determine every second-order
 limit and count the exceptions to leading-term rounding in
 Section~\ref{sec:pell}.
@@ -624,7 +635,7 @@ denominator is allowed, even when the same product has a smaller
 denominator after cancellation.
 
 \begin{theorem}\label{thm:res}
-Suppose that $L\mid m$, or that $I$ is cyclic. Set $g_L=\gcd(N,m,L)$.
+Suppose that $\gcd(N,L)\mid m$, or that $I$ is cyclic. Set $g_L=\gcd(N,m,L)$.
 Then $D_{L,r}$ exists for every positive tolerance and
 \[
  D_{L,r}(\epsilon)=\Theta(\epsilon^{-\kappa}),\qquad
@@ -742,12 +753,17 @@ gives the matching lower bound.
 \claim{RecordClass.record_class_full}
 
 If $g_L\mid r$, it suffices to produce $d$ with bounded
-$d\epsilon^{N-1}$ and $\gcd(d,L)=g_L$. When $L\mid m$, take
-$d=Nq$ from Theorem~\ref{thm:avoid}. For cyclic groups take $M=mL$
+$d\epsilon^{N-1}$ and $\gcd(d,L)=g_L$. When $\gcd(N,L)\mid m$,
+apply Theorem~\ref{thm:avoid} at modulus $mL$, yielding $d=Nq$
+with $\gcd(q,L)=1$. Absorb $L$ into the correction as before.
+Now $\gcd(d,L)=\gcd(N,L)=g_L$. For cyclic groups take $M=mL$
 in Corollary~\ref{cor:prescribe} and then take gcds with $L$.
 In both cases the Chinese remainder step costs at most $L$.
 The remaining lower bound is \eqref{eq:baseline}.
 \end{proof}
+\claim{OrderClasses.record_class_order_witness}
+\claim{OrderClasses.record_class_period_bounds}
+\claim{OrderClasses.record_class_period_limit}
 \claim{RecordClass.record_class_witness}
 \claim{CyclicValuation.cyclic_class_witness}
 \claim{RecordClass.record_class_upper}
@@ -755,6 +771,360 @@ The remaining lower bound is \eqref{eq:baseline}.
 \claim{ClassExponent.record_class_limit}
 \claim{ClassExponent.cyclic_class_limit}
 \claim{AdditionGCD.addition_class_limit}
+
+\subsection{Coprime factors}\label{sec:support}
+
+For a general group there are two useful divisors of the period. Put
+\[
+ S=\gcd(N,m^N),\qquad s_L=\gcd(S,L),\qquad g_L=\gcd(N,m,L).
+\]
+Thus $S$ keeps the full powers in $N$ of the primes dividing $m$.
+For instance, at $N=4$ and $m=2$, we have $S=4$ and $g_4=2$.
+
+\begin{theorem}\label{thm:supported}
+For every finite abelian group and every $L\ge1$,
+\[
+ \begin{array}{lll}
+ s_L\mid r &\Longrightarrow& D_{L,r}(\epsilon)=\Theta(\epsilon^{-(N-1)}),\\
+ g_L\nmid r &\Longrightarrow& D_{L,r}(\epsilon)=\Theta(\epsilon^{-N}).
+ \end{array}
+\]
+A family of feasible denominators with $\gcd(d,L)=1$ and bounded $d\epsilon^{N-1}$ on
+$0<\epsilon\le1$ exists exactly when $g_L=1$.
+\end{theorem}
+\begin{proof}
+The argument for $g_L\nmid r$ above applies to every group. For the
+first assertion write $N=uS$, where $\gcd(u,m)=1$. Indeed for
+$p\mid m$ the valuation of $m^N$ is at least $N$, which is at least
+the valuation of $N$. Choose a positive multiple $c$ of $u$ with
+$c\equiv1\pmod m$. Apply Theorem~\ref{thm:avoid} at modulus $mL$
+and tolerance $\epsilon/c$, giving a grid $Nq$ with $\gcd(q,mL)=1$.
+In the identity $T=Z+mLG+E$ replace $Z,E$ by $cZ,cE$. The new
+correction is
+\[
+ G'=cLG-\frac{c-1}{m}T.
+\]
+Now $Sq$ clears $cZ$, the tolerance is $\epsilon$, and
+$\gcd(Sq,L)=s_L$. Since $c$ is fixed, $Sq\,\epsilon^{N-1}$ stays
+bounded. Apply the Chinese remainder step and \eqref{eq:baseline}.
+\claim{SupportedOrder.supported_order_split}
+\claim{ScaleGrid.strip_multiplier}
+\claim{ScaleGrid.grid_strip}
+\claim{SupportedClasses.record_supported_witness}
+\claim{SupportedClasses.record_supported_bounds}
+\claim{OrderClasses.record_class_missing_bounds}
+
+The primes dividing $s_L$ are precisely the primes dividing $g_L$.
+Thus the grid $Sq$ proves sufficiency for coprimality. Necessity follows
+from Theorem~\ref{thm:avoid} applied with the divisor $\gcd(m,L)$ of $m$.
+\end{proof}
+\claim{SupportedAvoidance.supported_coprime_iff}
+\claim{SupportedAvoidance.record_supported_avoidance_iff}
+\claim{SupportedClasses.record_supported_limit}
+\claim{OrderClasses.record_class_missing_limit}
+
+The unclassified case in Theorem~\ref{thm:supported} is $g_L\mid r$
+and $s_L\nmid r$. We next show why the group law matters in this case.
+
+\section{Commuting integral lifts}\label{sec:commute}
+
+Write $H_i=(T_{ijk}-mG_{ijk})_{j,k}$ for an integral lift of the
+$i$th translation. Since $H_0\equiv I_N\pmod m$, its determinant
+$\Delta$ is nonzero. Define
+\[
+ M_i=H_i\operatorname{adj}(H_0).
+\]
+The following theorem forces Strassen's commutativity equations
+\cite{strassen,koiran,landsberg} by a condition on the grid and error.
+We make no border rank assumption on the lift.
+
+\begin{theorem}\label{thm:commute}
+Suppose $d$ is feasible and
+\begin{equation}\label{eq:small}
+ 2d(N^2\epsilon)^N<1 .
+\end{equation}
+There is an integral lift as above with $M_i M_j=M_j M_i$ for all
+$i,j\in I$. Its integral residual slices $F_i$ have common primitive
+left and right null vectors.
+\end{theorem}
+\claim{AdditionCommute.addition_slice_commute}
+
+\subsection{Deleting one coordinate}
+
+Factor the cleared product over the integers as in Section~\ref{sec:lower}
+and put $U=bc^\top$, so $F_i=dH_i-a_i U$. With $\eta=N\epsilon$
+each entry of $F_i$ has absolute value at most $d\eta$.
+Condition~\eqref{eq:small} implies $d(\sqrt N\epsilon)^N<1$.
+Apply the proof of Lemma~\ref{lem:kernels} with $j$ and $k$ as the
+respective row indices. We obtain primitive integer vectors $y,z$ with
+$y^\top F_i=0$ and $F_i z=0$ for all $i$. Consequently
+\begin{equation}\label{eq:slicevalues}
+ dH_i z=a_i b(c^\top z),\qquad d y^\top H_i=a_i(y^\top b)c^\top .
+\end{equation}
+\claim{FeasibleSlices.feasible_slices}
+\claim{SliceGrid.right_value}
+\claim{SliceGrid.left_value}
+
+Write $w=H_0z$. The two columns $H_i z,w$ have vanishing two-row
+minors. Modulo $m$ these columns have entries $z_{i+j},z_j$.
+If $z_0$ vanished modulo $m$, choosing rows $0,j$ would give
+$z_i z_j\equiv0$ for every $i,j$. Squaring a B\'ezout combination
+equal to one rules this out. Applying the same argument to
+$y^\top H_i,y^\top H_0$ gives $y_0\not\equiv0\pmod m$. In particular
+$y_0,z_0,w_0$ are all nonzero integers.
+\claim{SliceGrid.right_cross}
+\claim{SliceGrid.left_cross}
+\claim{AdditionCommute.slice_coordinates}
+
+Let $R$ delete coordinate $0$, and set
+\[
+ n=N-1,\qquad P_i=RF_i R^\top,\qquad B=P_0,\qquad V=RUR^\top .
+\]
+Then $B$ is nonsingular. Indeed for any $v$ with $F_0 v=0$, the
+vectors $H_0v,w$ are collinear by \eqref{eq:slicevalues} with $v$
+and $z$. Applying $H_0^{-1}$ gives $w_0v=(H_0v)_0 z$.
+Thus $v_0=0$ forces $v=0$. A null vector of $B$ extended by zero
+satisfies every row of $F_0v=0$ except possibly row $0$. The missing
+row follows from $y^\top F_0=0$ and $y_0\ne0$.
+\claim{SliceGrid.kernel_unique}
+\claim{KernelCompression.compression_nonsingular}
+
+\subsection{Two determinant estimates}
+
+\begin{lemma}\label{lem:border}
+For every pair $i,j$,
+\[
+ P_i\operatorname{adj}(B)P_j=P_j\operatorname{adj}(B)P_i .
+\]
+\end{lemma}
+\begin{proof}
+An entry of $\operatorname{adj}(B)P_j$ is a determinant in which
+one column of $B$ is replaced by a column of $P_j$. Modulo $d$
+all columns are multiples of $Rb$. By multilinearity every surviving
+term has at least $n-1$ factors of $d$. Applying the row version with
+the common row $c^\top R^\top$ gives the same divisibility for
+$V\operatorname{adj}(B)$. First replace $P_i$ by $-a_i V$ and then
+$P_j$ by $-a_j V$ to get
+\[
+ P_i\operatorname{adj}(B)P_j
+ \equiv a_i a_j V\operatorname{adj}(B)V\pmod {d^n}.
+\]
+The right side is symmetric in $i,j$.
+\claim{BorderDivisibility.border_divisibility}
+
+The column replacement determinant has magnitude at most
+$(Nd\eta)^n$ by the Frobenius determinant bound. After multiplication
+by $P_i$, each entry has magnitude at most $nd\eta(Nd\eta)^n$.
+Hence the difference between the two products has entries bounded by
+\[
+ 2(Nd\eta)^N=d^n\,2d(N^2\epsilon)^N<d^n.
+\]
+Divisibility now forces equality.
+\end{proof}
+\claim{BorderSmall.border_small}
+\claim{SliceCommute.compressed_commute}
+
+\begin{proof}[Proof of Theorem~\ref{thm:commute}]
+Set $X=R^\top\operatorname{adj}(B)R$. The common null vectors determine
+each missing row and column of $F_i X F_j$ from its retained block.
+Lemma~\ref{lem:border} therefore gives $F_i X F_j=F_j X F_i$.
+The same recovery using $B\operatorname{adj}(B)=(\det B)I_n$ gives
+$F_0 X F_j=(\det B)F_j$.
+\claim{KernelCompression.compression_commute}
+
+By \eqref{eq:slicevalues}, $M_i(a_0 U)=\Delta a_i U$. Indeed the two
+matrices agree on $z$, have common row factor $c^\top$, and
+$d w_0=a_0 b_0(c^\top z)\ne0$. Thus $M_i F_0=\Delta F_i$ and
+\[
+ (\det B) M_i F_j=M_i F_0 X F_j=\Delta F_i X F_j .
+\]
+Cancel $\det B$ to see that $M_i F_j=M_j F_i$. The terms $M_i(a_jU)$
+are symmetric as well, by multiplication by $a_0\ne0$.
+Substitute $F_j=dH_j-a_jU$, cancel $d$, and multiply on the right
+by $\operatorname{adj}(H_0)$.
+\end{proof}
+\claim{SliceTransfer.transfer_base}
+\claim{SliceTransfer.transfer_commute}
+\claim{SliceCommute.commute}
+
+\section{Cyclic groups and planes}\label{sec:plane}
+
+Let $p$ be prime and put $N=p^2$. Compare addition on the plane
+$\Fp^2$ with addition on the cyclic group $\Z/p^2\Z$. Write
+$D_{\rm pl}$ and $D_{\rm cyc}$ for the two minima in a common class
+$d\equiv r\pmod L$, with $m,L,r$ fixed.
+
+\begin{theorem}\label{thm:plane}
+On the plane, $D_{\rm pl}(\epsilon)=\Theta(\epsilon^{-\kappa})$ with
+\[
+ \kappa=\begin{cases}
+ p^2 & p\mid m\ \text{and}\ \gcd(p^2,L)\nmid r,\\
+ p^2-1 & \text{otherwise}.
+ \end{cases}
+\]
+If $p\mid m$, the unrestricted minimum on the plane is divisible by
+$p^2$ for all sufficiently small positive tolerances.
+The ratio $D_{\rm pl}/D_{\rm cyc}$ tends to infinity exactly when
+\begin{equation}\label{eq:separate}
+ p\mid m,\quad p^2\nmid m,\quad p^2\mid L,\quad p\mid r,\quad p^2\nmid r .
+\end{equation}
+In those classes the ratio is $\Theta(1/\epsilon)$. In all other
+classes it is $\Theta(1)$.
+\end{theorem}
+\claim{PlaneClasses.plane_class_bounds}
+\claim{PlaneClasses.plane_class_limit}
+\claim{PlaneMinimum.plane_minimum_divisibility}
+\claim{PlaneDivergence.plane_ratio_iff}
+
+The choice $m=p$, $L=p^2$, $r=p$ works for every prime. In particular
+at $p=2$ the cyclic exponent is three and the Klein four exponent is
+four. The unrestricted exponent is three for both groups.
+\claim{PlaneSeparation.prime_square_exponents}
+\claim{PlaneSeparation.prime_square_separation}
+
+\subsection{Normalizing two translations}
+
+Fix a feasible $d$ on the plane and assume $p\mid m$ and \eqref{eq:small}.
+Absorb $m/p$ into the integer
+correction and apply Theorem~\ref{thm:commute} at modulus $p$.
+Modulo $p$, every translate of $z$ is a multiple of $z$ by the
+vanishing minors used above and $z_0\ne0$ in $\Fp$. Translating
+$p$ times gives the identity, so the multiplier has $p$th power one
+and equals one in $\Fp$. The same argument applies to $y$.
+Thus $y,z$ are nonzero constant vectors modulo $p$, and all entries
+of every $H_i z$ are congruent to $z_0$.
+\claim{ScaleGrid.grid_reduce_modulus}
+\claim{PrimeDirections.prime_directions}
+
+Set $\lambda_i=\Delta(H_i z)_0$. Equation~\eqref{eq:slicevalues}
+and the adjugate identity give
+\[
+ w_0 M_i w=\lambda_i w,\qquad w_0 y^\top M_i=\lambda_i y^\top .
+\]
+For the second identity one first multiplies
+$w_0 y^\top H_i=(H_i z)_0 y^\top H_0$ on the right by
+$\operatorname{adj}(H_0)$. Choose an integer $t$ with $tz_0\equiv1\pmod p$
+and put
+\[
+ A_i=I_N+t(w_0 M_i-\lambda_i I_N).
+\]
+These integer matrices commute, fix $w$ on the right and fix $y^\top$
+on the left. As $\Delta\equiv1$ and $w_0\equiv\lambda_i\equiv z_0$
+modulo $p$, their action modulo $p$ is $(A_i v)_j\equiv v_{j+i}$.
+\claim{SliceTransfer.transfer_left}
+\claim{SliceTransfer.transfer_right}
+\claim{NormalizedSlices.normalized_slices}
+
+\subsection{The extra prime factor}
+
+\begin{lemma}\label{lem:pairing}
+With the preceding notation, $p^2\mid y^\top w$.
+\end{lemma}
+\begin{proof}
+Put $P=A_{(1,0)}$, $Q=A_{(0,1)}$, $e=\ind_{\{0\}}$, and
+\[
+ S_Q=\sum_{b=0}^{p-1}Q^b,\qquad
+ u=\left(\sum_{a=0}^{p-1}P^a\right)S_Q e .
+\]
+The translations of $e$ in this sum run through the coordinate
+vectors modulo $p$. Hence $u\equiv\ind\pmod p$ and $y^\top u=p^2 y_0$
+over the integers. Write
+\[
+ w=w_0 u+p v,\qquad (I_N-P^p)e=p h
+\]
+with integral $v,h$. The second equality only uses the period of the
+translation modulo $p$. Commutation and $Pw=w$ give
+\[
+ (I_N-P)v=-w_0 S_Q h .
+\]
+\claim{PrimePlane.plane_power}
+\claim{PrimePlane.plane_period}
+\claim{PrimePlane.plane_delta}
+
+Reduce this last equation modulo $p$, multiply the coordinate at
+$(a,b)$ by $a$, and sum over the plane. The left side becomes
+\[
+ \sum_{a,b\in\Fp}a(v_{a,b}-v_{a+1,b})=\sum_{a,b\in\Fp}v_{a,b}.
+\]
+Each vertical shift on the right leaves the weighted sum unchanged,
+so the $p$ copies sum to zero. Since $y$ is constant modulo $p$,
+$p\mid y^\top v$. Substituting in $y^\top w=w_0p^2 y_0+p y^\top v$
+proves the lemma.
+\end{proof}
+\claim{PrimePlane.plane_orbit}
+\claim{PrimePairing.plane_pairing}
+
+Contracting \eqref{eq:slicevalues} at the origin gives
+\[
+ d\,w_0(y^\top H_0)_0=a_0 b_0 c_0\,y^\top w.
+\]
+Both factors multiplying $d$ are units modulo $p^2$, as their reductions
+are $z_0,y_0$ modulo $p$. By contraposition, every feasible $d$ on the plane satisfies
+\begin{equation}\label{eq:squareobstruction}
+ p\mid m,\quad p^2\nmid d
+ \qquad\Longrightarrow\qquad
+ d\epsilon^N\ge \frac{1}{2N^{2N}} .
+\end{equation}
+\claim{SliceGrid.pairing_identity}
+\claim{NormalizedSlices.prime_pair_coprime}
+\claim{PlaneObstruction.plane_grid_dvd}
+\claim{PlaneMinimum.plane_grid_lower}
+
+\begin{proof}[Proof of Theorem~\ref{thm:plane}]
+For the unrestricted minimum, $d\epsilon^N=O(\epsilon)$, so
+\eqref{eq:squareobstruction} forces $p^2\mid d$ eventually if $p\mid m$.
+If also $\gcd(p^2,L)\nmid r$, every grid in the class misses $p^2$.
+Equation~\eqref{eq:squareobstruction} and the general upper bound
+at exponent $N$ give matching bounds. In the other cases
+$S=\gcd(p^2,m^{p^2})$ equals $p^2$ when $p\mid m$ and one otherwise,
+so $\gcd(S,L)\mid r$. Apply Theorem~\ref{thm:supported}.
+\claim{PlaneMinimum.plane_missing_bounds}
+\claim{SupportedOrder.supported_prime_square}
+
+Compare with Theorem~\ref{thm:res}. For the exponents to differ,
+$p$ must divide $m$ and $\gcd(p^2,m,L)$ must divide $r$ while
+$\gcd(p^2,L)$ does not. The only possible pair of gcds is $p,p^2$,
+giving precisely \eqref{eq:separate}. Dividing the two-sided bounds
+now gives the stated ratio in each case.
+\end{proof}
+\claim{PlaneResidue.plane_separation_iff}
+\claim{PlaneSeparation.plane_larger}
+\claim{PlaneSeparation.plane_ratio_bounds}
+\claim{PlaneDivergence.plane_ratio_bounded}
+
+\subsection{An explicit cubic grid}
+
+For the Klein four group and odd $m$ one can see a cubic grid directly
+from character orthogonality. For the four sign characters $\chi_s$,
+with $\chi_0=1$, set $X_s=\chi_s^{\otimes3}$. The identity
+$4T=\sum_{s=0}^3 X_s$ is the four-element case of the character
+decomposition of a group tensor \cite[Section~6]{aft}.
+Choose $c>0$ with $4c\equiv1\pmod m$ and a positive multiple $t$ of
+$2mL$ with $t\epsilon\ge6c$. Set
+\[
+ b_s=st+1\quad(1\le s\le3),\qquad d=b_1 b_2 b_3,\qquad
+ E=c\sum_{s=1}^3 X_s/b_s .
+\]
+The moduli $m,b_1,b_2,b_3$ are pairwise coprime. Modulo $md$ we have
+\[
+ d(T-E)\equiv c\left(d X_0+
+    \sum_{s=1}^3 (b_s-1)(d/b_s)X_s\right).
+\]
+Only the first term can survive modulo $m$ and at most the $s$th term
+survives modulo $b_s$. Lift each of the three vector factors by the
+Chinese remainder theorem, putting the coefficient into the first
+factor. The resulting integral product divided by $d$ works on all
+triples, since each entry of $E$ has magnitude at most $\epsilon/2$
+and there are $64$ entries. Taking $t=4mL^2\lceil6c/\epsilon\rceil$
+gives $d\equiv1\pmod{2mL}$ and bounded $d\epsilon^3$ on $0<\epsilon\le1$.
+\claim{KleinCharacters.klein_sign_sum}
+\claim{KleinCharacters.klein_inverse}
+\claim{FourFactorCRT.finite_factor_crt}
+\claim{FourFactorCRT.four_grid_coprime}
+\claim{FourLift.four_lift}
+\claim{KleinGrid.klein_odd_grid}
+\claim{KleinParameter.klein_parameter}
+\claim{KleinExplicit.klein_explicit}
 
 \section{Binary addition}\label{sec:binary}
 
@@ -1176,7 +1546,11 @@ The references in blue give the file stem under \path{TongWorld/} and
 the Lean declaration name. The theorem statements for arbitrary finite
 abelian groups are in \path{AdditionRecords.lean}. The action formulation
 and the gcd identity are in \path{RecordDenominators.lean} and
-\path{RecordGCD.lean}. For residue classes see \path{ClassExponent.lean}.
+\path{RecordGCD.lean}. For residue classes see \path{ClassExponent.lean} and
+\path{SupportedClasses.lean}. The commutation theorem is in
+\path{AdditionCommute.lean}. The square obstruction and the
+divergence criterion are in \path{PlaneObstruction.lean} and
+\path{PlaneDivergence.lean}.
 For the two binary rounding rules see \path{BinaryRounding.lean}
 and \path{BinarySquareBudget.lean}. The cluster points are in
 \path{BinaryExcess.lean}. The count is in \path{BinaryLogCount.lean}.
@@ -1193,14 +1567,27 @@ proofs in the accompanying library. AI tools assisted with derivations,
 formal proofs and exposition.
 
 For $N>2$ the two-sided bounds leave the leading constants open.
-For noncyclic groups the residue theorem covers $L\mid m$. The
-classification for general periods in that setting, uniform bounds
-as $N$ grows, and the effect of allowing sums of several products
-remain open here.
+For general finite abelian groups we have left open the classes
+$g_L\mid r$ and $s_L\nmid r$ outside the cyclic and prime plane cases.
+Uniform estimates as $N$ grows and the effect of allowing sums of
+several products also remain open here.
 
 \begin{thebibliography}{11}
 \small
 \setlength{\itemsep}{3pt}
+\bibitem{aft}
+Boris Alexeev, Michael Forbes and Jacob Tsimerman.
+\href{https://borisalexeev.com/pdf/tr.pdf\#page=8}{Tensor rank: some lower and upper bounds}. Preprint, Section~6.
+\bibitem{koiran}
+Pascal Koiran. On tensor rank and commuting matrices.
+\href{https://arxiv.org/abs/2006.02374}{arXiv 2006.02374}, Theorem~1.
+\bibitem{landsberg}
+J.~M. Landsberg and Mateusz Micha{\l}ek.
+\href{https://people.tamu.edu/~jml/LMabten4-21.pdf\#page=4}{Abelian tensors}.
+Section~2.1 and Lemma~2.6.
+\bibitem{strassen}
+Volker Strassen. \href{https://doi.org/10.1016/0024-3795(83)80041-X}{Rank and optimal computation of generic tensors}.
+Linear Algebra and its Applications 52--53 (1983), 645--685.
 \bibitem{pmns}
 Jean-Claude Bajard, Laurent Imbert and Thomas Plantard.
 \href{https://webusers.imj-prg.fr/~jean-claude.bajard/MesPublis/ARITH17b.pdf}{Arithmetic operations in the polynomial modular number system}. ARITH 17, 2005.

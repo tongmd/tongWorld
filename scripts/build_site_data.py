@@ -9,6 +9,7 @@ from shutil import copy2, copytree, rmtree
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
+ARITHMETIC_NAMESPACES = ("TongWorld.ArithmeticCuts.", "TongWorld.RecordMerge.", "TongWorld.RecordExamples.")
 FAMILIES = {
     "Law & Unification": r"Law|FourierFlow|FoundationalIdentifiability|ContinuousSelection|ContinuousEntropy|ConfigurationSpaceCrystallization|(?<!Haar)Bessel(?!Laplace)",
     "Critical & Quenched": r"Critical|Quenched|(?<!Cut)(?<!Tensor)Asymptotics|SelectionLogBounds|^Sparse|^Haar|^Ordered|^Cutoff|^CenteredCutoff|^SharpCutoff|HarmonicPartition|BesselLaplace",
@@ -57,8 +58,11 @@ def main():
                 or source.suffix != ".lean" or not (ROOT / source).is_file()):
             raise ValueError(f"Unexpected theorem source {source}")
         module = source.relative_to("TongWorld").with_suffix("").as_posix()
-        category = next((label for label, pattern in FAMILIES.items()
-                         if re.search(pattern, module)), FALLBACK)
+        if item["name"].startswith(ARITHMETIC_NAMESPACES):
+            category = "Arithmetic Tensor Geometry"
+        else:
+            category = next((label for label, pattern in FAMILIES.items()
+                             if re.search(pattern, module)), FALLBACK)
         rows.append(dict(name=item["name"], module=module, line=item["line"], category=category))
     verification = ROOT / "docs/verification"
     record = verification / "current-build.json"
