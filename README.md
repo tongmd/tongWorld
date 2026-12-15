@@ -158,9 +158,11 @@ In the [binomial coordinates](TongWorld/KoszulCoordinates.lean), small determina
 
 ### Fixed rank at prime-power order
 
-The [fixed-rank theorem](paper/verified/RankBudgets.pdf#page=5) extends the unit-class calculation to any $R\ge2$ once $N=p^a\ge R+\lfloor R^2/2\rfloor$. When $p\mid m,L$ and $p\nmid r$, the [exact exponent is $N/R$](TongWorld/AxesGrowth.lean). The unrestricted minimum is eventually divisible by $p$ if $p\mid m$. The proof uses a [choice of two shifts](TongWorld/AxesSelect.lean) in a [Koszul minor of size $2N$](TongWorld/AxesField.lean).
+Let $N=p^a$, $R\ge2$ and $3R\le N+2$. If $p\mid m,L$ and $p\nmid r$, the [fixed-rank theorem](paper/verified/RankBudgets.pdf#page=5) gives the [exact exponent $N/R$](TongWorld/PencilGrowth.lean). The unrestricted minimum is eventually divisible by $p$ when $p\mid m$. A [finite-field argument](TongWorld/PencilBound.lean) selects a pair of contractions in one kernel. Along with the zeroth coordinate slice they produce a [Koszul matrix of rank at least $2N$](TongWorld/PencilDetect.lean).
 
-If $p^2\nmid m$ or $N$ is prime, [every remaining class](TongWorld/AxesClasses.lean) has exponent $\lambda/R$. In particular, at $m=p$ the other exponent is $(N-R)/R$. Thus restricting to a unit class costs exactly one extra power of $1/\epsilon$. On [sixteen labels at rank four](TongWorld/AxesExamples.lean) with $m=2$, the classes $3,2$ modulo $8$ give exponents $4,3$ respectively.
+If $p^2\nmid m$ or $N$ is prime, [every remaining class](TongWorld/PencilClasses.lean) has exponent $\lambda/R$. At $m=p$ the two exponents differ by exactly one. On sixteen labels at rank six with $m=2$, the classes $3,2$ modulo $8$ give exponents $8/3,5/3$ respectively.
+
+A separate [leading-position argument](TongWorld/AxesGrowth.lean) gives the same bounds for $R\ge2$ and $R+\lfloor R^2/2\rfloor\le N$. At [rank four](TongWorld/FourLarge.lean), the exponent in classes forcing $p\nmid d$ when $p\mid m$ is $N/4$ for every $N=p^a\ge8$.
 
 For $m=p$ and $N=p^a$, a [signed coefficient split](TongWorld/HighSplit.lean) gives $D_{R,L,r}(\epsilon)^R\epsilon^\ell\le B$ for each fixed progression when $1\le R\le\ell<N$ and $4N\le2R+3\ell+2$. We obtain [every class through rank three](TongWorld/HighClasses.lean). In particular, at rank three the exponent of a class forcing $p\nmid d$ is one for $N=4$, $4/3$ for $N=5$, and $N/3$ for $N\ge7$.
 
@@ -172,14 +174,18 @@ $$s(N,R)=\max(R,\min(N,\lfloor(4N-2R)/3\rfloor)).$$
 
 In any fixed progression [the upper bound](TongWorld/SplitLevel.lean) is $D_{R,L,r}^R\epsilon^{s(N,R)}\le B$ for $0<\epsilon\le1$. [Corollary 2](paper/verified/RankBudgets.pdf#page=6) determines the exact exponent if **any one** of the following holds.
 
-* $N\le8$
-* $R\le3$
-* $R+\lfloor R^2/2\rfloor\le N$
+* $N\le9$
+* $R\le4$
+* $3R\le N+2$
 * $4N\le5R+2$
 
-In these ranges the exponent is $s(N,R)/R$ if the class excludes multiples of $p$, and $\max(R,N-R)/R$ otherwise. The second formula also holds outside these ranges by [the valuation argument](TongWorld/SeedPrime.lean).
+In these ranges the [exact exponent](TongWorld/PencilSplit.lean) is $s(N,R)/R$ if the class excludes multiples of $p$, and $\max(R,N-R)/R$ otherwise. The second formula also holds outside these ranges by [the valuation argument](TongWorld/SeedPrime.lean).
 
 For [seven cyclic labels](TongWorld/TriSeven.lean), classes excluding multiples of seven have exponents $3/2$ at rank four and $6/5$ at rank five. The proof [tests both summands](TongWorld/SevenDetect.lean) using the same [triangular minors](TongWorld/TriPattern.lean) as on eight labels.
+
+On [nine cyclic labels](TongWorld/TriNine.lean) at $m=3$ the exponents for denominators prime to three are $9/R$ through rank four, $8/R$ for ranks five and six, and one for ranks seven and eight.
+
+Over any field the [signed split with two reversed inputs](TongWorld/AxisIff.lean) exists for $1\le R\le\ell<N$ exactly when $s(N,R)\le\ell$. The necessity proof uses [specified zeros in the two input matrices](TongWorld/AxisBudget.lean). It leaves the optimum for unrestricted splits open.
 
 ### All ranks on eight cyclic labels
 
@@ -338,7 +344,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,419 public theorems in 823 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 9,357 theorem declarations among 11,193 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,501 public theorems in 853 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 9,941 theorem declarations among 11,824 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

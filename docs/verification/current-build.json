@@ -147,15 +147,19 @@
       {
         "stem": "RankBudgets",
         "source_inputs": {
-          "verified/RankBudgets.tex": "6939c9bcdcd4bd1c1b3cd02a354675c6f4b671f786d1de7054502746b73089b4"
+          "verified/RankBudgets.tex": "f00cd66d9e12be3cc1c71019bd3830e810c20b99f4aa4a9f1a8e2428bdcc128a"
         },
         "code": 0,
-        "pages": 54,
-        "pdf_sha256": "1662ae83b09942522f7ca51c06f7da9abf9252f8e09745d8ab5358d663b7dcf7",
+        "pages": 61,
+        "pdf_sha256": "66a74a39afbf57c7cc4bd371f01e013c3cc50132e4a0ae09ee173148b7092fe3",
         "all_fonts_embedded": true,
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
-        "warnings": []
+        "warnings": [
+          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
+          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
+          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
+        ]
       },
       {
         "stem": "TournamentWindow",
@@ -237,13 +241,13 @@
       }
     ]
   },
-  "updated_utc": "2026-12-15T23:02:56Z",
+  "updated_utc": "2026-12-15T23:35:55Z",
   "lean": {
     "status": "passed",
-    "public_theorems": 3419,
-    "modules": 823,
-    "kernel_theorems": 9357,
-    "safe_declarations": 11193,
+    "public_theorems": 3501,
+    "modules": 853,
+    "kernel_theorems": 9941,
+    "safe_declarations": 11824,
     "dependencies": 9,
     "toolchain": "leanprover/lean4:v4.19.0",
     "compiler": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
@@ -258,12 +262,12 @@
       "propext"
     ],
     "source_policy": "No authored axiom, unsafe declaration or proof placeholder detected by the project check.",
-    "source_manifest_sha256": "4ca59e3be6a5e67aa4c863dd9387c661228079824d841717a1c4ba1c8fdc78ea",
+    "source_manifest_sha256": "026ac3744b79a6e1dbd34206a9d9cb58b7ec13257d9ec3715b96da435bae1280",
     "evidence_sha256": {
-      "current-lean-build.log": "ea356deee400dfefbf0c2b82a499bc61e92861d0059c5d81cc8ab817494087e9",
-      "current-proof-source-hashes.json": "4ca59e3be6a5e67aa4c863dd9387c661228079824d841717a1c4ba1c8fdc78ea",
-      "current-axioms.log": "1bd5a762309b042c061135f1bf3111363c5ee3a8eb5460dd99c1e19f50410c53",
-      "current-kernel-audit.log": "10bdd22912982804f7943ef1e3563526a98c9e7992c5e7c353b437e35c63323f",
+      "current-lean-build.log": "f1cde641b59cae5a22990040042068ac9275031f9553589d57ceb93306770d96",
+      "current-proof-source-hashes.json": "026ac3744b79a6e1dbd34206a9d9cb58b7ec13257d9ec3715b96da435bae1280",
+      "current-axioms.log": "613e690e6d9dcd6cddb7ecfcb20549617443c5f1b6252843df685e6d09e3a3dd",
+      "current-kernel-audit.log": "0f1a42a074276b4de7c0a6e63fc3d3dd60c0c3e5907f395b0ffac0f3ac0ce455",
       "current-dependency-integrity.json": "255ac509ba822f1f3497aeb85c88e82a2ef9b020e226ad5b7677c10cb8a4e0b2"
     },
     "commands": [

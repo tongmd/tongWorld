@@ -31,7 +31,7 @@ def bank : List (ℕ × ℕ × ℕ) := [
   (16,80,208)]
 
 set_option maxHeartbeats 3000000 in
-private theorem cover : coverBits labels bank =
+theorem cover : coverBits labels bank =
     2^(labels.length*(labels.length*labels.length))-1 := by decide +kernel
 
 theorem dispatch {X Y Z : Fin 8 → Prop}

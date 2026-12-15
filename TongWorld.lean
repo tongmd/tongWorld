@@ -897,7 +897,7 @@ import TongWorld.HighClasses
 -- Examples with incomplete valuations.
 import TongWorld.AxesExamples
 
--- Triangular minors on seven and eight labels.
+-- Triangular minors and their transfer to arithmetic bounds.
 import TongWorld.TriCut
 import TongWorld.TriOrder
 import TongWorld.TriArms
@@ -906,9 +906,11 @@ import TongWorld.TriDetect
 import TongWorld.TriRank
 import TongWorld.TriVolume
 import TongWorld.TriGrid
+import TongWorld.TriThreshold
 import TongWorld.TriEight
 import TongWorld.TriMask
 import TongWorld.TriPattern
+import TongWorld.FourMasks
 import TongWorld.FourCover
 import TongWorld.FourBank
 import TongWorld.FourDetect
@@ -920,3 +922,39 @@ import TongWorld.SevenDetect
 import TongWorld.SevenGrid
 import TongWorld.TriSeven
 import TongWorld.SplitLevel
+
+-- Rank four at larger prime-power periods.
+import TongWorld.FourNineBank
+import TongWorld.FourElevenBank
+import TongWorld.FourLarge
+
+-- Five and six products on nine labels.
+import TongWorld.NineProfile
+import TongWorld.NinePairs
+import TongWorld.NineTriples
+import TongWorld.NineDetect
+import TongWorld.TriNine
+import TongWorld.NineGrid
+
+-- Sharp length for a split with two reversed inputs.
+import TongWorld.AxisBudget
+import TongWorld.AxisMaps
+import TongWorld.AxisIff
+
+-- A linear period bound from two kernel contractions.
+import TongWorld.PencilProduct
+import TongWorld.PencilOrder
+import TongWorld.PencilAvoid
+import TongWorld.PencilPair
+import TongWorld.PencilOne
+import TongWorld.PencilTrim
+import TongWorld.PencilBound
+import TongWorld.PencilSelect
+import TongWorld.PencilBridge
+import TongWorld.PencilSlice
+import TongWorld.PencilRank
+import TongWorld.PencilWitness
+import TongWorld.PencilDetect
+import TongWorld.PencilGrowth
+import TongWorld.PencilClasses
+import TongWorld.PencilSplit
