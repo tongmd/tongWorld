@@ -27,7 +27,7 @@ theorem merge_minimum_le {D : I → I → I} {r : Bool} (h : MergeFeasible D m d
   Nat.sInf_le (s := {d | MergeFeasible D m d ε ∧ (r = true → Nat.Coprime d m)}) ⟨h,hr⟩
 
 omit [DecidableEq I] in
-private theorem entry_bound (E : I → I → I → ℝ) (he : 0 ≤ ε)
+theorem entry_bound (E : I → I → I → ℝ) (he : 0 ≤ ε)
     (hE : ∑ i, ∑ j, ∑ k, E i j k ^ 2 ≤ ε^2 * (Fintype.card I:ℝ)^2)
     (i j k : I) : |E i j k| ≤ ε * Fintype.card I := by
   have hl : E i j k ^ 2 ≤ ε^2 * (Fintype.card I:ℝ)^2 := by

@@ -39,6 +39,17 @@ private theorem block_flat_ranks {I : Type*} [Fintype I] [DecidableEq I]
   change ((Int.castRingHom (ZMod p)).mapMatrix (V.submatrix r t)).det = 0
   rw [← RingHom.map_det, hzero, map_zero]
 
+/-- The cleared error is an integer tensor even if individual products
+cannot be cleared. -/
+theorem block_error_identity {d m : ℕ} {x y : ℤ} {e : ℝ} {P : Prop} [Decidable P]
+    (hd : 0 < d) (h : (x:ℝ)/d + (m:ℝ)*y + e = if P then 1 else 0) :
+    (((d:ℤ)*((if P then 1 else 0) - (m:ℤ)*y) - x : ℤ):ℝ) = (d:ℝ)*e := by
+  simp only [Int.cast_sub,Int.cast_mul,Int.cast_natCast,apply_ite Int.cast,
+    Int.cast_one,Int.cast_zero]
+  rw [← h]
+  field_simp
+  ring
+
 /-- The same integral numerator and residual control both input flattenings. -/
 theorem block_flatten {p n m R d L : ℕ} [Fact p.Prime] [NeZero n] {ε : ℝ}
     (hm : p ∣ m) (hl : L < n)
@@ -54,13 +65,8 @@ theorem block_flatten {p n m R d L : ℕ} [Fact p.Prime] [NeZero n] {ε : ℝ}
   let H (i j k : ZMod n) : ℤ := (if i+j=k then 1 else 0) - (m:ℤ)*G i j k
   let F (i j k : ZMod n) := (d:ℤ)*H i j k - A i j k
   have he (i j k : ZMod n) : (F i j k : ℝ) = (d:ℝ)*E i j k := by
-    have hH : (H i j k:ℝ) = (A i j k:ℝ)/d + E i j k := by
-      simp only [H,Int.cast_sub,Int.cast_mul,Int.cast_natCast,apply_ite Int.cast,
-        Int.cast_one, Int.cast_zero]
-      rw [← ha]
-      linarith only [h i j k]
-    simp only [F,Int.cast_sub,Int.cast_mul,Int.cast_natCast,hH,mul_add,
-      mul_div_cancel₀ _ (by positivity : (d:ℝ) ≠ 0),add_sub_cancel_left]
+    exact block_error_identity (P:=i+j=k) hd ((congrArg (fun z => z+(m:ℝ)*G i j k+E i j k)
+      (ha i j k).symm).trans (h i j k))
   rw [← ZMod.card n] at hl hlt
   obtain ⟨h₁,h₂⟩ := block_flat_ranks (p := p) hd hl a b c A H F E ha (fun _ _ _ => rfl)
     he hE hlt

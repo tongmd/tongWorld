@@ -71,6 +71,18 @@ private theorem residue_binomial_digit {p n t : ℕ} [NeZero n] (hp : p.Prime)
   · have := Nat.mod_lt s hp'
     simpa only [Nat.choose_eq_zero_of_lt (by omega : s%n < n-1),Nat.cast_zero] using h
 
+theorem residue_binomial_entries {p t n : ℕ} [NeZero n] (hp : p.Prime) (hn : n = p^t)
+    (i j k : ZMod n) :
+    let A : ZMod n → Fin n → ℤ := fun u v => u.val.choose v.val
+    modeChange (topSum (n-1)) A A (fun z => A (-z-1)) i j k ≡
+      (if i+j=k then 1 else 0) [ZMOD (p:ℤ)] := by
+  intro A
+  unfold modeChange A
+  rw [residue_binomial_sum i.val_lt j.val_lt (-k-1).val_lt]
+  have h := residue_binomial_digit hp hn (i.val+j.val+(-k-1).val)
+  simpa only [Nat.cast_add,ZMod.natCast_zmod_val,← add_sub_assoc,sub_eq_iff_eq_add,
+    neg_add_cancel,add_neg_eq_zero] using h
+
 /-- For a cyclic table of order n = p^t, the degree n−1 coefficient
 detects addition modulo n after a shift of the third input. -/
 theorem residue_power_binomial {p t n : ℕ} [NeZero n] (hp : p.Prime) (_ht : 0 < t)
@@ -79,12 +91,7 @@ theorem residue_power_binomial {p t n : ℕ} [NeZero n] (hp : p.Prime) (_ht : 0 
       modeChange (topSum (n-1)) A B C i j k ≡
         (if i+j=k then 1 else 0) [ZMOD (p:ℤ)] := by
   let A : ZMod n → Fin n → ℤ := fun i t => i.val.choose t.val
-  refine ⟨A,A,fun k => A (-k-1),fun i j k => ?_⟩
-  unfold modeChange A
-  rw [residue_binomial_sum i.val_lt j.val_lt (-k-1).val_lt]
-  have h := residue_binomial_digit hp hn (i.val+j.val+(-k-1).val)
-  simpa only [Nat.cast_add,ZMod.natCast_zmod_val,← add_sub_assoc,sub_eq_iff_eq_add,
-    neg_add_cancel,add_neg_eq_zero] using h
+  exact ⟨A,A,fun k => A (-k-1),residue_binomial_entries hp hn⟩
 
 /-- The degree p−1 coefficient detects addition after shifting the third input. -/
 theorem residue_binomial {p : ℕ} [NeZero p] (hp : p.Prime) :

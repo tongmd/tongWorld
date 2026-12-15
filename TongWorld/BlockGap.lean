@@ -39,15 +39,18 @@ theorem block_prime_gap (hp : p.Prime) (hn : n = p^e)
   rw [block_baseline_level hp hn hr hR, block_level_gap hr]
   exact hl
 
-/-- Every unrestricted minimizer is eventually divisible by p. -/
-theorem block_forced (hp : p.Prime) (hn : n = p^e) (hm : p ∣ m)
-    (hm' : 2 ≤ m) (hr : 0 < R) (hR : R < n) (hl : cycleLevel n m R < unitLevel n R) :
+/-- If all nonzero classes modulo p have diverging cost relative to
+the free minimum, that minimum eventually vanishes modulo p. -/
+theorem block_force_of_gap (hp : p.Prime) (hm' : 2 ≤ m) (hr : 0 < R)
+    (hg : ∀ r : ℕ, ¬ p ∣ r →
+      Tendsto (fun ε : ℝ => (multiMinimum (fun i j : ZMod n => i+j) m R p r ε:ℝ) /
+        (multiMinimum (fun i j : ZMod n => i+j) m R 1 0 ε:ℝ)) (𝓝[>] 0) atTop) :
     ∀ᶠ ε : ℝ in 𝓝[>] 0, p ∣ multiMinimum (fun i j : ZMod n => i+j) m R 1 0 ε := by
   have h (j : Fin p) : ∀ᶠ ε : ℝ in 𝓝[>] 0,
       ¬ p ∣ j.val → ¬ multiMinimum (fun i j : ZMod n => i+j) m R 1 0 ε ≡ j.val [MOD p] := by
     by_cases hj : p ∣ j.val
     · exact Eventually.of_forall fun _ hj' => (hj' hj).elim
-    have ht := block_gap hp hn hm hm' hp.pos dvd_rfl hj hr hR hl
+    have ht := hg _ hj
     filter_upwards [ht.eventually (eventually_gt_atTop (1:ℝ)),self_mem_nhdsWithin]
       with ε hε he
     intro _ hx
@@ -62,6 +65,13 @@ theorem block_forced (hp : p.Prime) (hn : n = p^e) (hm : p ∣ m)
   have hx : d ≡ d%p [MOD p] := (Nat.mod_modEq _ _).symm
   exact (hx.dvd_iff dvd_rfl).mpr (Classical.byContradiction fun hu =>
     he ⟨d%p,Nat.mod_lt _ hp.pos⟩ hu hx)
+
+/-- Every unrestricted minimizer is eventually divisible by p. -/
+theorem block_forced (hp : p.Prime) (hn : n = p^e) (hm : p ∣ m)
+    (hm' : 2 ≤ m) (hr : 0 < R) (hR : R < n) (hl : cycleLevel n m R < unitLevel n R) :
+    ∀ᶠ ε : ℝ in 𝓝[>] 0, p ∣ multiMinimum (fun i j : ZMod n => i+j) m R 1 0 ε := by
+  exact block_force_of_gap hp hm' hr (fun _ hj =>
+    block_gap hp hn hm hm' hp.pos dvd_rfl hj hr hR hl)
 
 theorem block_prime_forced (hp : p.Prime) (hn : n = p^e) (hr : 0 < R)
     (hl : 3*R < 2*n) :

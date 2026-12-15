@@ -17,6 +17,8 @@ pdftitle={Arithmetic Approximation of Addition Tensors at Prescribed CP Rank},pd
 \renewcommand{\theunitcost}{E}
 \newtheorem{allclasses}{Theorem}
 \renewcommand{\theallclasses}{F}
+\newtheorem{twoproducts}{Theorem}
+\renewcommand{\thetwoproducts}{G}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}{Corollary}
 \newcommand{\R}{\mathbb R}
@@ -48,8 +50,11 @@ if $\gcd(N,m,L)=1$. On a cyclic group of order $N=p^a$ with $m=p$ prime, a class
 $p\nmid d$ raises the minimum by an unbounded factor when $3R<2N$.
 The proof puts two disjoint kernels in the same space of vanishing
 binomial moments. At $4N\le5R+2$ and $R<N$ all classes have exponent one.
-A weighted coefficient construction extends the upper bound
-to finite abelian groups with a suitable direct factor.
+A weighted coefficient construction gives this rate on finite
+abelian groups with a suitable direct factor. On the cyclic group
+of order $p^a\ge4$, two products give exponent $p^a/2$ in classes
+forcing $p\nmid d$ whenever $p\mid m$. A square Koszul minor
+gives the matching lower bound.
 The results are formalized in Lean.
 \end{abstract}
 
@@ -244,6 +249,46 @@ class for either abelian group. Sections~\ref{sec:unitcost}
 and~\ref{sec:allclasses} give the proofs.
 \claim{BlockExamples.block_eight}
 \claim{BlockExamples.block_twenty_five}
+
+At two products the lower power $\mu=N-1$ in
+Theorem~\ref{thm:unitcost} can be increased to $N$. This determines
+the exact order of the minimum even when $m$ contains higher
+powers of $p$.
+
+\begin{twoproducts}\label{thm:twoproducts}
+Let $I=\Z/N\Z$, $N=p^a\ge4$ for a prime $p$, and $R=2$.
+If $p\mid m$, $p\mid L$ and $p\nmid r$, then
+\[
+ D_{2,L,r}(\epsilon)=\Theta(\epsilon^{-N/2}),\qquad
+ \lim_{\epsilon\downarrow0}\frac{D_{2,L,r}(\epsilon)}{D_2(\epsilon)}
+ =+\infty.
+\]
+For every $m$ divisible by $p$, the unrestricted minimum $D_2$
+is eventually divisible by $p$. If $p^2\nmid L$, then
+$D_{2,L,r}(\epsilon)=\Theta(\epsilon^{-\alpha_{2,L,r}})$
+in every class, with
+\[
+ \alpha_{2,L,r}=
+ \begin{cases}
+ N/2 & p\mid m,\ p\mid L,\ p\nmid r,\\
+ \lambda/2 & \text{otherwise}.
+ \end{cases}
+\]
+In particular, at $m=L=p$ the zero class has exponent $(N-2)/2$
+and every nonzero class has exponent $N/2$.
+\end{twoproducts}
+\claim{KoszulGrowth.koszul_growth}
+\claim{KoszulGrowth.koszul_gap}
+\claim{KoszulRecords.koszul_forced}
+\claim{KoszulClasses.koszul_simple_modulus}
+\claim{KoszulClasses.koszul_prime_classes}
+
+For example, on four cyclic labels at $m=2$ the even and odd
+exponents are one and two. The order restriction matters.
+At $N=m=3$ every class has exponent one at rank two.
+We prove Theorem~\ref{thm:twoproducts} in Section~\ref{sec:koszul}.
+\claim{KoszulRecords.koszul_four}
+\claim{KoszulRecords.koszul_three}
 
 \begin{theorem}\label{thm:rank}
 Suppose $N=Rn$. Then
@@ -1808,6 +1853,170 @@ divided by the unrestricted minimum tends to infinity.
 \claim{BlockRecords.record_block_binary}
 \claim{BlockRecords.record_block_gap}
 
+\section{The two-product obstruction}\label{sec:koszul}
+
+Take $I=\Z/N\Z$ with $N=p^a\ge4$, $p\mid m$, $R=2$ and
+$\epsilon>0$. We prove that for some constant
+$C>0$ depending only on the coordinate change and $N$, every
+feasible $d$ with $p\nmid d$ satisfies
+\begin{equation}\label{eq:koszul}
+ 1\le d^2(C\epsilon)^N.
+\end{equation}
+If both input flattenings of $dE$ have row rank below $N$
+modulo $p$, the reduction of $dZ$ is supported on three coordinate
+axes in a suitable basis. A square minor using three slices then
+gives the missing power of the tolerance.
+
+\subsection{Changing coordinates}
+
+Invert the binomial transformation from Section~\ref{sec:digits}.
+The coefficient identity there uses Lucas's theorem and holds also at $p=2$.
+After permuting rows, each matrix is triangular with diagonal one,
+so its inverse is integral. Fix these inverse matrices. Apply them
+in the three modes to $dZ,T-mG,dE$, obtaining integer tensors
+$A,H,F$ respectively. Then
+\[
+ F=dH-A,\qquad H\equiv H_{N-1}\pmod p,\qquad
+ \operatorname{rank}_{\rm CP,\R} A\le2 .
+\]
+The rank assertion follows by applying the inverse matrices to
+the real factors and absorbing $d$ in the first one.
+Each original error entry has absolute value at most $N\epsilon$.
+For a constant $c>0$ we therefore have
+$|F_{ijk}|\le d\delta$ with $\delta=cN\epsilon$. One may take
+$c$ to be the larger of one and the maximum, over output triples,
+of the sum of absolute values of the coefficients in the change
+of coordinates.
+\claim{ResidueBinomial.residue_binomial_entries}
+\claim{KoszulCoordinates.koszul_coordinates}
+\claim{ResidueMaps.mode_cp_factors}
+\claim{MergePrecision.entry_bound}
+\claim{BlockFlatten.block_error_identity}
+\claim{KoszulError.koszul_error_constant}
+\claim{KoszulError.koszul_mode_residual}
+
+Suppose $d^2(2N\delta)^N<1$. The two input flattenings of $A$
+have rank at most two modulo $p$. Those of $F$ have rank less
+than $N$. Indeed a nonzero minor of order $N$ would already be
+nonzero over the integers. Divisibility by $d^{N-2}$ from the
+column expansion, followed by the row norm bound
+$\sqrt N\,d\delta$, would give $1\le d^2(\sqrt N\,\delta)^N$.
+\claim{KoszulFlat.koszul_flat}
+
+\subsection{The three axes}
+
+Over $\mathbb F_p$ write $U=d^{-1}A$ and $V=d^{-1}F$, so that
+$U+V=H_{N-1}$. We claim that
+\begin{equation}\label{eq:axes}
+ U_{ijk}=0 \quad\text{if at least two of }i,j,k\text{ are positive}.
+\end{equation}
+Take a nonzero vector $x$ killing $V$ in the first input and let
+$s$ be its first nonzero index. Contracting $U$ against $x$ gives
+the matrix $(x_{N-1-j-k})_{j,k}$, with negative subscripts set to
+zero. The leading square of size $N-s$ has nonzero antidiagonal
+$x_s$ and zeros below that antidiagonal. Its rank is $N-s$.
+Contraction cannot increase the rank of the second flattening
+of $U$, so $s\ge N-2$. The same holds for the first nonzero
+index of a nonzero vector $y$ killing $V$ in the second input.
+
+If $s=N-2$, the first two rows of the contraction are independent
+and all later rows vanish. The first two rows of the second
+flattening of $U$ therefore form a basis for its row space, and
+contraction is injective on this space. Hence $U_{ijk}=0$ for
+$j\ge2$. Since $N-2\ge2$, the vector $y$ would kill $U$ as well
+as $V$, impossible for a nonzero vector and $H_{N-1}$.
+Thus $s=N-1$. Interchanging the inputs gives the same conclusion
+for $y$.
+
+In particular, the last slices in either input of $U$ have only
+one nonzero entry, a one at $(0,0)$. Rows zero and $N-1$ of its
+first flattening are independent, as seen in columns $(N-1,0)$
+and $(0,0)$. Every row of positive index vanishes at $(N-1,0)$,
+so it is a multiple of row $N-1$. Applying this argument also to
+the second flattening proves \eqref{eq:axes}.
+\claim{KoszulCorner.koszul_corner}
+
+\subsection{A square Koszul minor}
+
+We use the three-slice Koszul flattening, a form of Strassen's
+equations~\cite[Section~2.1]{landsberg}. Put $s=N-2$.
+For a tensor $B$ use slices $0,1,2$, retaining indices $0,\ldots,s$
+on the other two inputs and reversing the column order. Call the
+resulting matrices $W,P,Q$ respectively. Let $J$ be the matrix
+with columns $e_0,e_s$. Consider the $2N$ by $2N$ matrix
+\[
+ K(B)=
+ \begin{pmatrix}
+  0 & P & -QJ\\
+  -P & 0 & WJ\\
+  J^{\mathsf T}Q & -J^{\mathsf T}W & 0
+ \end{pmatrix}.
+\]
+For a single real product the matrix factors through the skew
+matrix with upper entries $a_1,-a_2,a_0$, using the first
+three values of its first factor. The other two factors supply
+the row and column weights. This costs rank at most two, so
+$K(A)$ has real rank at most four.
+\claim{KoszulTable.koszulSlice}
+\claim{KoszulTable.koszulMinor}
+\claim{KoszulTable.koszulTable}
+\claim{KoszulRank.koszul_rank}
+
+If $\det K(F)\ne0$ over the integers, apply the same volume
+estimate to $K(F)=dK(H)-K(A)$. Its entries have absolute value
+at most $d\delta$. Thus
+\[
+ 1\le d^4(\sqrt{2N}\,\delta)^{2N}
+ \le \big(d^2(2N\delta)^N\big)^2,
+\]
+contrary to our assumption. In particular $K(F)$ is singular
+modulo $p$.
+\claim{KoszulSingular.koszul_cast}
+\claim{KoszulSingular.koszul_singular}
+
+Now take $B=V$ over the field. By \eqref{eq:axes}, $P$ is the
+identity and $Q$ has ones just above the diagonal and zeros
+elsewhere, each with a possible exception at $(0,s)$. The matrix
+$W$ has ones just below the diagonal and zeros elsewhere, with
+possible exceptions in row zero and column $s$.
+To see that $K(V)$ has zero kernel, write a kernel vector as
+$(x,y,z)$ and put $w=Jz$. Its equations are
+\[
+ Py=Qw,\qquad Px=Ww,\qquad (Qx-Wy)_0=(Qx-Wy)_s=0.
+\]
+First $y_s=0$. The last equation at $s$ gives $y_{s-1}=0$,
+and the first at $s-1$ now gives $w_s=0$ since $s\ge2$.
+Hence $Qw=0$ and $y=0$. The second equation at $s$ gives
+$x_s=0$. The last equation at zero gives $x_1=0$, so the second
+at one yields $w_0=0$. Thus $w=0$, $z=0$ and $x=0$.
+Since $d$ is a unit, $K(F)=dK(V)$ over the field is nonsingular.
+This contradiction proves \eqref{eq:koszul} with $C=2N^2c$.
+\claim{KoszulMinor.koszul_minor_unit}
+\claim{KoszulPattern.koszul_table_smul}
+\claim{KoszulPattern.koszul_pattern}
+\claim{KoszulVolume.koszul_volume}
+\claim{KoszulLower.koszul_lower}
+
+\subsection{The class test}
+
+Combine \eqref{eq:koszul} with the upper bound in
+Section~\ref{sec:unitcost}. Since $\lambda\le N-1$, comparison
+with the free minimum gives divergence. Taking all nonzero classes
+modulo $p$ again gives eventual divisibility.
+\claim{BlockGap.block_force_of_gap}
+
+For $p^2\nmid L$, the remaining classes satisfy
+$\gcd(N,m,L/\gcd(L,r))=1$. Indeed, if $p$ divides both $m$ and
+$L$, the remaining case has $p\mid r$, so the full $p$-part
+of $L$ divides $\gcd(L,r)$. Apply Theorem~\ref{thm:classes}.
+This also handles any higher power in $L$ absorbed by $\gcd(L,r)$.
+At $m=L=p$ we have $\lambda=N-2$ since $N\ge4$.
+This proves Theorem~\ref{thm:twoproducts}. At prime cardinality
+at least five, an exact merge on a transitive orbit has the
+same unit-class estimate by cyclic relabelling.
+\claim{KoszulClasses.koszul_classes}
+\claim{KoszulRecords.record_koszul_growth}
+
 \section{Four simultaneous slices}\label{sec:fivecut}
 
 For Theorem~\ref{thm:five} only $R=2,3$ remain after
@@ -2478,7 +2687,7 @@ rank-two limit detects $L_7$ and the rank-three limit detects $H_7$.
 Theorem~\ref{thm:all} concerns unrestricted denominators. The
 general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
-Theorems~\ref{thm:classes} to~\ref{thm:allclasses} describe several
+Theorems~\ref{thm:classes} to~\ref{thm:twoproducts} describe several
 ranges of prescribed denominators. Theorem~\ref{thm:unitcost} gives
 a lower bound. Even on eight cyclic labels at rank five with $m=2$,
 the exact growth rate for odd denominators remains open here.
@@ -2495,6 +2704,7 @@ All cyclic orders & \path{WindowAll}, \path{WindowSearch}\\
 Prescribed classes & \path{ResidueClass}, \path{ResidueFull}, \path{ResiduePower}\\
 Unit denominators & \path{BlockLower}, \path{BlockGap}, \path{BlockRegimes}\\
 Uniform upper bounds & \path{BlockRank}, \path{BlockKlein}, \path{BlockBinary}\\
+Two products in a unit class & \path{KoszulVolume}, \path{KoszulGrowth}, \path{KoszulClasses}\\
 Prime-order arithmetic & \path{WindowReturns}, \path{WindowExamples}\\
 Divisor and complementary ranks & \path{MultiExponent}, \path{DeficitExponent}\\
 Prime cycles & \path{PrimeSlices}, \path{RadialLift}, \path{OddExponent}\\
@@ -2544,6 +2754,10 @@ Chapter~4, Sections~1 and 2.
 Masoud Gharahi and Vladimir Lysikov. Persistent tensors and multiqudit
 entanglement transformation.
 \href{https://arxiv.org/pdf/2211.00652\#page=12}{arXiv 2211.00652}, Theorem~6.
+\bibitem{landsberg}
+Joseph M. Landsberg and Giorgio Ottaviani.
+\href{https://theoryofcomputing.org/articles/v011a011/v011a011.pdf\#page=4}{New lower bounds for the border rank of matrix multiplication}.
+Theory of Computing 11 (2015), 285--298.
 \bibitem{miller}
 John C. Miller. Real cyclotomic fields of prime conductor and their class numbers.
 \href{https://arxiv.org/pdf/1407.2373\#page=4}{arXiv 1407.2373}, Section~4.

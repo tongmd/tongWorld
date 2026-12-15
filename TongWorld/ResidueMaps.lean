@@ -32,6 +32,18 @@ theorem mode_change_congr {m : ℤ} {U : I → I → I → ℤ}
   mode_sum_congr fun i => mode_sum_congr fun j => mode_sum_congr fun k =>
     (((hA x i).mul (hB y j)).mul (hC z k)).mul (h i j k)
 
+theorem mode_cp_factors {R : ℕ} (a b c : Fin R → I → ℝ)
+    (hu : ∀ i j k, ∑ l, a l i * b l j * c l k = (T i j k:ℝ))
+    (A B C : J → I → ℤ) (x y z : J) :
+    ∑ l, (∑ i, (A x i:ℝ)*a l i) * (∑ j, (B y j:ℝ)*b l j) * (∑ k, (C z k:ℝ)*c l k) =
+      (modeChange T A B C x y z:ℝ) := by
+  simp only [mode_product]
+  simp only [modeChange,Int.cast_sum,Int.cast_mul,← hu,Finset.mul_sum,Finset.sum_mul]
+  rw [mode_sum_comm (I := I)]
+  refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ =>
+    Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
+  ac_rfl
+
 /-- Integral changes in the three modes act on the real factors separately. -/
 theorem residue_cp_modes {M R : ℕ} (h : ResidueCP M R T) (A B C : J → I → ℤ) :
     ResidueCP M R (modeChange T A B C) := by
@@ -39,13 +51,7 @@ theorem residue_cp_modes {M R : ℕ} (h : ResidueCP M R T) (A B C : J → I → 
   refine ⟨fun l x => ∑ i, (A x i:ℝ)*a l i,fun l y => ∑ j, (B y j:ℝ)*b l j,
     fun l z => ∑ k, (C z k:ℝ)*c l k,modeChange U A B C,?_,
     mode_change_congr hT (fun _ _ => .refl _) (fun _ _ => .refl _) (fun _ _ => .refl _)⟩
-  intro x y z
-  simp only [mode_product]
-  simp only [modeChange,Int.cast_sum,Int.cast_mul,← hu,Finset.mul_sum,Finset.sum_mul]
-  rw [mode_sum_comm (I := I)]
-  refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ =>
-    Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => ?_
-  ac_rfl
+  exact mode_cp_factors a b c hu A B C
 
 /-- Successive changes of modes compose by three ordinary matrix products. -/
 theorem mode_change_comp [Fintype J] (T : I → I → I → ℤ) (A B C : J → I → ℤ)
