@@ -4040,6 +4040,116 @@
     "line": 85
   },
   {
+    "name": "TongWorld.ArithmeticCuts.five_quad_sequence",
+    "source": "TongWorld/FiveCompanion.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_cube_sequence",
+    "source": "TongWorld/FiveCompanion.lean",
+    "line": 79
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_cubic",
+    "source": "TongWorld/FiveCubic.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_cut_four",
+    "source": "TongWorld/FiveCut.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_cut",
+    "source": "TongWorld/FiveCut.lean",
+    "line": 130
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_obstructed",
+    "source": "TongWorld/FiveExponent.lean",
+    "line": 46
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_unobstructed",
+    "source": "TongWorld/FiveExponent.lean",
+    "line": 54
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_exponents",
+    "source": "TongWorld/FiveExponent.lean",
+    "line": 61
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.fiveDen_pos",
+    "source": "TongWorld/FiveLift.lean",
+    "line": 17
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.fiveDen_le",
+    "source": "TongWorld/FiveLift.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_lift",
+    "source": "TongWorld/FiveLift.lean",
+    "line": 93
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_linear",
+    "source": "TongWorld/FiveLinear.lean",
+    "line": 29
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_obstruction_lower",
+    "source": "TongWorld/FiveLower.lean",
+    "line": 16
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_volume_lower",
+    "source": "TongWorld/FiveLower.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_spacing_lower",
+    "source": "TongWorld/FiveLower.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_quartic",
+    "source": "TongWorld/FiveQuartic.lean",
+    "line": 61
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.multi_equiv_minimum",
+    "source": "TongWorld/FiveRecords.lean",
+    "line": 10
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.record_five_exponents",
+    "source": "TongWorld/FiveRecords.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_root",
+    "source": "TongWorld/FiveRoot.lean",
+    "line": 134
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_sequence",
+    "source": "TongWorld/FiveSequence.lean",
+    "line": 14
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_growth",
+    "source": "TongWorld/FiveSequence.lean",
+    "line": 55
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.five_square_cut",
+    "source": "TongWorld/FiveSquare.lean",
+    "line": 92
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.cyclic_feasible_iff_merge",
     "source": "TongWorld/FixedCyclicBounds.lean",
     "line": 10
@@ -4098,6 +4208,16 @@
     "name": "TongWorld.ArithmeticCuts.fixed_pairing",
     "source": "TongWorld/FixedPairing.lean",
     "line": 35
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.flat_cut_lower",
+    "source": "TongWorld/FlatCut.lean",
+    "line": 190
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.flat_pair_lower",
+    "source": "TongWorld/FlatCut.lean",
+    "line": 212
   },
   {
     "name": "TongWorld.circle_integral_eq_interval",
@@ -6928,6 +7048,16 @@
     "name": "TongWorld.ArithmeticCuts.multi_half_bounds",
     "source": "TongWorld/MultiExponent.lean",
     "line": 68
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.multi_growth_bounds",
+    "source": "TongWorld/MultiGrowth.lean",
+    "line": 44
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.multi_growth_limit",
+    "source": "TongWorld/MultiGrowth.lean",
+    "line": 77
   },
   {
     "name": "TongWorld.ArithmeticCuts.multi_exact_lower",

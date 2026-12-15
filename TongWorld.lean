@@ -703,3 +703,19 @@ import TongWorld.DeficitGrid
 import TongWorld.CyclicDeficit
 import TongWorld.DeficitExponent
 import TongWorld.MultiRecords
+
+-- Arithmetic obstructions and both middle rank budgets on five labels.
+import TongWorld.FlatCut
+import TongWorld.FiveCut
+import TongWorld.FiveSquare
+import TongWorld.FiveLower
+import TongWorld.FiveLift
+import TongWorld.FiveSequence
+import TongWorld.FiveQuartic
+import TongWorld.FiveRoot
+import TongWorld.FiveCompanion
+import TongWorld.FiveCubic
+import TongWorld.FiveLinear
+import TongWorld.MultiGrowth
+import TongWorld.FiveExponent
+import TongWorld.FiveRecords

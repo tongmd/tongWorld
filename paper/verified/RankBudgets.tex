@@ -32,14 +32,19 @@ encodes carries by cyclic matrices with distinct real eigenvalues.
 A second construction uses short recurrences modulo $md$. For every
 proper divisor $s$ of $N$, the exponent is one throughout
 $N-s\le R<N$. We also give bounds in prescribed residue classes.
-The proofs are formalized in Lean.
+For the cyclic group of order five we determine every unrestricted
+exponent. At ranks two and three the exponents are $2$ and $4/3$
+if $25\mid m$ or some prime divisor of $m$ is congruent to $2$ or
+$3$ modulo five. Otherwise they are $3/2$ and $1$. The lower bounds
+use simultaneous relations on four slices. The proofs are formalized
+in Lean.
 \end{abstract}
 
-\section{Two rank ranges}
+\section{Main results}
 
 Let $I$ be a finite abelian group of order $N\ge2$, written additively.
 For $i,j,k\in I$ put $T_{ijk}=\ind_{\{i+j=k\}}$. Fix $m\ge2$ and
-a positive rank budget $R$. We seek the least positive integer $d$ for which
+a positive rank budget $R$. For a tolerance $\epsilon\ge0$ we seek the least positive integer $d$ for which
 \begin{equation}\label{eq:model}
  \begin{split}
  Z_{ijk}&=\sum_{\ell=1}^{R}a_{\ell i}b_{\ell j}c_{\ell k},
@@ -93,6 +98,42 @@ of terms allowing any denominator is exactly $N$, and $d=1$ works.
 \claim{MultiExponent.multi_exact_iff}
 \claim{TableLiftProduct.multi_exact_upper}
 
+\begin{theorem}\label{thm:five}
+For $I=\Z/5\Z$ the unrestricted minimum has order
+$D_R(\epsilon)=\Theta(\epsilon^{-\alpha_R})$ for every positive $R$.
+Call $m$ obstructed if
+\begin{equation}\label{eq:obstruct}
+ 25\mid m\qquad\text{or}\qquad
+ p\mid m\ \text{for a prime } p\equiv 2,3\pmod 5.
+\end{equation}
+Then the exponents are
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Modulus & $R=1$ & $R=2$ & $R=3$ & $R=4$ & $R\ge5$\\
+\midrule
+Obstructed & $4$ & $2$ & $4/3$ & $1$ & $0$\\
+Otherwise & $4$ & $3/2$ & $1$ & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+More precisely, for each displayed $\alpha_R=p/q$ the quantity
+$D_R(\epsilon)^q\epsilon^p$ stays between positive constants for
+$0<\epsilon\le1$.
+\end{theorem}
+\claim{FiveLower.fiveObstruction}
+\claim{FiveExponent.FiveGrowth}
+\claim{FiveExponent.five_obstructed}
+\claim{FiveExponent.five_unobstructed}
+\claim{FiveExponent.five_exponents}
+
+For example, changing the correction modulus from $5$ to $25$
+raises both middle exponents. The single-slice estimates of
+Lemma~\ref{lem:lower} are the same for these two moduli.
+The distinction comes from integer relations shared by several
+slices. We prove Theorem~\ref{thm:five} in Sections~\ref{sec:fivecut}
+and~\ref{sec:fivelift}.
+
 \subsection{Examples}
 
 At order nine, three terms give exponent two for both the cyclic
@@ -130,7 +171,7 @@ Thus the records themselves form the abelian group in \eqref{eq:model}.
 Arithmetic tensor geometry~\cite[Section~2 and Appendix~A]{atg}
 studies ranks subject to real errors and divisible corrections.
 Nilsson~\cite[Sections~5 to 7]{nilsson} develops matrix bounds
-in this model. A translation slice gives the lower bounds here.
+in this model. A translation slice gives our first two lower bounds.
 The upper bounds must use the same three families of factors for the
 whole table. For $R=1$ the residue classification is known from
 the companion paper~\cite[Theorem~1]{record}. We use a translation
@@ -148,6 +189,13 @@ They depend on the numerator congruences of a second tensor.
 Our other construction chooses a short recurrence for a difference
 of periodic sequences and lifts all its coefficients at one common
 modulus. The resulting lengths add up to the required rank budget.
+
+For exact cyclic convolution over finite fields, Wang~\cite[Table~5]{wang}
+collects rank bounds including the five-point case. In Theorem~\ref{thm:five}
+the factors are real and only their sum has a clearing denominator.
+Our reductions to finite rings use integral contractions of $T-mG$
+and the integer numerator of the error. They require no reduction
+of individual real factors.
 
 \section{A slice bound}\label{sec:lower}
 
@@ -599,18 +647,264 @@ ranks, and the spacing inequality in Lemma~\ref{lem:lower} supplies
 the lower bound at each $R<N$.
 \claim{MultiExponent.multi_half_bounds}
 
+\section{Four simultaneous slices}\label{sec:fivecut}
+
+For Theorem~\ref{thm:five} only $R=2,3$ remain after
+Theorems~\ref{thm:rank} and~\ref{thm:deficit} and the exact lift.
+Lemma~\ref{lem:lower} gives
+\[
+ D_2^2\epsilon^3\ge e^{-1},\qquad D_3\epsilon\ge 1/5
+ \qquad (0<\epsilon\le1).
+\]
+We prove a stronger bound in the presence of \eqref{eq:obstruct}.
+\claim{FiveLower.five_volume_lower}
+\claim{FiveLower.five_spacing_lower}
+
+\subsection{A common relation}
+
+For the moment allow any $I$ of order $N$. Select a nonempty set
+$J\subset I$ of first inputs. For a vector $x$ on $J$, extend by
+zero to $I$ and write $C(x)_{ik}=x_{k-i}$. Thus $C(x)$ is the
+contraction of the addition tensor with $x$.
+
+\begin{lemma}\label{lem:flat}
+Suppose $d$ is feasible and $d^R(N\epsilon)^{|J|}<1$. For each
+prime $p$ there is an integer vector $x$ supported on $J$, nonzero
+modulo $p$, and an integer matrix $U$ of real rank at most $R$ with
+$U\equiv C(x)\pmod m$. In particular,
+\begin{enumerate}
+\item if $p\mid m$, the rank of $C(x)$ over $\mathbb F_p$ is at most $R$,
+\item if $p^2\mid m$ and $K\subset I$ has more than $R$ elements,
+there is an integer vector $y$ supported on $K$, nonzero modulo $p$,
+with $x*y\equiv0\pmod{p^2}$ for group convolution.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $H=T-mG$. Flatten $E=H-Z$ into rows indexed by $J$
+and columns indexed by $(i,k)\in I^2$. In a square selection of
+$|J|$ columns the determinant times $d^R$ is integral by the
+column expansion in Lemma~\ref{lem:lower}. Each column has norm at
+most $N\epsilon$. The determinant bound therefore forces every such
+minor to vanish.
+\claim{SingularGrid.singular_grid_frobenius}
+
+The integer matrix $dE$ on these rows has an integer left null
+vector $x\ne0$. Divide out common powers of $p$ until it is nonzero
+modulo $p$. Contracting $H$ with $x$ now gives the same matrix $U$
+as contracting $Z$ with $x$. The former description gives the
+congruence and the latter gives the rank bound. A minor nonzero
+modulo $p$ is nonzero over $\R$, proving the first assertion.
+For the second, take an integer left null vector on the rows of
+$U$ indexed by $K$, again removing common powers of $p$.
+Then $y^{\mathsf T}C(x)\equiv y^{\mathsf T}U=0\pmod {p^2}$.
+\end{proof}
+\claim{PrimitiveKernel.primitive_kernel}
+\claim{FlatCut.flat_cut_lower}
+\claim{FlatCut.flat_pair_lower}
+
+\subsection{Arithmetic obstructions}
+
+Take $I=\Z/5\Z$, $J=K=\{0,1,2,3\}$. For $p\equiv 2,3\pmod5$
+and any such $x$ nonzero modulo $p$, the span $W$ of row differences
+of $C(x)$ over $\mathbb F_p$ is nonzero. Indeed $x_4=0$ rules out
+a nonzero constant vector. Translation preserves $W$ and its vectors
+have coordinate sum zero. Its sole translation-fixed vector is zero
+since $p\ne5$. Every other orbit has size five. Thus
+$p^{\dim W}\equiv1\pmod5$, forcing $\dim W\ge4$.
+This contradicts the first assertion of Lemma~\ref{lem:flat}
+when $p\mid m$ and $R\le3$.
+\claim{FiveCut.fiveEmb}
+\claim{FiveCut.five_cut_four}
+
+Now let $25\mid m$. Suppose that the vectors in the second assertion
+of Lemma~\ref{lem:flat} exist at $p=5$. Encode them as polynomials of
+degree at most three in $X$, and put $u=X-1$. Write their ordinary
+product as $\sum_{i=0}^6 c_i u^i$. The change of variables preserves
+nonvanishing modulo five. The convolution condition says that this
+product vanishes modulo $25$ and $(1+u)^5-1$. Modulo five, the
+latter polynomial is $u^5$. The two orders of vanishing at $u=0$
+modulo five must sum to at least five. Each is at most three,
+so both are at least two.
+
+In the quotient by $(1+u)^5-1$, the coefficients of $u$ and $u^2$
+in the reduced product are
+\[
+ c_1-5c_5+25c_6,\qquad c_2-10c_5+45c_6 .
+\]
+Each is zero modulo $25$. Both input polynomials have constant and
+linear coefficients divisible by five, so $25\mid c_1$. The first
+congruence gives $5\mid c_5$. Both orders are therefore three.
+Now $25\mid c_2$ as well, and the second congruence gives $5\mid c_6$,
+contradicting nonvanishing of the two cubic coefficients modulo five.
+\claim{FiveSquare.five_square_cut}
+
+In either case we have proved
+\begin{equation}\label{eq:strong}
+ D_R(\epsilon)^R\epsilon^4\ge 5^{-4}\qquad(R=2,3).
+\end{equation}
+\claim{FiveLower.five_obstruction_lower}
+
+\section{Matching the four exponents}\label{sec:fivelift}
+
+For sequences on the nonnegative integers write $S$ for the forward
+shift and $\delta_k=\ind_{\{5\mid k\}}$. We seek an integer error
+numerator $f$ such that
+\[
+ F=d\delta-f,\qquad H(S)F\equiv0\pmod{md}
+\]
+for a monic integer polynomial $H$ of degree $R$.
+Apply Lemma~\ref{lem:recurrence} at the three least nonnegative
+representatives of $i,j,-k$. Dividing the integral lift by $d$
+gives an error $f_n/d$ at their sum $n$. In particular
+\begin{equation}\label{eq:window}
+ 3\max_{0\le n\le12}|f_n|\le d\epsilon
+\end{equation}
+suffices, since the relative Frobenius error is at most
+$\sqrt5\max |f_n|/d$. The finite range of indices is important.
+It lets us work with integer recurrences whose reductions are periodic
+even if the integer sequences grow with $n$.
+\claim{FiveSequence.fiveSpike}
+\claim{FiveSequence.five_sequence}
+\claim{FiveSequence.five_growth}
+
+We use four families parametrized by integers $t\ge1$. If $d\le Ct^p$
+and the tolerance is $B/t^q$, with $B\ge1$ and $p,q>0$, choose the
+least positive $t$ with $t^q\epsilon\ge B$. For $0<\epsilon\le1$
+we have $t^q\epsilon\le2^qB$ by minimality, including $t=1$.
+Thus $D_R^q\epsilon^p\le C^q(2^q B)^p$. Together with a positive
+lower bound this gives the logarithmic exponent $p/q$.
+\claim{MultiGrowth.multi_growth_bounds}
+\claim{MultiGrowth.multi_growth_limit}
+
+\subsection{Arbitrary moduli}
+
+For $R=2$ put $A=mt-2$ and $d=A^2-A-1$, initially with $t\ge5$.
+Take $H=X^2+AX+1$ and use the five-periodic sequence
+\[
+ (f_0,f_1,f_2,f_3,f_4)=(-2A,A+1,-1,-1,A+1).
+\]
+Directly, $H(S)F=d(A+2)S\delta$, which vanishes modulo $md$.
+Here $d\le (mt)^2$, and the entries of $f/d$ are bounded by $2/t$.
+The tolerance $8/t$ suffices. Taking the parameter to be $5t^2$
+for $t\ge1$ gives $(p,q)=(4,2)$ as in \eqref{eq:strong}.
+\claim{FiveLift.fiveDen}
+\claim{FiveLift.fiveDen_pos}
+\claim{FiveLift.fiveDen_le}
+\claim{FiveLift.five_lift}
+
+For $R=3$ put $z=1+mt$, $P=X^4+X^3+X^2+X+1$, $d=P(z)$ and
+\[
+ H=\frac{P(X)-P(z)}{X-z}-d(X+1),\qquad
+ f=(z-S)s,\qquad (s_0,\ldots,s_4)=(2,-2,-1,0,1)
+\]
+with $s$ periodic of period five. Since $P(S)s=0$,
+\[
+ H(S)f=d\big(1-(S+1)(z-S)\big)s\equiv d S^2s\pmod{md}.
+\]
+Modulo $m$, $H$ reduces to $X^3+2X^2-2X-1$ and $H(S)\delta=S^2s$
+in that ring. This proves the required recurrence. We have
+$t^4\le d\le5(m+1)^4t^4$ and $f_n=O_m(t)$, giving $(p,q)=(4,3)$.
+These two constructions match \eqref{eq:strong}.
+\claim{FiveQuartic.five_quartic}
+
+\subsection{Factoring the period}
+
+Now assume \eqref{eq:obstruct} fails. We first choose a nonnegative
+integer $l$ with
+\[
+ m\mid 5Q(l),\qquad Q(l)=5l^2+5l+1 .
+\]
+Indeed, every prime $p\ne5$ dividing $m$ is odd and congruent to
+$\pm1$ modulo five. By quadratic reciprocity, five is a square modulo
+$p$. Since $(10l+5)^2=20Q(l)+5$, this gives a simple root of $Q$
+modulo $p$. From a root modulo $p^k$ subtract $Q(l)$ times an
+inverse of $10l+5$ modulo $p$ to lift it to $p^{k+1}$.
+A single factor five is automatic. Combine the prime powers by
+the Chinese remainder theorem.
+\claim{FiveRoot.five_root}
+
+Put $a=-5l-3$. Then $a^2+a-1=5Q(l)$, so
+\[
+ B=X^2-aX+1,\qquad G=X^3+aX^2-aX-1,\qquad BG\equiv X^5-1\pmod m .
+\]
+The following initial conditions give the two integer sequences we
+will need. Set $L=5l^2+10l+5$. Define $v$ by $B(S)v=0$ and $s$ by
+$G(S)s=0$ with
+\[
+\begin{array}{rlrl}
+ v_0&=5l^3+15l^2+15l+4,& v_1&=5l^3+10l^2+5l,\\
+ s_0&=5l^4+5l^3-4l^2+4l+6,& s_1&=5l^4+10l^3+16l^2+15l+5,\\
+ s_2&=5l^4+15l^3+16l^2+6l.&&
+\end{array}
+\]
+These values solve the congruences
+\begin{equation}\label{eq:companions}
+ (1+LS)v\equiv G(S)\delta,\qquad
+ (1+l(-2a-S))s\equiv B(S)\delta\pmod m .
+\end{equation}
+To verify them, the two differences obey $B$ and $G$, respectively,
+modulo $m$ by the product identity. Substitution at the first two
+indices for $v$ and the first three for $s$ gives zero modulo
+$5Q(l)$ in each case. For instance, the first difference at index
+zero is $v_0+Lv_1+1=5Q(l)(l+1)^3$. This verification works also
+when $5\mid m$, where the factors share a root modulo five.
+\claim{FiveCompanion.five_quad_sequence}
+\claim{FiveCompanion.five_cube_sequence}
+
+\subsection{The smaller exponents}
+
+For $R=3$ take
+\[
+ d=5+10l+mt,\qquad H=B(X)(X+2a)+d(1+LX),\qquad f=v .
+\]
+The constant term $2a+d$ is $-1$ modulo $m$ and
+\[
+ 1-2a^2+dL+a=(2l+1)5Q(l)+mtL .
+\]
+Hence $H\equiv G\pmod m$. By \eqref{eq:companions},
+$H(S)v=d(1+LS)v\equiv dH(S)\delta\pmod{md}$.
+Here $t\le d\le(5+10l+m)t$ and $v$ is fixed, giving $(p,q)=(1,1)$
+by \eqref{eq:window}.
+\claim{FiveLinear.five_linear}
+
+For $R=2$ put
+\[
+ z=-2a+mt,\qquad d=G(z),\qquad
+ H=\frac{G(X)-G(z)}{X-z}+dl,\qquad f=(z-S)s .
+\]
+Modulo $m$ the linear coefficient $z+a$ is $-a$ and the constant
+coefficient $z^2+az-a+dl$ is one. For the latter identity, at
+$z=-2a$ the constant coefficient minus one equals
+$(20l^2+18l+4)5Q(l)$. Thus $H\equiv B\pmod m$. As $G(S)s=0$,
+\[
+ H(S)f=d(1+l(z-S))s\equiv dB(S)\delta\equiv dH(S)\delta\pmod{md}.
+\]
+Writing $b=-a>0$ gives $d=z^2(b+mt)+bz-1$, whence
+$t^3\le d\le2(2b+m)^3t^3$. The error numerator grows at most
+linearly in $t$ on the required indices. This gives $(p,q)=(3,2)$
+and completes the proof of Theorem~\ref{thm:five}.
+\claim{FiveCubic.five_cubic}
+
+Finally, a transitive exact merge on five records gives an abelian
+group of prime order and hence an additive identification with
+$\Z/5\Z$. Relabeling all three axes preserves every feasible grid,
+so the two middle exponents obey the same classification.
+\claim{FiveRecords.multi_equiv_minimum}
+\claim{FiveRecords.record_five_exponents}
+
 \section{Verification and scope}
 
-The two ranges need not cover all ranks. For example, neither
-theorem determines $D_2$ for the cyclic group of order five.
+Theorems~\ref{thm:rank} to~\ref{thm:five} leave other ranks open,
+including $R=2$ for the cyclic group of order seven.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
 We leave the full residue classification for general $R>1$ open.
 The results do not bound the heights of the factors or the correction.
 
 The Lean library records the main results in
-\path{TongWorld/MultiExponent.lean} and
-\path{TongWorld/DeficitExponent.lean}. The endpoint versions are in
-\path{TongWorld/MultiRecords.lean}. In the accompanying repository run
+\path{TongWorld/MultiExponent.lean},
+\path{TongWorld/DeficitExponent.lean} and
+\path{TongWorld/FiveExponent.lean}. The endpoint versions are in
+\path{TongWorld/MultiRecords.lean} and \path{TongWorld/FiveRecords.lean}. In the accompanying repository run
 \begin{verbatim}
 lake build TongWorld
 lake env lean scripts/KernelAudit.lean
@@ -639,6 +933,9 @@ OpenAI. Arithmetic tensor geometry.
 \bibitem{qi}
 Liqun Qi. Hankel tensors: associated Hankel matrices and Vandermonde decomposition.
 \href{https://arxiv.org/pdf/1310.5470\#page=7}{arXiv 1310.5470}, Theorem~3.
+\bibitem{wang}
+Chengu Wang. Automated lower bounds for bilinear complexity over finite fields.
+\href{https://arxiv.org/pdf/2603.07280v11\#page=17}{arXiv 2603.07280v11}, Table~5.
 \bibitem{ye}
 Ke Ye and Lek-Heng Lim. Fast structured matrix computations: tensor rank and Cohn--Umans method.
 \href{https://www.stat.uchicago.edu/~lekheng/work/struct.pdf\#page=18}{Foundations of Computational Mathematics 18} (2018), Theorem~3.

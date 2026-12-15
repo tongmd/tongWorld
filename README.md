@@ -13,7 +13,7 @@ Eight self-contained notes give mathematical arguments and the Lean declarations
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
-| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
+| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -96,7 +96,20 @@ Allow a sum of at most $R$ real products. The common grid clears the sum. Keep t
 
 For instance, on the cyclic group of order nine, three terms give exponent two. A wrap in the low digit translates the high digit by one. A scalar congruence for the [high numerator](TongWorld/RecordLift.lean) absorbs that translation modulo $md$. An [integer matrix with real spectrum](TongWorld/TwistedCycle.lean) realizes the scalar on the low digit.
 
-On fifteen labels with $m=2$ and ten terms, the [integral energy bound](TongWorld/MultiSpacing.lean) excludes all $d\le5$ at $\epsilon=1/10$. The [progression](TongWorld/DeficitGrid.lean) admits $d=21$. The two rank ranges leave other cases open, including two terms on five labels. The residue conditions in [Theorem 1](TongWorld/MultiExponent.lean) and [Theorem 2](TongWorld/DeficitExponent.lean) are sufficient.
+On fifteen labels with $m=2$ and ten terms, the [integral energy bound](TongWorld/MultiSpacing.lean) excludes all $d\le5$ at $\epsilon=1/10$. The [progression](TongWorld/DeficitGrid.lean) admits $d=21$. The residue conditions in [Theorem 1](TongWorld/MultiExponent.lean) and [Theorem 2](TongWorld/DeficitExponent.lean) are sufficient.
+
+### Five records
+
+Even without a residue restriction, increasing the correction modulus from $5$ to $25$ changes the exponent for both two and three products. For a transitive [exact merge on five records](TongWorld/FiveRecords.lean), let $D_R$ be the least denominator at budget $R$. [Theorem 3](TongWorld/FiveExponent.lean) gives $D_R(\epsilon)=\Theta(\epsilon^{-\alpha_R})$ for every fixed $m\ge2$.
+
+| Condition on $m$ | $\alpha_1$ | $\alpha_2$ | $\alpha_3$ | $\alpha_4$ | $\alpha_{R\ge5}$ |
+|---|---|---|---|---|---|
+| $25$ divides $m$ or some prime divisor is $2$ or $3$ modulo $5$ | $4$ | $2$ | $4/3$ | $1$ | $0$ |
+| All other cases, including $m=5,11,55$ | $4$ | $3/2$ | $1$ | $1$ | $0$ |
+
+A small denominator would force a [common integer relation](TongWorld/FlatCut.lean) across four slices. At a prime congruent to $\pm2$ modulo five, a [translation orbit](TongWorld/FiveCut.lean) rules it out. Modulo $25$, two relations would give an [impossible convolution](TongWorld/FiveSquare.lean). In the second row, a [quadratic and a cubic recurrence](TongWorld/FiveCompanion.lean) give matching constructions. Only the first thirteen sequence entries affect the tensor error.
+
+The unrestricted problem at other orders, including two terms on seven labels, and the general residue classification for several products remain open here.
 
 ### The leading constant for a cut
 
@@ -208,7 +221,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,019 public theorems in 632 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,477 theorem declarations among 9,063 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,045 public theorems in 646 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,631 theorem declarations among 9,238 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
