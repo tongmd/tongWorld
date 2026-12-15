@@ -29,6 +29,22 @@ private theorem grid_det_lower (hd : 0 < d) (F T A : Matrix I I ℤ)
   rw [abs_mul, abs_of_pos (by positivity : 0 < (d:ℤ)^R)] at hl
   exact_mod_cast hl
 
+/-- A small Frobenius budget suffices to force a singular residual. -/
+theorem singular_grid_frobenius {u : ℝ} (hd : 0 < d) (hu : 0 < u)
+    (F T A : Matrix I I ℤ) (hF : F = (d:ℤ) • T - A)
+    (hr : ((Int.castRingHom ℝ).mapMatrix A).rank ≤ R)
+    (hsum : (∑ i, ∑ j, (F i j:ℝ)^2) ≤ (Fintype.card I:ℝ) * ((d:ℝ)*u)^2)
+    (hlt : (d:ℝ)^R * u^Fintype.card I < 1) : F.det = 0 := by
+  by_contra hne
+  have hdet := det_le_frobenius ((Int.castRingHom ℝ).mapMatrix F)
+    (mul_pos (Nat.cast_pos.mpr hd) hu) hsum
+  rw [← RingHom.map_det, mul_pow] at hdet
+  apply (not_le_of_gt hlt)
+  apply le_of_mul_le_mul_left _ (by positivity : 0 < (d:ℝ)^Fintype.card I)
+  rw [mul_one, mul_left_comm]
+  exact (grid_det_lower hd F T A hF hr hne).trans
+    (mul_le_mul_of_nonneg_left hdet (by positivity))
+
 /-- A rank-R integral numerator forces singularity whenever the entry
 bound, multiplied by the square root of the dimension, gives too small
 a volume to accommodate a nonzero determinant. -/
@@ -46,7 +62,6 @@ theorem singular_grid_sqrt (hn : 0 < Fintype.card I) (hd : 0 < d) (hη : 0 ≤ �
       rw [mul_zero, abs_nonpos_iff] at hh
       exact_mod_cast hh
     rw [hz, Matrix.det_zero (Fintype.card_pos_iff.mp hn)]
-  by_contra hne
   let u := Real.sqrt (Fintype.card I) * η
   have hu : 0 < u := by unfold u; positivity
   have hsum : (∑ i, ∑ j, (F i j:ℝ)^2) ≤ (Fintype.card I:ℝ) * ((d:ℝ)*u)^2 := by
@@ -59,14 +74,7 @@ theorem singular_grid_sqrt (hn : 0 < Fintype.card I) (hd : 0 < d) (hη : 0 ≤ �
         simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_pow,
           Real.sq_sqrt (Nat.cast_nonneg _)]
         ring
-  have hdet := det_le_frobenius ((Int.castRingHom ℝ).mapMatrix F)
-    (mul_pos (Nat.cast_pos.mpr hd) hu) hsum
-  rw [← RingHom.map_det, mul_pow] at hdet
-  apply (not_le_of_gt hlt)
-  apply le_of_mul_le_mul_left _ (by positivity : 0 < (d:ℝ)^Fintype.card I)
-  rw [mul_one, mul_left_comm]
-  exact (grid_det_lower hd F T A hF hr hne).trans
-    (mul_le_mul_of_nonneg_left hdet (by positivity))
+  exact singular_grid_frobenius hd hu F T A hF hr hsum hlt
 
 /-- A convenient entrywise criterion for a rank-one numerator. -/
 theorem singular_grid (hn : 0 < Fintype.card I) (hd : 0 < d) (hη : 0 ≤ η)

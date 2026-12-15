@@ -12,7 +12,7 @@ Seven self-contained notes give mathematical arguments and the Lean declarations
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
-| When does coprimality cost one more power of precision for an exact endpoint merge? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Prime criterion](TongWorld/RecordPrimes.lean) · [Ratio](TongWorld/RecordRatio.lean) · [Examples](TongWorld/RecordExamples.lean) |
+| When does coprimality cost one more power of precision for an exact endpoint merge? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [Residue classes](TongWorld/ClassExponent.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -35,7 +35,19 @@ Fix the group of $N\ge2$ records and $m\ge2$. Approximate the whole addition tab
 | All positive integers | $\Theta(\epsilon^{1-N})$ | $\Theta(\epsilon^{1-N})$ |
 | Coprime to $m$ | $\Theta(\epsilon^{1-N})$ | $\Theta(\epsilon^{-N})$ |
 
-[Every common prime](TongWorld/RecordPrimes.lean) eventually divides any feasible denominator satisfying $d\epsilon^{N-1}\le C$ for a fixed $C$. For $N=m=2$ the [minimum is even](TongWorld/RecordExamples.lean) whenever $0<\epsilon<1/1728$. The [proof](paper/verified/RecordDenominators.pdf) uses a pair of translated slices for the lower bound and one adjugate column for the construction.
+Write $D$ for the unrestricted minimum. The [gcd identity](TongWorld/RecordGCD.lean) holds for all sufficiently small positive tolerances,
+
+$$\gcd(D,m)=\gcd(N,m).$$
+
+In fact, every feasible $d$ with $d(\sqrt N\epsilon)^N<1$ is divisible by $\gcd(N,m)$. The [proof](paper/verified/RecordDenominators.pdf) uses primitive integer relations on the rows of two flattenings of the same residual. The upper bound uses an adjugate column of an integral group matrix.
+
+For cyclic addition, impose $d\equiv r\pmod L$ for any fixed $L\ge1$. The [exponent](TongWorld/ClassExponent.lean) is $N-1$ if $\gcd(N,m,L)$ divides $r$, and $N$ otherwise. This holds for arbitrary finite abelian groups when $L$ divides $m$. The residue condition concerns the grid size chosen to clear the product.
+
+For two labels, [rounding](TongWorld/BinaryRounding.lean) gives the first positive integer at least $\sqrt2/\epsilon$ congruent to $\pm2$ modulo $m$ whenever $0<m\epsilon\le1/8$. The same rule works for the coprime minimum if $m$ is odd. At even $m$ the [two leading constants](TongWorld/BinaryEvenLeading.lean) are
+
+$$\epsilon D\longrightarrow\sqrt{2},\qquad \epsilon^2D_{\mathrm{cop}}\longrightarrow 3/4.$$
+
+At $m=2$, [every even integer](TongWorld/BinaryOscillation.lean) $d\ge24$ occurs as the minimum at $\epsilon=\sqrt2/d$. Thus the gcd with $m$ stabilizes while the exponent of two in the minimum takes every positive integer value at arbitrarily small tolerances.
 
 ### The leading constant for a cut
 
@@ -147,7 +159,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**2,690 public theorems in 488 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 6,711 theorem declarations among 8,225 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,753 public theorems in 509 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 6,861 theorem declarations among 8,382 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

@@ -32,13 +32,14 @@ common denominator of the product at relative Frobenius error $\epsilon$.
 For a fixed group of order $N\ge2$ and fixed $m\ge2$, the minimum has
 order $\epsilon^{-(N-1)}$. Requiring the denominator to be coprime to $m$
 raises the exponent to $N$ exactly when $N$ and $m$ have a common prime.
-In fact, every denominator attaining the smaller order must eventually
-contain each such prime. A pair of singular matrices built from translated
-slices forces a multiplicative recurrence modulo the missing prime.
-For the upper bound we construct a group matrix whose adjugate column
-transforms by scalars modulo its determinant. The same classification
-applies when the table merges two endpoint records of a transitive group
-action. The proofs are formalized in Lean.
+For sufficiently small error the unrestricted minimum has exactly
+the same gcd with $m$ as $N$. We prove this using two common integer
+kernels of the residual, and construct products from an adjugate
+column of an integral group matrix. For cyclic groups we determine
+the exponent in every residue class of the denominator. For two
+labels the unrestricted leading constant is $\sqrt 2$. Under
+coprimality it is $\sqrt 2$ for odd $m$ and $3/4$ for even $m$. The results include exact merges of endpoint
+records of a transitive group action and are formalized in Lean.
 \end{abstract}
 
 \section{One product for the entire table}
@@ -92,30 +93,32 @@ orders are $1/\epsilon$. The change comes from a constraint on each
 common prime.
 
 \begin{theorem}\label{thm:avoid}
-If $d$ is feasible and $d\epsilon^{N-1}\le C$, then
+Put $g=\gcd(N,m)$. Every feasible denominator satisfies
 \[
- C\epsilon\big((m+1)N^2\big)^N<1
- \quad\Longrightarrow\quad
- p\mid d\quad\text{for every prime }p\mid\gcd(N,m).
+ d(\sqrt N\epsilon)^N<1\quad\Longrightarrow\quad g\mid d .
 \]
-In particular these primes all divide $\Du(\epsilon)$ for small enough
-$\epsilon$. Conversely, we can attain $d=O(\epsilon^{1-N})$ with
-$d=Nq$ and $\gcd(q,m)=1$. For every divisor $s$ of $m$ we have
-\begin{align*}
- &\exists C>0\ \ \forall\,0<\epsilon\le1\ \ \exists\text{ feasible } d
- \text{ with }\gcd(d,s)=1\text{ and }d\epsilon^{N-1}\le C\\
- &\hspace{42mm}\Longleftrightarrow\quad \gcd(N,s)=1 .
-\end{align*}
+If $d$ is the unrestricted minimum and satisfies this inequality,
+then $\gcd(d,m)=g$. In particular,
+\[
+ \gcd(\Du(\epsilon),m)=\gcd(N,m)
+ \qquad\text{for all sufficiently small }\epsilon>0 .
+\]
+There is a family of feasible denominators $d=Nq$ with
+$\gcd(q,m)=1$ and bounded $d\epsilon^{N-1}$ for $0<\epsilon\le1$.
+For each divisor $s$ of $m$, a family with this bound and
+$\gcd(d,s)=1$ exists exactly when $\gcd(N,s)=1$.
 \end{theorem}
-\claim{RecordPrimes.record_forced_primes}
-\claim{RecordPrimes.record_minimum_primes}
+\claim{RecordGCD.record_grid_gcd}
+\claim{RecordGCD.record_minimum_gcd}
+\claim{AdditionGCD.addition_minimum_gcd}
 \claim{RecordPrimes.record_factored_upper}
 \claim{RecordPrimes.record_avoidance_iff}
 
-The construction fixes the valuations at primes dividing $m$ for one
-family of denominators.
-The necessity statement concerns prime divisors. It leaves open how much
-of each power is forced in a minimum.
+In Sections~\ref{sec:classes} and \ref{sec:binary} we refine these
+results in two directions. If $I$ is cyclic, we allow an arbitrary
+condition $d\equiv r\pmod L$. For two labels we determine both leading constants and give an
+exact rounding rule for the unrestricted minimum. The rule also
+applies to the coprime minimum when $m$ is odd.
 
 \subsection{Endpoint records}
 An observer sees the endpoints of two operations from a common origin
@@ -146,6 +149,21 @@ inverse of $go$. These identities exhaust all points by reachability.
 \claim{AbelianRecords.record_add}
 \claim{AbelianRecords.record_zero}
 
+For a noncyclic example take $I=(\Z/2\Z)^2$ and let
+$H=I\times\Z/2\Z$ act on $I$ by $(v,b)x=v+x$. The last bit is
+invisible. The resulting transitive action has an exact merge by
+addition on the four endpoints. At $m=2$ the exponents are three
+and four, and the ratio diverges. At $m=3$ both exponents are three.
+The order used in the formula is the number of distinguishable
+endpoints.
+\claim{RecordExamples.invisible_element}
+\claim{RecordExamples.reach}
+\claim{RecordExamples.exact_merge}
+\claim{RecordExamples.klein_two_unrestricted}
+\claim{RecordExamples.klein_two_restricted}
+\claim{RecordExamples.klein_ratio}
+\claim{RecordExamples.klein_three}
+
 \subsection{Relation to earlier work}
 For a simply transitive abelian action, the endpoint operation is the
 parallelization problem of Couveignes~\cite[p.~2]{couveignes}. We study the
@@ -159,7 +177,7 @@ identity matrix. Simultaneously constraining several flattenings is
 studied in~\cite[Section~4.1]{simultaneous}. Here fixing one input gives a translation
 matrix. A bound for one matrix need not account for the requirement
 that the same two factors occur in every such translation. This shared
-pair of factors is essential in Section~\ref{sec:pencil}.
+pair of factors is essential in Section~\ref{sec:lower}.
 
 The companion paper~\cite[Section~4]{merge} proves a single-slice lower
 bound and a cyclic radix upper bound. Together they determine the leading
@@ -170,7 +188,7 @@ determine which exponent occurs. Section~\ref{sec:cyclic} gives explicit
 constants for cyclic groups.
 \claim{CyclicTolerance.cyclic_tolerance_limit}
 
-\section{A missing prime forces a larger denominator}\label{sec:pencil}
+\section{The arithmetic constraint from two flattenings}\label{sec:lower}
 
 \subsection{What one slice can detect}
 The argument from~\cite[Section~4]{merge} gives a baseline for both
@@ -199,111 +217,113 @@ In particular, for $0<\epsilon\le1/3$ we have
 \claim{ToleranceLower.rank_one_tolerance_lower}
 \claim{RecordLower.record_lower}
 
-\subsection{Two singular matrices}
+\subsection{Two common kernels}
 
-\begin{lemma}\label{lem:pencil}
-Let $p$ be a prime dividing both $N$ and $m$. For every feasible $d$
-with $p\nmid d$,
-\begin{equation}\label{eq:strong}
- 1\le d\big((p+1)N^2\epsilon\big)^N .
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Negate the output coordinate so the table becomes symmetric in the
-three arguments. Write $T'$ for this reindexed table minus the
-reindexed correction $mG$. The integral tensor $dZ$ after reindexing
-factors as a product of three integer vectors $a,b,c$. Indeed, an
-integer matrix of rank one has every column an integer multiple of the
-primitive vector along any nonzero column. This follows by applying a
-B\'ezout linear form taking that vector to one. Apply this argument to a
-flattening and then to the remaining two indices. A zero tensor admits
-a zero factor. We now have
-\[
- T'_{xyz}\equiv\ind_{\{x+y+z=0\}}\pmod p,\qquad
- F_{xyz}=dT'_{xyz}-a_x b_y c_z,\qquad |F_{xyz}|\le dN\epsilon .
-\]
+For a feasible product, write $U=T-mG$, $A=dZ$ and $F=dE=dU-A$.
+Both $U$ and $F$ are integral. We may factor $A_{ijk}=a_i b_j c_k$
+over $\Z$, reusing the factor letters for the cleared product.
+Indeed, for a nonzero integer matrix of rank one, every column is
+an integer multiple of the primitive vector along one nonzero column.
+Apply a B\'ezout linear form taking this vector to one to recover the
+integer multiples. Applying the argument twice factors the array.
+A zero array admits a zero factor.
 \claim{IntegralOuter.integral_outer}
-\claim{MergePrecision.addition_pencil_lower}
 
-Suppose \eqref{eq:strong} fails. For arbitrary $x,t\in I$ form
+\begin{lemma}\label{lem:kernels}
+If $d(\sqrt N\epsilon)^N<1$, there are primitive integer vectors
+$x,y$ satisfying
 \[
- U_{ij}=F_{x,i,-x-j},\qquad V_{ij}=F_{x+t,i,-x-j}.
+ \sum_i x_i F_{ijk}=0\quad\text{for all }j,k,\qquad
+ \sum_j y_j F_{ijk}=0\quad\text{for all }i,k.
 \]
-Both $U$ and $U+pV$ have the form $dB-\alpha b v^\top$ with $B$
-integral, $\alpha$ integral and $v_j=c_{-x-j}$. Their entries have
-absolute value at most $d(p+1)N\epsilon$. For either matrix the
-determinant is divisible by $d^{N-1}$ by the same row expansion as
-above. Hadamard's bound, with each row norm bounded by $N$ times the
-largest absolute entry, makes its magnitude at most
-$[d(p+1)N^2\epsilon]^N<d^{N-1}$. Hence
-\[
- \det U=\det(U+pV)=0.
-\]
-\claim{SingularGrid.singular_grid}
-\claim{SingularPencil.singular_pencil}
-
-Choose an integral left null vector $y^\top$ of $U$ and an integral
-right null vector $w$ of $U+pV$, each nonzero modulo $p$. To obtain
-one, take a nonzero rational null vector, clear denominators and remove
-any common factors of $p$. Subtracting the two null identities over
-the integers gives
-\[
- p\,y^\top Vw=y^\top(U+pV)w-y^\top Uw=0,
- \qquad\text{hence}\qquad y^\top Vw=0.
-\]
-Cancelling $p$ before reduction retains a condition on the second slice.
-\claim{PrimitiveKernel.primitive_kernel}
-\claim{PrimitiveKernel.pencil_kernel}
-
-Pass to $\Fp$, and put $u_i=a_x b_i$. Then
-$U=d\,\mathrm{Id}-uv^\top$ and $Uw=0$, $y^\top U=0$.
-Since $d\ne0$ and the null vectors survive reduction,
-$w$ and $y$ are nonzero scalar multiples of $u$ and $v$, respectively.
-It follows that
-\[
- v^\top u=d,\qquad v^\top Vu=0 .
-\]
-\claim{PencilResidue.pencil_residue}
-
-Write $L_x=\sum_i b_i c_{-x-i}$. The second slice satisfies
-$V_{ij}=d\ind_{\{i+t=j\}}-a_{x+t}b_i v_j$ in $\Fp$. Substitution,
-using $\sum_i c_{-x-i}b_{i+t}=L_{x-t}$, yields
-\[
- a_xL_x=d,\qquad a_xL_{x-t}=a_{x+t}L_x .
-\]
-In particular $a_x$ is nonzero at every $x$, and eliminating the $L$'s
-gives
-\begin{equation}\label{eq:jensen}
- a_{x+t}a_{x-t}=a_x^2\qquad(x,t\in I).
-\end{equation}
-Permuting the three coordinates in the argument gives the same
-nonvanishing and recurrence for $b$ and $c$.
-\claim{ShiftPencil.shift_pencil}
-\claim{ShiftPencil.slice_recurrence}
-
-By Cauchy's theorem, $I$ contains an element $h$ of order $p$.
-Along any coset of $\langle h\rangle$, equation~\eqref{eq:jensen}
-makes the successive ratios of $b$ constant. This ratio has $p$th
-power one and hence equals one in $\Fp$. The same holds for $c$.
-Now each coset contributes $p$ identical terms to
-$L_0=\sum_i b_i c_{-i}$, so $L_0=0$. This contradicts $a_0L_0=d$.
+Here primitive means that the coordinates generate the unit ideal.
+\end{lemma}
+\begin{proof}
+Flatten $F$ with rows indexed by $i$ and columns by $(j,k)$.
+On any $N$ distinct columns the determinant is a multiple of $d^{N-1}$
+by expansion in rows, since $A$ has rank at most one in this
+flattening. The Frobenius norm of that square submatrix is at most
+$d N\epsilon$, so the absolute determinant is at most
+$(d\sqrt N\epsilon)^N<d^{N-1}$. Every maximal minor vanishes.
+Take a nonzero rational left null vector, clear denominators and
+divide by the gcd of its entries. The second flattening gives $y$
+by the same argument.
 \end{proof}
-\claim{PrimePeriod.prime_period}
-\claim{PrimePeriod.prime_period_zero}
-\claim{GroupPencil.group_pencil_bound}
-\claim{MergePrecision.record_pencil_lower}
+\claim{SingularGrid.singular_grid_frobenius}
+\claim{GridKernel.grid_kernel}
 
-If $\gcd(N,m)>1$ and $\gcd(d,m)=1$, take any common prime and use
-$p\le m$ in \eqref{eq:strong}. This gives the explicit estimate
-\begin{equation}\label{eq:coplower}
- d\epsilon^N\ge \big((m+1)N^2\big)^{-N}.
+\begin{lemma}\label{lem:residues}
+Under the same smallness hypothesis,
+\begin{align}
+ d &\equiv N A_{i,j,i+j}\pmod m &&(i,j\in I),\label{eq:support}\\
+ N A_{ijk}&\equiv0\pmod{\gcd(d,m)} &&(i,j,k\in I).\label{eq:all}
+\end{align}
+\end{lemma}
+\begin{proof}
+Contract $U$ against $x$ and $y$ and put
+\[
+ X_{jk}=\sum_i x_i U_{ijk},\qquad Y_{ik}=\sum_j y_j U_{ijk}.
+\]
+Over the integers
+$dX_{jk}=(x^\top a)b_jc_k$ and $dY_{ik}=(y^\top b)a_ic_k$.
+The common last factor gives $X_{jk}Y_{il}=X_{jl}Y_{ik}$ after
+cancelling $d^2$ over $\Z$. Modulo $m$ we have
+$X_{jk}\equiv x_{k-j}$ and $Y_{ik}\equiv y_{k-i}$. Hence
+\[
+ x_{k-j}y_{l-i}\equiv x_{l-j}y_{k-i}\pmod m .
+\]
+Taking $j=0$, $k=u$, $l=r$ and $i=u+r-s$ gives
+\begin{equation}\label{eq:pair}
+ x_u y_{s-u}\equiv x_r y_{s-r}\pmod m
+ \quad(u,r,s\in I).
 \end{equation}
-If instead we only know $d\epsilon^{N-1}\le C$, the same inequality
-holds whenever even one common prime is absent from $d$. Multiplying
-the upper bound by $\epsilon$ proves the first implication of
-Theorem~\ref{thm:avoid}.
-\claim{RecordLower.record_coprime_lower}
+
+A second identity over the integers is
+\[
+ d X_{jk}Y_{il}= A_{ijk}\sum_u x_u Y_{ul}.
+\]
+To see it, multiply both sides by $d$, substitute the two contraction
+formulas and cancel $d$. Now \eqref{eq:pair} makes every term of the
+sum on the right equal modulo $m$. Thus for any $r$,
+\begin{equation}\label{eq:key}
+ d\,x_{k-j}y_{l-i}\equiv N A_{ijk}\,x_r y_{l-r}\pmod m .
+\end{equation}
+\claim{ResidueContraction.contraction_residue}
+
+Set $k=i+j$. The product on the left of \eqref{eq:key} can be
+replaced by $x_r y_{l-r}$ using \eqref{eq:pair}. As $r,l$ vary,
+these products generate the unit ideal since $x$ and $y$ are primitive.
+This proves \eqref{eq:support}. For arbitrary $k$, reduce
+\eqref{eq:key} modulo $\gcd(d,m)$ and use the same products to
+deduce \eqref{eq:all}. The argument needs no cancellation of a
+nonunit in a residue ring.
+\end{proof}
+\claim{ResidueContraction.primitive_pair_cancel}
+\claim{RecordContraction.addition_grid_residues}
+
+\subsection{Minimality recovers the reverse divisibility}
+
+Equation~\eqref{eq:support} forces $g=\gcd(N,m)$ to divide $d$.
+If $d=\Du$, set $q=\gcd(d,m)$ and write $d=qt$.
+Equation~\eqref{eq:all} makes $NA/q$ integral. Write $N=hq+s$
+with $0\le s<q$. Then
+\[
+ stZ=\frac{NA}{q}-hA
+\]
+is integral. If $s>0$, the same product, correction and error are
+feasible with the smaller denominator $st$. This contradicts
+minimality. Hence $q\mid N$ and $q=g$.
+\claim{RecordGCD.minimum_clearing}
+\claim{RecordGCD.record_grid_gcd}
+
+Whenever $g\nmid d$, the smallness hypothesis must fail, giving
+the lower bound
+\begin{equation}\label{eq:coplower}
+ d(\sqrt N\epsilon)^N\ge1 .
+\end{equation}
+This holds at every positive tolerance. In particular it applies to
+any denominator coprime to $m$ when $g>1$.
+\claim{RecordGCD.record_missing_gcd}
 
 \section{One product from an integral group matrix}\label{sec:upper}
 
@@ -492,10 +512,12 @@ pair of positive bounds by the other gives the orders of the ratio.
 \claim{AdditionRecords.addition_ratio_bounds}
 \claim{AdditionRecords.addition_ratio_bounded}
 
-Finally, $\Du\epsilon^{N-1}$ is bounded, so the common primes are
-forced for small enough $\epsilon$ by the implication already proved.
+Finally, $\Du\epsilon^{N-1}$ is bounded, so
+$\Du(\epsilon)\,(\sqrt N\epsilon)^N\to0$. The gcd identity from
+Section~\ref{sec:lower} therefore applies for all sufficiently small
+positive $\epsilon$.
 If $s\mid m$ and $\gcd(N,s)=1$, the choice $N|\Delta|$ avoids every
-prime of $s$. If a prime divides both $N$ and $s$, the same implication
+prime of $s$. If a prime divides both $N$ and $s$, the small-volume bound
 forces that prime in any family with bounded $d\epsilon^{N-1}$.
 \end{proof}
 \claim{AdditionRecords.addition_minimum_primes}
@@ -578,7 +600,8 @@ $(B')^r/((B')^N-1)$, once for each $0\le r<N$. Thus
 The first inequality uses $(B')^N\ge B'$.
 As $\epsilon B'\le m+4$, this proves the asserted upper bound.
 Apply \eqref{eq:baseline} and \eqref{eq:coplower} for the lower
-bounds and divide to conclude.
+bounds and divide to conclude. Here we used the weaker constant
+$1/A$ since $(m+1)N^2\ge\sqrt N$.
 \end{proof}
 \claim{CyclicEnergy.cyclic_energy_pair}
 \claim{CyclicEnergy.cyclic_energy_le}
@@ -589,44 +612,335 @@ bounds and divide to conclude.
 \claim{FixedCyclicBounds.fixed_cyclic_coprime_bounds}
 \claim{FixedCyclicBounds.fixed_cyclic_ratio_bounds}
 
-\subsection{Two tests of the prime criterion}
+\section{Prescribing the denominator modulo an integer}\label{sec:classes}
 
-For $0<\epsilon\le1/3$ and $N=m=2$ the bounds read
+For integers $L\ge1$ and $r\ge0$, let $D_{L,r}(\epsilon)$ be the least
+positive feasible $d$ with $d\equiv r\pmod L$. The condition concerns
+the grid specified in \eqref{eq:problem}. A multiple of a feasible
+denominator is allowed, even when the same product has a smaller
+denominator after cancellation.
+
+\begin{theorem}\label{thm:res}
+Suppose that $L\mid m$, or that $I$ is cyclic. Set $g_L=\gcd(N,m,L)$.
+Then $D_{L,r}$ exists for every positive tolerance and
 \[
- \tfrac12\le\epsilon\Du\le12,\qquad
- \tfrac1{144}\le\epsilon^2\Dc\le36 .
+ D_{L,r}(\epsilon)=\Theta(\epsilon^{-\kappa}),\qquad
+ \kappa=\begin{cases}
+ N-1 & g_L\mid r,\\
+ N   & g_L\nmid r .
+ \end{cases}
 \]
-In particular $\Du$ must be even if $0<\epsilon<1/1728$.
-Otherwise it would also be admissible for $\Dc$, and
-$1/144\le\epsilon^2\Du\le12\epsilon$ would give a contradiction.
-For $N=2$ and $m=3$ the bounds become $1/2\le\epsilon D\le14$
-for either minimum.
-\claim{RecordExamples.binary_two}
-\claim{RecordExamples.binary_even}
-\claim{RecordExamples.binary_three}
+The constants are uniform for $0<\epsilon\le1/3$ at fixed $I,m,L,r$.
+\end{theorem}
+\claim{RecordClass.classMinimum}
+\claim{RecordClass.classExponent}
+\claim{ClassExponent.class_minimum_spec}
+\claim{ClassExponent.record_class_bounds}
+\claim{ClassExponent.cyclic_class_bounds}
 
-For a noncyclic example take $I=(\Z/2\Z)^2$ and let
-$H=I\times\Z/2\Z$ act on $I$ by $(v,b)x=v+x$. The last bit is
-invisible. The resulting transitive action has an exact merge by
-addition on the four endpoints. At $m=2$ the exponents are three
-and four, and the ratio diverges. At $m=3$ both exponents are three.
-The order used in the formula is the number of distinguishable
-endpoints.
-\claim{RecordExamples.invisible_element}
-\claim{RecordExamples.reach}
-\claim{RecordExamples.exact_merge}
-\claim{RecordExamples.klein_two_unrestricted}
-\claim{RecordExamples.klein_two_restricted}
-\claim{RecordExamples.klein_ratio}
-\claim{RecordExamples.klein_three}
+For an illustration take $I=\Z/4\Z$, $m=2$ and $L=4$. Classes $0$ and $2$
+have exponent three. Classes $1$ and $3$ have exponent four.
+A denominator with only one factor of two can therefore achieve the
+smaller exponent even though the group order is divisible by four.
+\claim{AdditionGCD.order_four_single_two}
+\claim{AdditionGCD.order_four_class_limit}
+
+\subsection{A shifted repunit}
+
+The following construction lets us control the powers of the common
+primes in a cyclic denominator. An unshifted repunit in base
+$B\equiv1\pmod M$ always has residue $N$ modulo $M$.
+A shift changes that residue. It also changes the rule for reducing
+a power of $B$.
+
+\begin{lemma}\label{lem:shift}
+Suppose $I$ is cyclic, $m\mid M$ with $M>0$, and $h\ge0$ is an
+integer multiple of $m$. For $0<\epsilon\le1$ there are feasible
+denominators $d\equiv N+h\pmod M$ with $d\epsilon^{N-1}$ bounded
+independently of $\epsilon$.
+\end{lemma}
+\begin{proof}
+For $B\ge2$ with $B\equiv1\pmod M$ set $Q=R_N+h$.
+Use the cyclic product $B^{i+j+N-1-k}/Q$. For each nonnegative
+integer $s$ let $z_s=\ind_{\{s\bmod N=N-1\}}$.
+We claim that one can choose $g_s\in\Z$ so that
+\begin{equation}\label{eq:digit}
+ e_s=B^s/Q+mg_s-z_s,\qquad
+ |e_s|\le\frac{h+1}{B}(1+2h)^s .
+\end{equation}
+For $s<N-1$ take $g_s=0$ and use $Q\ge B^{N-1}$. For $s=N-1$
+use $(R_{N-1}+h)/Q\le(1+h)/B$.
+
+Since $(B-1)Q=B^N-1+h(B-1)$,
+\[
+ \frac{B^{s+N}}{Q}=(1+h)\frac{B^s}{Q}
+            -h\frac{B^{s+1}}{Q}+(B-1)B^s .
+\]
+The last term and $h(z_s-z_{s+1})$ are divisible by $m$.
+As $z_{s+N}=z_s$, the new correction can therefore be chosen to
+give $e_{s+N}=(1+h)e_s-he_{s+1}$. Since $N\ge2$, strong induction
+and the triangle inequality prove \eqref{eq:digit}.
+This reduction is a specialization of the trinomial elimination
+$X^N\equiv-\alpha X-\beta$ used in polynomial modular
+arithmetic~\cite[Algorithm~1, step~2]{pmns}. The conditions on $h$
+and $B$ ensure that the top digit still represents the group table
+after division by $Q$.
+\claim{ShiftedDigit.shifted_digit}
+
+In \eqref{eq:problem} the error is $E_{ijk}=-e_{i+j+N-1-k}$.
+All exponents are at most $3(N-1)$. Put
+$A=N(h+1)(1+2h)^{3(N-1)}$ and choose
+$B=1+M\lceil A/(M\epsilon)\rceil$. Each error is at most
+$\epsilon/N$ in magnitude. Also $B\epsilon\le A+M+1$,
+$Q\le (N+h)B^{N-1}$, and $Q\equiv N+h\pmod M$.
+\end{proof}
+\claim{ShiftedRepunit.shifted_product}
+\claim{ShiftedRepunit.shifted_repunit}
+
+\begin{corollary}\label{cor:prescribe}
+For cyclic $I$ and any fixed positive multiple $M$ of $m$, there
+are feasible denominators for $0<\epsilon\le1$ with bounded
+$d\epsilon^{N-1}$ and
+$\gcd(d,M)=g$, where $g=\gcd(N,m)$. In particular one can attain
+\[
+ v_p(d)=v_p(g)\qquad\text{simultaneously for all primes }p\mid m .
+\]
+\end{corollary}
+\begin{proof}
+Write $N=ga$ and $m=gb$. Take $u$ to be the product of those primes
+dividing $M$ that do not divide $a$, and choose $h=mu$.
+If $p\mid M$ divides $a$, it divides neither $b$ nor $u$. Otherwise
+it divides $u$. Thus $\gcd(a+bu,M)=1$, and $\gcd(N+h,M)=g$.
+Use Lemma~\ref{lem:shift} and then take $M=m^2$ for the valuation
+assertion. In fact $v_p(g)\le v_p(m)<v_p(m^2)$ for every $p\mid m$.
+\end{proof}
+\claim{PrescribeGCD.prescribe_gcd}
+\claim{PrescribeGCD.cyclic_prescribed_gcd}
+\claim{CyclicValuation.cyclic_valuation_witness}
+
+\subsection{Completing the residue classification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:res}]
+If a feasible $d$ satisfies $\gcd(d,L)\mid r$, the Chinese remainder
+theorem gives $e\equiv0\pmod d$ and $e\equiv r\pmod L$ with
+$1\le e\le dL$. For the zero solution one can use $dL$.
+The same product is feasible at $e$.
+\claim{RecordClass.grid_multiple}
+\claim{RecordClass.grid_class_lift}
+
+For every residue, first apply the construction of
+Section~\ref{sec:upper} with modulus $mL$ and a denominator coprime
+to $mL$ of order at most $\epsilon^{-N}$. Absorb $L$ into the
+integer correction. This gives feasibility for modulus $m$ and
+the upper bound at exponent $N$ in every class. Feasibility extends
+to larger tolerances, so the minima exist. If $g_L\nmid r$, then
+$g\nmid d$ for every $d$ in the class. Equation~\eqref{eq:coplower}
+gives the matching lower bound.
+\claim{RecordClass.record_class_full}
+
+If $g_L\mid r$, it suffices to produce $d$ with bounded
+$d\epsilon^{N-1}$ and $\gcd(d,L)=g_L$. When $L\mid m$, take
+$d=Nq$ from Theorem~\ref{thm:avoid}. For cyclic groups take $M=mL$
+in Corollary~\ref{cor:prescribe} and then take gcds with $L$.
+In both cases the Chinese remainder step costs at most $L$.
+The remaining lower bound is \eqref{eq:baseline}.
+\end{proof}
+\claim{RecordClass.record_class_witness}
+\claim{CyclicValuation.cyclic_class_witness}
+\claim{RecordClass.record_class_upper}
+\claim{ClassExponent.class_denominator_bounds}
+\claim{ClassExponent.record_class_limit}
+\claim{ClassExponent.cyclic_class_limit}
+\claim{AdditionGCD.addition_class_limit}
+
+\section{Sharp constants for two labels}\label{sec:binary}
+
+Let $I=\Z/2\Z$. The four occupied vertices of the cube are
+$000,011,101,110$. This is the graph of the exclusive-or function.
+For its ordinary tensor rank see~\cite[Theorem~5]{xor}. For the single
+product in \eqref{eq:problem}, the arithmetic of the six faces determines
+the first-order cost.
+
+\begin{theorem}\label{thm:binary}
+For $0<m\epsilon\le1/8$,
+\[
+ \Du(\epsilon)=\min\{d\ge1:\ d\ge\sqrt2/\epsilon,\
+                      d\equiv 2\text{ or }-2\pmod m\}.
+\]
+The formula holds for $\Dc$ as well if $m$ is odd. At each fixed
+$m\ge2$ we have
+\[
+ \lim_{\epsilon\downarrow0}\epsilon\Du=\sqrt2,\qquad
+ \begin{cases}
+ \displaystyle\lim_{\epsilon\downarrow0}\epsilon\Dc=\sqrt2
+       &\text{if $m$ is odd},\\[4pt]
+ \displaystyle\lim_{\epsilon\downarrow0}\epsilon^2\Dc=\tfrac34
+       &\text{if $m$ is even}.
+ \end{cases}
+\]
+For even $m$, $\epsilon\Dc/\Du$ tends to $3/(4\sqrt2)$.
+\end{theorem}
+\claim{BinaryBudget.binaryBudget}
+\claim{BinaryRounding.binary_rounding}
+\claim{BinaryLeading.binary_leading}
+\claim{BinaryEvenLeading.binary_even_leading}
+\claim{BinaryEvenLeading.binary_even_ratio}
+
+\subsection{The first energy level}
+Keep the integer arrays $A,U,F$ of Section~\ref{sec:lower}. Write
+$S=\sum_v F_v^2$, summing over the eight vertices. Feasibility
+requires $S\le4d^2\epsilon^2$.
+
+\begin{lemma}\label{lem:binary}
+Suppose $0<\epsilon\le1/12$. Every feasible $d$ satisfies
+$d\epsilon\ge\sqrt2$. If $4d^2\epsilon^2<11$, feasibility for a
+positive $d$ is equivalent to
+\[
+ d\epsilon\ge\sqrt2,\qquad d\equiv\pm2\pmod m .
+\]
+\end{lemma}
+\begin{proof}
+For a feasible denominator \eqref{eq:baseline} gives $d\ge6$.
+If $S\ge11$ the lower bound already follows. Suppose $S<11$.
+Each face has at least one nonzero entry of $F$, since otherwise
+the corresponding face of $U$ would have rank at most one, despite
+having determinant $\pm1$ modulo $m$.
+
+Take two nonzero entries $F_v,F_w$. Exchange a coordinate of $v,w$
+to get $v',w'$. Since $A$ is a product and $F\equiv-A\pmod d$,
+$F_vF_w\equiv F_{v'}F_{w'}\pmod d$. If the new product vanished,
+the old one would have absolute value at least $d$, and the distinct
+vertices $v,w$ would contribute at least $2d\ge12$ to $S$.
+Thus the support is closed under exchanging coordinates. Each bit
+value occurs in each position, so by two exchanges any prescribed
+triple occurs. All eight entries are nonzero integers. The bound
+$S<11$ now forces each to be $\pm1$ and $S=8$.
+\claim{BinaryLower.binary_residual}
+\claim{BinaryLower.binary_denominator_six}
+\claim{BinaryLower.binary_projections}
+\claim{BinaryLower.binary_full_support}
+\claim{BinaryRigidity.binary_units}
+
+On any face put $x,y$ for the two entries of $F$ at occupied
+vertices and $u,v$ for the other two. Expanding the zero determinant
+of the corresponding face of $A=dU-F$, with the occupied pair on
+the main diagonal, gives
+\begin{equation}\label{eq:face}
+ xy-uv=d\big(x+y-d+mK\big)\qquad\text{for some }K\in\Z .
+\end{equation}
+The left side has magnitude at most two, so it vanishes and
+$d\equiv x+y\pmod m$. Apply this to the three pairs of occupied
+vertices among $000,011,101$. Adding two sums and subtracting the
+third gives $d\equiv2F_{000}\equiv\pm2\pmod m$.
+\claim{BinaryRigidity.binary_signed_residue}
+\claim{BinaryRigidity.binary_rigidity}
+
+Conversely choose $\sigma\in\{1,-1\}$ so that
+$B=\sigma d-1\equiv1\pmod m$. Use
+$Z_{ijk}=\sigma B^{i+j+1-k}/d$. Since
+$B^2-1=\sigma d(B-1)$ is divisible by $md$, the exponent can be
+reduced modulo two. The two values are $\sigma/d$ at an unoccupied
+vertex and $1-\sigma/d$ at an occupied vertex, up to multiples
+of $m$. Thus $S=8$ and $d\epsilon\ge\sqrt2$ suffices.
+\end{proof}
+\claim{BinaryUpper.binary_signed_upper}
+\claim{BinaryLower.binary_sharp_lower}
+\claim{BinaryRounding.binary_feasible_iff}
+
+The first integer in the stated classes at or above $\sqrt2/\epsilon$
+is less than $\sqrt2/\epsilon+m$. For odd $m$ both classes are
+coprime to $m$. If $m\epsilon\le1/8$, this candidate and all smaller
+positive integers have $4d^2\epsilon^2<11$, since
+$4(\sqrt2+1/8)^2<11$. Also $\epsilon\le1/12$ in this range.
+Lemma~\ref{lem:binary} gives the rounding rule. The signed construction itself does not require the cutoff of eleven.
+Together with the lower bound it shows that the corresponding minima $D$ satisfy
+$\sqrt2\le\epsilon D<\sqrt2+m\epsilon$ for $0<\epsilon\le1/12$.
+\claim{BinaryBudget.binary_signed_coprime}
+\claim{BinaryBudget.binaryBudget_window}
+\claim{BinaryBudget.binary_small_window}
+\claim{BinaryLeading.binary_window}
+
+\subsection{An odd denominator at even modulus}
+Assume $m$ is even and $d$ is odd. The following argument applies
+without any upper bound on $\epsilon$.
+Call an occupied pair matched if the corresponding two entries of
+$F$ have equal parity. For a matched pair, \eqref{eq:face} gives
+$|xy-uv|\ge d$. Therefore the face contributes at least $2d$ to $S$.
+
+If the four occupied vertices can be partitioned into two matched
+pairs, their two faces are disjoint and $S\ge4d$. Otherwise three
+occupied vertices have the same parity. Write their entries as
+$x,y,z$. Their three faces meet at an unoccupied vertex with entry
+$W$. Denote the other unoccupied entries on these faces by $X,Y,Z$,
+so for example $|xy-ZW|\ge d$. Then
+\[
+ 4d\le4|xy-ZW|\le 2x^2+2y^2+4Z^2+W^2 .
+\]
+Summing over the three pairs counts every square at most four
+times. In either case
+\begin{equation}\label{eq:three}
+ S\ge3d,\qquad d\epsilon^2\ge3/4 .
+\end{equation}
+\claim{BinaryOddLower.binary_odd_energy}
+\claim{BinaryOddLower.binary_odd_lower}
+
+For the matching upper bound take an integer $a>0$ congruent to one
+modulo $m$ and $d=a^2$. Prescribe the residual
+\[
+ F_{011}=F_{101}=F_{110}=a,\qquad F_{111}=m,
+ \qquad F_v=0\quad\text{elsewhere}.
+\]
+We need a single integer product congruent to $dT-F$ modulo $md$.
+Modulo $m$ the desired array is the product supported at $000$ with
+value one. Modulo $d$, put $\kappa=a/m$ in $\Z/d\Z$ and
+$w=(\kappa,1)$. We have $\kappa^2=0$, and
+$-m\,w\otimes w\otimes w\equiv-F\pmod d$. The three terms linear
+in $\kappa$, after interchanging the two basis vectors, also occur in the familiar first-order expansion for the
+three-party $W$ tensor~\cite[Eq.~(8)]{vrana}. Here they are the only
+nonconstant terms that can survive modulo $a^2$. Since $\gcd(m,d)=1$,
+lift the three factors separately and divide their product by $d$.
+The integral correction exists by construction, and $S=3a^2+m^2$.
+\claim{BinaryCoprimeUpper.binary_coprime_upper}
+
+Take the first $a\equiv1\pmod m$ with
+$a\ge\sqrt{3/4}/\epsilon+m$. Then $4a^2\epsilon^2\ge3+4m^2\epsilon^2$
+and $4a^2\epsilon^2\ge1$, which imply $3a^2+m^2\le4a^4\epsilon^2$.
+Combining this construction with \eqref{eq:three} gives
+\[
+ \frac34\le\epsilon^2\Dc(\epsilon)
+       \le\left(\sqrt{3/4}+2m\epsilon\right)^2 .
+\]
+Taking limits and dividing by the unrestricted asymptotic finishes
+the proof of Theorem~\ref{thm:binary}.
+\claim{BinaryEvenLeading.binary_coprime_window}
+\claim{BinaryEvenLeading.binary_even_window}
+
+\subsection{The valuation of the actual minimum}
+Corollary~\ref{cor:prescribe} constructs a family of feasible
+denominators. The actual minimum can have quite different valuations.
+At $m=2$, every even $d\ge24$ satisfies
+\[
+ \Du(\sqrt2/d)=d .
+\]
+Indeed $2\sqrt2/d\le1/8$, and the rounding rule accepts $d$ itself.
+For each $K\ge1$, taking $d=2^K(2n+1)$ with arbitrarily large $n$
+shows that $v_2(\Du(\epsilon))=K$ at arbitrarily small positive
+tolerances. Thus the gcd with the modulus stabilizes even while
+the valuation takes every positive integer value repeatedly.
+\claim{BinaryOscillation.binary_realize_even}
+\claim{BinaryOscillation.binary_realize_valuation}
+\claim{BinaryOscillation.binary_oscillation}
 
 \section{Verification and scope}
 
 The references in blue give the file stem under \path{TongWorld/} and
 the Lean declaration name. The theorem statements for arbitrary finite
 abelian groups are in \path{AdditionRecords.lean}. The action formulation
-and the prime criterion are in \path{RecordDenominators.lean} and
-\path{RecordPrimes.lean}. With the pinned toolchain run
+and the gcd identity are in \path{RecordDenominators.lean} and
+\path{RecordGCD.lean}. For residue classes see \path{ClassExponent.lean}.
+The binary results are in \path{BinaryRounding.lean},
+\path{BinaryEvenLeading.lean} and \path{BinaryOscillation.lean}.
+With the pinned toolchain run
 \begin{verbatim}
 lake build TongWorld
 lake env lean scripts/KernelAudit.lean
@@ -638,15 +952,18 @@ in the paper are written for readers, with the formal statements and
 proofs in the accompanying library. AI tools assisted with derivations,
 formal proofs and exposition.
 
-The results give bounded positive multiples of the stated powers.
-They do not determine a limiting leading constant. The estimates for
-a general group allow dependence on the chosen integral matrix. Explicit
-bounds as $N$ grows for arbitrary abelian groups and the effect of allowing a sum of several
-products remain separate questions.
+For $N>2$ the two-sided bounds leave the leading constants open.
+For noncyclic groups the residue theorem covers $L\mid m$. The
+classification for general periods in that setting, uniform bounds
+as $N$ grows, and the effect of allowing sums of several products
+remain open here.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{11}
 \small
 \setlength{\itemsep}{3pt}
+\bibitem{pmns}
+Jean-Claude Bajard, Laurent Imbert and Thomas Plantard.
+\href{https://webusers.imj-prg.fr/~jean-claude.bajard/MesPublis/ARITH17b.pdf}{Arithmetic operations in the polynomial modular number system}. ARITH 17, 2005.
 \bibitem{conrad}
 Keith Conrad. \href{https://kconrad.math.uconn.edu/articles/groupdet.pdf}{The origin of representation theory}. Theorem~2 and pp.~5--6.
 \bibitem{couveignes}
@@ -666,6 +983,14 @@ Willy Nilsson. Simultaneous tensor cuts through logarithmic order.
 \bibitem{atg}
 OpenAI. Arithmetic tensor geometry.
 \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Preprint source}, December 2026.
+\bibitem{xor}
+Petr Savick\'y and Ji\v r\'i Vomlel.
+\href{https://www.kybernetika.cz/content/2007/5/747/paper.pdf}{Exploiting tensor rank-one decomposition in probabilistic inference}.
+Kybernetika 43 (2007), 747--764.
+\bibitem{vrana}
+P\'eter Vrana and Matthias Christandl.
+Asymptotic entanglement transformation between W and GHZ states.
+\href{https://arxiv.org/abs/1310.3244}{arXiv 1310.3244}.
 \bibitem{merge}
 Tong Zhang. Denominator costs for cyclic addition and low-rank cuts
 under divisible errors. \href{https://github.com/tongmd/tongWorld/blob/main/paper/verified/ArithmeticMerge.pdf}{Companion paper}, Section~4.
