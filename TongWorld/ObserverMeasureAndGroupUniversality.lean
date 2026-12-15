@@ -28,7 +28,7 @@ noncomputable def kappa : ℝ :=
   ((derangements Γ Ω).card : ℝ) / (Fintype.card Γ : ℝ)
 
 omit [Fintype Γ] [DecidableEq Γ] in
-private theorem fixCount_one : fixCount Ω (1 : Γ) = Fintype.card Ω := by
+theorem fixCount_one : fixCount Ω (1 : Γ) = Fintype.card Ω := by
   simp [fixCount]
 
 omit [DecidableEq Γ] in
@@ -315,7 +315,7 @@ noncomputable def groupCriticalEpisodes (κ t : ℝ) (n : ℕ) : ℕ :=
 noncomputable def groupCriticalTrimerFugacity (κ t : ℝ) (n : ℕ) : ℝ :=
   (1 - κ / (n : ℝ)^3) ^ groupCriticalEpisodes κ t n / 3
 
-private theorem group_fugacity_limit {κ : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1) (t : ℝ) :
+theorem group_fugacity_limit {κ : ℝ} (hκ : 0 < κ) (hκ₁ : κ ≤ 1) (t : ℝ) :
     Tendsto (fun n : ℕ => (n : ℝ) * groupCriticalTrimerFugacity κ t n) atTop
       (nhds (Real.exp (-t) / 3)) := by
   let p (n : ℕ) : ℝ := κ / (n : ℝ) ^ 3
@@ -1083,7 +1083,7 @@ private theorem cycle_in_modular_is_triangle {R E : V → V → Prop} {m L : ℕ
       · exact ⟨1,rfl⟩
       · exact ⟨2,rfl⟩
 
-private theorem cycle_cover_triangle_card {I : Type*} [Fintype I] {L : I → ℕ}
+theorem cycle_cover_triangle_card {I : Type*} [Fintype I] {L : I → ℕ}
     {R E : V → V → Prop} {m : ℕ} (hmod : ModularTournament E m)
     (hR : ∀ u v, R u v → E u v) (b : (Σ i, Fin (L i+1)) ↪ V)
     (hcut : IsFeedbackVertexSet R (Finset.univ.map b))

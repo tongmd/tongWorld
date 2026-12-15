@@ -25,6 +25,7 @@ jobs:
           build: false
           test: false
           lint: false
+      - run: python3 scripts/check-note-references.py
       - run: bash scripts/check-lean.sh
       - uses: actions/upload-artifact@v4
         with:
@@ -52,6 +53,8 @@ jobs:
             OrderSelection.tex
             ConfigurationStatisticalMechanics.tex
             TongWorld.tex
+            verified/ArithmeticMerge.tex
+            verified/TournamentWindow.tex
       - uses: actions/upload-artifact@v4
         with:
           name: TongWorld-papers
@@ -61,6 +64,8 @@ jobs:
             build/latex-intermediates/OrderSelection.pdf
             build/latex-intermediates/ConfigurationStatisticalMechanics.pdf
             build/latex-intermediates/TongWorld.pdf
+            build/latex-intermediates/ArithmeticMerge.pdf
+            build/latex-intermediates/TournamentWindow.pdf
   hierarchical-experiments:
     runs-on: ubuntu-latest
     steps:

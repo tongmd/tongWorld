@@ -7,13 +7,13 @@
         "stem": "TongWorld",
         "code": 0,
         "pages": 134,
-        "pdf_sha256": "691b314240506868418ce36ce7d813f8af399355e2b640ff49ec6cd80ae8796d",
+        "pdf_sha256": "bd9902bb96cc77b9fde14fa154d1a44ab5233113652a1f9c6ba68e2031643dce",
         "source_inputs": {
-          "TongWorld.tex": "a7533eb72e30055c3327c38ca6043c7713965ae7eb5c192cb00dec80435e13d0",
+          "TongWorld.tex": "7f7c4bb056e123bd058647fc6d82083416993421c006522ac8ea561ab250d990",
           "derivations/analytic-clocks-geometry.tex": "37555cbfe44e92812062f68aa08e80522fefab04ec971edbece0a5aa116be0cd",
           "derivations/chsh-realization.tex": "8d0d49d82743fbae02151b7e523aa58b4151898424b7813562c2a50f0bf27099",
           "derivations/computational-countermodels.tex": "917090b97fb724b5a22b0352e113ded3ebe5ec6e669198c705c4600cee5d5420",
-          "derivations/continuous-fields-metric.tex": "204fb97d3948b1792618e183bfab6d9accdfc0a40a07a202111423b9a9457ef0",
+          "derivations/continuous-fields-metric.tex": "c74194964b602f003727b3756a863e9e14d34baca8c7f626f9241c287213012b",
           "derivations/continuum-reconstructions.tex": "0535dab89386b7db66fcc49828d97136bfefad330ccdcf61ad591cbb783e0d6f",
           "derivations/continuum-resolvent.tex": "7f7951afe90888f6bc4d9475037bf1c6df0f157aac3a3e32f1fadc0d9312f195",
           "derivations/eikonal-rays.tex": "200791ecbe0aec1936f8ba6df140bf7987de96b5ec13cf39534af9c36baf834c",
@@ -53,8 +53,8 @@
         },
         "warnings": [
           "Underfull \\hbox (badness 4181) in paragraph at lines 1633--1633",
-          "Underfull \\hbox (badness 10000) in paragraph at lines 1714--1715",
-          "Underfull \\hbox (badness 1742) in paragraph at lines 1715--1716"
+          "Underfull \\hbox (badness 10000) in paragraph at lines 1716--1717",
+          "Underfull \\hbox (badness 1742) in paragraph at lines 1717--1718"
         ],
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
@@ -92,9 +92,9 @@
         "stem": "OrderSelection",
         "code": 0,
         "pages": 31,
-        "pdf_sha256": "c245bb62dcfd095cab7420bd6f4a980ed197b0aa0e36cad1d21eecf2c381fd44",
+        "pdf_sha256": "37a5bb09153350ce51f703d6813b2d776cae1d167b304484da1e6cdcedbec8ef",
         "source_inputs": {
-          "OrderSelection.tex": "f76f89197e156d03359bb5f34b5405ec21105030dacdc2b5f5f5d97bcfb44869",
+          "OrderSelection.tex": "521203dbf72e8017ef5f08264b89d95e732633125b8d26b873c177ee490cbc19",
           "figures/fig1_crystallization_mechanism.pdf": "8e15587c28689377a857f4713dface8a83e94890ecc550724cf4ea695e309c7a",
           "figures/fig2_statmech_eos_scaling.pdf": "1592d503cc5538bb3dcce9c44bc8127ab5b440ad9e9fa499935f9fff5717514b",
           "figures/fig3_cross_model_universality.pdf": "261c0701aaeb7560918e675ed494323eb18114d209e029f4aac379f89a466750",
@@ -104,7 +104,7 @@
           "figures/modular_hierarchy_phase_transition.pdf": "cd28a737e9cb87c434f65cbad0cbbac53ff76fe089e37ee89584b264083a2dd7"
         },
         "warnings": [
-          "Underfull \\hbox (badness 3375) in paragraph at lines 75--75"
+          "Underfull \\hbox (badness 3375) in paragraph at lines 77--77"
         ],
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
@@ -131,15 +131,43 @@
         "pages_with_text_outside_crop": [],
         "all_fonts_embedded": true
       }
+    ],
+    "proof_notes": [
+      {
+        "stem": "TournamentWindow",
+        "source_inputs": {
+          "verified/TournamentWindow.tex": "2dc7ce5d21e6824f3cd8e42ee3951f9c6f06936d8b069c1ba8a57417bbff9832"
+        },
+        "code": 0,
+        "pages": 7,
+        "pdf_sha256": "99799794dd7b9db6425d95d825dcaa4c3b31a6c829fde6d8c8697706ce2e9a98",
+        "all_fonts_embedded": true,
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "warnings": []
+      },
+      {
+        "stem": "ArithmeticMerge",
+        "source_inputs": {
+          "verified/ArithmeticMerge.tex": "698309a1cfe4e430663375cde2211cdf94a1319b89d8c8e6c791d440dc0e65ef"
+        },
+        "code": 0,
+        "pages": 4,
+        "pdf_sha256": "15bc5dd8ff2364ddab47dcac4cad6e103f1449325a1cd769e50fc441333000d0",
+        "all_fonts_embedded": true,
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "warnings": []
+      }
     ]
   },
-  "updated_utc": "2026-12-12T04:33:41.827141+00:00",
+  "updated_utc": "2026-12-15T12:12:15Z",
   "lean": {
     "status": "passed",
-    "public_theorems": 1539,
-    "modules": 188,
-    "kernel_theorems": 4131,
-    "safe_declarations": 5230,
+    "public_theorems": 1852,
+    "modules": 222,
+    "kernel_theorems": 4923,
+    "safe_declarations": 6225,
     "dependencies": 9,
     "toolchain": "leanprover/lean4:v4.19.0",
     "compiler": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
@@ -154,13 +182,21 @@
       "propext"
     ],
     "source_policy": "No authored axiom, unsafe declaration or proof placeholder detected by the project check.",
-    "source_manifest_sha256": "fea7e2e3cd495c2eb47ae15ff89d1b6f55b52775759e321963b699a55953a8f2",
+    "source_manifest_sha256": "88438cc21479dc455d5eb5fc8c5c0b18d0b5bdc0772ee185a30b3385cbdd8fe1",
     "evidence_sha256": {
-      "current-lean-build.log": "43c711c865ed641dc30814ef83f3b089c344c49cd9d9b155f8345ef5e3a172d0",
-      "current-proof-source-hashes.json": "fea7e2e3cd495c2eb47ae15ff89d1b6f55b52775759e321963b699a55953a8f2",
-      "current-axioms.log": "c9feb70e9e489c9369c3ffe2fd4fcfa7fc626fac975e38716bc87e7e2c5c322a",
-      "current-kernel-audit.log": "2618a068e99680d97f8764f7f29adb2e0274e0624541bb3fd83715598a3fd1d4",
+      "current-lean-build.log": "aee052fca531aeba0c2caeed67d6d3b5963a76c3ac063fc866d2338847923b82",
+      "current-proof-source-hashes.json": "88438cc21479dc455d5eb5fc8c5c0b18d0b5bdc0772ee185a30b3385cbdd8fe1",
+      "current-axioms.log": "46ddb3ba059432b835dc0a6fcff331d00670bd65f471c0089840dd4f9a32f795",
+      "current-kernel-audit.log": "3090e3e9b4b7aab87dfd36a29de800e4eed31f2c8587fa2b5a393139e672689f",
       "current-dependency-integrity.json": "255ac509ba822f1f3497aeb85c88e82a2ef9b020e226ad5b7677c10cb8a4e0b2"
-    }
+    },
+    "commands": [
+      "python3 scripts/theorem-inventory.py",
+      "python3 scripts/theorem-inventory.py --check-source-policy",
+      "LEAN_NUM_THREADS=2 lake build TongWorld",
+      "lake env lean -j1 scripts/KernelAudit.lean",
+      "lake env lean -j1 scripts/PublicAudit.lean"
+    ],
+    "public_audit": "Batch reverse dependency traversal for the #print axioms targets in Audit.lean. Compared by theorem and axiom set to all 1539 previous public audit records before extending the inventory."
   }
 }

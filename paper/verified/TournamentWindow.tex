@@ -1,0 +1,389 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,booktabs,tabularx,array,placeins}
+\linespread{1.095}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={A Poisson Window for Three-Vertex Components in Labelled Tournaments},
+  pdfauthor={Tong Zhang}}
+\newcommand{\HC}{\mathcal H}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Expect}{\mathbb E}
+\newcommand{\DAG}{\mathrm{DAG}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\decl}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\lean}[2]{\par\noindent\textcolor{link}{\texttt{#1.lean}}\quad #2}
+\newenvironment{sources}{\par\vfill\smallskip\hrule\smallskip
+  \begingroup\footnotesize\raggedright\setlength{\parskip}{2pt}}{\par\endgroup}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\title{\bfseries A Poisson Window for Three-Vertex\\Components in Labelled Tournaments}
+\author{Tong Zhang}
+\date{\small Lean 4 proof note}
+\begin{document}
+\maketitle
+
+\noindent
+Draw a uniform loopless tournament \(G\) on \(n\ge 1\) labelled vertices and hold it fixed.
+In each episode every vertex \(v\) independently draws a uniform parent \(p(v)\) from all
+\(n\) vertices, including itself. Activate \(p(v)\to v\) if that arc belongs to \(G\).
+Let \(c(G,p)\) count the directed cycles of active arcs. Write \(\TT_n\) for all such
+tournaments. For \(0<\kappa\le 1\) and \(N\) independent episodes set
+\[
+ F_\kappa(G)=\Expect_p(1-\kappa)^{c(G,p)},\qquad
+ \Prob_{n,N}^{\kappa}(A)=
+ \frac{\sum_{G\in A}F_\kappa(G)^N}{\sum_{G\in\TT_n}F_\kappa(G)^N}.
+\]
+We use \(0^0=1\). The identity parent map activates no arcs, so \(0<F_\kappa\le1\).
+Section~\ref{sec:equations} gives examples of these weights from constraints on vertex labels.
+
+Let \(\HC_m\) consist of tournaments with exactly \(m\) directed triangles, all pairwise
+vertex-disjoint. Put \(\HC=\bigcup_{m\ge0}\HC_m\). Acyclicity is the event
+\(\DAG=\HC_0\). For every \(G\), let \(C_3(G)\) count its strongly connected
+components with exactly three vertices.
+
+\begin{theorem}\label{thm:main}
+Take any sequence \(0<\kappa_n\le 1\) and fix \(t\in\mathbb R\). With natural
+logarithms and \(\lfloor x\rfloor_+=\max\{0,\lfloor x\rfloor\}\), put
+\[
+ N_n(t;K)=\left\lfloor\frac{n^3}{K}(\log n+t)\right\rfloor_+
+ \quad(K>0),\qquad \mu=\frac{e^{-t}}{3}.
+\]
+Under \(\Prob_{n,N_n(t;\kappa_n)}^{\kappa_n}\), as \(n\to\infty\), for each fixed \(m\in\mathbb N\),
+\[
+ \Prob(\HC)\to1,\qquad \Prob(\HC_m)\to e^{-\mu}\frac{\mu^m}{m!},
+ \qquad \Prob(\DAG)\to e^{-\mu}.
+\]
+Moreover \(d_{\TV}(\mathcal L(C_3),\Pois(\mu))\to0\), even if \(\kappa_n\to0\).
+\end{theorem}
+
+\begin{sources}
+The references below each section name files in \decl{TongWorld/} and declarations
+in the namespace \decl{TongWorld.TemporalSelection}.
+\lean{NoisyTournamentWindow}{\decl{tournament_score_mem_Ioc}}
+\lean{TournamentPosterior}{\decl{acyclicEvent_eq}, \decl{tournament_posterior_limits}}
+\lean{TournamentTV}{\decl{tournament_trimer_count_tv}}
+\end{sources}
+
+\newpage
+\section{Local equations}\label{sec:equations}
+In the signed experiment, each vertex draws a fresh independent fair bit \(b_v\),
+independently of the parents. An episode succeeds at zero repair budget precisely
+when the simultaneous Boolean equations
+\[
+ x_v=\begin{cases}
+ x_{p(v)}\oplus b_v & \text{if }p(v)\to v\text{ is active},\\
+ b_v & \text{otherwise}
+ \end{cases}
+\]
+have a solution. Composing the signs around a cycle gives a uniform permutation of the two bits.
+Exactly one of the two permutations has a fixed point. The cycles have disjoint vertex sets since each vertex has at most one active
+incoming arc. Once the cycle values are chosen, the other equations determine
+all remaining values. Thus the conditional success probability given \(p\) is
+\(2^{-c(G,p)}\). Conditioning on success in every episode gives the law of
+Theorem~\ref{thm:main} with \(\kappa=1/2\) and
+\(N=\lfloor 2n^3(\log n+t)\rfloor_+\).
+
+For a finite group \(\Gamma\) acting transitively on a finite set \(\Omega\) with
+\(|\Omega|\ge2\), fix \(o\in\Omega\). Draw independent uniform \(g_v\in\Gamma\)
+in place of the bits. Use \(x_v=g_v\cdot x_{p(v)}\) on active arcs and
+\(x_v=g_v\cdot o\) otherwise. Let \(X\) be the number of simultaneous solutions.
+For a real \(\alpha<1\) the episode contributes weight \(X^\alpha\) if \(X>0\)
+and zero if \(X=0\). Only feasibility matters at \(\alpha=0\). Define
+\[
+ f(g)=|\Fix_\Omega(g)|,\qquad
+ B_\alpha=\frac{1}{|\Gamma|}\sum_{g:\,f(g)>0} f(g)^\alpha,\qquad
+ \kappa(\alpha)=1-B_\alpha .
+\]
+
+On each cycle, composition in cyclic order gives a group element. Each of its
+fixed points determines one consistent assignment to that cycle. Hence \(X\)
+is the product of the corresponding fixed-point counts. The cycle products are
+independent and uniform conditional on the parents, since each involves a separate
+set of uniform labels. Averaging the episode weight gives \(B_\alpha^{c(G,p)}\)
+conditional on \(p\), and \(F_{\kappa(\alpha)}(G)\) after averaging over \(p\).
+
+Transitivity gives \(B_1=1\). The identity fixes at least two points, so
+\(0<B_\alpha<1\) for \(\alpha<1\). Thus Theorem~\ref{thm:main} applies with
+\(\kappa_n=\kappa(\alpha_n)\) for any \(\alpha_n<1\). The signed experiment
+uses the two permutations \(x\mapsto x\oplus b\), reference \(0\), and \(\alpha=0\).
+This identifies the zero-budget repair score with the group score.
+
+\begin{sources}
+\lean{SignedTournamentWindow}{\decl{signed_repair_iff}, \decl{signed_score_identity}, \decl{kappa_bool}, \decl{signed_score_as_cycle_moment}, \decl{signedPosterior_eq}, \decl{signed_posterior_limits}}
+\lean{ObserverMeasureAndGroupUniversality}{\decl{cycle_monodromy_uniform_in_group}, \decl{group_cycle_fixed_point_count}, \decl{numFixedPoints_eq_cycle_product}, \decl{graph_alpha_measure_given_parents}, \decl{cycleMeasureFactor_one}, \decl{cycleMeasureFactor_lt_one_of_lt_one}}
+\lean{UnifiedCriticalWindow}{\decl{observerAlphaScore_eq_parent_cycle_moment}, \decl{ambientAlphaScore_eq_observerAlphaScore}, \decl{kappaEff_zero}, \decl{kappaEff_pos_lt_one_of_lt_one}}
+\lean{SharpTournamentWindow}{\decl{actionPosterior_eq}, \decl{action_posterior_limits}}
+\end{sources}
+
+\newpage
+\section{Labelled renewal}\label{sec:renewal}
+Fix \(n,N,\kappa\). To remove a component from a tournament we must retain
+the original parent sampling space. For \(0\le k\le n\) and \(G\in\TT_k\), let
+\(F_{n,\kappa}(G)\) use the same cycle score with each of the \(k\) vertices
+drawing from all \(n\) labels. A choice outside the \(k\) labels is inactive.
+For \(k=n\) this recovers \(F_\kappa\). Define
+\[
+ a_k=\frac{1}{k!}\sum_{G\in\TT_k} F_{n,\kappa}(G)^N,\qquad
+ w_s=\frac{1}{s!}\sum_{\substack{G\in\TT_s\\G\ {\rm strongly\ connected}}}
+ F_{n,\kappa}(G)^N .
+\]
+Each nonempty tournament has a unique source strongly connected component.
+For a source of size \(s\) we choose its labels in \(\binom{k}{s}\) ways, its
+strongly connected tournament, and the tournament on the remaining labels.
+Every arc between the two parts points out of the source. These data reconstruct
+the original labelled tournament uniquely.
+
+An active cycle cannot cross this cut. The two internal cycle counts use independent
+parent draws, so the scores multiply. Dividing the labelled sum by \(k!\)
+absorbs \(\binom{k}{s}\) into the two factorials. We obtain
+\begin{equation}\label{eq:renewal}
+ a_0=1,\qquad a_k=\sum_{s=1}^k w_s a_{k-s}\qquad(1\le k\le n).
+\end{equation}
+The first weights, whenever their sizes fit, are
+\[
+ w_1=1,\qquad w_2=0,\qquad
+ w_3=z=\frac13(1-\kappa/n^3)^N.
+\]
+There are two strongly connected orientations on three labels. Each has one
+cycle which activates with probability \(n^{-3}\), giving the factor \(2/3!\).
+
+On \(\HC_m\) every component is a singleton or a cyclic triple. Indeed, any
+component of size at least four contains overlapping triangles. Each triangle
+lies in one component, so \(C_3=m\) on \(\HC_m\). Removing the first component
+now gives Pascal's recursion, with \(m\) triples among \(n-2m\) components.
+The resulting mass, taken as zero when \(3m>n\), is
+\begin{equation}\label{eq:class}
+ \frac{1}{n!}\sum_{G\in\HC_m} F_\kappa(G)^N
+   =\binom{n-2m}{m}z^m.
+\end{equation}
+
+\begin{sources}
+\lean{UnifiedCriticalWindow}{\decl{tournament_unique_source_scc}}
+\lean{SourceDecomposition}{\decl{sourceDecomposition}, \decl{source_renewal_labelled}, \decl{source_renewal}}
+\lean{ParentFactorization}{\decl{active_count_join}, \decl{ambient_score_factor}}
+\lean{TournamentWindow}{\decl{tournamentWeight_join}, \decl{tournamentPartition_empty}, \decl{tournamentPartition_recurrence}}
+\lean{SmallComponents}{\decl{strongWeight_one}, \decl{strongWeight_two}, \decl{strongWeight_three}}
+\lean{TournamentRigidity}{\decl{scc_size_ge_four_has_overlapping_triangles}, \decl{modularTournament_no_giant_scc}, \decl{modularTournament_scc_depth}}
+\lean{ModularEnumeration}{\decl{sourceJoin_modular_iff}, \decl{weighted_modular_enumeration}}
+\lean{TournamentPosterior}{\decl{modularClass_partition}, \decl{modularEvent_partition}}
+\end{sources}
+
+\newpage
+\section{Large components}\label{sec:tail}
+For \(G\in\TT_s\), \(s\le n\), let \(h\) count all its directed triangles and set
+\(p_*=\kappa/n^3\). Each triangle requires three specified parent choices.
+Two distinct triangles sharing a vertex cannot both activate, since active
+cycles are vertex-disjoint. Two disjoint triangles activate together with
+probability \(n^{-6}\). A parent map activating any triangle loses at least
+\(\kappa\) in score. The two-term inclusion-exclusion bound gives
+\begin{equation}\label{eq:all}
+ F_{n,\kappa}(G)
+ \le 1-\kappa\left(\frac{h}{n^3}-\frac{\binom h2}{n^6}\right)
+ \le 1-\frac{11}{12}h p_* .
+\end{equation}
+Here \(h\le\binom{s}{3}\le n^3/6\). Thus the factor \(11/12\) holds even when
+many triangles share vertices.
+
+Order the vertices \(v_1,\ldots,v_s\) by nondecreasing outdegree \(d_i\).
+Record \(B=\{(i,j):i<j,\ v_i\to v_j\}\) and \(L(B)=\sum_{(i,j)\in B}(j-i)\).
+Let \(D_k=\sum_{i\le k}d_i-\binom{k}{2}\) count the arcs from the first \(k\)
+vertices to the rest. Each recorded arc crosses \(j-i\) cuts, giving
+\(L(B)=\sum_{k=1}^{s-1}D_k\). For strong connectivity each \(D_k\ge1\) when
+\(1\le k<s\), hence \(L(B)\ge s-1\).
+
+Counting the transitive triples by their source gives
+\(h=\binom{s}{3}-\sum_i\binom{d_i}{2}\). Summation by parts yields
+\[
+ 2h-L(B)=\sum_{k=1}^{s-1}D_k(d_{k+1}-d_k)\ge0 .
+\]
+Thus \eqref{eq:all} implies \(F_{n,\kappa}(G)^N\le q^{L(B)}\) whenever
+\(q\ge\exp(-11Np_*/24)\). Assume also \(2eq<1\), which holds eventually for the choice below.
+A sorting permutation and \(B\) recover all arcs, even with ties. Summing over
+permutations cancels the \(s!\) in \(w_s\). For \(4\le s\le n\),
+\[
+ w_s\le\sum_{B:\,L(B)\ge s-1}q^{L(B)}
+ \le (2q)^{s-1}\prod_{i<j}(1+2^{-(j-i)})
+ \le (2q)^{s-1}e^s.
+\]
+The last step uses \(\sum_{i<j}2^{-(j-i)}\le s\). The geometric series gives
+\[
+ S=\sum_{s=4}^n w_s\le e\,\frac{(2eq)^3}{1-2eq}.
+\]
+At \(N=N_n(t;\kappa_n)\), the floor gives \(Np_*\ge\log n+t-1\).
+Take \(q=\exp[-11(\log n+t-1)/24]\). Eventually \(2eq<1\), and
+\(nq^3=e^{11(1-t)/8}n^{-3/8}\). Thus \(nS\to0\).
+
+\begin{sources}
+\lean{UnifiedCriticalWindow}{\decl{ambient_triangle_mass}, \decl{ambientAlphaScore_triangle_bonferroni_bound}}
+\lean{ExactCriticalWindow}{\decl{tournament_triangle_count_score_formula}, \decl{backSpan_eq_sum_landau}, \decl{strongly_connected_backSpan_ge}, \decl{landau_span_identity}, \decl{landau_span_le_two_triangles}, \decl{span_tail_chernoff_bound}}
+\lean{StrongComponentTail}{\decl{all_triangles_score}, \decl{score_pow_span}, \decl{strongWeight_span_bound}, \decl{largeWeight_geometric_bound}, \decl{largeWeight_vanishes}}
+\end{sources}
+
+\newpage
+\section{Poisson limit}\label{sec:poisson}
+We finish the proof of Theorem~\ref{thm:main}. Let \(Z_k\) denote the mass from
+singleton and triple components, with the same \(z\) for every \(k\le n\).
+Summing \eqref{eq:class} gives
+\[
+ Z_k=\sum_{0\le m\le k/3}\binom{k-2m}{m}z^m.
+\]
+The recurrence for \(Z_k\) keeps only \(s=1,3\) in \eqref{eq:renewal}.
+The discarded contribution at step \(k\) is at most \(S\max_{j<k}a_j\).
+Induction in \eqref{eq:renewal} gives \(a_k\le(1+z+S)^k\). Subtracting
+the two recurrences and inducting again bounds \(a_k-Z_k\) by
+\(kS(1+z+S)^k\). In particular,
+\[
+ 0\le a_n-Z_n\le nS\exp\bigl(n(z+S)\bigr).
+\]
+
+Write \(A=\log n+t\), \(p_*=\kappa_n/n^3\), and \(N=N_n(t;\kappa_n)\).
+Eventually \(A\ge0\) and \(p_*\le1/2\). The two errors satisfy
+\[
+ |A-Np_*|\le p_*,\qquad |\log(1-p_*)+p_*|\le2p_*^2.
+\]
+Since \(Np_*^2\le A/n^3\), we obtain
+\(\log n+N\log(1-p_*)\to-t\), hence \(nz\to\mu\). Each fixed \(m\) term of
+\(Z_n\) tends to \(\mu^m/m!\) and is bounded by \((nz)^m/m!\).
+Boundedness of \(nz\) supplies a summable majorant, so \(Z_n\to e^\mu\).
+Section~\ref{sec:tail} gives \(nS\to0\), hence \(a_n\to e^\mu\).
+Dividing the masses of \(\HC_m,\HC,\HC_0\) by \(a_n\) proves the event limits.
+
+Let \(C\) be any nonnegative integer count equal to \(m\) on \(\HC_m\). Write
+\(P_m=\Prob(C=m)\), \(Q_m=e^{-\mu}\mu^m/m!\). Since \(P_m\ge\Prob(\HC_m)\),
+the overlap \(\min(P_m,Q_m)\) converges to \(Q_m\) for each \(m\).
+Dominated convergence with majorant \(Q_m\) gives
+\[
+ d_{\TV}(P,Q)=\frac12\sum_{m\ge0}|P_m-Q_m|
+ =1-\sum_{m\ge0}\min(P_m,Q_m)\longrightarrow0 .
+\]
+This proves the assertion for \(C_3\). The same argument applies to the total
+triangle count, maximum number of disjoint triangles, number of nonsingleton
+components, and minimum number of vertex deletions needed for acyclicity.
+
+\begin{sources}
+\lean{UnifiedCriticalWindow}{\decl{renewal_excess_bound}}
+\lean{RenewalTransfer}{\decl{finite_renewal_excess_bound}, \decl{group_fugacity_limit_varying}, \decl{critical_renewal_poisson_limits}}
+\lean{ExactCriticalWindow}{\decl{hardTrimer_coefficient_poisson_limit}, \decl{hardTrimerZ_poisson_limit}}
+\lean{TournamentWindow}{\decl{criticalPartition_limit}}
+\lean{TournamentPosterior}{\decl{modularClass_limit}, \decl{modularEvent_limit}, \decl{tournament_posterior_limits}}
+\lean{TournamentTV}{\decl{countTotalVariation_of_lower}, \decl{tournament_count_tv}, \decl{trimer_count_on_modular}, \decl{triangle_count_on_modular}, \decl{triangle_packing_on_modular}, \decl{nontrivial_scc_count_on_modular}, \decl{feedback_number_on_modular}}
+\end{sources}
+
+\newpage
+\section{Fallible records}\label{sec:records}
+Given \(G\), let the clean episodes be independent Bernoulli trials with success
+probability \(F=F_{\kappa_n}(G)\). Conditional on their outcomes, record a
+positive result independently for each episode with probability
+\(u_n\) on success and \(v_n\) on failure, where \(0\le v_n<u_n\le1\).
+The signed test in Section~\ref{sec:equations} is one example.
+The likelihood of \(N\) positive records is
+\[
+ [u_nF+v_n(1-F)]^N
+ =u_n^N[1-\rho_n(1-F)]^N,\qquad
+ \rho_n=1-\frac{v_n}{u_n}.
+\]
+The normalizing sum is positive. The common factor \(u_n^N\) cancels. In the
+separate case \(v_n=u_n>0\) the posterior is uniform for every \(N\).
+
+\begin{theorem}\label{thm:noisy}
+For \(0<\kappa_n\le1\) and \(0<\rho_n\le1\) as above, take
+\(N=N_n(t;\rho_n\kappa_n)\) with \(t\) fixed. Under the positive-record
+posterior all the limits in Theorem~\ref{thm:main} hold with the same
+\(\mu=e^{-t}/3\). Both \(\rho_n\) and \(\kappa_n\) may tend to zero.
+\end{theorem}
+
+For \(x,\rho,\sigma\in[0,1]\), integers \(M,N\ge0\) and \(D>0\), we use
+\begin{equation}\label{eq:compare}
+ \sigma N+D\le\rho M
+ \quad\Longrightarrow\quad
+ (1-\rho x)^M\le(1-\sigma x)^N+e^{-D}.
+\end{equation}
+Indeed, the left power is at most \(e^{-\rho Mx}\). If \(\rho Mx\ge D\)
+this suffices. Otherwise \(\sigma N<\rho M(1-\sigma x)\), so \(1-\sigma x>0\)
+and \(N\log(1-\sigma x)\ge-N\sigma x/(1-\sigma x)\ge-\rho Mx\).
+
+Let \(R_n(r,s;A)\) be the sum over \(G\in A\) of
+\([1-r(1-F)]^{N_n(s;r\kappa_n)}/n!\). For fixed \(s<t\) and any
+\(0<r,r'\le1\), possibly varying with \(n\), eventually
+\[
+ rN_n(t;r\kappa_n)-r'N_n(s;r'\kappa_n)
+ \ge n^3(t-s)/\kappa_n-1\ge n^2+n .
+\]
+Apply \eqref{eq:compare} with \(x=1-F\) and \(D=n^2+n\). Since
+\(|\TT_n|/n!\le e^{n^2}\), the total error is at most \(e^{-n}\).
+For each fixed \(\delta>0\) this gives, eventually,
+\[
+ R_n(1,t+\delta;A)-e^{-n}\le R_n(\rho_n,t;A)
+ \le R_n(1,t-\delta;A)+e^{-n}.
+\]
+For \(A=\TT_n,\HC,\HC_m\) the clean mass limits from
+Section~\ref{sec:poisson} are continuous in \(t\). Letting \(\delta\) decrease
+to zero proves the same limits for \(R_n(\rho_n,t;A)\). Divide by the full
+mass and apply the overlap argument to obtain Theorem~\ref{thm:noisy}.
+
+\begin{sources}
+\lean{FallibleRecords}{\decl{positive_record_ratio}, \decl{fallible_power_comparison}, \decl{fallible_record_partition_limit_varying}, \decl{fallible_record_posterior_limit}}
+\lean{NoisyTournamentWindow}{\decl{positive_tournament_mass_pos}, \decl{positive_tournament_equal_record_prior}, \decl{noisy_tournament_event_limit}, \decl{noisy_tournament_poisson_limits}}
+\lean{TournamentTV}{\decl{noisy_tournament_count_tv}, \decl{noisy_tournament_trimer_count_tv}}
+\end{sources}
+
+\newpage
+\section{Burnside drift}\label{sec:drift}
+For the clean weights, Theorem~\ref{thm:main} also holds if the offset varies
+as \(t_n\to t\). Each unnormalized weight decreases weakly as the offset
+increases. Thus the mass at \(t_n\) lies between the masses at \(t+\delta\)
+and \(t-\delta\) for all sufficiently large \(n\). Continuity gives the same
+limits for the full and restricted masses. Taking ratios and repeating the
+overlap argument gives the moving-offset assertion.
+
+The acyclic mass divided by \(n!\) equals one at every offset, by
+\eqref{eq:class} with \(m=0\). Its posterior probability therefore increases
+weakly with the offset. Comparing with fixed offsets shows that this probability
+tends to one for \(t_n\to+\infty\) and to zero for \(t_n\to-\infty\).
+
+Now fix the transitive action from Section~\ref{sec:equations}. Write
+\(\alpha_n=1-\varepsilon_n\) with \(\varepsilon_n>0\), \(\varepsilon_n\to0\)
+and \(\varepsilon_n\log n\to\ell\in\mathbb R\). The two constants are
+\[
+ H=\frac{1}{|\Gamma|}\sum_{g:\,f(g)>0} f(g)\log f(g),\qquad
+ M_2=\frac{1}{|\Gamma|}\sum_{g:\,f(g)>0} f(g)(\log f(g))^2 .
+\]
+The identity term gives \(H>0\). For each \(f(g)>0\), expand
+\(f(g)\exp[-\varepsilon_n\log f(g)]\) to second order in \(\varepsilon_n\).
+Summing over the finite group and using Burnside's average \(B_1=1\) gives
+\[
+ \kappa_n=1-B_{1-\varepsilon_n},\qquad
+ \frac{H\varepsilon_n-\kappa_n}{\varepsilon_n^2}\longrightarrow\frac{M_2}{2}.
+\]
+Suppose we use \(K_n=H\varepsilon_n\) to choose the episode count while
+retaining the true penalty \(\kappa_n\) in \(F_{\kappa_n}\). Even with the
+floor, \(N_n(t;K_n)=N_n(u_n;\kappa_n)\) exactly, where
+\[
+ u_n=\frac{\kappa_n}{K_n}(\log n+t)-\log n
+ \longrightarrow t_*=t-\frac{\ell M_2}{2H}.
+\]
+The moving-offset result gives the shifted law
+\[
+ d_{\TV}\!\left(\mathcal L(C_3),\Pois(e^{-t_*}/3)\right)\longrightarrow0.
+\]
+
+\noindent
+This note covers the tournament window in \decl{paper/OrderSelection.tex}.
+AI tools assisted with the Lean proofs and the writing of this note.
+
+\begin{sources}
+\lean{SharpTournamentWindow}{\decl{acyclic_normalized_mass}, \decl{acyclic_posterior_mono}, \decl{acyclic_posterior_threshold}}
+\lean{MovingWindow}{\decl{moving_criticalPartition_limit}, \decl{moving_eventPartition_limit}, \decl{moving_tournament_posterior_limits}, \decl{moving_tournament_trimer_count_tv}, \decl{criticalEpisodes_rescale}, \decl{prescribedScalePosterior_eq}, \decl{critical_offset_drift}, \decl{shifted_tournament_trimer_count_tv}}
+\lean{UnifiedCriticalWindow}{\decl{burnsideEntropyAmplitude_pos}}
+\lean{BurnsideDrift}{\decl{burnside_second_order}, \decl{action_shifted_trimer_tv}}
+\end{sources}
+\end{document}

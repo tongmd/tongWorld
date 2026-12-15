@@ -27,7 +27,7 @@ def snapshot():
     paths = inventory_module().source_files()
     paths += [ROOT / p for p in (
         'TongWorld.lean', 'Audit.lean', 'lean-toolchain', 'lakefile.toml',
-        'lake-manifest.json', 'scripts/KernelAudit.lean', 'scripts/check-lean.sh',
+        'lake-manifest.json', 'scripts/KernelAudit.lean', 'scripts/PublicAudit.lean', 'scripts/check-lean.sh',
         'scripts/theorem-inventory.py', 'scripts/proof-hashes.py',
         'docs/theorem-inventory.json')]
     return {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()

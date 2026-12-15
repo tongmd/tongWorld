@@ -53,7 +53,7 @@ For solution-count weighting in the one-parent model, the expected contribution 
 
 现在证明的结果是：在一个包含全部候选依赖方向的有限模型里，要求观察者用有限的干预资源完成独立任务，会使条件分布逐渐集中到具有共同依赖顺序的世界。这个顺序由世界本身的关系构造出来。
 
-正文见论文第 5 节，完整证明见附录 B。[主定理的 Lean 源码](../TongWorld/TemporalSelectionMain.lean)连接实际任务、世界计数和后验集中，成功率差距在[任务模型](../TongWorld/TemporalSelectionModel.lean)里直接推导。
+专著第 7 节给出问题和证明。[主定理的 Lean 源码](../TongWorld/TemporalSelectionMain.lean)连接实际任务、世界计数和后验集中，成功率差距在[任务模型](../TongWorld/TemporalSelectionModel.lean)里直接推导。
 
 ## 一个具体例子
 
@@ -139,12 +139,45 @@ After a candidate local limit is specified, establish consistent Schwinger funct
 
 Calibrate candidate interactions, priors and observer channels on independently defined variables. Use a held-out observable on which distinct ensemble mechanisms disagree, with a falsification criterion set before estimation. Prior equivalence at speed $n$ does not ensure equivalent finite-size predictions. Synthetic model discrimination and empirical tests of physical spacetime are distinct milestones.
 
+## Proof map
+
+The formal notes in [paper/verified](../paper/verified/) contain only statements with Lean support. Their theorem references resolve against the [source inventory](theorem-inventory.json). The longer papers cover a wider research program. The table below separates the two scopes.
+
+### Arithmetic tensor geometry
+
+Let a finite group act transitively on the set of records. An exact unordered merge predicts both possible composition orders from endpoints at a common origin. [RecordMerge](../TongWorld/RecordMerge.lean) proves that under faithfulness this is possible exactly for abelian groups. Its finite uniform experiment gives the sharp noncommutative success bound $13/16$. The resource question begins with a decoder that is exact. Its graph has permutation slices even without faithfulness.
+
+| Step | Statements and assumptions |
+|---|---|
+| Shared indices | [SharedIndexCuts](../TongWorld/SharedIndexCuts.lean) starts from the agreement of all copies of each index. For a finite cut, flattening rank equals the product of crossing dimensions. The dyadic theorem formalizes the single-cut estimate of [OpenAI, Arithmetic tensor geometry, Section 2](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L432-L518). Credit for that estimate belongs to the source. |
+| Simultaneous errors | [ArithmeticRank](../TongWorld/ArithmeticRank.lean) bounds the rank lost to a squared norm error. [ArithmeticMinor](../TongWorld/ArithmeticMinor.lean) gives divisibility of a nonzero minor. [ArithmeticVolume](../TongWorld/ArithmeticVolume.lean) uses the real Gram matrix to bound its determinant. [ArithmeticRobustRank](../TongWorld/ArithmeticRobustRank.lean) and [ArithmeticBlocks](../TongWorld/ArithmeticBlocks.lean) combine them for any integer modulus $m>1$ and denominator $d>0$. |
+| Actual merge output | [RobustMerge](../TongWorld/RobustMerge.lean) takes a single triangle network whose contracted output has common denominator $d$. For $2^n$ records and wire alphabet sizes $2^x,2^y,2^z$ with integer exponents, relative Frobenius error at most $1/3$, $m\ge16$ and $d^4\le m$, all three pair sums are at least $n$. Consequently $2(x+y+z)\ge3n$. The integral correction by multiples of $m$ is unbounded. These sufficient constants have no optimality claim. |
+| Grid units | [ArithmeticCuts](../TongWorld/ArithmeticCuts.lean) and [ArithmeticMerge](../TongWorld/ArithmeticMerge.lean) charge $\sum F^2$ for a residual $\delta F$ with integer $F$. The finite sum bound adds interface dimensions over networks. The integer bit rounding concerns a single network. |
+| Loss of precision | [ArithmeticDegeneration](../TongWorld/ArithmeticDegeneration.lean) gives a binary witness. [ArithmeticPacking](../TongWorld/ArithmeticPacking.lean) constructs a single product for every finite integer three-index table, with squared physical error tending to zero after modular correction. Its growing denominators share factors with the modulus. |
+| Inverse problem | [InverseCuts](../TongWorld/InverseCuts.lean) gives a reciprocal minimum-price ultrametric and a separate optimizer for each pair. [JointCuts](../TongWorld/JointCuts.lean) bounds the fraction simultaneously attainable by all pairs by $\lfloor n^2/4\rfloor/\binom n2$ for $n\ge2$. Uniform balanced cuts attain it at unit prices. This finite optimization assumes a supplied cut family. |
+
+The multiple-network spectral comparison, Gaussian cut representation and adelic consequences of the source paper are outside this formalization. The graph of a merge and the tensor that copies one record are different tensors.
+
+### Tournament window
+
+[SourceDecomposition](../TongWorld/SourceDecomposition.lean) separates the first strong component of each labelled tournament. [ParentFactorization](../TongWorld/ParentFactorization.lean) keeps all $n$ parent choices inside every block. [SmallComponents](../TongWorld/SmallComponents.lean) and [ModularEnumeration](../TongWorld/ModularEnumeration.lean) supply the normalized weights and exact class numerators. [StrongComponentTail](../TongWorld/StrongComponentTail.lean) bounds the total weight of the larger components with the full triangle count. [RenewalTransfer](../TongWorld/RenewalTransfer.lean) then applies to the actual labelled recurrence in [TournamentWindow](../TongWorld/TournamentWindow.lean).
+
+[TournamentPosterior](../TongWorld/TournamentPosterior.lean) identifies the acyclic event with the zero class. [SignedTournamentWindow](../TongWorld/SignedTournamentWindow.lean) proves equivalence with the zero-repair Boolean trial. [TournamentTV](../TongWorld/TournamentTV.lean) handles counts on the entire sample space. [MovingWindow](../TongWorld/MovingWindow.lean) and [BurnsideDrift](../TongWorld/BurnsideDrift.lean) verify the offset shift $-\ell M_2/(2H)$ for first-order calibration when $\epsilon_n\log n\to\ell$. The Poisson process of positions along the order is a separate claim in the longer paper.
+
+### Records and local geometry
+
+[RecordTest](../TongWorld/RecordTest.lean) proves the repeatability and posterior estimates under the declared joint sampling error. [RecordQuotient](../TongWorld/RecordQuotient.lean) counts the $(n-1)!$ origin-preserving labellings per index-$n$ kernel and proves the conditional uniform law. [LocalLatticeClock](../TongWorld/LocalLatticeClock.lean) proves ambient distances, button labels, clock readings and ball counts under an explicit exclusion of nonzero kernel relations of length at most $4r$. Deriving the sampling error from a specified lazy walk and the short-relation probability for uniformly random sublattices remain open in this formal chain.
+
+### Other formalization work
+
+[LawSelectionExtension](../TongWorld/LawSelectionExtension.lean) classifies equality for finite normalized mixtures of the prescribed distinct positive harmonics. [ObserverExtension](../TongWorld/ObserverExtension.lean) verifies finite comparisons and posterior transfer under the stated concentration or convergence assumptions. The critical empirical fluctuation law, the general random-graph pressure argument and the observer sampling assumptions still require separate derivations. The continuous and empirical research questions above remain open.
+
 ## Reading the verification results
 
 | Result | Assumptions that carry the conclusion | Check |
 | --- | --- | --- |
 | Posterior selection of compressible held-out blocks | Shared directing kernel, disjoint row and column sets, positive observation probability. The total-variation limit also excludes prior mass exactly at the threshold. | The continuous-prior Bayes split is formalized in [Lean](../TongWorld/ObserverWorldConstraints.lean). The concentration and approximation arguments are in the [paper](../paper/ObserverConstraints.tex). |
-| Noisy tournament window | Uniform labelled tournaments, independent episodes, and a recording channel that reports genuine success more often than failure. | The [order paper](../paper/OrderSelection.tex) proves the noisy extension by a binomial mixture of the unnormalized clean partition sums. A channel with equal reporting probabilities preserves the prior. |
+| Noisy tournament window | Uniform labelled tournaments, independent episodes, and a recording channel that reports genuine success more often than failure. | The [power comparison](../TongWorld/FallibleRecords.lean) bounds the unnormalized sums directly. [NoisyTournamentWindow](../TongWorld/NoisyTournamentWindow.lean) gives both the rescaled limit and preservation of the prior for equal positive reporting probabilities. |
 | Growing harmonic cutoff at criticality | Product Haar law, uniform prior over harmonics up to the cutoff, and the joint temperature and noise scaling stated in the proposition. | The [statistical mechanics paper](../paper/ConfigurationStatisticalMechanics.tex) bounds the entire mode sum after subtracting the uninformative unit contribution per mode. This gives the crossover at a cutoff of order the square root of system size. |
 | Recovering a graph from a heat response | Known diffusion time, combinatorial Laplacian, and specified probes. | The path with edge weights 3,3 and the triangle with weights 1,1,4 both have spectrum 0,3,9. The [monograph](../paper/TongWorld.tex) distinguishes the trace from the fully labelled heat matrix. |
 

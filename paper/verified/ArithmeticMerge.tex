@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Arithmetic Cut Bounds for Merging Endpoint Records},pdfauthor={Tong Zhang}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathrm F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
+\title{Arithmetic Cut Bounds for Merging Endpoint Records}
+\author{Tong Zhang\\[2pt]\small Fudan University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An observer sees the endpoints of two operations from a common origin and must recover the endpoint of their composition in either order. Exact recovery forces the graph of the decoder to have permutation matrices as its coordinate slices. We apply the arithmetic rank estimate for shared indices to those slices. A bound on the common denominator of the output preserves a finite lower bound on the number of bits carried by a triangle network, even after adding an unrestricted divisible tensor. With no denominator control, a single product approximates every integer tensor of order three on a finite alphabet after such a correction. We give explicit constructions and identify the Lean declarations that verify the results.
+\end{abstract}
+
+\section{Endpoint records}
+
+Let a finite group $H$ act transitively on a nonempty finite set $I$. Fix an origin $o$. An observer receives $go$ and $ho$ and must predict the common value of $(gh)o$ and $(hg)o$. A decoder $D\colon I\times I\to I$ is exact if
+\[
+ D(go,ho)=(gh)o=(hg)o\qquad(g,h\in H).
+\]
+This is a deterministic requirement on both orders. It places no bound on the time used to recover the answer.
+
+\begin{lemma}\label{lem:record}
+For a faithful action an exact decoder exists exactly when $H$ is abelian. The next assertion also holds without faithfulness. For every exact decoder the tensor
+\[
+ T_{ijk}=\mathbf 1_{\{D(i,j)=k\}}
+\]
+has precisely one nonzero entry on each line obtained by fixing two indices. Its squared Frobenius norm is $|I|^2$.
+\end{lemma}
+\begin{proof}
+Transitivity gives $D(go,x)=gx$ for all $x$. Exactness also gives $D(x,y)=D(y,x)$. Thus each translation in either argument is a permutation. To check commutativity on all points, observe that $(gh)o=(hg)o$, so the first argument of $D((gh)o,x)$ can be replaced by $(hg)o$. Hence $ghx=hgx$. Faithfulness implies $gh=hg$.
+
+Conversely, if the group is abelian, every element fixing $o$ fixes every $go$ and therefore acts trivially. In a faithful action, the endpoint specifies the group element uniquely. The rule $D(go,x)=gx$ now gives an exact decoder. The norm formula counts one unit for each ordered pair of inputs.
+\end{proof}
+\claim{RecordMerge.exact_merge_iff_commutative}
+\claim{ArithmeticMerge.exact_latin}
+\claim{RobustMerge.decoder_energy}
+
+The required property of the support of $T$ is the Latin square property. For each fixed $j$ there is a permutation $\sigma_j$ with $T_{ij\sigma_j(k)}=\mathbf 1_{\{i=k\}}$. The same holds after cyclic rotation. These slices allow a two-sided matrix estimate to constrain each of three interfaces.
+
+\section{An arithmetic rank bound}
+
+We use the single-cut theorem of OpenAI~\cite[Section~2]{atg}. We record its proof for an arbitrary modulus and a common denominator, since those parameters determine how much of the cut dimension survives. For integers $m>1$, $d\ge1$ and $0\le\epsilon<1$ put
+\[
+ R(N,m,d,\epsilon)=
+ (1-\epsilon^2)N
+ \frac{\log m-\log(1+\epsilon/\sqrt{1-\epsilon^2})}
+      {\log m+\log d}.
+\]
+All ranks are over $\R$. All norms below are Frobenius norms.
+
+\begin{theorem}\label{thm:identity}
+Suppose $I_N=A/d+mG+E$ with $A,G$ integral square matrices, $E$ real and $\|E\|_{\F}^2\le\epsilon^2N$. Then $\rk A\ge R(N,m,d,\epsilon)$.
+\end{theorem}
+\begin{proof}
+Let $B=I_N-E$, $s=\rk B$ and $r=\rk A$. On the kernel of $B$, the error $E$ acts as the identity. Summing squared norms over an orthonormal basis of this kernel gives $N-s\le\|E\|_{\F}^2$. Thus $s\ge(1-\epsilon^2)N$.
+
+Select a nonsingular minor $B'$ of size $s$. The corresponding minor of $dB$ is a sum of an integral matrix of rank at most $r$ and $md$ times an integral matrix. Expand its determinant by multilinearity in the rows. A term using more than $r$ rows of the first matrix vanishes. For $s\ge r$, every surviving term is divisible by $(md)^{s-r}$. The nonzero integer determinant has absolute value at least that large. This gives
+\[
+ m^{\max(s-r,0)}\le |\det B'|\,d^r .
+\]
+For $r>s$ the same display follows from the nonzero integral determinant and $d\ge1$.
+
+For $N=0$ the claim is immediate. Otherwise $s>0$. The corresponding submatrix of $I_N$ has at most one unit in each row. With $u=1+\epsilon/\sqrt{1-\epsilon^2}$, the triangle inequality gives $\|B'\|_{\F}\le\sqrt s+\epsilon\sqrt N\le\sqrt s\,u$. Applying the inequality between arithmetic and geometric means to the eigenvalues of $B'(B')^\top$ yields $|\det B'|\le u^s$. Taking logs gives
+\[
+ s(\log m-\log u)\le r(\log m+\log d).
+\]
+When the left factor in parentheses is positive use the lower bound on $s$. Otherwise the claimed lower bound is nonpositive.
+\end{proof}
+\claim{ArithmeticRobustRank.robust_identity_rank}
+
+\begin{corollary}\label{cor:shared}
+Let a finite family of indices have positive dimensions $d_\nu$ and supports $S_\nu$ on a finite set of sites. A tensor entry equals one if all copies of each index agree, and zero otherwise. Across a cut $C$, the flattened matrix $Y$ has rank
+\[
+ r_C=\prod_{\nu\,:\,S_\nu\cap C\ne\varnothing,\ S_\nu\setminus C\ne\varnothing}d_\nu .
+\]
+If $Y=Z+mG+E$ with $dZ,G$ integral and $\|E\|_{\F}\le\epsilon\|Y\|_{\F}$, then $\rk Z\ge R(r_C,m,d,\epsilon)$.
+\end{corollary}
+\begin{proof}
+On each side, assignments that disagree on a repeated index contribute zero rows or columns. Consistent assignments specify the side's internal indices and the crossing labels. Fixing the internal assignments leaves an identity block on the crossing labels. The full matrix has rank $r_C$ because its nonzero rows repeat those of this block across the column groups. If there are $L$ blocks then $\|Y\|_{\F}^2=Lr_C$. One block has squared error at most $\epsilon^2r_C$. Apply Theorem~\ref{thm:identity} and use monotonicity of rank under row and column selection.
+\end{proof}
+\claim{SharedIndexCuts.shared_index_cut_rank}
+\claim{SharedIndexCuts.robust_shared_index_rank}
+\claim{SharedIndexCuts.robust_shared_index_rank_dyadic}
+
+For $m=2^q$ and $d=2^b$, division of the logarithms by $\log 2$ gives the original dyadic formula. This result concerns a single flattening. The spectral and arithmetic comparison theorems later in~\cite{atg} have additional hypotheses and conclusions.
+
+\section{Communication cost}
+
+Write $N=|I|$. Let $X,Y,Z$ be finite alphabets on the three wires. Real factors $a,b,c$ compute
+\[
+ \T_{ijk}=\sum_{x\in X,y\in Y,z\in Z} a_{ixy}b_{jyz}c_{kzx}.
+\]
+The denominator requirement in the next theorem applies to $\T$ after contraction. The individual factors are arbitrary real arrays.
+
+\begin{theorem}\label{thm:merge}
+Let $T$ be the graph tensor of an exact decoder as in Lemma~\ref{lem:record}. Suppose
+\[
+ T=\T+mG+E,\qquad d\T,\ G\ \text{integral},\qquad
+ \|E\|_{\F}^2\le\epsilon^2N^2 .
+\]
+Each of $|X||Y|$, $|Y||Z|$, $|Z||X|$ is at least $R(N,m,d,\epsilon)$. For nonnegative integers $n,x,y,z$, if
+\[
+ N=2^n,\quad (|X|,|Y|,|Z|)=(2^x,2^y,2^z),\quad
+ m\ge16,\quad d^4\le m,\quad \epsilon\le1/3,
+\]
+then $x+y,y+z,z+x$ are each at least $n$. In particular,
+\[
+ 2(x+y+z)\ \ge\ 3n .
+\]
+\end{theorem}
+\begin{proof}
+Fix a second coordinate $j$ whose slice has squared error at most $\epsilon^2N$. Such a slice exists by averaging over $N$ disjoint slices. Reindex the last coordinate by $\sigma_j$. The target becomes $I_N$, and the corresponding slice of $\T$ factors through $X\times Y$ by the two matrices
+\[
+ L_{i,(x,y)}=a_{ixy},\qquad
+ M_{(x,y),k}=\sum_{z\in Z} b_{jyz}c_{\sigma_j(k)zx}.
+\]
+Theorem~\ref{thm:identity} bounds the rank of this product from below. Rotating the indices yields the other two bounds. The selected slices may differ between the three cuts.
+
+For the stated parameter range, $1-\epsilon^2\ge8/9$, $u\le2$, and $\log 2,\log d\le(\log m)/4$. Consequently $R(N,m,d,\epsilon)>N/2$. A power of two strictly greater than $2^n/2$ is at least $2^n$. Adding the three resulting inequalities proves the bit bound.
+\end{proof}
+\claim{RobustMerge.robust_merge_dimensions}
+\claim{RobustMerge.physical_merge_bits}
+
+A separate estimate measures the error in grid units. Write $T=\T+mG+\delta F$ with $G,F$ integral and $\delta$ real. For one slice, discard every row touched by $F$ and restrict to the corresponding columns of the permuted identity. The surviving matrix is integral and congruent to the identity modulo $m$, so its determinant is nonzero. Each discarded row costs at least one unit of squared error in $F$. Adding across slices gives
+\[
+ N(N-|X||Y|)\le\sum_{i,j,k} F_{ijk}^2 .
+\]
+The analogous estimates hold on the other cuts. For a finite sum of triangle networks the interface dimensions add by concatenating the factorizations. For a single network with the same power-of-two alphabet sizes and integer exponents, $2\sum_{i,j,k}F_{ijk}^2<N^2$ again gives $2(x+y+z)\ge3n$. The grid charge here excludes the factor $\delta^2$.
+\claim{ArithmeticMerge.latin_sum_interface}
+\claim{ArithmeticMerge.merge_bits}
+
+\section{Unrestricted denominators}
+
+\begin{theorem}\label{thm:packing}
+Fix an integer $m>1$. Every integer tensor of order three $T$ on a finite alphabet admits a sequence of single products $\T^{(l)}$ and integer tensors $G^{(l)},F^{(l)}$ such that
+\[
+ T=\T^{(l)}+mG^{(l)}+\delta_l F^{(l)},\qquad
+ \delta_l>0,\qquad \delta_l\to0,\qquad
+ \|\delta_l F^{(l)}\|_{\F}^2\to0 .
+\]
+All three wire alphabets can be singletons.
+\end{theorem}
+\begin{proof}
+Number the letters from $0$ to $N-1$. For a triple write $p=i+Nj+N^2k$ and denote its entry by $T_p$. Put $B=m(l+1)$ and choose a fixed positive integer $L$ larger than every address. Pack all entries into the integer $P=\sum_q T_q B^q$. The output at address $p$ is
+\[
+ \frac{P}{B^p}=(PB^{-i})\,B^{-Nj}\,B^{-N^2k}.
+\]
+The term of address $p$ equals $T_p$. Terms with $q>p$ sum to a multiple of $m$, which can be canceled by $mG^{(l)}$. Terms with $q<p$ are integer multiples of $\delta_l=B^{-L}$. Cancel them by $\delta_l F^{(l)}$. Each such term tends to zero because $q-p<0$, and all sums are finite.
+\end{proof}
+\claim{ArithmeticPacking.rank_one_modular_limit}
+
+Thus Theorem~\ref{thm:merge} depends on the precision assumption. The denominators in Theorem~\ref{thm:packing} grow with the radix. The construction permits arbitrarily large integral corrections.
+
+\section{Verification}
+
+The identifiers below the proofs give the file stem in \path{TongWorld/} and the declaration. The two endpoint and Latin lemmas use the namespaces \path{TongWorld.RecordMerge} and \path{TongWorld.ArithmeticCuts}. The packing result uses \path{TongWorld.ArithmeticCuts.Packing}. The repository pins Lean and Mathlib. From its root, run \path{lake build TongWorld} and \path{lake env lean scripts/KernelAudit.lean}. The companion \path{Audit.lean} lists individual axiom queries. AI tools assisted with the derivations, formal proofs and exposition.
+
+\begin{thebibliography}{1}
+\bibitem{atg}
+OpenAI. Arithmetic tensor geometry. December 2026.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Preprint source}, Section~2.
+\end{thebibliography}
+\end{document}

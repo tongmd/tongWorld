@@ -6,6 +6,17 @@
 
 When does a pattern in one record help predict the next? TongWorld studies how finite observers, tasks and selection rules shape what we infer about a world. The four manuscripts cover categorical and continuous measurements, dependency order, statistical mechanics and geometric reconstruction.
 
+## Start with the proofs
+
+Two self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
+
+| Question | Proof note | Lean entry point |
+|---|---|---|
+| How many cyclic components survive repeated feasibility tests? | [A Poisson Window for Three-Vertex Components in Labelled Tournaments](paper/verified/TournamentWindow.pdf) · [TeX](paper/verified/TournamentWindow.tex) | [Actual trimer count](TongWorld/TournamentTV.lean) · [Calibration drift](TongWorld/BurnsideDrift.lean) |
+| How many bits must a network carry to merge two endpoint records? | [Arithmetic Cut Bounds for Merging Endpoint Records](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Bit bound](TongWorld/RobustMerge.lean) · [Unrestricted denominators](TongWorld/ArithmeticPacking.lean) |
+
+[Proof dependencies, assumptions and remaining questions](docs/RESEARCH_NOTES.md#proof-map) · [All public declarations](docs/theorem-inventory.json)
+
 ## Try the observer test
 
 Measure the same sample under four conditions. All four readings lie within the instrument tolerance of a single value. How likely is a second sample to pass the same test?
@@ -54,15 +65,15 @@ Finite-alphabet fixed-point memory is bounded by the feedback vertex number. A p
 
 ## Full tournament critical window
 
-With zero repair budget and zero memory weight, the companion paper proves that the full tournament posterior has a sharp DAG threshold at $2n^3\log n$. At offset $2n^3t$, the non-modular posterior vanishes, the trimer count converges to $\operatorname{Poisson}(e^{-t}/3)$, and the DAG probability tends to $\exp(-e^{-t}/3)$. [ExactCriticalWindow](TongWorld/ExactCriticalWindow.lean) checks the Landau span identity, the finite span estimates and the modular partition-function limit. The renewal over all tournaments and its application to the full posterior are proved in the manuscript, not in Lean.
+For a uniform labelled tournament, independent signed single-parent tasks and zero repair budget, take $N=\lfloor 2n^3(\log n+t)\rfloor$ and no memory weight. The probability of an acyclic tournament tends to $\exp(-e^{-t}/3)$. The number of three-vertex strong components converges in total variation to $\operatorname{Poisson}(e^{-t}/3)$. The [Boolean experiment](TongWorld/SignedTournamentWindow.lean), [labelled recurrence](TongWorld/TournamentWindow.lean), [large-component bound](TongWorld/StrongComponentTail.lean) and [event probabilities](TongWorld/TournamentPosterior.lean) are checked together.
 
-The standalone paper connects **Operational Observer Selection** and **Computational Universality** through the effective cycle penalty $1-B_\alpha$. For a fixed finite transitive action and observer exponent $\alpha<1$, the full-tournament Poisson window is centered at $N_c=n^3\log n/(1-B_\alpha)$, which diverges as $(1-\alpha)^{-1}$ with coefficient set by the Burnside relative entropy. The [Lean module](TongWorld/UnifiedCriticalWindow.lean) checks the divergence, the neutral-score derivative and conditional renewal estimates. The paper proves the tournament-specific renewal and large-component estimates. [Figure 5](paper/figures/fig5_observer_measure_universality.pdf) compares the exact six-vertex curves with the limiting law.
+For a finite transitive action on at least two symbols, the exact penalty is $\kappa_n=1-B_{\alpha_n}$ for $\alpha_n<1$. The [action theorem](TongWorld/SharpTournamentWindow.lean) allows varying exponents. [Fallible records](TongWorld/NoisyTournamentWindow.lean) multiply the penalty in the episode scale by the recording contrast. [First-order calibration](TongWorld/BurnsideDrift.lean) can move the Poisson window when the exponent approaches neutrality.
 
 The [critical-window figure](paper/figures/fig2_statmech_eos_scaling.pdf) distinguishes full censuses from larger modular-only curves. The exact census checks the score identity on every six-vertex tournament; the largest ratio of span to cyclic triangles is $2$ overall and $13/8$ among strongly connected tournaments.
 
 ## Order selection theorem
 
-The focused paper and Section 5 of the monograph prove a finite mechanism for common dependency order. The ensemble contains every tournament on n vertices. Independent local Boolean tasks must be satisfied with a freshly sampled intervention budget. Ordered worlds need no repair; every cyclic world has failure probability at least q₀/(8n³), where q₀ is the chance of zero budget. Conditioning on N successful tasks gives
+The focused paper and Section 7 of the monograph prove a finite mechanism for common dependency order. The ensemble contains every tournament on n vertices. Independent local Boolean tasks must be satisfied with a freshly sampled intervention budget. Ordered worlds need no repair; every cyclic world has failure probability at least q₀/(8n³), where q₀ is the chance of zero budget. Conditioning on N successful tasks gives
 
 $$
 P(\mathrm{ordered}\mid\mathrm{successes})\geq
@@ -75,7 +86,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1,539 public theorems across 188 Lean 4 modules.** The kernel audit covers **4,131 theorem declarations** within **5,230 safe declarations**, with zero proof placeholders and zero custom axioms.
+**1,852 public theorems in 222 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 4,923 theorem declarations among 6,225 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -112,6 +123,8 @@ cd tongWorld
 lake exe cache get
 make check
 ```
+
+Run `make verified` to check the note references and build both proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
 
 Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all four active manuscripts in `build/latex-intermediates/`. It copies the four active PDFs to `paper/`. The original releases are indexed in the archive. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 

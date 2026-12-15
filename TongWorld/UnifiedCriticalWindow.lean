@@ -421,7 +421,7 @@ private theorem parentMoment_of_cover {I : Type*} [Fintype I] {L : I → ℕ}
 
 
 /-- A vertex-disjoint cover of all cycles of the chosen parent graph. -/
-private structure ParentCycleCover (E : V → V → Prop) (parent : V → V) where
+structure ParentCycleCover (E : V → V → Prop) (parent : V → V) where
   Index : Type
   finiteIndex : Fintype Index
   length : Index → ℕ
@@ -433,7 +433,7 @@ private structure ParentCycleCover (E : V → V → Prop) (parent : V → V) whe
   cut : letI := finiteIndex
     IsFeedbackVertexSet (fun u v => E u v ∧ parent v = u) (Finset.univ.map vertices)
 
-private noncomputable def parentCycleCover (E : V → V → Prop) (parent : V → V) :
+noncomputable def parentCycleCover (E : V → V → Prop) (parent : V → V) :
     ParentCycleCover E parent := by
   have h := group_active_cycle_count E (0 : ZMod 2)
     (fun v => (parent v, (1 : Multiplicative (ZMod 2))))
@@ -483,7 +483,7 @@ noncomputable def expectedActiveCycles (E : V → V → Prop) : ℝ :=
   ∑ p : V → V, (Fintype.card (V → V) : ℝ)⁻¹ *
     (activeCycleCount E p : ℝ)
 
-private noncomputable def ambientParent {k n : ℕ} (p : Fin k → Fin n) (v : Fin k) : Fin k :=
+noncomputable def ambientParent {k n : ℕ} (p : Fin k → Fin n) (v : Fin k) : Fin k :=
   if h : (p v).val < k then ⟨(p v).val, h⟩ else v
 
 /-- An ambient parent outside the component is replaced by an inactive self choice.
@@ -573,7 +573,7 @@ private theorem activeTriangles_disjoint {V : Type*} [DecidableEq V]
     hclosed' (directedTriangle_vertices_sameSCC hT hv hwT).1 hwU
   exact hne (Finset.eq_of_subset_of_card_le hsub (by rw [hT.1,hU.1]))
 
-private theorem ambientParent_pin {k n : ℕ} (hkn : k ≤ n) (p : Fin k → Fin n)
+theorem ambientParent_pin {k n : ℕ} (hkn : k ≤ n) (p : Fin k → Fin n)
     {u v : Fin k} (hne : u ≠ v) :
     ambientParent p v = u ↔ p v = Fin.castLE hkn u := by
   unfold ambientParent
@@ -615,7 +615,7 @@ private theorem finiteEventMass_parent_pins {V A : Type*} [Fintype V] [Decidable
   have hQ : (Fintype.card (Q → A) : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero (α := Q → A)
   rw [mul_inv, mul_assoc, inv_mul_cancel₀ hQ, mul_one, Fintype.card_fun, Fintype.card_coe, Nat.cast_pow]
 
-private def ambientTriangleActive {k n : ℕ} (E : Fin k → Fin k → Prop) (T : Finset (Fin k))
+def ambientTriangleActive {k n : ℕ} (E : Fin k → Fin k → Prop) (T : Finset (Fin k))
     (p : Fin k → Fin n) : Prop :=
   IsDirectedTriangle (fun u v => E u v ∧ ambientParent p v = u) T
 
@@ -637,10 +637,10 @@ private theorem ambient_triangle_pins {k n : ℕ} (hkn : k ≤ n)
   exact ⟨fun h v hv => (ambientParent_pin hkn p (hne v hv)).mp (h v hv),
     fun h v hv => (ambientParent_pin hkn p (hne v hv)).mpr (h v hv)⟩
 
-private noncomputable def ambientParentMass (k n : ℕ) (_ : Fin k → Fin n) : ℝ :=
+noncomputable def ambientParentMass (k n : ℕ) (_ : Fin k → Fin n) : ℝ :=
   (Fintype.card (Fin k → Fin n) : ℝ)⁻¹
 
-private theorem ambient_triangle_mass {k n : ℕ} (hkn : k ≤ n) [Nonempty (Fin n)]
+theorem ambient_triangle_mass {k n : ℕ} (hkn : k ≤ n) [Nonempty (Fin n)]
     {E : Fin k → Fin k → Prop} (hE : IsTournament E) {T : Finset (Fin k)}
     (hT : IsDirectedTriangle E T) :
     finiteEventMass (ambientParentMass k n) (ambientTriangleActive E T) = 1 / (n : ℝ)^3 := by
@@ -718,14 +718,14 @@ private theorem ambient_triangle_union_mass_lower {k n : ℕ}
     ((F.card : ℝ) * ((F.card : ℝ) - 1) / 2) / (n : ℝ)^6 =
       ((F.card : ℝ) * ((F.card : ℝ) - 1) / (n : ℝ)^6) / 2 by ring]
 
-private theorem ambientParentMass_sum (k n : ℕ) [Nonempty (Fin n)] :
+theorem ambientParentMass_sum (k n : ℕ) [Nonempty (Fin n)] :
     ∑ p : Fin k → Fin n, ambientParentMass k n p = 1 := by
   have hcard : (Fintype.card (Fin k → Fin n) : ℝ) ≠ 0 := by
     exact_mod_cast Fintype.card_ne_zero (α := Fin k → Fin n)
   simp only [ambientParentMass, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   exact mul_inv_cancel₀ hcard
 
-private theorem ambientAlphaScore_as_mean {k n : ℕ} (κ : ℝ) (E : Fin k → Fin k → Prop) :
+theorem ambientAlphaScore_as_mean {k n : ℕ} (κ : ℝ) (E : Fin k → Fin k → Prop) :
     ambientAlphaScore n κ E =
       ∑ p : Fin k → Fin n, ambientParentMass k n p * (1 - κ) ^ activeCycleCount E (ambientParent p) := by
   simp only [ambientAlphaScore, ambientParentMass, Fintype.card_fun,

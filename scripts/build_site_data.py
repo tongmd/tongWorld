@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FAMILIES = {
     "Law & Unification": r"Law|FourierFlow|FoundationalIdentifiability|ContinuousSelection|ContinuousEntropy|ConfigurationSpaceCrystallization|Bessel",
     "Critical & Quenched": r"Critical|Quenched|Asymptotics|SelectionLogBounds",
-    "Order & Tournaments": r"Tournament|DisjointTriangle|TemporalSelection|TemporalPosterior|OrderSelection|GraphSelection|InterventionRepair|SharedBudget|DAG|SCC|Crystallization|BooleanCircuits|HierarchicalPattern|ModularHierarchy|SelfParent",
-    "Multiscale & Geometry": r"Geometry|Geodesic|Metric|Curvature|Ricci|Einstein|Palatini|LeviCivita|Diamond|Hierarchy|Coordinate|Coarse|Lorentz|Causal|Eikonal|VariationalRG|RankApproximation|Heat|FieldCalculus|FieldStationarity|BoxVariation|BoxParameter|Fisher|TensorContractions|SymmetricTensor|DimensionalSelection",
+    "Order & Tournaments": r"StrongComponentTail|SmallComponents|ParentFactorization|SourceDecomposition|RenewalTransfer|ModularEnumeration|MovingWindow|BurnsideDrift|FallibleRecords|Tournament|DisjointTriangle|TemporalSelection|TemporalPosterior|OrderSelection|GraphSelection|InterventionRepair|SharedBudget|DAG|SCC|Crystallization|BooleanCircuits|HierarchicalPattern|ModularHierarchy|SelfParent",
+    "Multiscale & Geometry": r"Arithmetic|InverseCuts|JointCuts|SharedIndexCuts|RobustMerge|RecordQuotient|LocalLatticeClock|Geometry|Geodesic|Metric|Curvature|Ricci|Einstein|Palatini|LeviCivita|Diamond|Hierarchy|Coordinate|Coarse|Lorentz|Causal|Eikonal|VariationalRG|RankApproximation|Heat|FieldCalculus|FieldStationarity|BoxVariation|BoxParameter|Fisher|TensorContractions|SymmetricTensor|DimensionalSelection",
     "Quantum & Topology": r"Quantum|RelationalCycle|Hilbert|Spectral|Semigroup|CHSH|POVM|KleinGordon|Schrodinger|Dispersion|Spinor|Maxwell|ClassicalFields|TwoField|Tensor|PureState|Gaussian|FreeMode|Hermitian|RandomAccess",
 }
 FALLBACK = "Observers & Dynamics"

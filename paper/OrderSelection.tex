@@ -31,7 +31,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Feedback is a double-edged sword: directed cycles are required to store autonomous memory, yet the same cycles can lock simultaneous local equations into unsolvable contradictions. In a timeless ensemble of directed graphs with no external clock or update rule, which architectures survive? We show that the answer turns on a sharp statistical surprise captured by two principles. \emph{Operational Observer Selection} weights every feasible task trial equally ($\alpha=0$), breaking an exact Burnside symmetry under which naive solution counting ($\alpha=1$) leaves cyclic chaos and acyclic order completely indistinguishable, while superlinear weighting ($\alpha>1$) actively selects dense feedback. \emph{Computational Universality} proves that across all independent single-parent permutation rules from any finite transitive group $\Gamma$, the entire operational selection law collapses to a single scalar---the derangement fraction $\kappa_\Gamma$---generalized to $1-B_\alpha$ for any $\alpha<1$. Across all $2^{\binom n2}$ labelled tournaments, this local penalty drives a sharp Poisson trimer window centered at $N_c=n^3\log n/(1-B_\alpha)$, which diverges as $(1-\alpha)^{-1}$ with coefficient set by the fixed-point relative entropy. Demanding autonomous memory does not dissolve this order; instead, the ensemble crystallizes into isolated cyclic modules arranged along a total condensation order, governed by an exact hard-trimer equation of state, while for general finite alphabets and multi-input rules the feedback vertex number bounds autonomous memory and a per-edge cost selects isolated two-vertex latches. Lean~4 audits the finite graph bounds, critical divergence, and Poisson-window ingredients with zero \texttt{sorry} and zero custom axioms.
+A directed cycle can store a bit, yet a single inconsistent sign can prevent the same cycle from supporting a solution. How does repeated feasibility testing change the distribution of directed graphs? We study a uniform labelled tournament, held fixed while each vertex independently redraws a candidate parent and a permutation label in every episode. A finite transitive action on at least two symbols determines a cycle penalty $\kappa$ through the fixed-point count. At zero repair budget, with solution multiplicity raised to an exponent below one, the posterior concentrates on ordered strings of singleton and cyclic three-vertex components. At $\lfloor n^3(\log n+t)/\kappa\rfloor$ episodes the number of cyclic triples converges in total variation to a Poisson law of mean $e^{-t}/3$. The acyclic probability tends to $\exp(-e^{-t}/3)$. Exact centering allows the penalty to vary with $n$. We compute the second-order displacement caused by first-order calibration near neutrality. For fallible positive records we recover the count law by rescaling the sample size using the contrast. For Boolean signs the critical scale is $2n^3\log n$. The Lean development derives the labelled renewal identity, controls the weight of all larger components, and verifies these posterior limits.
 \end{abstract}
 
 \noindent\textbf{Keywords:} directed graphs, causal partial orders, observer selection, tournaments, feedback vertex sets, statistical mechanics, formal verification (Lean~4).
@@ -54,7 +54,9 @@ Two selection mechanisms turn the tension into an exact ground state. In a compl
 \textbf{Principle II. Computational Universality.} At zero repair budget, independent single-parent permutation tasks give the same full-ensemble Poisson window for every fixed $\alpha<1$ and finite transitive action. The effective cycle penalty $1-B_\alpha$ sets the episode scale, and it reduces to the derangement fraction at $\alpha=0$.
 
 \subsection{Related work}
-The problem of selecting causal order and effective regularities from timeless or computational ensembles connects three lines of research. First, mathematical and algorithmic universe proposals weight candidate worlds by abstract existence \cite{tegmark2008}, generalized Kolmogorov complexity or the resource-bounded Speed Prior \cite{schmidhuber2000}, or first-person Solomonoff induction over observer states \cite{muller2020,muller2026}. Here we isolate a finite, explicitly computable operational mechanism: rather than relying on uncomputable universal measures or unconstrained anthropic counting \cite{hartle2007}, we fix a uniform graph prior and condition on feasible local interventions, proving exact finite-size thresholds and showing explicitly how the observer exponent $\alpha$ separates acyclic selection ($\alpha<1$) from topology neutrality ($\alpha=1$) and feedback dominance ($\alpha>1$). Second, discrete pregeometric models---including causal set theory \cite{bombelli}, hypergraph rewriting and rulial space \cite{wolfram2020,wolfram2021}, ruliological observer sampling \cite{rickles2023}, and algorithmic causal sets \cite{gorard2020}---study how Lorentzian partial orders emerge from elementary discrete events or rewrite histories. Whereas rewriting frameworks assume an exogenous update step that generates an acyclic causal graph, the present model begins from a static ensemble containing all directed cycles and derives acyclic condensation order and minimal cyclic memory modules statistically. Third, multiway causal rewriting has been linked to automated diagrammatic theorem proving \cite{gorard2021}; in the complementary direction, we use the Lean~4 kernel to audit our finite graph bounds, universality identities, and critical-window ingredients with zero custom axioms.
+A world prior and a rule for sampling observers both enter the probability of a record. Mathematical universe proposals discuss existence as a selection criterion \cite{tegmark2008}. The Speed Prior accounts for computational resources \cite{schmidhuber2000}. First-person induction assigns probabilities to observer states \cite{muller2020,muller2026}. Observer selection also depends on how instances are counted \cite{hartle2007}. Here we fix a uniform graph prior and condition on the feasibility of independently sampled constraints. Varying the exponent on solution multiplicity changes the relative weight of feedback.
+
+Discrete models of causal structure study partial orders \cite{bombelli} and the histories of rewrite systems \cite{wolfram2020,wolfram2021}. Sampling the observer introduces an additional choice \cite{rickles2023}. Work on algorithmic causal sets \cite{gorard2020} and diagrammatic theorem proving \cite{gorard2021} also relates causal structure to computation. Our sample space contains every orientation of a complete graph. The inferred order describes which components precede others in a static dependency graph. The Lean kernel checks the finite graph bounds, permutation identities and critical-window limits.
 
 \subsection{Joint configuration and law measure}
 \begin{center}\small
@@ -179,7 +181,7 @@ At zero budget and zero memory weight, put $N_n(t)=\lfloor 2n^3(\log n+t)\rfloor
  \Pr(\DAG)\longrightarrow e^{-\mu},\qquad \mu=e^{-t}/3.
  \label{eq:full-critical-window}
 \end{equation}
-The signed law is the $B_0=1/2$ case of the unified scale $n^3\log n/(1-B_\alpha)$ in Eq.~\eqref{eq:unified-critical}. The total posterior of tournaments outside the modular classes tends to zero. In particular, the number of trimer SCCs converges in distribution to $\operatorname{Poisson}(\mu)$ even when measured without conditioning on modularity. For offsets tending to $+\infty$ or $-\infty$ in the same units, the DAG probability tends to one or zero, respectively.
+The signed law is the $B_0=1/2$ case of the unified scale $n^3\log n/(1-B_\alpha)$ in Eq.~\eqref{eq:unified-critical}. The total posterior of tournaments outside the modular classes tends to zero. In particular, the number of trimer SCCs converges in total variation to $\operatorname{Poisson}(\mu)$ even when measured without conditioning on modularity. For offsets tending to $+\infty$ or $-\infty$ in the same units, the DAG probability tends to one or zero, respectively.
 
 The ordered SCC decomposition factors the full partition function into a renewal sum. Within each SCC, sorting by outdegree bounds the sum of backward-edge spans by twice the directed triangle count. Strong connectivity forces a backward edge across every cut in that order. Together these facts bound the total weight of large components without paying the entropy of all orientations at each small triangle count. The only nontrivial component with surviving total weight is the cyclic trimer. Appendix~\ref{sec:critical-proof} gives the full argument.
 
@@ -317,7 +319,9 @@ For a tournament $C$ on $s$ vertices, order the outdegrees $d_0\le\cdots\le d_{s
 \end{equation}
 
 \paragraph{Renewal over all orientations.}
-At each ambient size $n$, fix $\kappa_{\rm eff}=1-B_\alpha\in(0,1)$. Write $a_k$ for the sum of scores $\Expect[(1-\kappa_{\rm eff})^C]$ raised to $N$, over tournaments on $k$ labelled vertices, divided by $k!$. In this definition each parent coordinate can choose any of the $n$ ambient vertices; a choice outside the given tournament is inactive for its internal cycle test. Define $w_s$ by the same normalized sum restricted to strongly connected tournaments of size $s$. All between-SCC edges point uniformly in one direction for each pair of components: otherwise the two components would be mutually reachable. The quotient is acyclic by maximality of the SCCs and hence is a total order. Every active cycle lies in one SCC. The active cycle counts in distinct components depend on disjoint parent coordinates, so the score factors across SCCs, including when a coordinate chooses a parent outside its own component. Peeling off the first SCC gives $a_0=1$ and $a_k=\sum_{s=1}^k w_s a_{k-s}$: the label choice contributes $\binom{k}{s}$, cancelled by the factorial normalizations.
+At each ambient size $n$, choose a penalty $\kappa_{\rm eff}\in(0,1]$. The observer model gives $\kappa_{\rm eff}=1-B_\alpha$. For $k\le n$, let $a_k$ be the sum of $\Expect[(1-\kappa_{\rm eff})^C]^N$ over tournaments on $k$ labelled vertices, divided by $k!$. Every parent coordinate still has $n$ choices. A choice outside the block cannot take part in an internal cycle. Define $w_s$ by restricting the normalized sum to strongly connected tournaments of size $s$.
+
+All edges between a pair of SCCs point in the same direction, because edges in both directions would make the two components mutually reachable. The quotient is an acyclic tournament and hence a total order. Every active cycle lies in a single SCC. Its occurrence depends only on parent choices in that SCC. Independence of the coordinates makes the score multiplicative. Peeling off the first SCC gives $a_0=1$ and $a_k=\sum_{s=1}^k w_s a_{k-s}$. The $\binom{k}{s}$ choices of its labels cancel against the factorials in the normalization.
 
 Here $w_1=1$, $w_2=0$, and $z=w_3=(1-p)^N/3$ with $p=\kappa_{\rm eff}/n^3$, since two labelled directed triangles contribute and each activates with probability $n^{-3}$, incurring a score penalty $\kappa_{\rm eff}$ on activation. The signed model has $\kappa_\Gamma=1/2$. Restricting the recurrence to sizes one and three gives $Z_k(z)$. Let $S=\sum_{s=4}^n w_s$ and $R=1+z+S$. Nonnegative weights and the singleton term give monotonicity in $k$; by induction $a_k\le R^k$. Marking every occurrence of a large block counts every non-modular term at least once, and gives
 \[
@@ -326,19 +330,24 @@ Here $w_1=1$, $w_2=0$, and $z=w_3=(1-p)^N/3$ with $p=\kappa_{\rm eff}/n^3$, sinc
 \]
 
 \paragraph{Uniform control of large components.}
-Distinct intersecting cycles cannot be simultaneously active in a single-parent map. Disjoint cycles use independent coordinates. The score is bounded above by one minus $\kappa_{\rm eff}$ times the probability of any activation in a chosen set of $h$ triangles. Bonferroni therefore gives a score deficit of at least $\kappa_{\rm eff}(h/n^3-\binom{h}{2}/n^6)$. A strong tournament on four vertices has two overlapping triangles: if it has only one triangle, the fourth vertex must be mixed on that triangle by strong connectivity, and a change of its adjacency along the directed triangle gives another triangle. Thus $w_4\le (8/3)e^{-2Np}$. For $5\le s\le n$, split the strong tournaments by $c_3\ge s^2$. For the high part choose $s^2$ triangles. The union of their activation events has probability at least $(s^2/n^3)(1-s^2/(2n^3))\ge s^2/(2n^3)$, so the score deficit is at least $s^2p/2$. Bounding the normalized count by $2^{s^2/2}$ gives weight at most $\exp[-s^2(Np/2-\log 2/2)]$.
-
-In the low part $c_3<s^2$, the same union estimate gives a deficit of at least $(7/8)c_3p$, since $c_3/(2n^3)\le1/(2n)\le1/10$. By Eq.~\eqref{eq:landau-span}, the likelihood is at most $q^L$ with $q=e^{-7Np/16}$ and $L\ge s-1$. Each isomorphism class contributes its likelihood divided by its automorphism count, at most its likelihood. Choose one score-sorted representative per class; its set of backward edges determines the full orientation, so distinct chosen classes give distinct subsets. For a subset $B$ of upper pairs, write $L(B)=\sum_{(i,j)\in B}(j-i)$. If $2q\le1$, then
+Put $h=c_3$. Each directed triangle activates with probability $n^{-3}$. Intersecting triangles cannot both activate, and disjoint ones use independent coordinates. On the union of these events the loss of score is at least $\kappa_{\rm eff}$. The first two Bonferroni terms and $h\le\binom{s}{3}\le n^3/6$ give a uniform lower bound on the expected loss,
 \[
- \sum_{B:L(B)\ge s-1}q^{L(B)}
- \le (2q)^{s-1}\prod_{0\le i<j<s}(1+2^{-(j-i)})
- \le (2q)^{s-1}e^s.
+ \kappa_{\rm eff}\left(\frac{h}{n^3}-\frac{\binom h2}{n^6}\right)
+ \ge \frac{11}{12}hp .
 \]
-The product expands over all subsets and its log is at most $\sum_{d=1}^{s-1}(s-d)2^{-d}\le s$.
-At $N=\lfloor (\log n+t)/p\rfloor$, $Np=\log n+t+O(n^{-3})$. The size-four contribution to $nS$ is $O(n^{-1})$. The high part is at most $n^2\exp[-25(Np/2-\log 2/2)]$ for all sufficiently large $n$, hence tends to zero. In the low part $q=O(n^{-7/16})$, so the geometric sum is $O(nq^4)=O(n^{-3/4})$. All constants may depend on fixed $t$. This proves $nS\to0$.
+By Eq.~\eqref{eq:landau-span}, the likelihood is at most $q^L$ with $q=\exp(-11Np/24)$. Strong connectivity forces an edge from the prefix to its complement at every proper cut of the sorted order. Summing over cuts gives $L\ge s-1$.
+
+Choose one sorting permutation per labelled tournament. This permutation and the set $B$ of backward pairs determine every edge, even in the presence of tied scores. Summing over at most $s!$ permutations cancels the normalizing factorial in $w_s$. For $L(B)=\sum_{(i,j)\in B}(j-i)$ and $2q\le1$ we obtain
+\[
+ w_s\le\sum_{B:L(B)\ge s-1}q^{L(B)}
+ \le (2q)^{s-1}\prod_{0\le i<j<s}(1+2^{-(j-i)})
+ \le (2q)^{s-1}e^s .
+\]
+The logarithm of the product is at most $\sum_{d=1}^{s-1}(s-d)2^{-d}\le s$.
+For $2eq<1$ this gives $S\le e(2eq)^3/(1-2eq)$. Since the floor changes $Np$ by at most $p\le n^{-3}$, at criticality $q=O_t(n^{-11/24})$ and $nq^3\to0$. Thus $nS\to0$ uniformly over the allowed penalty sequences.
 
 \paragraph{Poisson limit and sharpness.}
-The expansion $\log(1-p)=-p+O(p^2)$ and $Np^2=o(1)$ give $nz\to\mu$. For fixed $m$, the coefficient $\binom{n-2m}{m}z^m$ tends to $\mu^m/m!$ by the falling product for the binomial. It is bounded by $(nz)^m/m!$ on its support and vanishes outside it. Since $nz$ is bounded, the summable exponential series gives $Z_n(z)\to e^\mu$. The marked-block bound then gives $a_n-Z_n(z)\to0$. Normalizing by $a_n$ proves Eq.~\eqref{eq:full-critical-window} and shows that the non-modular mass vanishes. The corresponding point probabilities for the trimer count differ by at most that mass, and the limiting Poisson probabilities sum to one, giving convergence in distribution. At fixed $n$ the DAG posterior is nondecreasing in $N$, because its normalized numerator is one and every term of $a_n$ is nonincreasing. Compare any diverging offset sequence with each fixed $t$, then let $t\to+\infty$ or $-\infty$. This proves the two sharp-threshold assertions (with negative episode counts clipped at zero).
+The expansion $\log(1-p)=-p+O(p^2)$ and $Np^2=o(1)$ give $nz\to\mu$. For fixed $m$, the coefficient $\binom{n-2m}{m}z^m$ tends to $\mu^m/m!$ by the falling product for the binomial. It is bounded by $(nz)^m/m!$ on its support and vanishes outside it. Since $nz$ is bounded, the summable exponential series gives $Z_n(z)\to e^\mu$. The marked-block bound then gives $a_n-Z_n(z)\to0$. Normalizing by $a_n$ proves Eq.~\eqref{eq:full-critical-window} and shows that the non-modular mass vanishes. Let $P_n$ be the law of any count that equals $m$ throughout $\HC_{n,m}$, and $Q$ the limiting Poisson law. For each $m$, the overlap $\min(P_n(m),Q(m))$ is bounded below by $\min(\Pr(\HC_{n,m}),Q(m))$ and above by $Q(m)$. Summation by dominated convergence gives overlap tending to one, hence total variation tending to zero. This applies to the number of trimer SCCs, the total number of directed triangles, the maximum number of vertex-disjoint triangles and the minimum feedback vertex number. At fixed $n$ the DAG posterior is nondecreasing in $N$, because its normalized numerator is one and every term of $a_n$ is nonincreasing. Compare any diverging offset sequence with each fixed $t$, then let $t\to+\infty$ or $-\infty$. This proves the two sharp-threshold assertions (with negative episode counts clipped at zero).
 
 \paragraph{A fallible observer of successful episodes.}
 In the zero-budget signed model let $s(G)$ denote one-episode success and $p=1/(2n^3)$. Suppose each independent episode generates a positive record with probability $a_n$ on success and $b_n$ on failure, with $0\le b_n<a_n\le1$; recorded bits are conditionally independent given the episode outcomes. Condition on $N$ positive records. Set $\rho_n=1-b_n/a_n$. The full Poisson window in Eq.~\eqref{eq:full-critical-window} persists with
@@ -347,12 +356,13 @@ In the zero-budget signed model let $s(G)$ denote one-episode success and $p=1/(
 \]
 even when $\rho_n\downarrow0$. If $a_n=b_n>0$, records preserve the prior.
 
-Indeed the factor $a_n^N$ cancels across graphs and the remaining likelihood is $(1-\rho_n+\rho_n s(G))^N=\mathbb E[s(G)^K]$ for $K\sim\mathrm{Bin}(N,\rho_n)$. For a graph class $A$ let $Z_A(k)=\sum_{G\in A}s(G)^k/n!$. Both $Z_A$ and the full sum are nonincreasing in $k$ and bounded by $2^{\binom n2}$. For any fixed $\epsilon>0$, a binomial Chernoff bound gives
+Cancel $a_n^N$ before normalizing. Write $x=1-s(G)$, so the remaining likelihood is $(1-\rho_n x)^N$. A deterministic comparison suffices. For $x,\rho,\sigma\in[0,1]$ and $\rho M\ge\sigma K+D$,
 \[
- \Pr\bigl(|pK-(\log n+t)|>\epsilon\bigr)
- \le 2\exp[-c_\epsilon/(p\log n)]
+ (1-\rho x)^M\le(1-\sigma x)^K+e^{-D}.
 \]
-eventually, since $|p\mathbb EK-(\log n+t)|\le p$ and $\mathbb EK\asymp(\log n)/p$. The exceptional probability times $2^{\binom n2}$ vanishes. On the complementary event the sums are squeezed between their clean values at offsets $t\pm 2\epsilon$ (absorbing integer rounding). The clean full sum tends to $e^{\mu}$, and the class sums for $m$ trimers tend to $\mu^m/m!$, by the renewal proof above. Both limits are continuous in the offset. Sending $\epsilon\downarrow0$ and dividing the averaged class sum by the averaged full sum gives the assertion. The argument averages unnormalized weights before division; conditioning would otherwise change the distribution of $K$.
+If $\rho Mx\ge D$, the exponential bound on the left suffices. Otherwise $\rho M(1-\sigma x)>\sigma K$, and $\log(1-\sigma x)\ge-\sigma x/(1-\sigma x)$ proves the inequality.
+
+Use $D=n^2+n$. For any fixed $\eta>0$, the effective episode counts of the noisy experiment at $t$ and the clean experiments at $t\pm\eta$ differ by at least $D$ for large $n$, since $\eta/p$ dominates $D$ and each floor costs at most one effective episode. Apply the comparison in both directions. After summing over any class and dividing by $n!$, the error on either side is at most $e^{-n}$ because there are at most $e^{n^2}$ worlds. The clean limits for the whole ensemble, the modular union and each fixed modular class are continuous in the offset. Let $\eta$ decrease to zero and divide by the positive limiting total mass. This argument works for every sequence $p=\kappa_n/n^3$ with $0<\kappa_n\le1$.
 
 \paragraph{Positions along the selected order.}
 At a fixed offset $t$, mark the locations of trimer components along the
@@ -512,7 +522,7 @@ Index vertices by ternary words of length $L$. Connect blocks within each parent
 For the plotted scale posterior, every quotient starts with a prescribed set of disjoint triples. Give each cyclic orientation equal prior mass. At that layer, allow one optional reverse edge per directed triple. Take these additions to be independent. Each reverse edge lies wholly inside a new SCC, and it cannot connect separate parent blocks. It is inherited in the underlying graph but is internal to a contracted SCC by the next level. Therefore each defect increases the total quotient energy by exactly one edge cost across the whole filtration, and the clean and decorated worlds have the same SCC partitions. The defect-free probability at scale $\ell$ is $(1+e^{-\beta\gamma})^{-3^{L-1-\ell}}$. The joint curve is the product of the scale masses. The exact SCC census checks the clean nested graphs directly through $L=5$.
 
 \subsection{Formal verification}
-Table~\ref{tab:lean} lists results checked in Lean~4. The public declaration inventory and whole-environment axiom audit cover the companion library, including \texttt{Exchangeable\allowbreak LocalityNoGo} and \texttt{Discrete\allowbreak ContinuousBridge}. Revision-specific counts and source hashes appear in \path{docs/verification/current-build.json} and its linked proof manifest. Appendix~\ref{sec:critical-proof} proves the tournament-specific renewal identity and the large-component weight estimate. Lean checks the source SCC, the triangle Bonferroni bound, the abstract renewal estimates and the Poisson limits conditional on these inputs.
+The checked chain for Eq.~\eqref{eq:full-critical-window} starts with the finite signed trial or the permutation action and ends with probabilities under the full labelled posterior. Table~\ref{tab:lean} lists supporting modules. The build record in \path{docs/verification/current-build.json} identifies the source manifest. Table~\ref{tab:os-boundary} distinguishes count laws from the additional spatial statement about positions.
 
 \begin{center}\begin{minipage}{\linewidth}\small\captionsetup{hypcap=false}
 \captionof{table}{Lean modules supporting the results. The full inventory covers the monograph library as well.}
@@ -533,7 +543,10 @@ Module & Coverage \\
 \texttt{JointLimitAndStratifiedHierarchy} & Strict and noisy joint limits and dense-filtration no-go \\
 \texttt{ExactCriticalWindow} & Landau span identity, finite span bound and modular Poisson limit \\
 \texttt{ObserverMeasureAnd\allowbreak GroupUniversality} & Burnside--Jordan bounds, observer moments, modular selection and the rescaled modular limit \\
-\texttt{UnifiedCriticalWindow} & Entropy amplitude, critical divergence, observer derivative, source SCC, triangle bounds and conditional renewal limits \\
+\texttt{UnifiedCriticalWindow} & Entropy amplitude, critical divergence, observer derivative, source SCC and triangle bounds \\
+\texttt{SourceDecomposition}, \texttt{ParentFactorization} & Labelled renewal and factorization with the full ambient parent set \\
+\texttt{StrongComponentTail}, \texttt{SmallComponents} & Geometric tail estimate and exact weights through size three \\
+\texttt{ModularEnumeration}, \texttt{TournamentPosterior} & Exact weighted class counts and normalized probabilities \\
 \texttt{ComputationalCrystallization} & Finite-alphabet memory, minimum wiring, shift frustration, hard trimers and sparse SCC growth \\
 \texttt{DiscreteContinuousBridge} & Exact $\mathbb{Z}_q \to S^1$ character orthogonality, $q=2,3,4$ vs.\ $q\ge 5$ moment matching and quartic stiffness invariance \\
 \bottomrule
@@ -541,16 +554,16 @@ Module & Coverage \\
 \end{minipage}\end{center}
 
 \begin{center}\begin{minipage}{\linewidth}\small\captionsetup{hypcap=false}
-\captionof{table}{Exact Lean~4 versus analytic verification boundary for the headline theorems of Paper~I.}
+\captionof{table}{Scope of the machine-checked statements for the order model.}
 \label{tab:os-boundary}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.34\linewidth}X@{}}
 \toprule
-Result & Kernel-checked in Lean~4 & Analytic proof (Appendix) \\
+Result & Lean modules & Scope \\
 \midrule
-Finite DAG selection, cycle gap, $O(n^5)$ scaling & \texttt{Temporal\allowbreak SelectionMain}, \texttt{GeneralGraph\allowbreak Selection}, \texttt{OrderSelection\allowbreak Scaling} (complete) & None \\
-Memory FVS bound, minimal wiring, hard-trimer EoS & \texttt{Computational\allowbreak Crystallization}, \texttt{Modular\allowbreak HierarchySelection} (complete) & None \\
-Full tournament Poisson window ($2n^3\log n$) & \texttt{ExactCriticalWindow}: Landau span identity, span tail bound, modular Poisson limit & Full-ensemble tournament renewal identity and large-SCC suppression \\
-Unified observer window ($N_c = n^3\log n/(1-B_\alpha)$) & \texttt{UnifiedCriticalWindow}: entropy amplitude, $\alpha \to 1^-$ divergence, source SCC, triangle bounds, conditional renewal limits & Tournament-specific renewal coupling feeding \texttt{renewal\_\allowbreak poisson\_\allowbreak limits} \\
+Finite selection and memory & \texttt{TemporalSelectionMain}, \texttt{Computational\allowbreak Crystallization} & Finite DAG bounds, feedback-set bound, minimum wiring, trimer root and derivative identities. \\
+Full signed window & \texttt{SignedTournament\allowbreak Window}, \texttt{SharpTournament\allowbreak Window} & Actual zero-budget event probabilities and divergent offsets. \\
+Trimer count & \texttt{TournamentTV}, \texttt{NoisyTournament\allowbreak Window} & Total variation under clean or fallible recording. The marked point process is a separate analytic argument. \\
+Action and drift & \texttt{MovingWindow}, \texttt{BurnsideDrift} & Varying positive penalty and the shifted law under first-order calibration. \\
 \bottomrule
 \end{tabularx}
 \end{minipage}\end{center}

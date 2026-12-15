@@ -425,7 +425,7 @@ weights produce a different cycle penalty. The Poisson trimer limit
 uses the tournament renewal estimate and controls the mass outside
 the modular class.
 \subsection{Completed finite order-selection experiments}
-At zero budget and zero memory weight, the full tournament ensemble has its DAG threshold at $2n^3\log n$, with window $N=\lfloor 2n^3(\log n+t)\rfloor$. The companion paper proves that the cyclic trimer count converges to $\operatorname{Poisson}(e^{-t}/3)$, and that all non-modular orientations together have vanishing posterior mass.
+At zero budget and zero memory weight, the full tournament ensemble has its DAG threshold at $2n^3\log n$, with window $N=\lfloor 2n^3(\log n+t)\rfloor$. The full labelled renewal and its tail bound are formalized in Lean. The cyclic trimer count converges in total variation to $\operatorname{Poisson}(e^{-t}/3)$, and that all non-modular orientations together have vanishing posterior mass.
 
 The experiment enumerates every labelled tournament at each of the sizes in
 Table~\ref{tab:order-experiment}. Its independent budget law gives equal mass
@@ -1640,8 +1640,10 @@ Modular hierarchies & Feedback-set memory, triangle rigidity, exact SCC depth,
 strict, graded and noisy joint limits, and the cyclic tournament quotient obstruction.\\
 \texttt{Computational\allowbreak Crystallization} & Finite-alphabet memory, sparse wiring, shift frustration, hard trimers, and sparse SCC hierarchies.\\
 \texttt{ExactCriticalWindow} & Landau span identity, finite span bound and modular Poisson limit.\\
+\texttt{TournamentPosterior}, \texttt{TournamentTV} & Labelled renewal, vanishing mass outside the modular classes and total variation for the trimer count.\\
+\texttt{BurnsideDrift} & Shift of the trimer law under first-order calibration near neutrality.\\
 \texttt{ObserverMeasureAnd\allowbreak GroupUniversality} & Observer measures and finite transitive permutation actions.\\
-\texttt{UnifiedCriticalWindow} & Critical divergence at observer neutrality and conditional SCC renewal bounds.\\
+\texttt{UnifiedCriticalWindow} & Entropy amplitude, critical divergence at neutrality and the source SCC.\\
 \texttt{ConfigurationSpace\allowbreak Crystallization} & Exact circle onset, nematic sign degeneracy, spectral stability and a Potts witness below the spinodal.\\
 \texttt{Multiscale\allowbreak VariationalRG} & Gaussian spectral semigroup and depth, conditional Gibbs decomposition, additive errors and myopic counterexamples.\\
 Selection and information & Finite concentration with sublinear remainders; continuous posterior normalization and covariance; entropy under observation; exact inverse-weight realizability.\\
