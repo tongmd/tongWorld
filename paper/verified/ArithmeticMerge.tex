@@ -6,7 +6,7 @@
 \usepackage{xcolor,hyperref}
 \definecolor{link}{HTML}{20547B}
 \hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
-pdftitle={Arithmetic Cut Bounds for Merging Endpoint Records},pdfauthor={Tong Zhang}}
+pdftitle={The Denominator Cost of Cyclic Addition under Divisible Errors},pdfauthor={Tong Zhang}}
 \theoremstyle{definition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -17,14 +17,41 @@ pdftitle={Arithmetic Cut Bounds for Merging Endpoint Records},pdfauthor={Tong Zh
 \newcommand{\rk}{\operatorname{rank}}
 \newcommand{\T}{\mathcal T}
 \newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
-\title{Arithmetic Cut Bounds for Merging Endpoint Records}
+\title{The Denominator Cost of Cyclic Addition under Divisible Errors}
 \author{Tong Zhang\\[2pt]\small Fudan University}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-An observer sees the endpoints of two operations from a common origin and must recover the endpoint of their composition in either order. Exact recovery forces the graph of the decoder to have permutation matrices as its coordinate slices. We apply the arithmetic rank estimate for shared indices to those slices. A bound on the common denominator of the output preserves a finite lower bound on the number of bits carried by a triangle network, even after adding an unrestricted divisible tensor. With no denominator control, a single product approximates every integer tensor of order three on a finite alphabet after such a correction. We give explicit constructions and identify the Lean declarations that verify the results.
+Consider the graph tensor of addition modulo $N$. Allow an arbitrary integer correction multiplied by $m$. How precise must a single real outer product be to approximate the whole tensor? We measure precision by the logarithm of the least common output denominator. At relative Frobenius tolerance $1/(m-1)$ the cost is asymptotic to $N\log m$ as $N$ and $m$ independently tend to infinity. The same law holds if the denominator must be coprime to $m$. The construction uses one geometric progression across all cyclic shifts. For general endpoint decoders we also derive lower bounds on communication in a triangle network.
 \end{abstract}
+
+\section{The precision problem}
+
+Let $N\ge1$ and $m\ge2$ be integers. Index the cyclic group by $0,\ldots,N-1$. Its addition table is represented by
+\[
+ T_{ijk}=\mathbf 1_{\{i+j\equiv k\bmod N\}}.
+\]
+For $0\le\epsilon<1$, call a positive integer $d$ feasible if there are real vectors $a,b,c$, an integral tensor $G$ and a real tensor $E$ satisfying
+\[
+ Z_{ijk}=a_i b_j c_k,\quad dZ\ \text{integral},\quad
+ T=Z+mG+E,\qquad \|E\|_{\F}\le\epsilon N .
+\]
+The normalization uses $\|T\|_{\F}=N$. The correction $G$ may have arbitrary rank and magnitude. Only the product needs the common denominator $d$. Write $d_*$ for the least feasible $d$ and $d_*^\times$ for the least one coprime to $m$, whenever these minima exist.
+
+\begin{theorem}\label{thm:main}
+Suppose $1/(m-1)\le\epsilon\le1/3$. Both minima exist. For either minimum $D$,
+\[
+ (1-\epsilon^2)\left(1-\frac{\log 2}{\log m}\right)-\frac1N
+ \ \le\ \frac{\log D}{N\log m}\ \le\ 1 .
+\]
+Along every sequence with $N,m\to\infty$ and $\epsilon\to0$ satisfying the lower restriction on $\epsilon$ eventually, the ratio tends to one. In particular this holds at $\epsilon=1/(m-1)$.
+\end{theorem}
+\claim{CyclicPrecision.cyclic_precision_sandwich}
+\claim{CyclicPrecision.cyclic_precision_limit}
+\claim{CyclicPrecision.cyclic_precision_threshold}
+
+The lower bound comes from a matrix slice. The rank estimate of OpenAI~\cite[Section~2]{atg} controls a real error and a divisible error at the same time. Nilsson~\cite[Theorem~2 and Section~5]{nilsson} treats arbitrary denominators and rectangular blocks, and gives coprime matrix examples. Both works discuss geometric powers for the identity matrix. The target here is an abelian code tensor in the sense of OpenAI~\cite[Appendix~A]{atg}. To approximate the $N$ permutation slices, the corresponding slices of $Z$ must all be scalar multiples of the same outer product. The construction adapts cyclic Kronecker substitution~\cite[Section~2.6]{hhl} to this constraint. Section~\ref{sec:cycle} proves Theorem~\ref{thm:main} by making the powers wrap around the cycle with a single denominator.
 
 \section{Endpoint records}
 
@@ -99,6 +126,62 @@ On each side, assignments that disagree on a repeated index contribute zero rows
 
 For $m=2^q$ and $d=2^b$, division of the logarithms by $\log 2$ gives the original dyadic formula. This result concerns a single flattening. The spectral and arithmetic comparison theorems later in~\cite{atg} have additional hypotheses and conclusions.
 
+\section{One product for all cyclic shifts}\label{sec:cycle}
+
+Addition on the cycle is an endpoint decoder. Translations act transitively, and the endpoint of a translation from zero identifies its shift. Addition recovers the endpoint in either order.
+\claim{CyclicDecoder.cyclicDecoder_reach}
+\claim{CyclicDecoder.cyclicDecoder_exact}
+\claim{CyclicDecoder.cyclicDecoder_latin}
+
+\begin{lemma}\label{lem:lower}
+For any Latin square of order $N$, a feasible single product satisfies
+\[
+ \log d\ge \big((1-\epsilon^2)N-1\big)\log m
+ -(1-\epsilon^2)N\log\left(1+\frac{\epsilon}{\sqrt{1-\epsilon^2}}\right).
+\]
+For $m\ge16$ and $\epsilon\le1/3$, this implies $\log d\ge(2N/3-1)\log m$.
+\end{lemma}
+\begin{proof}
+At least one slice with $j$ fixed has squared error at most $\epsilon^2 N$. Permute its columns to turn the target into $I_N$. The corresponding slice of $dZ$ has rank at most one. Apply Theorem~\ref{thm:identity} and rearrange $R(N,m,d,\epsilon)\le1$. For the last assertion use $1-\epsilon^2\ge8/9$ and $\log(1+\epsilon/\sqrt{1-\epsilon^2})\le\log 2\le(\log m)/4$.
+\end{proof}
+\claim{PrecisionLower.rank_one_precision_lower}
+\claim{PrecisionLower.rank_one_precision_third}
+
+\begin{lemma}\label{lem:upper}
+For any positive multiple $B$ of $m$, the denominator $d=B^N-1$ is coprime to $m$ and supports a product with relative error at most $1/(B-1)$.
+\end{lemma}
+\begin{proof}
+Take
+\[
+ Z_{ijk}=\frac{B^{i+j+N-k}}{B^N-1}
+ =B^i B^j \frac{B^{N-k}}{B^N-1}.
+\]
+The exponent $p=i+j+N-k$ is positive. Let $r$ be the residue of $p$ in $\{0,\ldots,N-1\}$. While $p>N$, reducing $p$ by $N$ changes the fraction by $B^{p-N}$, an integer multiple of $m$. At $p=N$ the fraction is $1+1/d$. Thus for a suitable integral $G$,
+\[
+ Z_{ijk}+mG_{ijk}=\mathbf 1_{\{r=0\}}+\frac{B^r}{d}.
+\]
+The indicator is $T_{ijk}$. The denominator is congruent to $-1$ modulo $m$. For each $i,j$ the output label $k$ runs once through the residues in reverse cyclic order. Thus $E_{ijk}=-B^r/d$ gives
+\[
+ \frac{\|E\|_{\F}^2}{N^2}
+ =\frac{\sum_{r=0}^{N-1} B^{2r}}{(B^N-1)^2}
+ =\frac{B^N+1}{(B^N-1)(B^2-1)}
+ \le \frac{1}{(B-1)^2},
+\]
+where the inequality uses $B^N\ge B$.
+\end{proof}
+\claim{CyclicDecoder.cyclicDecoder_eq_iff}
+\claim{CyclicPrecision.cyclic_digit}
+\claim{CyclicPrecision.cyclic_denominator_coprime}
+\claim{CyclicEnergy.cyclic_energy_eq}
+\claim{CyclicEnergy.cyclic_energy_le}
+\claim{CyclicPrecision.cyclic_product}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $B=m$ in Lemma~\ref{lem:upper}. Both feasible sets contain $m^N-1$, hence both minima exist and are less than $m^N$. Apply Lemma~\ref{lem:lower} to either minimizer, replace the last logarithm by $\log 2$ and divide by $N\log m$. Both ends of the resulting interval tend to one under the stated hypotheses.
+\end{proof}
+\claim{CyclicPrecision.cyclic_minimum_spec}
+\claim{CyclicPrecision.cyclic_minimum_le}
+
 \section{Communication cost}
 
 Write $N=|I|$. Let $X,Y,Z$ be finite alphabets on the three wires. Real factors $a,b,c$ compute
@@ -164,7 +247,7 @@ The term of address $p$ equals $T_p$. Terms with $q>p$ sum to a multiple of $m$,
 \end{proof}
 \claim{ArithmeticPacking.rank_one_modular_limit}
 
-Thus Theorem~\ref{thm:merge} depends on the precision assumption. The denominators in Theorem~\ref{thm:packing} grow with the radix. The construction permits arbitrarily large integral corrections.
+Thus Theorem~\ref{thm:merge} depends on the precision assumption. The construction in Theorem~\ref{thm:packing} uses the common denominator $B^L$, which grows with the radix, and permits arbitrarily large integral corrections.
 
 \section{Verification}
 
@@ -173,6 +256,12 @@ The identifiers below the proofs give the file stem in \path{TongWorld/} and the
 \begin{thebibliography}{1}
 \bibitem{atg}
 OpenAI. Arithmetic tensor geometry. December 2026.
-\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Preprint source}, Section~2.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Preprint source}, Sections~2, 6 and Appendix~A.
+\bibitem{nilsson}
+Willy Nilsson. Rank with unrestricted divisible errors.
+\href{https://certxiv.org/abs/certxiv:2612.00081/rank-with-unrestricted-divisible-errors}{certXiv 2612.00081}, December 2026.
+\bibitem{hhl}
+David Harvey, Joris van der Hoeven and Gr\'egoire Lecerf.
+Even faster integer multiplication. \href{https://arxiv.org/abs/1407.3360}{arXiv 1407.3360}.
 \end{thebibliography}
 \end{document}

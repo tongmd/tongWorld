@@ -233,5 +233,9 @@ import TongWorld.ArithmeticMerge
 import TongWorld.RobustMerge
 import TongWorld.ArithmeticDegeneration
 import TongWorld.ArithmeticPacking
+import TongWorld.PrecisionLower
+import TongWorld.CyclicDecoder
+import TongWorld.CyclicEnergy
+import TongWorld.CyclicPrecision
 import TongWorld.InverseCuts
 import TongWorld.JointCuts

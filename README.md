@@ -13,7 +13,7 @@ Two self-contained notes give mathematical arguments and the Lean declarations b
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | How many cyclic components survive repeated feasibility tests? | [A Poisson Window for Three-Vertex Components in Labelled Tournaments](paper/verified/TournamentWindow.pdf) · [TeX](paper/verified/TournamentWindow.tex) | [Actual trimer count](TongWorld/TournamentTV.lean) · [Calibration drift](TongWorld/BurnsideDrift.lean) |
-| How many bits must a network carry to merge two endpoint records? | [Arithmetic Cut Bounds for Merging Endpoint Records](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Bit bound](TongWorld/RobustMerge.lean) · [Unrestricted denominators](TongWorld/ArithmeticPacking.lean) |
+| How much precision does a single product need to approximate cyclic addition? | [The Denominator Cost of Cyclic Addition under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicPrecision.lean) · [Network bit bound](TongWorld/RobustMerge.lean) |
 
 [Proof dependencies, assumptions and remaining questions](docs/RESEARCH_NOTES.md#proof-map) · [All public declarations](docs/theorem-inventory.json)
 
@@ -86,7 +86,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1,852 public theorems in 222 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 4,923 theorem declarations among 6,225 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**1,870 public theorems in 226 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 4,955 theorem declarations among 6,263 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

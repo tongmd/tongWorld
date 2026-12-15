@@ -1610,6 +1610,86 @@
     "line": 26
   },
   {
+    "name": "TongWorld.ArithmeticCuts.cyclicDecoder_reach",
+    "source": "TongWorld/CyclicDecoder.lean",
+    "line": 16
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclicDecoder_exact",
+    "source": "TongWorld/CyclicDecoder.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclicDecoder_latin",
+    "source": "TongWorld/CyclicDecoder.lean",
+    "line": 30
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclicDecoder_eq_iff",
+    "source": "TongWorld/CyclicDecoder.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclicResiduePerm_val",
+    "source": "TongWorld/CyclicEnergy.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_energy_pair",
+    "source": "TongWorld/CyclicEnergy.lean",
+    "line": 42
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_energy_eq",
+    "source": "TongWorld/CyclicEnergy.lean",
+    "line": 62
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_energy_le",
+    "source": "TongWorld/CyclicEnergy.lean",
+    "line": 70
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_denominator_coprime",
+    "source": "TongWorld/CyclicPrecision.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_digit",
+    "source": "TongWorld/CyclicPrecision.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_product",
+    "source": "TongWorld/CyclicPrecision.lean",
+    "line": 71
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_minimum_spec",
+    "source": "TongWorld/CyclicPrecision.lean",
+    "line": 105
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_minimum_le",
+    "source": "TongWorld/CyclicPrecision.lean",
+    "line": 119
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_precision_sandwich",
+    "source": "TongWorld/CyclicPrecision.lean",
+    "line": 127
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_precision_limit",
+    "source": "TongWorld/CyclicPrecision.lean",
+    "line": 169
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_precision_threshold",
+    "source": "TongWorld/CyclicPrecision.lean",
+    "line": 194
+  },
+  {
     "name": "TongWorld.TemporalSelection.dag_wellFounded",
     "source": "TongWorld/DAGUniqueFixedPoint.lean",
     "line": 16
@@ -5883,6 +5963,16 @@
     "name": "TongWorld.heatAction_continuous",
     "source": "TongWorld/PositiveSemigroupContinuity.lean",
     "line": 11
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.rank_one_precision_lower",
+    "source": "TongWorld/PrecisionLower.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.rank_one_precision_third",
+    "source": "TongWorld/PrecisionLower.lean",
+    "line": 44
   },
   {
     "name": "TongWorld.predictive_gram",
