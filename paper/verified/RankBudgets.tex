@@ -19,6 +19,14 @@ pdftitle={Arithmetic Approximation of Addition Tensors at Prescribed CP Rank},pd
 \renewcommand{\theallclasses}{F}
 \newtheorem{twoproducts}{Theorem}
 \renewcommand{\thetwoproducts}{G}
+\newtheorem{seeds}{Theorem}
+\renewcommand{\theseeds}{H}
+\newtheorem{fixedrank}{Theorem}
+\renewcommand{\thefixedrank}{I}
+\newtheorem{signedsplit}{Theorem}
+\renewcommand{\thesignedsplit}{J}
+\newtheorem{eightcycle}{Theorem}
+\renewcommand{\theeightcycle}{K}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}{Corollary}
 \newcommand{\R}{\mathbb R}
@@ -45,17 +53,16 @@ bound uses a short polynomial and a rounded inverse to construct
 a recurrence of length $R$. For prime $N$ the test reduces to
 modular powers. At order thirteen and rank five the moduli
 $2,3,5$ give exponents $12/5,9/5,8/5$.
-A prescribed denominator class modulo $L$ preserves the exponent
-if $\gcd(N,m,L)=1$. On a cyclic group of order $N=p^a$ with $m=p$ prime, a class forcing
-$p\nmid d$ raises the minimum by an unbounded factor when $3R<2N$.
-The proof puts two disjoint kernels in the same space of vanishing
-binomial moments. At $4N\le5R+2$ and $R<N$ all classes have exponent one.
-A weighted coefficient construction gives this rate on finite
-abelian groups with a suitable direct factor. On the cyclic group
-of order $p^a\ge4$, two products give exponent $p^a/2$ in classes
-forcing $p\nmid d$ whenever $p\mid m$. A square Koszul minor
-gives the matching lower bound.
-The results are formalized in Lean.
+For squarefree $m$, a progression $d\equiv r\pmod L$ preserves this
+exponent whenever $\gcd(N,m,L)\mid r$. To prescribe a single copy
+of a prime $p$ we perturb two monic lifts modulo $p^2$.
+For cyclic groups of order $N=p^a$ with $p\mid m$, suppose the progression excludes
+multiples of $p$. If $R\ge2$ and $R+\lfloor R^2/2\rfloor\le N$,
+the exponent is $N/R$. We construct a nonsingular Koszul minor
+of order $2N$ from leading positions of kernel vectors. At $m=p$
+we determine every progression through rank three and at all ranks
+for $N\le8$. On eight labels odd denominators give exponents $2$
+and $7/5$ at ranks four and five, where even denominators give one. The proofs are formalized in Lean.
 \end{abstract}
 
 \section{Main results}
@@ -289,6 +296,149 @@ At $N=m=3$ every class has exponent one at rank two.
 We prove Theorem~\ref{thm:twoproducts} in Section~\ref{sec:koszul}.
 \claim{KoszulRecords.koszul_four}
 \claim{KoszulRecords.koszul_three}
+
+\subsection{Prime powers in a progression}
+
+A progression can require $p\mid d$ and exclude $p^2\mid d$.
+The next theorem handles such classes without forcing a multiple
+of the entire $p$-part of $L$.
+
+\begin{seeds}\label{thm:seeds}
+Let $I=\Z/N\Z$, $1\le R<N$, and suppose
+$\gcd(N,m,L)\mid r$. For every prime $p$ dividing both $N$ and
+$L_0=L/\gcd(L,r)$, put $b=v_p(m)$. If $b\ge2$, require
+\[
+ \lambda+R=N,\qquad v_p(N)<b .
+\]
+Then $D_{R,L,r}(\epsilon)=\Theta(\epsilon^{-\lambda/R})$.
+In particular, $\gcd(N,m,L)\mid r$ suffices whenever $m$ is
+squarefree. It also suffices for arbitrary $m$ at prime order $N$.
+\end{seeds}
+\claim{SeedClass.seed_class_growth}
+\claim{SeedClass.seed_simple_growth}
+\claim{SeedPrime.seed_prime_order}
+
+For instance at $N=9$, $R=2$, $m=L=27$, the classes $9$ and $1$
+give exponents $7/2$ and $9/2$, respectively. The first uses
+Theorem~\ref{thm:seeds}, the second Theorem~\ref{thm:twoproducts}.
+The lower degree seven is attained by splitting off $X^2+X+1$.
+\claim{AxesExamples.seed_nine_degree}
+\claim{AxesExamples.seed_nine}
+
+\begin{fixedrank}\label{thm:fixedrank}
+Let $I=\Z/N\Z$ with $N=p^a$, $p$ prime. Suppose
+\[
+ R\ge2,\qquad R+\lfloor R^2/2\rfloor\le N .
+\]
+If $p\mid m$, $p\mid L$ and $p\nmid r$, then
+$D_{R,L,r}(\epsilon)=\Theta(\epsilon^{-N/R})$.
+In these classes the ratio to the unrestricted minimum tends to infinity.
+For $p\mid m$ the unrestricted minimum is eventually divisible by $p$.
+If $p^2\nmid m$ or $N$ is prime, every remaining class has
+the unrestricted exponent $\lambda/R$.
+In particular at $m=p$, for arbitrary $L$,
+\[
+ \alpha_{R,L,r} =
+ \begin{cases}
+ N/R & p\mid L,\ p\nmid r,\\
+ (N-R)/R & \text{otherwise}.
+ \end{cases}
+\]
+\end{fixedrank}
+\claim{AxesGrowth.axes_growth}
+\claim{AxesGrowth.axes_gap}
+\claim{AxesGrowth.axes_forced}
+\claim{AxesClasses.axes_simple_classes}
+\claim{AxesClasses.axes_prime_classes}
+\claim{AxesClasses.axes_char_classes}
+\claim{AxesClasses.record_axes_classes}
+
+\begin{signedsplit}\label{thm:signedsplit}
+Let $I=\Z/N\Z$ with $N=p^a$, $m=p$ prime and $1\le R<N$.
+Whenever $R\le\ell<N$ and $4N\le 2R+3\ell+2$,
+for each $L,r$ there exists $B>0$ such that
+$D_{R,L,r}(\epsilon)^R\epsilon^\ell\le B$ for all $0<\epsilon\le1$.
+In particular, for $R\le3$ the following table gives the exact
+exponent. The middle column assumes $p\mid L$ and $p\nmid r$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Rank and order & Unit classes at $p$ & Other classes\\
+\midrule
+$R=1$ & $N$ & $N-1$\\
+$R=2,\ N=3$ & $1$ & $1$\\
+$R=2,\ N\ge4$ & $N/2$ & $(N-2)/2$\\
+$R=3,\ N=4$ & $1$ & $1$\\
+$R=3,\ N=5$ & $4/3$ & $1$\\
+$R=3,\ N\ge7$ & $N/3$ & $(N-3)/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{signedsplit}
+\claim{HighUpper.high_upper}
+\claim{HighClasses.high_matching}
+\claim{HighClasses.high_one}
+\claim{HighClasses.high_two}
+\claim{HighClasses.high_three}
+
+For $N=8$, $m=2$, $R=3$ the classes $1$ and $2$ modulo $16$
+give exponents $8/3$ and $5/3$. For $N=16$, $m=2$, $R=4$,
+the classes $3$ and $2$ modulo $8$ give $4$ and $3$.
+Sections~\ref{sec:seeds} to~\ref{sec:signedsplit} give the proofs.
+\claim{AxesExamples.axes_examples}
+
+\begin{eightcycle}\label{thm:eight}
+On the eight-cycle with $m=2$, the exact exponents for all
+progressions at proper positive ranks are as follows.
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Rank & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$\\
+\midrule
+$2\mid L,\ 2\nmid r$ & $8$ & $4$ & $8/3$ & $2$ & $7/5$ & $1$ & $1$\\
+Otherwise & $7$ & $3$ & $5/3$ & $1$ & $1$ & $1$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At rank four the first row holds for every even $m$.
+\end{eightcycle}
+\claim{FourEight.eight_all_classes}
+\claim{FourEight.four_eight_growth}
+
+Sections~\ref{sec:fiveeight} and~\ref{sec:foureight} prove the
+two middle cases by triangular minors. At rank five the signed
+split with $\ell=7$ gives the matching upper bound.
+\claim{TriEight.tri_eight_classes}
+
+\begin{corollary}\label{cor:rounded}
+Let $I=\Z/N\Z$, $N=p^a$, $m=p$ prime and $1\le R<N$. Put
+\[
+ s(N,R)=\max\bigl(R,\min(N,\lfloor(4N-2R)/3\rfloor)\bigr).
+\]
+Then $D_{R,L,r}(\epsilon)^R\epsilon^{s(N,R)}$ is bounded above
+as $\epsilon\to0^+$ in every fixed class. If
+\[
+ N\le8,\quad\text{or}\quad R\le3,\quad\text{or}\quad
+ R+\lfloor R^2/2\rfloor\le N,\quad\text{or}\quad 4N\le5R+2,
+\]
+the exact exponent is
+\[
+ \alpha_{R,L,r}=\frac1R\begin{cases}
+ s(N,R)&p\mid L,\ p\nmid r,\\
+ \max(R,N-R)&\text{otherwise}.
+ \end{cases}
+\]
+\end{corollary}
+\claim{SplitLevel.split_level_upper}
+\claim{SplitLevel.split_classes}
+
+For example, with $N=m=7$ classes excluding multiples of seven
+give $3/2$ at rank four and $6/5$ at rank five, while classes
+allowing such multiples give one at both ranks.
+Section~\ref{sec:unitseven} proves the corollary.
+\claim{TriSeven.tri_seven_classes}
+
+\subsection{Divisor ranks and small cyclic examples}
 
 \begin{theorem}\label{thm:rank}
 Suppose $N=Rn$. Then
@@ -2017,6 +2167,699 @@ same unit-class estimate by cyclic relabelling.
 \claim{KoszulClasses.koszul_classes}
 \claim{KoszulRecords.record_koszul_growth}
 
+\section{Prescribing a partial valuation}\label{sec:seeds}
+
+We prove Theorem~\ref{thm:seeds}. For local modulus $g$ and
+scalar $b$, prescribe monic polynomials $P,Q$ of degrees $\ell,R$
+modulo $gb$. For every monic integral lifting of the pair, using
+the same letters for the lifts, we seek an integer sequence $z$
+with
+\begin{equation}\label{eq:seed}
+ P(S)z=0,\qquad Q(S)(b\delta-z)\equiv0\pmod{gb}.
+\end{equation}
+Here $\delta$ is the periodic spike of Section~\ref{sec:cover}.
+No periodicity is imposed on $z$. The splitting of
+Section~\ref{sec:classes} implies \eqref{eq:seed}.
+\claim{SeedCover.SeedCover}
+\claim{SeedLocal.seed_unramified}
+
+\subsection{A first-order perturbation}
+
+It suffices that $X^N-1\mid PQ$ modulo $g$ and
+\begin{equation}\label{eq:ideal}
+ QU+PV\equiv b\pmod{gb}
+\end{equation}
+for some integer polynomials $U,V$. Indeed, lift $Q(S)\delta$
+modulo $g$ to $y$ with $P(S)y=0$ exactly as in
+Section~\ref{sec:cover}. Take $z=U(S)y$. Then
+$Q(S)z\equiv by\equiv bQ(S)\delta\pmod{gb}$. The two
+congruences on the polynomials survive all changes of lift.
+\claim{SeedCover.seed_bezout}
+
+Take $g=b=p$ prime. Begin with any monic cover over $\mathbb F_p$.
+After removing its monic greatest common divisor $G$, write it as
+$GH,GK$, and choose $U,V$ such that $UH+VK=1$ over the field.
+Lift $G,H,K,U,V$ to the integers, keeping the first three monic.
+Put
+\[
+ P_*=GH+pV,\qquad Q_*=GK-pU.
+\]
+Then $KP_*-HQ_*=p(KV+HU)\equiv p\pmod{p^2}$. To keep the
+degrees unchanged, for either expression $F+pW$ write $W=FD+E$
+by monic division, with $\deg E<\deg F$. Replace the expression
+by $F+pE$. The multiplier $1+pD$ recovers $F+pW$ modulo $p^2$.
+Hence the revised pair satisfies \eqref{eq:ideal} and reduces
+to the original cover. This works even if all roots of the two
+polynomials coincide.
+\claim{SeedPerturb.seed_difference}
+\claim{SeedPerturb.seed_perturb}
+\claim{SeedLocal.seed_field}
+
+\subsection{A derivative at higher precision}
+
+Now write $g=p^k$, $N=p^a u$, $p\nmid u$, $a<k$, and $b=p^a$.
+For $\ell+R=N$, monicity forces $PQ\equiv X^N-1\pmod g$.
+Thus
+\[
+ X(P'Q+PQ')-NPQ\equiv N\pmod g .
+\]
+The left hand side is $b(u+p^{k-a}W)$ over the integers. The
+parenthesis is invertible as a polynomial modulo $gb$, since $u$
+is a unit and the second summand is nilpotent. Multiply by its
+inverse to obtain \eqref{eq:ideal}.
+\claim{DerivativeCover.derivative_upgrade}
+\claim{DerivativeCover.derivative_cover}
+\claim{SeedLocal.seed_derivative}
+
+\subsection{Combining prescriptions}
+
+Let $J$ be the product of the full primary factors of $L$ at
+primes of $L_0$, and let $g$ be the corresponding part of $m$.
+Take $\ell=\lambda$. At each prime power $p^k$ exactly dividing
+$g$, reduce the optimal cover. If $p\nmid N$, use the separable
+construction of Section~\ref{sec:classes} with scalar one.
+If $p\mid N$, use the perturbation at $k=1$ and the derivative
+at $k\ge2$. The local scalar is always $\gcd(N,p^k)$.
+
+Combine the polynomial prescriptions by the Chinese remainder
+theorem. For coprime local moduli $g_1,g_2$ with scalars $b_1,b_2$
+dividing them, take $v_1g_1b_1+v_2g_2b_2=1$. For the two sequences
+$z_1,z_2$ in \eqref{eq:seed} use
+\[
+ z=v_2g_2b_2^2 z_1 + v_1g_1b_1^2 z_2.
+\]
+The same linear combination sends $b_1,b_2$ to $b_1b_2$.
+Each modular error is now divisible by both $g_1b_1$ and $g_2b_2$.
+Thus \eqref{eq:seed} holds with $b=\gcd(N,g)$. For $g=1$ use
+$z=0$.
+\claim{SeedGlobal.SeedCondition}
+\claim{SeedGlobal.seed_condition_factor}
+\claim{SeedGlobal.seed_global}
+\claim{SeedGlue.seed_glue}
+
+Use the ordinary cover for $m/g$ and the same combination as
+in Section~\ref{sec:classes} with this new $z$ on $g$. It gives
+denominators $d$ with $\gcd(d,J)=\gcd(b,J)$.
+Since $L/J$ is prime to $L_0$, it divides $\gcd(L,r)$.
+Also $\gcd(d,J)$ divides $\gcd(N,m,L)$, hence divides $r$.
+The two coprime parts of $\gcd(d,L)$ therefore both divide $r$,
+allowing passage to the progression. The free lower bound applies.
+\claim{ResidueMatch.residue_monic}
+\claim{SeedUpper.seed_upper}
+
+For prime $N$ with $N^2\mid m$ we have $\lambda=N-1$ by
+Corollary~\ref{cor:return}. Use the geometric splitting with $s=1$,
+which permits any class with $\gcd(N,L)\mid r$. This finishes
+the proof of Theorem~\ref{thm:seeds}.
+At $N=p^a$ with $p^2\nmid m$ the conclusion applies unless
+$p\mid m$, $p\mid L$ and $p\nmid r$. For $m=p$ the exponent
+in the permitted classes is $\max(R,N-R)/R$.
+\claim{SeedPrime.seed_primary_growth}
+\claim{SeedPrime.seed_char_growth}
+\claim{ResidueClass.residue_divisor_growth}
+
+\section{A square minor for arbitrary fixed rank}\label{sec:fixedrank}
+
+We prove Theorem~\ref{thm:fixedrank}. Use the coordinates
+$A,H,F=dH-A$ of Section~\ref{sec:koszul}, now with $R$ products.
+Write $\delta$ for the same multiple of $\epsilon$, so
+$|F_{ijk}|\le d\delta$. We will show
+\begin{equation}\label{eq:fixedrank}
+  1\le d^R\big(2N(pN)^3\delta\big)^N .
+\end{equation}
+Suppose the reverse strict inequality holds. As in the two-product
+argument, over the field put $U=d^{-1}A$, $V=d^{-1}F$.
+Then $U+V=H_{N-1}$. All three flattenings of $U$ have rank
+at most $R$, and those of $V$ have rank less than $N$.
+\claim{KoszulFlat.koszul_flat}
+\claim{KoszulVolume.koszul_scale}
+
+\subsection{Finding the slices}
+
+The order of a nonzero vector is the least index of a nonzero
+entry. For each input $i$ let $E_i$ be the set of indices
+in $[0,N-1]$ that are not orders of vectors in the corresponding
+kernel of $U$. The rows at indices in $E_i$ are independent,
+since a relation would have a first nonzero coefficient in $E_i$.
+Hence $|E_i|\le R$.
+\claim{AxesMissing.AxesLead}
+\claim{AxesMissing.AxesPivot}
+\claim{AxesMissing.axes_missing}
+
+After a cyclic permutation choose a first-input kernel vector
+$f$ of $U$ with the least order $t$ across all three inputs.
+A nonzero kernel vector of $V$ on another input has order at
+least $N-t$. Indeed its joint contraction with $f$ kills
+$U+V$, whereas two orders summing to at most $N-1$ give
+a nonzero value by testing the complementary coordinate.
+This also proves $t>0$. Each of $E_2,E_3$ now contains an index
+at least $N-t$. To see this, a vector killing $V$ cannot kill
+$U$ as well. In a column of the flattening of $U$ on which this
+vector evaluates nontrivially, the last nonzero row index is at
+least $N-t$. It cannot be a leading kernel index. Since $t\le R$,
+$2R\le N$ and every $E_i$ contains $[0,t-1]$, we get $t<R$.
+\claim{AxesMissing.axes_defect}
+\claim{AxesCross.swap}
+\claim{AxesCross.axes_cross}
+\claim{AxesCross.axes_lost}
+
+We can choose $q\in[2t,N-t]$ outside $E_1$ such that the whole
+interval $[N-q,N-q+t-1]$ avoids both $E_2$ and $E_3$.
+There are at most $R-t$ excluded values from $E_1$.
+The interval lies in $[t,N-t-1]$, where the other sets have at
+most $R-t-1$ elements each. Each such element excludes at most
+$t$ values of $q$. The number left is at least
+\[
+ N-3t+1-(R-t)-2t(R-t-1)
+ =N+1-R-2t(R-t)\ge1.
+\]
+Take a first-input kernel vector $g$ of order $q$, and kernel
+vectors $y_i,z_i$ in the second and third inputs respectively,
+of orders $N-q+i$ for $0\le i<t$.
+\claim{AxesSelect.axes_select}
+\claim{AxesPivots.AxesChoice}
+\claim{AxesPivots.axes_pivots}
+
+\subsection{Testing complementary antidiagonals}
+
+Use the slices of $V$ at $e_0,f,g$, in that order, and write
+$l=N-t$. On each remaining input use the list $I=(e_i)_{i<l}$
+and the list $J$ comprising $(e_i)_{i<t}$ followed by the $t$
+chosen high vectors on that input. Write $P$ for the $I,I$
+block of the $f$ slice. Write $Q,Q'$ for the $I,J$ and $J,I$
+blocks at $g$ and $W,W'$ for the corresponding blocks at $e_0$.
+The primes denote different restrictions. The square matrix
+\[
+ \mathcal K=\begin{pmatrix}
+ 0&P&-Q\\
+ -P&0&W\\
+ Q'&-W'&0
+ \end{pmatrix}
+\]
+has order $2N$. It is a restriction of the three-slice
+Koszul matrix. Its rank on one real product is at most two,
+by the same skew factorization as before.
+\claim{AxesTable.axesBlock}
+\claim{AxesTable.axesSlot}
+\claim{AxesTable.axesChange}
+\claim{AxesTable.axesMinor}
+\claim{AxesTable.axesTable}
+\claim{AxesRank.axes_rank}
+
+When one argument kills $U$, evaluation of $V$ is evaluation
+of $H_{N-1}$. This vanishes if the three orders sum to at least
+$N$ and is the product of their leading entries at sum $N-1$.
+Say a matrix has length $v$ here if it has nonzero entries at
+$i+j=v-1$ and zeros at $i+j\ge v$, using indices starting at zero.
+The length of $P$ is $l$. On the low parts of $J$, $Q,Q'$ have
+length $r'=N-q$, and on the high parts they vanish.
+On the high parts of $J$, $W,W'$ have length $s'=q$.
+The low parts of $W,W'$ are unrestricted.
+\claim{AxesValue.axesValue}
+\claim{AxesValue.axes_kill_first}
+\claim{AxesValue.axes_kill_second}
+\claim{AxesValue.axes_kill_third}
+\claim{AxesValue.axes_value_lead}
+\claim{AxesBand.AxesBand}
+
+For a kernel vector $(x,y,a,b)$, with $a,b$ the low and high
+coordinates in the last block, we have
+\[
+ Py=Q_{\rm low} a,\qquad W'_{\rm high} y=0 .
+\]
+If $a$ has order $i$, the last nonzero entry on the right of
+the first equation has index $r'-1-i$. Hence $y$ has order
+$l-r'+i$. Since $r'+s'=l+t$ and $t\le r',s'\le l$,
+the second equation has a nonzero entry at $t-1-i$, a contradiction.
+Thus $a=y=0$. Now $Px=W_{\rm high} b$ and $Q'_{\rm low}x=0$.
+The same calculation with $r',s'$ interchanged gives $b=x=0$.
+This proves nonsingularity.
+\claim{AxesBand.axes_band_zero}
+\claim{AxesMinor.axes_minor_unit}
+\claim{AxesField.axes_field}
+
+\subsection{Returning to the integral grid}
+
+Lift the entries of all three coordinate changes to
+$\{0,\ldots,p-1\}$. This costs a factor at most $(pN)^3$ in
+the entry bound, uniformly even though the choice depends on $A,F$.
+Apply the matrix construction to the integer tensors.
+The determinant for $F$ is nonzero, since its reduction is the
+determinant of $d\mathcal K$. The corresponding real rank for $A$
+is at most $2R$. The volume estimate of Section~\ref{sec:koszul}
+gives
+\[
+ 1\le d^{2R}\big(\sqrt{2N}(pN)^3\delta\big)^{2N}.
+\]
+This contradicts the assumed failure of \eqref{eq:fixedrank}.
+The full-period upper bound and the argument comparing minima
+in Section~\ref{sec:unitcost} give the exponent, divergence and
+eventual divisibility. The remaining classes under the stated
+hypotheses follow from Theorem~\ref{thm:seeds}. At $m=p$ we have
+$2R\le N$, so $\lambda=N-R$.
+\claim{AxesSingular.axes_cast}
+\claim{AxesSingular.axes_singular}
+\claim{AxesReduction.axes_reduction}
+\claim{AxesVolume.axes_volume}
+\claim{KoszulLower.koszul_transfer}
+\claim{AxesGrowth.axes_lower}
+\claim{AxesGrowth.axes_short}
+\claim{KoszulGrowth.koszul_class_of_bounds}
+
+\section{Two different coefficient lengths}\label{sec:signedsplit}
+
+We prove Theorem~\ref{thm:signedsplit}. Write $h=N-\ell$,
+$a=N-R-1+2h$, $b=R+1-h$. The condition on $\ell$ gives
+\[
+ h\le a,b\le R,\qquad a+2b=N+R+1,\qquad
+ a+b,2b\ge N+h .
+\]
+On the three coordinates put thresholds $a,b,b$. We claim an
+integer identity
+\begin{equation}\label{eq:signedsplit}
+ H_{N-1}=H_{R-1}[A,B,C]+H_{\ell-1}[X,Y,Z].
+\end{equation}
+Here brackets denote applying three independent matrices to the
+three inputs.
+
+\subsection{Cancelling the extra coefficient}
+
+For the first term reverse the interval below each threshold
+$w$ by using row $e_{w-1-i}$ for $i<w$ and zero otherwise.
+On the first input subtract the rows for threshold $a-h$ from
+those for threshold $a$. The resulting tensor is the indicator
+of sum $N-1$ in the box with side lengths $a,b,b$, minus the
+indicator of sum $\ell-1$ in the box with sides $a-h,b,b$.
+Indeed the sum of the reversed indices is $R-1$ precisely
+at the indicated sum in each box.
+
+For the second term send $i\ge w$ to $i-h$, and leave smaller
+indices unchanged, using zero rows instead on $[a-h,a-1]$
+in the first input. With two indices above or at threshold
+the transformed sum is at least $N+h-2h=\ell$. With one,
+the required original sum is $N-1$. If that index is on the
+second or third input, the first index is at most $N-1-b<a-h$.
+Thus these triples account for the part outside the first box.
+With no shifted index we obtain exactly the subtracted term.
+\claim{HighSplit.high_split_indices}
+\claim{HighSplit.high_split}
+\claim{HighLift.high_power_split}
+
+\subsection{Rounding the longer coefficient}
+
+Compose all six matrices with the binomial maps of
+Section~\ref{sec:digits}. Thus the right side of
+\eqref{eq:signedsplit} equals $T$ modulo $p$.
+For each integer $t\ge1$ we need a denominator $d$ coprime to
+$pL$ and an integer sequence $f$ with
+\[
+ d\le C_0t^\ell,\qquad f_k\equiv d\ind_{\{k=\ell-1\}}\pmod p,
+ \qquad |f_k|\le d B_0/t^R\quad(0\le k\le3(N-1))
+\]
+such that $f$ obeys an order-$R$ recurrence modulo $d$.
+To get it, take the monic lift $P$ of $X^\ell$ modulo $pL$
+with the auxiliary prime $q$ as in Section~\ref{sec:cover}.
+Lift the impulse at $\ell-1$ modulo $p$ to an integer sequence
+$z$ killed by $P(S)$. Take $d=u^\ell$ with $u$ a power of $q$
+in $[t,qt]$, and apply the rounding construction of that section
+with $K=p$. It gives $f=dz-pv$ and \eqref{eq:mass}.
+The same degree-$R$ factor of $P$ that kills $v$ modulo $d$
+kills $f$ there.
+\claim{HighRound.high_round}
+
+Apply $X,Y,Z$ to the tensor $f_{i+j+k}$ and call the result $F$.
+Its norm is $O(d/t^R)$ since the maps are fixed. Then $dT-F$
+is $dH_{R-1}[A,B,C]$ modulo $p$, and $-F$ modulo $d$.
+The impulse at $R-1$ obeys the recurrence $X^R$.
+Combine it with $f$ by the Chinese remainder theorem, combining
+the recurrence coefficients as well. By Lemma~\ref{lem:recurrence}
+the combined sequence has a rank-$R$ lift modulo $pd$.
+Combine the mode maps separately, putting the factor $d$ on
+the first input modulo $p$ and the minus sign there modulo $d$.
+This gives a lift of $dT-F$. Rounding $t$ and taking a multiple
+of $d$ as in Section~\ref{sec:classes} gives the upper bound.
+\claim{HighCRT.high_crt}
+\claim{HighLift.high_power_lift}
+
+For the table use Theorem~\ref{thm:fixedrank} when $R=2$ and
+$N\ge4$ or $R=3$ and $N\ge7$. At $(N,R)=(3,2),(4,3),(5,3)$
+we may take $\ell=N-1$, which is precisely $\mu$ in
+Theorem~\ref{thm:unitcost}. These exhaust the exceptions since
+six is not a prime power. At $R=1$ the two bounds of
+Theorem~\ref{thm:unitcost} coincide. In each case the classes
+allowing a multiple of $p$ follow from Theorem~\ref{thm:seeds}.
+
+\section{Five products on eight cyclic labels}\label{sec:fiveeight}
+
+For $N=8$, $m=2$, $R=5$ and $L\ge1$ we have
+\[
+ D_{5,L,r}(\epsilon)=\Theta(\epsilon^{-\alpha}),\qquad
+ \alpha=\begin{cases}
+  7/5&2\mid L\text{ and }2\nmid r,\\
+  1&\text{otherwise}.
+ \end{cases}
+\]
+The logarithmic limit equals $\alpha$. The signed split gives the
+upper bound for the first line with $\ell=7$, since $32\le 10+21+2$.
+The second line follows from Theorem~\ref{thm:seeds} in characteristic two. We prove the missing lower bound for every even correction modulus.
+\claim{HighUpper.high_upper}
+\claim{SeedPrime.seed_char_growth}
+\claim{TriEight.tri_eight_classes}
+
+\subsection{The two tests}
+
+Use inverse binomial coordinates as in Section~\ref{sec:koszul}.
+For odd $d$ we have integral tensors $\widehat A,H,F$ with
+$F=dH-\widehat A$, $\widehat A$ of real CP rank at most five and
+$|F_{ijk}|\le dc\epsilon$ for fixed $c>0$. Reduce $\widehat A,F$
+modulo two to obtain $A,B$ with
+\[
+ A+B=H_7.
+\]
+Suppose $d^5(C\epsilon)^7<1$ for a sufficiently large fixed $C$.
+Every mode rank of $A$ is at most five, and every mode rank of $B$
+is at most six by the ordinary minor bound.
+\claim{KoszulLower.koszul_transfer}
+\claim{TriGrid.flat_grid}
+
+We may apply any binary matrices independently in the three modes.
+After such a change take three slices $W,P,Q$ in any one mode and form
+\[
+  K=\begin{pmatrix}0&P&Q\\ -P&0&W\\ -Q&-W&0\end{pmatrix}.
+\]
+Every order-twelve minor of $K(A)$ vanishes. Indeed lift the binary
+matrices to the integers. Each real product costs at most two ranks
+in $K$, by factoring through a skew three-by-three matrix, so every
+minor of this size vanishes before reduction. Also every order-fourteen
+minor of $K(B)$ vanishes. Otherwise, on this minor of the transformed
+integer error, the determinant is a nonzero multiple of $d^{14-10}$.
+The entry bound and Hadamard's inequality would give
+$1\le d^{10}(C\epsilon)^{14}$. One $C$ suffices for all choices since
+the binary matrices have finitely many lifts with entries zero or one.
+\claim{TriRank.test_rank}
+\claim{TriVolume.uniform_bound}
+\claim{TriVolume.no_cp_minor}
+\claim{TriVolume.no_error_minor}
+
+\subsection{Leading positions}
+
+For mode $i$ write $X_i,Y_i$ for the sets of leading positions of
+nonzero kernel vectors of $A,B$ respectively. The leading position is
+the first nonzero coordinate, starting at zero. The dimensions give
+$|X_i|\ge3$ and $|Y_i|\ge2$. Within one mode the kernels intersect
+trivially, since $H_7$ has full mode ranks. If $Y_i$ has all positions
+at least $t$, then
+\[
+ |X_i\cap[0,t)|\ge t-3 .
+\]
+Indeed the part of the first kernel supported on $[t,8)$ and the
+whole second kernel together have dimension at most $8-t$. Project the
+first kernel onto the first $t$ positions and use row echelon form.
+The bound also holds with $X_i,Y_i$ exchanged.
+\claim{TriOrder.pivot_many}
+\claim{TriOrder.pivot_pair}
+\claim{TriOrder.kernel_size}
+\claim{TriOrder.kernel_profile}
+
+For $i\ne j$ we have $x+y\ge8$ whenever $x\in X_i$, $y\in Y_j$.
+Otherwise contract against the two vectors and the basis vector at
+$7-x-y$ in the remaining mode. Both summands vanish, while the leading
+terms give a nonzero result on $H_7$. Thus $X_i$ starts at or above two
+and $Y_i$ at or above three.
+
+To test $B$, choose in each mode one vector of each possible leading
+position $0,\ldots,7$, using a kernel vector of $A$ whenever available.
+These are the rows of the three binary matrices. If any selected index
+lies in its $X_i$, the entry of the transformed $B$ equals the
+corresponding evaluation of $H_7$. It is nonzero when the three
+positions sum to seven and zero when they sum to more. To test $A$,
+use the $Y_i$ instead. Call the positions of the chosen kernels marked.
+\claim{TriDetect.order_pair}
+\claim{TriDetect.eight_detect}
+
+\subsection{Triangular minors}
+
+Write $bc$ for block $b$ of $K$ and position $c$ in that block.
+For each line of the table the ordered row and column lists give a
+lower triangular block with nonzero diagonal. The positions of $P,Q$
+are marked in the slice mode. The column $S$ lists the required marks
+in the row mode.
+\[
+\begin{array}{cccll}
+ W,P,Q&S& &\text{rows}&\text{columns}\\ \hline
+ 2,3,4&4&&04,24,03,02,01,00&10,11,20,12,13,14\\
+ 0,2,4&4&&05,04,03,24,02,01,00&10,11,12,13,21,14,15\\
+ 0,2,4&5&&05,04,25,03,02,01,00&10,11,12,20,13,14,15\\
+ 0,2,3&5&&05,04,25,03,02,01,00&10,11,12,21,13,14,15\\
+ 0,3,4&4,5&&04,03,25,02,24,01,00&10,11,12,21,13,22,14\\
+ 0,3,4&4,6&&04,03,16,02,24,01,00&10,11,21,12,13,22,14\\
+ 0,3,4&4,7&&04,17,03,02,24,01,00&10,20,11,12,13,22,14
+\end{array}
+\]
+To check a line, the diagonal uses marked entries of index sum seven.
+Above it the row and column block indices coincide, or a marked entry has sum at least
+eight. Choose a second line with the same $W,P,Q$ using the marks of
+the column mode. Append its column list to the rows and its row list
+to the columns. The new diagonal block is upper triangular by the same
+test with the modes exchanged. The upper right block vanishes by
+the index sum rule and the zero diagonal blocks of $K$. This gives
+a nonsingular minor of size twelve in the first line and fourteen in
+all other lines.
+\claim{TriCut.test_unit}
+\claim{TriArms.mono}
+\claim{TriArms.arm_a}
+\claim{TriArms.arm_two}
+\claim{TriArms.arm_three}
+
+We check that some test always applies.
+\begin{enumerate}
+\item If a $Y_i$ contains a position below five, the two other $X$
+sets start at or above four. Their corresponding $Y$ sets therefore
+contain a position below four by the projection bound. The cross-mode
+inequality now forces all three $X$ sets to start at or above five.
+Each $Y$ contains both three and four. Use $W,P,Q=2,3,4$ on $A$.
+\item Otherwise every $Y_i$ starts at or above five. If an $X_i$
+contains both two and four, choose this as the slice mode of $B$.
+The other $Y$ sets start at or above six, so each of the other $X$
+sets contains at least three of $2,3,4,5$. Use $0,2,4$.
+\item Suppose no $X_i$ contains both two and four but some $X_i$
+contains two. It also contains three by the projection bound at five.
+The two other $X$ sets each contain five, since they contain at least
+three of $2,3,4,5$ but cannot contain both two and four. Use $0,2,3$.
+\item Finally all $X_i$ start at or above three. The bound at five
+forces each to contain both three and four. Each has one more position
+at least five. Use $0,3,4$.
+\end{enumerate}
+Every case contradicts the vanishing minors. We conclude that
+$1\le d^5(C\epsilon)^7$ for all feasible odd $d$.
+\claim{TriProfile.select_witness}
+\claim{TriGrid.eight_grid}
+\claim{TriEight.tri_eight_lower}
+
+\section{Four products on eight cyclic labels}\label{sec:foureight}
+
+We finish the proof of Theorem~\ref{thm:eight}. For four products
+and odd $d$, use the same coordinates $A+B=H_7$ as in the preceding
+section. Again this reduction works for every even $m$.
+This time only the three mode ranks of $A$ are needed.
+We show that if each is at most four, a change of coordinates
+gives a nonsingular order-sixteen minor of $K(B)$ in some cyclic
+ordering. As above, an integral lift of the minor on the error
+then has determinant a nonzero multiple of $d^{16-8}$. Thus
+\[
+ 1\le d^8(C\epsilon)^{16},\qquad
+ 1\le d^4(C\epsilon)^8 .
+\]
+The full-period construction gives the matching upper bound.
+\claim{FourDetect.four_detect}
+\claim{FourGrid.four_grid}
+\claim{FourEight.four_eight_lower}
+\claim{FourEight.four_eight_growth}
+
+Each set of leading positions of the kernels of $A$ contains at
+least four elements. Mark position zero alone if it occurs.
+Otherwise mark any four of $1,\ldots,7$ in the set. Across all kernels this gives $1+\binom74=36$
+possible sets of marks per mode. Choose the adapted rows as in the
+preceding section. We give the entire finite check below.
+
+The columns $X,Y,Z$ list required marks in the slice, row and column
+modes, with a dash for the empty set. A line applies if each of the
+three requirements is contained in the corresponding set of marks.
+The three digits of $s$ specify the slices $(W,P,Q)$.
+Encode position $j$ in block $b$ by letter $8b+j$ of the alphabet
+starting at $\mathtt a=0$. Read each string from left to right.
+For instance the first line uses the two opposite off-diagonal
+blocks indexed by $0,1$, both with the slice at zero.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$X$ & $Y$ & $Z$ & $s$ & Rows & Columns\\
+\midrule
+0 & - & - & 000 & \texttt{hgfedcbaponmlkji} & \texttt{ijklmnopabcdefgh}\\
+2 & 6 & 6 & 012 & \texttt{gwfeodcbautsrqji} & \texttt{ijqrastuvbcdefwg}\\
+1 & 7 & 7 & 012 & \texttt{pgfedoncmblakjiq} & \texttt{qijklabmcndoefxp}\\
+15 & 34 & - & 015 & \texttt{gfedtcbasrqmlkji} & \texttt{ijklmqrsabctdefg}\\
+25 & 4 & 4 & 025 & \texttt{fedutcbasrmqlkji} & \texttt{ijklmqrsabtcudef}\\
+13 & 2 & 2 & 013 & \texttt{gfvedcbautsrqkji} & \texttt{ijkqrstuabcdevfg}\\
+14 & 3 & 3 & 014 & \texttt{gfeudcbatsrqlkji} & \texttt{ijklqrstabcduefg}\\
+2 & 6 & 57 & 012 & \texttt{gwfeodcbautsrjiq} & \texttt{ijqrastuvbcdefxp}\\
+6 & 45 & 45 & 026 & \texttt{fevutbsarnqmlkji} & \texttt{ijklmqnrasbtuvef}\\
+13 & 5 & 5 & 013 & \texttt{gfvedcunbasrqkji} & \texttt{ijkqrsabtucdevfg}\\
+2 & 57 & 6 & 012 & \texttt{xpfedvncbatsrqji} & \texttt{iqjrsabtuocdefwg}\\
+35 & 347 & 7 & 035 & \texttt{epdcubtasmrlkqji} & \texttt{iqjklrmsatbucpde}\\
+14 & 4 & 7 & 014 & \texttt{gfeudcobnamlqkji} & \texttt{ijklqranbocdpefg}\\
+24 & 37 & 37 & 024 & \texttt{fpeducbatsrlkqji} & \texttt{iqjklrstabcudpef}\\
+3 & 56 & 367 & 023 & \texttt{fwvedcbantskjirq} & \texttt{ijkqrltuabcdwxop}\\
+1 & 56 & 7 & 012 & \texttt{gwfeodcnmblakjiq} & \texttt{ijqkalmbcndoefxp}\\
+23 & 27 & 27 & 023 & \texttt{fpevdcbautsrkjqi} & \texttt{iqjkrstuabcdvepf}\\
+24 & 47 & 67 & 024 & \texttt{fepducbatmlkrqji} & \texttt{ijqklrmnabcdopef}\\
+12 & 7 & 6 & 012 & \texttt{xpfedcbvutlarqji} & \texttt{iqjrstuabcdoefwg}\\
+4 & 46 & 467 & 014 & \texttt{gweudcbosamlkjqi} & \texttt{ijklqmsabocuewpg}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are explicit tests of both properties of the table.
+\begin{enumerate}
+\item For each ordered triple in
+$\bigl(\{\{0\}\}\cup\binom{\{1,\ldots,7\}}4\bigr)^3$,
+count the pairs of a cyclic rotation and a line that applies
+to the rotated triple. Equivalently, for each line take the
+Cartesian product of the three lists of supersets and include
+its two cyclic rotations. The union has size $36^3=46656$.
+\item In each line, take row letter $i$ and column letter $j$
+with $i,j$ denoting their positions in the strings, $i\le j$.
+Decode them as $(b,u),(c,v)$. Equal blocks occur only for $i<j$
+and give zero. Otherwise put $w=s_{(b+c)\bmod3}$, indexing from
+zero. In every case $w\in X$ or $u\in Y$ or $v\in Z$.
+For $i=j$ the sum $w+u+v$ is seven, and for $i<j$ it is at least
+eight. This gives 320 nonzero diagonal entries and 2400 zeros
+above the diagonal, counting entries across all lines.
+\end{enumerate}
+The first test is checked in Lean by packing the sets of triples
+into bits. The second verifies triangularity with nonzero diagonal
+using the same leading-position rule as for five products.
+\claim{FourCover.dispatch}
+\claim{FourBank.bank_certified}
+\claim{TriPattern.chain_detect}
+
+At $m=2$, Theorem~\ref{thm:signedsplit} covers the first three
+ranks, and the signed split with $\ell=R$ gives the last two
+by spacing. The preceding section handles rank five.
+For classes allowing an even denominator, Theorem~\ref{thm:seeds}
+gives the numerator $\max(R,8-R)$ throughout.
+\claim{FourEight.eightLevel}
+\claim{FourEight.eight_all_classes}
+
+\section{A common formula and the seven-cycle}\label{sec:unitseven}
+
+For $I=\Z/N\Z$, $N=p^a$ and $m=p$, put
+\[
+  s(N,R)=\max\left(R,\min\left(N,\left\lfloor
+    \frac{4N-2R}{3}\right\rfloor\right)\right).
+\]
+When $s(N,R)<N$, this is the least $\ell\ge R$ allowed by
+$4N\le2R+3\ell+2$. When $s(N,R)=N$ use the full period instead.
+This proves the upper estimate in Corollary~\ref{cor:rounded}.
+\claim{SplitLevel.splitLevel}
+\claim{SplitLevel.split_level_upper}
+
+We prove the remaining middle cases at $N=7$, $R=4,5$. The
+argument for the lower bound works for all $7\mid m$.
+Suppose $7\nmid d$ and $d^R(C\epsilon)^6<1$ for a sufficiently
+large fixed $C$. After the inverse binomial changes, reduce the
+cleared approximation and residual modulo seven and multiply by
+$d^{-1}$ to obtain $A+B=H_6$. The scalar may be absorbed into
+the first change of coordinates when lifting a minor.
+By the ordinary volume test the three mode ranks of $B$ are at
+most five. The same holds for $A$ by the real rank bound.
+A minor of size twelve on either side would give a contradiction,
+since $2R\le10$ and $d^{2R}(C\epsilon)^{12}<1$.
+\claim{SevenGrid.seven_grid}
+\claim{TriVolume.no_cp_minor}
+\claim{TriVolume.no_error_minor}
+
+Use leading positions in the kernels of $A$ to test $B$. In each
+mode mark zero alone if possible, or mark two available positions
+in $\{1,\ldots,6\}$. With the same notation as before, encode
+position $j$ in block $b$ by letter $7b+j$ starting at $\mathtt a$.
+These are the tests for order twelve.
+\begin{center}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$X$ & $Y$ & $Z$ & $s$ & Rows & Columns\\
+\midrule
+0 & - & - & 000 & \texttt{gfedcbnmlkji} & \texttt{hijklmabcdef}\\
+1 & - & - & 012 & \texttt{fedmclbkajih} & \texttt{hijakblcmdef}\\
+2 & - & 5 & 012 & \texttt{edcbasrqpoih} & \texttt{opqrmabcdetf}\\
+3 & 4 & 4 & 013 & \texttt{esdcbrlapoji} & \texttt{ijopqabrcdse}\\
+2 & 5 & - & 012 & \texttt{ftedmcbarqpo} & \texttt{hiopaqrsbcde}\\
+2 & 6 & 6 & 012 & \texttt{nudcbasrqpho} & \texttt{ohpqrsabcdun}\\
+3 & 4 & 5 & 013 & \texttt{esdcbrlapoih} & \texttt{ijopqabmcdtf}\\
+3 & 5 & 4 & 013 & \texttt{ftdcmbaqpoji} & \texttt{hiopalrbcdse}\\
+3 & 5 & 36 & 013 & \texttt{ftdcmbaqpjho} & \texttt{hiopaqrbcdun}\\
+23 & 2 & 6 & 023 & \texttt{edcbarqpjioh} & \texttt{hopkrabcsdne}\\
+26 & 4 & 4 & 026 & \texttt{edcbqaolkjih} & \texttt{hijkloaqbcde}\\
+- & 45 & 45 & 012 & \texttt{ftemsbljaoih} & \texttt{hioajlbsmetf}\\
+3 & 36 & 4 & 013 & \texttt{undcbarqpoji} & \texttt{hojplrabcdse}\\
+3 & 5 & 35 & 013 & \texttt{ftdcmbaqpjih} & \texttt{hiopaqmbcdtf}\\
+23 & 2 & 2 & 023 & \texttt{edscbarqpjih} & \texttt{hojpqrabcsde}\\
+5 & 46 & 46 & 015 & \texttt{uesnbapljiho} & \texttt{hijolpabseun}\\
+4 & 24 & 24 & 124 & \texttt{esrcblapojih} & \texttt{hijopalbcrse}\\
+3 & 26 & 26 & 013 & \texttt{undcbarqpjho} & \texttt{hojpqrabcdun}\\
+23 & 4 & 6 & 023 & \texttt{edscblakjiho} & \texttt{hijpkalbcdun}\\
+4 & 23 & 23 & 024 & \texttt{dscrbaqpkoji} & \texttt{ijokpqabrcsd}\\
+3 & 36 & 36 & 013 & \texttt{undcbarqpjho} & \texttt{hojpqrabcdun}\\
+4 & 46 & 46 & 014 & \texttt{nuesbaqljiho} & \texttt{ohijlqabseun}\\
+5 & 45 & 46 & 015 & \texttt{fesqbamlojih} & \texttt{hijlopabnseu}\\
+4 & 23 & 26 & 034 & \texttt{dcrbaqkpjiho} & \texttt{hikpqarbscun}\\
+3 & 26 & 36 & 023 & \texttt{nucbarqpjiho} & \texttt{ohpkrabcsdun}\\
+3 & 36 & 26 & 023 & \texttt{nudscbarkjho} & \texttt{ohijpqrabcun}\\
+5 & 46 & 45 & 015 & \texttt{uesnbapoljih} & \texttt{hijolmabqsef}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Apply the diagonal and upper triangle checks of
+Section~\ref{sec:foureight}, now with the required sum six on
+the diagonal and at least seven above it outside the zero blocks.
+This checks $27\cdot12$ diagonal entries and $27\binom{12}2$
+zeros. For coverage run through the $16^3$ ordered triples of
+marked sets. Test the displayed requirements under cyclic
+rotation, including also the exceptional requirement
+$(\{6\},\{6\},\varnothing)$. The union covers all triples.
+\claim{SevenBank.bank_certified}
+\claim{SevenMask.dispatch}
+\claim{TriMask.mask_dispatch}
+\claim{TriPattern.chain_detect}
+
+If no triangular minor has been found, the last basis vector is
+therefore in the kernel of $A$ in at least two modes. In fact, a
+kernel vector leading at six has no other nonzero coordinate.
+Now exchange $A$ and $B$. Failure on both sides gives two pairs of
+modes among three, so the pairs intersect. In a common mode both
+summands kill the last basis vector. This contradicts the entry
+of $H_6$ with six in that mode and zeros elsewhere.
+Thus $d^R(C\epsilon)^6\ge1$. For $m=7$ the signed split with
+$\ell=6$ matches this bound at ranks four and five.
+\claim{SevenDetect.seven_detect}
+\claim{TriSeven.tri_seven_lower}
+\claim{TriSeven.tri_seven_classes}
+
+To conclude, for classes allowing multiples of $p$ use
+Theorem~\ref{thm:seeds}. For the other classes use
+Theorem~\ref{thm:fixedrank} when $R\ge2$ and
+$R+\lfloor R^2/2\rfloor\le N$, where $s(N,R)=N$.
+For $4N\le5R+2$ the spacing bound matches $s(N,R)=R$.
+The first three ranks follow from Theorem~\ref{thm:signedsplit}.
+For $N\le8$ the only cases left are the two just proved and
+the eight-cycle of Theorem~\ref{thm:eight}, since six is not a
+prime power. This proves the corollary.
+\claim{SplitLevel.split_classes}
+
 \section{Four simultaneous slices}\label{sec:fivecut}
 
 For Theorem~\ref{thm:five} only $R=2,3$ remain after
@@ -2687,10 +3530,13 @@ rank-two limit detects $L_7$ and the rank-three limit detects $H_7$.
 Theorem~\ref{thm:all} concerns unrestricted denominators. The
 general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
-Theorems~\ref{thm:classes} to~\ref{thm:twoproducts} describe several
-ranges of prescribed denominators. Theorem~\ref{thm:unitcost} gives
-a lower bound. Even on eight cyclic labels at rank five with $m=2$,
-the exact growth rate for odd denominators remains open here.
+Theorems~\ref{thm:classes} to~\ref{thm:eight} concern
+prescribed denominators. On cyclic groups of order $N=p^a$ with $m=p$ we have a complete
+classification through rank three and at all ranks for $N\le8$.
+At other orders the intermediate bounds
+can still differ. The conditions for attaining the free exponent
+in Theorem~\ref{thm:seeds} are sufficient. We do not know a
+general test for progressions at higher prime powers.
 The results do not bound the heights of the factors or the correction.
 
 The Lean modules under \path{TongWorld/} have the following roles.
@@ -2705,6 +3551,11 @@ Prescribed classes & \path{ResidueClass}, \path{ResidueFull}, \path{ResiduePower
 Unit denominators & \path{BlockLower}, \path{BlockGap}, \path{BlockRegimes}\\
 Uniform upper bounds & \path{BlockRank}, \path{BlockKlein}, \path{BlockBinary}\\
 Two products in a unit class & \path{KoszulVolume}, \path{KoszulGrowth}, \path{KoszulClasses}\\
+Prescribing valuations & \path{SeedPerturb}, \path{SeedClass}, \path{SeedPrime}\\
+Fixed rank & \path{AxesField}, \path{AxesVolume}, \path{AxesClasses}\\
+Two coefficient lengths & \path{HighSplit}, \path{HighUpper}, \path{HighClasses}\\
+Seven labels and rounding & \path{TriSeven}, \path{SevenDetect}, \path{SplitLevel}\\
+Eight labels & \path{TriEight}, \path{FourDetect}, \path{FourEight}\\
 Prime-order arithmetic & \path{WindowReturns}, \path{WindowExamples}\\
 Divisor and complementary ranks & \path{MultiExponent}, \path{DeficitExponent}\\
 Prime cycles & \path{PrimeSlices}, \path{RadialLift}, \path{OddExponent}\\

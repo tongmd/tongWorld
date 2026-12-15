@@ -13,7 +13,7 @@ Eight self-contained notes give mathematical arguments and the Lean declarations
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
-| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [All cyclic ranks](TongWorld/WindowAll.lean) · [Finite test](TongWorld/WindowSearch.lean) · [Prescribed classes](TongWorld/ResidueClass.lean) · [Unit denominators](TongWorld/BlockGap.lean) · [Rank two in a class](TongWorld/KoszulGrowth.lean) · [Abelian factors](TongWorld/BlockRank.lean) · [Odd primes](TongWorld/ResiduePower.lean) · [Prime orders](TongWorld/WindowReturns.lean) · [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
+| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [All cyclic ranks](TongWorld/WindowAll.lean) · [Finite test](TongWorld/WindowSearch.lean) · [Prescribed classes](TongWorld/ResidueClass.lean) · [Unit denominators](TongWorld/BlockGap.lean) · [Fixed rank](TongWorld/AxesClasses.lean) · [Partial valuations](TongWorld/SeedClass.lean) · [Rounded formula](TongWorld/SplitLevel.lean) · [Seven labels in a class](TongWorld/TriSeven.lean) · [Eight labels](TongWorld/FourEight.lean) · [Abelian factors](TongWorld/BlockRank.lean) · [Odd primes](TongWorld/ResiduePower.lean) · [Prime orders](TongWorld/WindowReturns.lean) · [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -125,6 +125,8 @@ Fix $d\equiv r\pmod L$ and put $L_0=L/\gcd(L,r)$. [Theorem D](paper/verified/Ran
 
 The second case uses an [identity over the integers](TongWorld/ResidueDigit.lean). Two different changes of coordinates on the same tensor give the required lift modulo $p$ and modulo $d$. This works even when the [polynomial splitting](TongWorld/ResidueObstruction.lean) used in the first proof is impossible. A [cyclic labelling](TongWorld/WindowRecords.lean) preserves every class minimum for the corresponding record merge. At $R\ge N$, the [exact minimum](TongWorld/ResidueFull.lean) is the first positive representative of the class for every finite abelian group.
 
+[Theorem H](TongWorld/SeedClass.lean) also covers classes that require just part of a prime power. If $m$ is squarefree or [$N$ is prime](TongWorld/SeedPrime.lean), $\gcd(N,m,L)\mid r$ suffices. More generally this gcd condition works if each prime $p$ dividing $N,L_0$ with $b=v_p(m)\ge2$ satisfies $\lambda+R=N$ and $v_p(N)<b$. At [$N=9,m=L=27,R=2$](TongWorld/AxesExamples.lean), the classes $9,1$ give exponents $7/2,9/2$, respectively.
+
 ### When a denominator class costs more
 
 On a cyclic group of order $N=p^a$ with $p$ prime and $a\ge1$, take $p\mid m$ and restrict to $d\equiv r\pmod L$ with $p\mid L$ and $p\nmid r$. Write $\mu=\max(R,N-\lfloor R/2\rfloor)$ for $1\le R<N$. [Theorem E](paper/verified/RankBudgets.pdf#page=3) gives
@@ -132,8 +134,6 @@ On a cyclic group of order $N=p^a$ with $p$ prime and $a\ge1$, take $p\mid m$ an
 $$N^{-\mu}\le D_{R,L,r}(\epsilon)^R\epsilon^\mu,\qquad D_{R,L,r}(\epsilon)^R\epsilon^N\le B\qquad (0<\epsilon\le1).$$
 
 Whenever the unrestricted degree $\lambda$ is less than $\mu$, [the ratio to the unrestricted minimum tends to infinity](TongWorld/BlockGap.lean). For sufficiently small tolerances every unrestricted minimizer is divisible by $p$. At $m=p$ the test $\lambda<\mu$ reduces to $3R<2N$. The proof uses [two disjoint kernels](TongWorld/BlockNullity.lean) whose vectors have the same [vanishing binomial moments](TongWorld/BlockMoments.lean).
-
-On [eight cyclic labels](TongWorld/BlockExamples.lean) at $m=2$ the transition is between five and six products. With five products the unrestricted exponent is one, but every feasible odd denominator satisfies $d^5(8\epsilon)^6\ge1$. With six or seven products every class has exponent one. The exact exponent for odd denominators at rank five remains open here.
 
 ### High ranks on abelian groups
 
@@ -155,6 +155,42 @@ At $N=p^a\ge4$ on a cyclic group, [Theorem G](paper/verified/RankBudgets.pdf#pag
 If $p^2\nmid L$, the [test covers every class](TongWorld/KoszulClasses.lean). All remaining classes have the unrestricted exponent $\lambda/2$. In particular, when $m=L=p$ the zero class has exponent $(N-2)/2$. Every nonzero class costs one extra power of $1/\epsilon$. On four cyclic labels at $m=2$ this gives exponents one for even denominators and two for odd ones. At $N=m=3$ rank two already gives exponent one in all classes.
 
 In the [binomial coordinates](TongWorld/KoszulCoordinates.lean), small determinants would force the approximation modulo $p$ onto [three coordinate axes](TongWorld/KoszulCorner.lean). A [square Koszul minor](TongWorld/KoszulMinor.lean) of the residual is then nonsingular over the field. Its [integer volume bound](TongWorld/KoszulVolume.lean) gives the sharp power. The theorem also applies to [exact transitive merges of prime size](TongWorld/KoszulRecords.lean) for $p\ge5$.
+
+### Fixed rank at prime-power order
+
+The [fixed-rank theorem](paper/verified/RankBudgets.pdf#page=5) extends the unit-class calculation to any $R\ge2$ once $N=p^a\ge R+\lfloor R^2/2\rfloor$. When $p\mid m,L$ and $p\nmid r$, the [exact exponent is $N/R$](TongWorld/AxesGrowth.lean). The unrestricted minimum is eventually divisible by $p$ if $p\mid m$. The proof uses a [choice of two shifts](TongWorld/AxesSelect.lean) in a [Koszul minor of size $2N$](TongWorld/AxesField.lean).
+
+If $p^2\nmid m$ or $N$ is prime, [every remaining class](TongWorld/AxesClasses.lean) has exponent $\lambda/R$. In particular, at $m=p$ the other exponent is $(N-R)/R$. Thus restricting to a unit class costs exactly one extra power of $1/\epsilon$. On [sixteen labels at rank four](TongWorld/AxesExamples.lean) with $m=2$, the classes $3,2$ modulo $8$ give exponents $4,3$ respectively.
+
+For $m=p$ and $N=p^a$, a [signed coefficient split](TongWorld/HighSplit.lean) gives $D_{R,L,r}(\epsilon)^R\epsilon^\ell\le B$ for each fixed progression when $1\le R\le\ell<N$ and $4N\le2R+3\ell+2$. We obtain [every class through rank three](TongWorld/HighClasses.lean). In particular, at rank three the exponent of a class forcing $p\nmid d$ is one for $N=4$, $4/3$ for $N=5$, and $N/3$ for $N\ge7$.
+
+### A common formula for prime powers
+
+For $N=p^a$, $m=p$ and $1\le R<N$, write
+
+$$s(N,R)=\max(R,\min(N,\lfloor(4N-2R)/3\rfloor)).$$
+
+In any fixed progression [the upper bound](TongWorld/SplitLevel.lean) is $D_{R,L,r}^R\epsilon^{s(N,R)}\le B$ for $0<\epsilon\le1$. [Corollary 2](paper/verified/RankBudgets.pdf#page=6) determines the exact exponent if **any one** of the following holds.
+
+* $N\le8$
+* $R\le3$
+* $R+\lfloor R^2/2\rfloor\le N$
+* $4N\le5R+2$
+
+In these ranges the exponent is $s(N,R)/R$ if the class excludes multiples of $p$, and $\max(R,N-R)/R$ otherwise. The second formula also holds outside these ranges by [the valuation argument](TongWorld/SeedPrime.lean).
+
+For [seven cyclic labels](TongWorld/TriSeven.lean), classes excluding multiples of seven have exponents $3/2$ at rank four and $6/5$ at rank five. The proof [tests both summands](TongWorld/SevenDetect.lean) using the same [triangular minors](TongWorld/TriPattern.lean) as on eight labels.
+
+### All ranks on eight cyclic labels
+
+For $N=8$ and $m=2$, [Theorem K](paper/verified/RankBudgets.pdf#page=6) gives the [complete table](TongWorld/FourEight.lean). A progression forces odd denominators exactly when $2\mid L$ and $2\nmid r$.
+
+| Rank | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| Odd denominators forced | $8$ | $4$ | $8/3$ | $2$ | $7/5$ | $1$ | $1$ |
+| Even denominators allowed | $7$ | $3$ | $5/3$ | $1$ | $1$ | $1$ | $1$ |
+
+At rank four, [twenty triangular minors](TongWorld/FourBank.lean) of size sixteen cover [all possible leading positions](TongWorld/FourCover.lean) of the three kernels. At rank five, [two sizes of minors](TongWorld/TriDetect.lean) give the [sharp lower bound](TongWorld/TriEight.lean). Both lower bounds for odd denominators hold for every even $m$. At $R\ge8$ the least positive representative works at zero error.
 
 ### Five records
 
@@ -302,7 +338,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,314 public theorems in 770 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 8,758 theorem declarations among 10,510 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,419 public theorems in 823 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 9,357 theorem declarations among 11,193 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

@@ -6,17 +6,17 @@ namespace TongWorld.ArithmeticCuts
 
 variable {n p d : ℕ} [Fact p.Prime] {δ : ℝ}
 
-theorem koszul_flat (hn : 2 ≤ n) (hd : 0 < d) (hδ : 0 < δ)
-    (A H F : Fin n → Fin n → Fin n → ℤ) (a b c : Fin 2 → Fin n → ℝ)
+theorem koszul_flat {R : ℕ} (hn : 2 ≤ n) (hd : 0 < d) (hδ : 0 < δ)
+    (A H F : Fin n → Fin n → Fin n → ℤ) (a b c : Fin R → Fin n → ℝ)
     (ha : ∀ i j k, (A i j k : ℝ) = ∑ r, a r i * b r j * c r k)
     (hf : ∀ i j k, F i j k = (d:ℤ)*H i j k - A i j k)
     (he : ∀ i j k, |(F i j k : ℝ)| ≤ (d:ℝ)*δ)
-    (hlt : (d:ℝ)^2 * ((2*(n:ℝ))*δ)^n < 1) :
-    (Matrix.of fun i (jk : Fin n × Fin n) => (A i jk.1 jk.2 : ZMod p)).rank ≤ 2 ∧
+    (hlt : (d:ℝ)^R * ((2*(n:ℝ))*δ)^n < 1) :
+    (Matrix.of fun i (jk : Fin n × Fin n) => (A i jk.1 jk.2 : ZMod p)).rank ≤ R ∧
     (Matrix.of fun i (jk : Fin n × Fin n) => (F i jk.1 jk.2 : ZMod p)).rank < n := by
   let U := Matrix.of fun i (x : Fin n × Fin n) => A i x.1 x.2
   let V := Matrix.of fun i (x : Fin n × Fin n) => F i x.1 x.2
-  have hr : (U.map (Int.castRingHom ℝ)).rank ≤ 2 :=
+  have hr : (U.map (Int.castRingHom ℝ)).rank ≤ R :=
     flat_cp_rank Nat.one_pos a b c A (by simp [ha])
   refine ⟨(flat_rank_mod (p := p) Fact.out U).trans hr,?_⟩
   by_contra! hbig

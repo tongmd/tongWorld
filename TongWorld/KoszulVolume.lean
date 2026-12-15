@@ -9,7 +9,7 @@ import TongWorld.ResidueModes
 namespace TongWorld.ArithmeticCuts
 open Matrix
 
-private theorem koszul_scale {I J K : Type*} [Fintype I] [Fintype J] [Field K]
+theorem koszul_scale {I J K : Type*} [Fintype I] [Fintype J] [Field K]
     (c : K) (M : Matrix I J K) : (c • M).rank ≤ M.rank := by
   classical
   have h : c • M = (c • (1 : Matrix I I K)) * M := by rw [Matrix.smul_mul,Matrix.one_mul]

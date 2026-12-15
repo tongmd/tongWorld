@@ -26,7 +26,7 @@ private theorem residue_single (P : (ZMod u)[X]) (hP : P.Monic) (hD : P.natDegre
 
 /-- Empty sets of primes correspond to modulus one. The leading
 coefficient is imposed only at the nontrivial components. -/
-private theorem residue_monic (hu : 0 < u) (hv : 0 < v) (hc : Nat.Coprime u v)
+theorem residue_monic (hu : 0 < u) (hv : 0 < v) (hc : Nat.Coprime u v)
     (P : (ZMod u)[X]) (Q : (ZMod v)[X])
     (hp : 1 < u → P.Monic ∧ P.natDegree = D)
     (hq : 1 < v → Q.Monic ∧ Q.natDegree = D) :
