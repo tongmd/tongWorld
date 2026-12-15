@@ -8,10 +8,11 @@ When does a pattern in one record help predict the next? TongWorld studies how f
 
 ## Start with the proofs
 
-Six self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
+Seven self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
+| When does coprimality cost one more power of precision for an exact endpoint merge? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Prime criterion](TongWorld/RecordPrimes.lean) · [Ratio](TongWorld/RecordRatio.lean) · [Examples](TongWorld/RecordExamples.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -22,6 +23,21 @@ Six self-contained notes give mathematical arguments and the Lean declarations b
 [Proof dependencies, assumptions and remaining questions](docs/RESEARCH_NOTES.md#proof-map) · [All public declarations](docs/theorem-inventory.json)
 
 ## Arithmetic tensor geometry
+
+### The cost of merging two endpoint records
+
+Two operations start at the same origin. A decoder sees their endpoints and must predict the endpoint of their composition in either order. If every record is reachable and the rule is exact, [the records form an abelian group](TongWorld/AbelianRecords.lean) under this rule. Different operations may give the same record.
+
+Fix the group of $N\ge2$ records and $m\ge2$. Approximate the whole addition table $T_{ijk}=\mathbf 1_{i+j=k}$ by one product $Z_{ijk}=a_i b_j c_k$ with $dZ$ integral. Allow $T=Z+mG+E$ with arbitrary integral $G$ and $\lVert E\rVert_F\le N\epsilon$. The [least denominator](TongWorld/AdditionRecords.lean) as $\epsilon\to0^+$ has the following orders.
+
+| Denominators | $\gcd(N,m)=1$ | $\gcd(N,m)>1$ |
+|---|---|---|
+| All positive integers | $\Theta(\epsilon^{1-N})$ | $\Theta(\epsilon^{1-N})$ |
+| Coprime to $m$ | $\Theta(\epsilon^{1-N})$ | $\Theta(\epsilon^{-N})$ |
+
+[Every common prime](TongWorld/RecordPrimes.lean) eventually divides any feasible denominator satisfying $d\epsilon^{N-1}\le C$ for a fixed $C$. For $N=m=2$ the [minimum is even](TongWorld/RecordExamples.lean) whenever $0<\epsilon<1/1728$. The [proof](paper/verified/RecordDenominators.pdf) uses a pair of translated slices for the lower bound and one adjugate column for the construction.
+
+### The leading constant for a cut
 
 A single cut of a tensor with shared indices has crossing dimension $N$, the product of the dimensions shared across the cut. Allow an unrestricted integral correction times $m\ge2$. For a rational output of rank at most $R$ and relative Frobenius error at most $\epsilon$, how small can its common denominator be? For fixed $m,N$ and $1\le R<N$, the answer as $\epsilon\to0^+$ is
 
@@ -131,7 +147,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**2,594 public theorems in 456 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 6,514 theorem declarations among 8,012 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,690 public theorems in 488 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 6,711 theorem declarations among 8,225 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -169,7 +185,7 @@ lake exe cache get
 make check
 ```
 
-Run `make verified` to check the note references and build all six proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
+Run `make verified` to check the note references and build all seven proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
 
 Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all four active manuscripts in `build/latex-intermediates/`. It copies the four active PDFs to `paper/`. The original releases are indexed in the archive. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 

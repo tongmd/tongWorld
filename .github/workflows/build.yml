@@ -53,6 +53,7 @@ jobs:
             OrderSelection.tex
             ConfigurationStatisticalMechanics.tex
             TongWorld.tex
+            verified/RecordDenominators.tex
             verified/ArithmeticMerge.tex
             verified/ExactDenominators.tex
             verified/TournamentWindow.tex
@@ -68,6 +69,7 @@ jobs:
             build/latex-intermediates/OrderSelection.pdf
             build/latex-intermediates/ConfigurationStatisticalMechanics.pdf
             build/latex-intermediates/TongWorld.pdf
+            build/latex-intermediates/RecordDenominators.pdf
             build/latex-intermediates/ArithmeticMerge.pdf
             build/latex-intermediates/ExactDenominators.pdf
             build/latex-intermediates/TournamentWindow.pdf

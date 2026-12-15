@@ -1,0 +1,673 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Denominator Exponents for Finite Abelian Addition under Divisible Errors},pdfauthor={Tong Zhang}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\F}{\mathrm F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Du}{D_{\mathrm{all}}}
+\newcommand{\Dc}{D_{\mathrm{cop}}}
+\newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
+\title{Denominator Exponents for Finite Abelian Addition\\under Divisible Errors}
+\author{Tong Zhang\\[2pt]\small Fudan University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+How accurately can one product of three vectors represent the addition
+table of a finite abelian group, if every entry can be corrected by an
+arbitrary multiple of an integer $m$? We measure precision by the least
+common denominator of the product at relative Frobenius error $\epsilon$.
+For a fixed group of order $N\ge2$ and fixed $m\ge2$, the minimum has
+order $\epsilon^{-(N-1)}$. Requiring the denominator to be coprime to $m$
+raises the exponent to $N$ exactly when $N$ and $m$ have a common prime.
+In fact, every denominator attaining the smaller order must eventually
+contain each such prime. A pair of singular matrices built from translated
+slices forces a multiplicative recurrence modulo the missing prime.
+For the upper bound we construct a group matrix whose adjugate column
+transforms by scalars modulo its determinant. The same classification
+applies when the table merges two endpoint records of a transitive group
+action. The proofs are formalized in Lean.
+\end{abstract}
+
+\section{One product for the entire table}
+
+Let $I$ be a finite abelian group of order $N\ge2$, written additively.
+For a fixed integer $m\ge2$ consider the array $T_{ijk}=\ind_{\{i+j=k\}}$.
+Each of its $N$ slices at fixed $i$ is a permutation matrix.
+We ask for a single product that works on all these slices. More precisely,
+a positive integer $d$ is feasible at tolerance $\epsilon>0$ if
+\begin{equation}\label{eq:problem}
+ Z_{ijk}=a_i b_j c_k,\qquad dZ\in\Z^{I^3},\qquad
+ T=Z+mG+E,\qquad \|E\|_{\F}\le N\epsilon ,
+\end{equation}
+where the factors are real, $G\in\Z^{I^3}$ is unrestricted and $E$ is real.
+There are $N^2$ ones in $T$, so $\epsilon$ measures relative error.
+The entries of $Z$ share one denominator. Its factors can have arbitrary
+size. Denote the least feasible $d$ by $\Du(\epsilon)$ and the least
+feasible $d$ coprime to $m$ by $\Dc(\epsilon)$.
+
+\begin{theorem}\label{thm:main}
+Both minima exist for every $\epsilon>0$. For each minimum $D$ there are
+positive constants $a,b$, depending on $I,m$, such that
+\[
+ a\le D(\epsilon)\epsilon^\kappa\le b\qquad(0<\epsilon\le1/3),
+ \qquad
+ \lim_{\epsilon\downarrow0}\frac{\log D(\epsilon)}{\log(1/\epsilon)}=\kappa .
+\]
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\Du$ exponent & $\Dc$ exponent & $\Dc/\Du$\\
+\midrule
+$\gcd(N,m)=1$ & $N-1$ & $N-1$ & $\Theta(1)$\\
+$\gcd(N,m)>1$ & $N-1$ & $N$ & $\Theta(1/\epsilon)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\claim{MergePrecision.MergeFeasible}
+\claim{MergePrecision.mergeMinimum}
+\claim{RecordUpper.recordExponent}
+\claim{RecordDenominators.merge_minimum_spec}
+\claim{RecordDenominators.record_denominator_bounds}
+\claim{RecordDenominators.record_denominator_limit}
+\claim{RecordRatio.record_ratio_bounds}
+\claim{RecordRatio.record_ratio_bounded}
+
+For two labels and $m=2$, forbidding even denominators changes the order
+from $1/\epsilon$ to $1/\epsilon^2$. With the same labels and $m=3$ both
+orders are $1/\epsilon$. The change comes from a constraint on each
+common prime.
+
+\begin{theorem}\label{thm:avoid}
+If $d$ is feasible and $d\epsilon^{N-1}\le C$, then
+\[
+ C\epsilon\big((m+1)N^2\big)^N<1
+ \quad\Longrightarrow\quad
+ p\mid d\quad\text{for every prime }p\mid\gcd(N,m).
+\]
+In particular these primes all divide $\Du(\epsilon)$ for small enough
+$\epsilon$. Conversely, we can attain $d=O(\epsilon^{1-N})$ with
+$d=Nq$ and $\gcd(q,m)=1$. For every divisor $s$ of $m$ we have
+\begin{align*}
+ &\exists C>0\ \ \forall\,0<\epsilon\le1\ \ \exists\text{ feasible } d
+ \text{ with }\gcd(d,s)=1\text{ and }d\epsilon^{N-1}\le C\\
+ &\hspace{42mm}\Longleftrightarrow\quad \gcd(N,s)=1 .
+\end{align*}
+\end{theorem}
+\claim{RecordPrimes.record_forced_primes}
+\claim{RecordPrimes.record_minimum_primes}
+\claim{RecordPrimes.record_factored_upper}
+\claim{RecordPrimes.record_avoidance_iff}
+
+The construction fixes the valuations at primes dividing $m$ for one
+family of denominators.
+The necessity statement concerns prime divisors. It leaves open how much
+of each power is forced in a minimum.
+
+\subsection{Endpoint records}
+An observer sees the endpoints of two operations from a common origin
+$o$ in a finite set $I$ of size $N\ge2$. A group $H$ acts on $I$, and every point is
+reachable from $o$. The order in which the operations will be composed
+is hidden. An exact rule $D$ must satisfy
+\[
+ D(go,ho)=(gh)o=(hg)o\qquad(g,h\in H).
+\]
+In this interpretation the target in \eqref{eq:problem} is
+$\ind_{\{D(i,j)=k\}}$. There is no assumption of faithfulness or finiteness
+on the acting group.
+
+\begin{lemma}\label{lem:endpoint}
+Every such rule gives an abelian group on $I$ with addition $D$ and zero $o$.
+Consequently Theorems~\ref{thm:main} and \ref{thm:avoid} apply with
+$N=|I|$.
+\end{lemma}
+\begin{proof}
+For any $x=ho$, exactness gives $D(go,x)=gx$. Taking $g=1$ gives a left
+identity. Interchanging the representatives shows commutativity.
+Also $D(D(go,ho),x)=(gh)x=D(go,D(ho,x))$. The point $g^{-1}o$ is an
+inverse of $go$. These identities exhaust all points by reachability.
+\end{proof}
+\claim{RecordMerge.Exact}
+\claim{AbelianRecords.record_action}
+\claim{AbelianRecords.recordGroup}
+\claim{AbelianRecords.record_add}
+\claim{AbelianRecords.record_zero}
+
+\subsection{Relation to earlier work}
+For a simply transitive abelian action, the endpoint operation is the
+parallelization problem of Couveignes~\cite[p.~2]{couveignes}. We study the
+precision needed to represent the entire operation.
+
+Arithmetic tensor geometry~\cite[Sections~2 and 6, Appendix~A]{atg}
+studies cut ranks with divisible errors and also treats abelian codes in
+a spectral setting. Nilsson~\cite[Sections~5--7]{nilsson} gives rank and
+denominator estimates for matrices, including an outer product for an
+identity matrix. Simultaneously constraining several flattenings is
+studied in~\cite[Section~4.1]{simultaneous}. Here fixing one input gives a translation
+matrix. A bound for one matrix need not account for the requirement
+that the same two factors occur in every such translation. This shared
+pair of factors is essential in Section~\ref{sec:pencil}.
+
+The companion paper~\cite[Section~4]{merge} proves a single-slice lower
+bound and a cyclic radix upper bound. Together they determine the leading
+term $N\log\max(m,1/\epsilon)$ for the logarithmic cost when $N$ grows
+and $\epsilon$ tends to zero. The exponents $N-1$ and $N$ are
+indistinguishable at that scale. We keep the group and modulus fixed and
+determine which exponent occurs. Section~\ref{sec:cyclic} gives explicit
+constants for cyclic groups.
+\claim{CyclicTolerance.cyclic_tolerance_limit}
+
+\section{A missing prime forces a larger denominator}\label{sec:pencil}
+
+\subsection{What one slice can detect}
+The argument from~\cite[Section~4]{merge} gives a baseline for both
+minima. Choose a slice of squared error at most $N\epsilon^2$ and
+permute the columns so the target becomes the identity. On this slice
+$M=\mathrm{Id}-mG$ has determinant congruent to one modulo $m$. It is
+nonsingular, and $M=Z+E$ with $\operatorname{rank}Z\le1$. Thus the
+rank $s$ of the sliced error is at least $N-1$.
+
+Take an invertible $s$ by $s$ submatrix $E'$ of that error. In the
+determinant expansion of $dE'=dM'-dZ'$, terms using two or more rows
+of $dZ'$ vanish. All entries are integral, so $d^{s-1}$ divides
+$\det(dE')$. The Frobenius determinant bound gives
+\[
+ \frac1d\le|\det E'|\le
+ \left(\frac{N\epsilon^2}{s}\right)^{s/2}
+ \le e^{1/2}\epsilon^{N-1}\qquad(0<\epsilon<1).
+\]
+In particular, for $0<\epsilon\le1/3$ we have
+\begin{equation}\label{eq:baseline}
+ d\epsilon^{N-1}\ge 1/2.
+\end{equation}
+\claim{ArithmeticMinor.rank_deficit_dvd_det}
+\claim{ResidualMinor.residual_minor}
+\claim{ArithmeticVolume.det_le_frobenius}
+\claim{ToleranceLower.rank_one_tolerance_lower}
+\claim{RecordLower.record_lower}
+
+\subsection{Two singular matrices}
+
+\begin{lemma}\label{lem:pencil}
+Let $p$ be a prime dividing both $N$ and $m$. For every feasible $d$
+with $p\nmid d$,
+\begin{equation}\label{eq:strong}
+ 1\le d\big((p+1)N^2\epsilon\big)^N .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Negate the output coordinate so the table becomes symmetric in the
+three arguments. Write $T'$ for this reindexed table minus the
+reindexed correction $mG$. The integral tensor $dZ$ after reindexing
+factors as a product of three integer vectors $a,b,c$. Indeed, an
+integer matrix of rank one has every column an integer multiple of the
+primitive vector along any nonzero column. This follows by applying a
+B\'ezout linear form taking that vector to one. Apply this argument to a
+flattening and then to the remaining two indices. A zero tensor admits
+a zero factor. We now have
+\[
+ T'_{xyz}\equiv\ind_{\{x+y+z=0\}}\pmod p,\qquad
+ F_{xyz}=dT'_{xyz}-a_x b_y c_z,\qquad |F_{xyz}|\le dN\epsilon .
+\]
+\claim{IntegralOuter.integral_outer}
+\claim{MergePrecision.addition_pencil_lower}
+
+Suppose \eqref{eq:strong} fails. For arbitrary $x,t\in I$ form
+\[
+ U_{ij}=F_{x,i,-x-j},\qquad V_{ij}=F_{x+t,i,-x-j}.
+\]
+Both $U$ and $U+pV$ have the form $dB-\alpha b v^\top$ with $B$
+integral, $\alpha$ integral and $v_j=c_{-x-j}$. Their entries have
+absolute value at most $d(p+1)N\epsilon$. For either matrix the
+determinant is divisible by $d^{N-1}$ by the same row expansion as
+above. Hadamard's bound, with each row norm bounded by $N$ times the
+largest absolute entry, makes its magnitude at most
+$[d(p+1)N^2\epsilon]^N<d^{N-1}$. Hence
+\[
+ \det U=\det(U+pV)=0.
+\]
+\claim{SingularGrid.singular_grid}
+\claim{SingularPencil.singular_pencil}
+
+Choose an integral left null vector $y^\top$ of $U$ and an integral
+right null vector $w$ of $U+pV$, each nonzero modulo $p$. To obtain
+one, take a nonzero rational null vector, clear denominators and remove
+any common factors of $p$. Subtracting the two null identities over
+the integers gives
+\[
+ p\,y^\top Vw=y^\top(U+pV)w-y^\top Uw=0,
+ \qquad\text{hence}\qquad y^\top Vw=0.
+\]
+Cancelling $p$ before reduction retains a condition on the second slice.
+\claim{PrimitiveKernel.primitive_kernel}
+\claim{PrimitiveKernel.pencil_kernel}
+
+Pass to $\Fp$, and put $u_i=a_x b_i$. Then
+$U=d\,\mathrm{Id}-uv^\top$ and $Uw=0$, $y^\top U=0$.
+Since $d\ne0$ and the null vectors survive reduction,
+$w$ and $y$ are nonzero scalar multiples of $u$ and $v$, respectively.
+It follows that
+\[
+ v^\top u=d,\qquad v^\top Vu=0 .
+\]
+\claim{PencilResidue.pencil_residue}
+
+Write $L_x=\sum_i b_i c_{-x-i}$. The second slice satisfies
+$V_{ij}=d\ind_{\{i+t=j\}}-a_{x+t}b_i v_j$ in $\Fp$. Substitution,
+using $\sum_i c_{-x-i}b_{i+t}=L_{x-t}$, yields
+\[
+ a_xL_x=d,\qquad a_xL_{x-t}=a_{x+t}L_x .
+\]
+In particular $a_x$ is nonzero at every $x$, and eliminating the $L$'s
+gives
+\begin{equation}\label{eq:jensen}
+ a_{x+t}a_{x-t}=a_x^2\qquad(x,t\in I).
+\end{equation}
+Permuting the three coordinates in the argument gives the same
+nonvanishing and recurrence for $b$ and $c$.
+\claim{ShiftPencil.shift_pencil}
+\claim{ShiftPencil.slice_recurrence}
+
+By Cauchy's theorem, $I$ contains an element $h$ of order $p$.
+Along any coset of $\langle h\rangle$, equation~\eqref{eq:jensen}
+makes the successive ratios of $b$ constant. This ratio has $p$th
+power one and hence equals one in $\Fp$. The same holds for $c$.
+Now each coset contributes $p$ identical terms to
+$L_0=\sum_i b_i c_{-i}$, so $L_0=0$. This contradicts $a_0L_0=d$.
+\end{proof}
+\claim{PrimePeriod.prime_period}
+\claim{PrimePeriod.prime_period_zero}
+\claim{GroupPencil.group_pencil_bound}
+\claim{MergePrecision.record_pencil_lower}
+
+If $\gcd(N,m)>1$ and $\gcd(d,m)=1$, take any common prime and use
+$p\le m$ in \eqref{eq:strong}. This gives the explicit estimate
+\begin{equation}\label{eq:coplower}
+ d\epsilon^N\ge \big((m+1)N^2\big)^{-N}.
+\end{equation}
+If instead we only know $d\epsilon^{N-1}\le C$, the same inequality
+holds whenever even one common prime is absent from $d$. Multiplying
+the upper bound by $\epsilon$ proves the first implication of
+Theorem~\ref{thm:avoid}.
+\claim{RecordLower.record_coprime_lower}
+
+\section{One product from an integral group matrix}\label{sec:upper}
+
+We construct a denominator $b|\Delta|$, where $\Delta$ is a determinant
+coprime to $mb$. We will use either $(b,z)=(N,1)$ or $(b,z)=(1,0)$.
+The first choice removes one factor from the determinant. Its cost is
+the fixed multiplier $N$, which explains why common primes matter.
+
+\subsection{Choosing the spectrum}
+
+For $w:I\to\Z$ let
+\[
+ A_{ij}=w(j-i),\qquad \lambda_\chi=\sum_{i\in I}w(i)\chi(i),
+ \qquad \chi\in\widehat I ,
+\]
+where $\widehat I$ denotes the complex characters of $I$. Thus
+$A\chi=\lambda_\chi\chi$. This is the classical character decomposition
+of the abelian group matrix~\cite[Theorem~2]{conrad}. We need both its
+complex eigenvectors and an integral consequence for powers of $A$.
+\claim{CharacterWeights.recordEigen}
+\claim{RecordOrbit.recordMatrix}
+\claim{RecordOrbit.record_eigenvector}
+
+\begin{lemma}\label{lem:weights}
+One can choose integer weights giving distinct eigenvalues and either
+of the following zero sets.
+\[
+ \{\chi:\lambda_\chi=0\}=\{\ind\}\quad\text{or}\quad
+ \{\chi:\lambda_\chi=0\}=\varnothing ,
+\]
+where $\ind$ denotes the trivial character.
+\end{lemma}
+\begin{proof}
+Start with zero weights. At coordinate $i$, add an integer $u$ to
+$w(i)$. For each pair of characters with $\chi(i)\ne\psi(i)$ there
+is at most one value of $u$ for which the updated eigenvalues coincide.
+Avoid the finite list. Pairs agreeing at $i$ retain their earlier
+difference. After all coordinates, every pair has been separated.
+Changing $w(0)$ now translates all eigenvalues by the same integer.
+Subtract the trivial eigenvalue, which is an integer, or avoid the
+finitely many shifts producing a zero.
+\end{proof}
+\claim{CharacterWeights.separating_weights}
+\claim{CharacterWeights.nonsingular_weights}
+
+For positive integral $t$ define
+\[
+ M=\mathrm{Id}+tA,\qquad \Delta=\det M,\qquad
+ r=\operatorname{adj}(M)e_0 .
+\]
+The Fourier basis and the expansion $e_0=N^{-1}\sum_\chi\chi$ give
+\begin{equation}\label{eq:fourier}
+ \Delta=\prod_\chi(1+t\lambda_\chi),\qquad
+ \frac{Nr_i}{\Delta}=\sum_\chi\frac{\chi(i)}{1+t\lambda_\chi}
+ \quad(\Delta\ne0).
+\end{equation}
+\claim{RecordResolvent.record_det}
+\claim{RecordResolvent.record_column}
+
+Let $k$ be the number of nonzero eigenvalues. In the first case of
+Lemma~\ref{lem:weights} take $(b,z)=(N,1)$ and $k=N-1$. In the
+second take $(b,z)=(1,0)$ and $k=N$. The contribution of the zero
+eigenvalues to the sum in \eqref{eq:fourier} is $Nz/b$. The nonzero
+ones satisfy $|1+t\lambda_\chi|\ge t|\lambda_\chi|-1$. Enlarging a
+constant $C\ge1$ depending only on the chosen matrix gives, for
+$t\ge C$ and $\Delta\ne0$,
+\begin{equation}\label{eq:bounds}
+ |\Delta|\le (Ct)^k,\qquad
+ N\left|\frac{r_i}{\Delta}-\frac zb\right|\le\frac Ct
+ \quad(i\in I).
+\end{equation}
+\claim{RecordEstimate.record_estimate}
+\claim{RecordEstimate.estimate_zero}
+\claim{RecordEstimate.estimate_full}
+\claim{SpectralError.spectral_error}
+
+\subsection{Translation modulo the determinant}
+
+The inverse column $r/\Delta$ in \eqref{eq:bounds} is close to a
+constant vector. We need an arithmetic property of the integral
+adjugate column $r$ as well. Each translate of $r$ must agree modulo
+$\Delta$ with a scalar multiple of $r$.
+
+\begin{lemma}\label{lem:orbit}
+If the eigenvalues of $A$ are distinct, there is a positive integer
+$L$ such that, for every positive multiple $t$ of $L$, the determinant
+$\Delta$ is nonzero and coprime to $mb$. Moreover, for some integers
+$q_g$ we have
+\begin{equation}\label{eq:congruences}
+ r_i\equiv\Delta\ind_{\{i=0\}}\pmod{mb},\qquad
+ r_{i+g}\equiv q_g r_i\pmod{\Delta}\quad(i,g\in I).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Consider the integer matrix $S$ with rows $e_0^\top A^h$,
+$0\le h<N$. Its product with the character matrix has entries
+$\lambda_\chi^h$. This Vandermonde matrix is invertible. Hence there
+is a common nonzero integer $c$ and integers $\alpha_{gh}$ with
+\[
+ c e_g^\top=\sum_{h=0}^{N-1}\alpha_{gh} e_0^\top A^h .
+\]
+Indeed, take $c$ to be the determinant of $S$ after indexing its rows
+and columns by the same set, and use its adjugate. As $A$ commutes
+with translations, the translated identity gives
+\[
+ c r_{i+g}=\sum_{h=0}^{N-1}\alpha_{gh}(A^h r)_i .
+\]
+\claim{RecordSpan.record_power_eigenvector}
+\claim{RecordSpan.orbit_spans}
+
+Take $L=mb|c|$. Then $\Delta\equiv1\pmod t$ and $t\ge2$.
+In particular $\Delta$ cannot vanish, and both $t$ and $c$ are
+coprime to $\Delta$. Reducing $Mr=\Delta e_0$ modulo $mb$ proves
+the first congruence in \eqref{eq:congruences}. Reducing instead
+modulo $\Delta$ gives $Ar\equiv-t^{-1}r$. Substitution in the
+translated identity yields the second congruence with
+$q_g\equiv c^{-1}\sum_h\alpha_{gh}(-t^{-1})^h\pmod{\Delta}$.
+\end{proof}
+\claim{OrbitResidue.orbit_residue}
+\claim{RecordCongruence.record_congruence}
+
+\subsection{Lifting the three factors}
+
+Set $\ell=i+j-k'$ for an output label $k'$ and form the integer
+\[
+ W_{ijk'}=b\big(\Delta\ind_{\{\ell=0\}}-r_\ell\big)+z\Delta .
+\]
+By \eqref{eq:congruences}, it is constant modulo $mb$ and a product
+modulo $\Delta$. More explicitly, choose integer factors by the
+Chinese remainder theorem using the residues below.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $u_i$ & $v_j$ & $w_{k'}'$\\
+\midrule
+modulo $mb$ & $z\Delta$ & $1$ & $1$\\
+modulo $\Delta$ & $-b r_i$ & $q_j$ & $q_{-k'}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two rows give $W_{ijk'}\equiv u_i v_j w_{k'}'\pmod{mb\Delta}$.
+Huang~\cite[Theorem~A.16]{huang} uses factorwise Chinese remaindering
+for a diagonal tensor under simultaneous prime-power congruences.
+Here the second row follows by
+applying the translation congruence twice.
+
+Divide by $b\Delta$ to obtain an integral correction $mG$ and
+\[
+ Z_{ijk'}=\frac{u_i v_j w_{k'}'}{b\Delta},\qquad
+ E_{ijk'}=\frac{r_\ell}{\Delta}-\frac zb,\qquad T=Z+mG+E .
+\]
+The sign of $\Delta$ can be absorbed in the first factor, so
+$d=b|\Delta|$ clears $Z$. If $C/t\le\epsilon$, each error has
+magnitude at most $\epsilon/N$ by \eqref{eq:bounds}.
+Summing the squares over $N^3$ entries gives at most
+$N\epsilon^2\le N^2\epsilon^2$.
+\claim{RecordLift.record_lift}
+\claim{RecordLift.record_lift_feasible}
+
+\begin{proof}[Completion of the proofs of Theorems~\ref{thm:main} and \ref{thm:avoid}]
+For $0<\epsilon\le1$, take $t=L\lceil C/\epsilon\rceil$.
+Then $t\ge C$, $C/t\le\epsilon$, and $t\epsilon\le L(C+1)$.
+In both constructions,
+\[
+ d\epsilon^k\le b\big(CL(C+1)\big)^k,\qquad \gcd(|\Delta|,m)=1 .
+\]
+For $k=N-1$ this yields a feasible $d=N|\Delta|$. It is admissible
+for $\Dc$ whenever $\gcd(N,m)=1$. For $k=N$ we get a denominator
+coprime to $m$ in all cases. Feasibility at tolerance one also gives
+feasibility at any larger tolerance. The well-ordering of the positive
+integers therefore gives both minima.
+\claim{RecordUpper.spectral_product}
+\claim{RecordUpper.addition_thin_upper}
+\claim{RecordUpper.addition_upper}
+\claim{RecordDenominators.record_upper}
+
+For the unrestricted minimum apply \eqref{eq:baseline}. The same bound
+works for the restricted minimum if $\gcd(N,m)=1$. Otherwise use
+\eqref{eq:coplower}. These are the matching lower powers. Taking logs
+and dividing by $\log(1/\epsilon)$ proves the limits. Dividing one
+pair of positive bounds by the other gives the orders of the ratio.
+\claim{DenominatorExponent.denominator_exponent}
+\claim{RecordDenominators.record_denominator_ratio}
+\claim{AdditionRecords.addition_denominator_bounds}
+\claim{AdditionRecords.addition_denominator_limit}
+\claim{AdditionRecords.addition_ratio_bounds}
+\claim{AdditionRecords.addition_ratio_bounded}
+
+Finally, $\Du\epsilon^{N-1}$ is bounded, so the common primes are
+forced for small enough $\epsilon$ by the implication already proved.
+If $s\mid m$ and $\gcd(N,s)=1$, the choice $N|\Delta|$ avoids every
+prime of $s$. If a prime divides both $N$ and $s$, the same implication
+forces that prime in any family with bounded $d\epsilon^{N-1}$.
+\end{proof}
+\claim{AdditionRecords.addition_minimum_primes}
+\claim{AdditionRecords.addition_avoidance_iff}
+
+\section{Explicit constants for cyclic addition}\label{sec:cyclic}
+
+For $I=\Z/N\Z$ the two spectral constructions can be replaced by
+integer powers in a single base. This also identifies the present
+minima with the cyclic minima in~\cite{merge}.
+\claim{FixedCyclicBounds.cyclic_feasible_iff_merge}
+\claim{FixedCyclicBounds.cyclic_minimum_eq_merge}
+
+\begin{corollary}\label{cor:explicit}
+Let $0<\epsilon\le1/3$. Put $U=N(m+4)^{N-1}$ and
+$A=((m+1)N^2)^N$. Then
+\[
+ \tfrac12\le\epsilon^{N-1}\Du\le U.
+\]
+The same holds with $\Dc$ when $\gcd(N,m)=1$. If $\gcd(N,m)>1$, then
+\[
+ \frac1A\le\epsilon^N\Dc\le(m+4)^N,\qquad
+ \frac{1}{AU}\le\epsilon\frac{\Dc}{\Du}\le 2(m+4)^N.
+\]
+\end{corollary}
+\begin{proof}
+Represent every label by its integer in $[0,N-1]$. Set
+\[
+ B=1+m\left\lceil\frac{2}{m\epsilon}\right\rceil,\qquad
+ R_n=1+B+\cdots+B^{n-1}\quad(n\ge1),\qquad R_0=0 .
+\]
+Granger and Moss~\cite[Definition~2.3 and Sections~3.2 and 4.1]{granger}
+use the repunit modulus $R_N$ for cyclic multiplication when $N$ is an
+odd prime and $R_N$ is prime. Our construction works for every $N\ge2$
+and requires
+$B\equiv1\pmod m$ to control the integral correction after division.
+Indeed $R_N\equiv N\pmod m$, while $B^N-1=(B-1)R_N$ is a multiple
+of $mR_N$. Use the product
+\[
+ Z_{ijk}= B^i B^j \frac{B^{N-1-k}}{R_N}.
+\]
+In its numerator the exponent can be reduced modulo $N$ at the cost
+of a multiple of $m$ in $Z$. The reduced exponent $r$ is $N-1$
+exactly when $i+j=k$ in $I$.
+\claim{RepunitDigit.cyclic_repunit_coprime}
+\claim{RepunitDigit.repunit_digit}
+
+For fixed inputs, the output labels run through all $N$ exponents.
+The squared error summed over them is
+\[
+ \left(1-\frac{B^{N-1}}{R_N}\right)^2+
+ \sum_{r=0}^{N-2}\frac{B^{2r}}{R_N^2}
+ =\frac{2R_{N-1}}{(B+1)R_N}
+ \le\frac{2}{B(B+1)}\le\epsilon^2 .
+\]
+The equality follows by summing the geometric progression, and
+$R_N=1+BR_{N-1}$ gives the first inequality. Since $B\epsilon\le m+4$,
+the estimate $R_N\le NB^{N-1}$ proves the first upper bound.
+\claim{RepunitEnergy.repunit_energy_eq}
+\claim{RepunitEnergy.repunit_energy_le}
+\claim{RepunitProduct.repunit_product}
+\claim{FixedCyclicUpper.fixed_cyclic_upper}
+
+For the other upper bound use the radix construction
+of~\cite[Section~4]{merge}. Take the first multiple $B'$ of $m$
+strictly above $\lceil1/\epsilon\rceil$ and put
+\[
+ Z_{ijk}=\frac{(B')^{i+j+N-k}}{(B')^N-1}.
+\]
+The denominator is coprime to $m$. Reducing exponents strictly
+larger than $N$ by $N$ subtracts multiples of $m$, and exponent
+$N$ contributes the target one plus the reciprocal denominator.
+As $k$ runs through the labels, the residual magnitudes are
+$(B')^r/((B')^N-1)$, once for each $0\le r<N$. Thus
+\[
+ \sum_k E_{ijk}^2=
+ \frac{(B')^N+1}{((B')^N-1)((B')^2-1)}
+ \le \frac{1}{(B'-1)^2}\le\epsilon^2 .
+\]
+The first inequality uses $(B')^N\ge B'$.
+As $\epsilon B'\le m+4$, this proves the asserted upper bound.
+Apply \eqref{eq:baseline} and \eqref{eq:coplower} for the lower
+bounds and divide to conclude.
+\end{proof}
+\claim{CyclicEnergy.cyclic_energy_pair}
+\claim{CyclicEnergy.cyclic_energy_le}
+\claim{CyclicPrecision.cyclic_product}
+\claim{CyclicRadix.cyclic_radix_minimum}
+\claim{FixedCyclicUpper.fixed_cyclic_upper_all}
+\claim{FixedCyclicBounds.fixed_cyclic_bounds}
+\claim{FixedCyclicBounds.fixed_cyclic_coprime_bounds}
+\claim{FixedCyclicBounds.fixed_cyclic_ratio_bounds}
+
+\subsection{Two tests of the prime criterion}
+
+For $0<\epsilon\le1/3$ and $N=m=2$ the bounds read
+\[
+ \tfrac12\le\epsilon\Du\le12,\qquad
+ \tfrac1{144}\le\epsilon^2\Dc\le36 .
+\]
+In particular $\Du$ must be even if $0<\epsilon<1/1728$.
+Otherwise it would also be admissible for $\Dc$, and
+$1/144\le\epsilon^2\Du\le12\epsilon$ would give a contradiction.
+For $N=2$ and $m=3$ the bounds become $1/2\le\epsilon D\le14$
+for either minimum.
+\claim{RecordExamples.binary_two}
+\claim{RecordExamples.binary_even}
+\claim{RecordExamples.binary_three}
+
+For a noncyclic example take $I=(\Z/2\Z)^2$ and let
+$H=I\times\Z/2\Z$ act on $I$ by $(v,b)x=v+x$. The last bit is
+invisible. The resulting transitive action has an exact merge by
+addition on the four endpoints. At $m=2$ the exponents are three
+and four, and the ratio diverges. At $m=3$ both exponents are three.
+The order used in the formula is the number of distinguishable
+endpoints.
+\claim{RecordExamples.invisible_element}
+\claim{RecordExamples.reach}
+\claim{RecordExamples.exact_merge}
+\claim{RecordExamples.klein_two_unrestricted}
+\claim{RecordExamples.klein_two_restricted}
+\claim{RecordExamples.klein_ratio}
+\claim{RecordExamples.klein_three}
+
+\section{Verification and scope}
+
+The references in blue give the file stem under \path{TongWorld/} and
+the Lean declaration name. The theorem statements for arbitrary finite
+abelian groups are in \path{AdditionRecords.lean}. The action formulation
+and the prime criterion are in \path{RecordDenominators.lean} and
+\path{RecordPrimes.lean}. With the pinned toolchain run
+\begin{verbatim}
+lake build TongWorld
+lake env lean scripts/KernelAudit.lean
+lake env lean scripts/PublicAudit.lean
+python3 scripts/check-note-references.py
+\end{verbatim}
+The last command checks declaration names. The mathematical arguments
+in the paper are written for readers, with the formal statements and
+proofs in the accompanying library. AI tools assisted with derivations,
+formal proofs and exposition.
+
+The results give bounded positive multiples of the stated powers.
+They do not determine a limiting leading constant. The estimates for
+a general group allow dependence on the chosen integral matrix. Explicit
+bounds as $N$ grows for arbitrary abelian groups and the effect of allowing a sum of several
+products remain separate questions.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{3pt}
+\bibitem{conrad}
+Keith Conrad. \href{https://kconrad.math.uconn.edu/articles/groupdet.pdf}{The origin of representation theory}. Theorem~2 and pp.~5--6.
+\bibitem{couveignes}
+Jean-Marc Couveignes. \href{https://www.fields.utoronto.ca/av/slides/06-07/crypto_foundations/couveignes/download.pdf}{Hard homogeneous spaces}. Fields Institute, Toronto, 2006.
+\bibitem{granger}
+Robert Granger and Andrew Moss. Generalised Mersenne numbers revisited.
+\href{https://arxiv.org/abs/1108.3054}{arXiv 1108.3054}.
+\bibitem{huang}
+Wanhong Huang. Arithmetic Tensor Fields for Formal and Computational Language.
+\href{https://huang-wanhong.com/pdfs/huang2026_g8s5p_npd88.pdf\#page=81}{Preprint}, Appendix~A.4.1.
+\bibitem{nilsson}
+Willy Nilsson. Rank with unrestricted divisible errors.
+\href{https://certxiv.org/abs/certxiv:2612.00081/rank-with-unrestricted-divisible-errors}{certXiv 2612.00081}.
+\bibitem{simultaneous}
+Willy Nilsson. Simultaneous tensor cuts through logarithmic order.
+\href{https://certxiv.org/abs/certxiv:2612.00078/simultaneous-tensor-cuts-through-logarithmic-order}{certXiv 2612.00078}.
+\bibitem{atg}
+OpenAI. Arithmetic tensor geometry.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Preprint source}, December 2026.
+\bibitem{merge}
+Tong Zhang. Denominator costs for cyclic addition and low-rank cuts
+under divisible errors. \href{https://github.com/tongmd/tongWorld/blob/main/paper/verified/ArithmeticMerge.pdf}{Companion paper}, Section~4.
+\end{thebibliography}
+\end{document}

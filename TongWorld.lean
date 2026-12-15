@@ -491,3 +491,41 @@ import TongWorld.CoordinateRatio
 import TongWorld.LinearScale
 import TongWorld.LinearWindow
 import TongWorld.HighPrecision
+
+-- Exact endpoint records, integral residuals and a common-prime obstruction.
+import TongWorld.AbelianRecords
+import TongWorld.SingularGrid
+import TongWorld.SingularPencil
+import TongWorld.PrimitiveKernel
+import TongWorld.PencilResidue
+import TongWorld.ShiftPencil
+import TongWorld.PrimePeriod
+import TongWorld.GroupPencil
+import TongWorld.MergePrecision
+import TongWorld.RecordLower
+
+-- A single rational product from the resolvent of an integral group matrix.
+import TongWorld.CharacterWeights
+import TongWorld.RecordOrbit
+import TongWorld.RecordSpan
+import TongWorld.RecordResolvent
+import TongWorld.RecordEstimate
+import TongWorld.SpectralError
+import TongWorld.OrbitResidue
+import TongWorld.RecordCongruence
+import TongWorld.RecordLift
+import TongWorld.RecordUpper
+import TongWorld.DenominatorExponent
+import TongWorld.RecordDenominators
+import TongWorld.RecordRatio
+import TongWorld.RecordPrimes
+
+-- Explicit bounds at fixed cyclic order from a repunit denominator.
+import TongWorld.RepunitDigit
+import TongWorld.RepunitEnergy
+import TongWorld.RepunitProduct
+import TongWorld.FixedCyclicLower
+import TongWorld.FixedCyclicUpper
+import TongWorld.FixedCyclicBounds
+import TongWorld.AdditionRecords
+import TongWorld.RecordExamples
