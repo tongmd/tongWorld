@@ -11,6 +11,8 @@ pdftitle={Arithmetic Approximation of Addition Tensors at Prescribed CP Rank},pd
 \newtheorem{theorem}{Theorem}
 \newtheorem{classification}{Theorem}
 \renewcommand{\theclassification}{C}
+\newtheorem{classes}{Theorem}
+\renewcommand{\theclasses}{D}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}{Corollary}
 \newcommand{\R}{\mathbb R}
@@ -37,6 +39,10 @@ bound uses a short polynomial and a rounded inverse to construct
 a recurrence of length $R$. For prime $N$ the test reduces to
 modular powers. At order thirteen and rank five the moduli
 $2,3,5$ give exponents $12/5,9/5,8/5$.
+A prescribed denominator class modulo $L$ preserves the exponent
+if $\gcd(N,m,L)=1$. For $m=p$ an odd prime and $N=p^a v$ with
+$a\ge1$ and $p\nmid v$, every class has exponent one throughout
+$N-v\le R<N$. Both parts of the construction come from the same tensor.
 For general finite abelian groups we also treat divisor ranks,
 a range of high ranks and prescribed denominator residues.
 The results are formalized in Lean.
@@ -136,6 +142,42 @@ For the upper bound, a single short polynomial controls an inverse
 after rounding. This gives a recurrence of precisely the required
 length. We also give direct constructions at small orders and for
 two products, where the dependence on $m$ has a simple form.
+
+For prescribed denominators, write $L_0=L/\gcd(L,r)$. We give two
+ways to retain the unrestricted rate. The first restricts the primes
+in $L_0$. The second works even when $r$ is a unit modulo a prime
+common to the period and the correction modulus.
+
+\begin{classes}\label{thm:classes}
+Let $I=\Z/N\Z$ and $L\ge1$. For $1\le R<N$ we have the following estimates.
+\begin{enumerate}
+\item If $\gcd(N,m,L_0)=1$, then \eqref{eq:sharp} holds for
+$D_{R,L,r}$ with a possibly larger upper constant.
+In particular, $\gcd(N,m,L)=1$ allows every class.
+\item Let $m=p$ be an odd prime and $N=p^a v$ with $a\ge1$ and
+$p\nmid v$. If $N-v\le R<N$, then in every class
+\[
+ D_{R,L,r}(\epsilon)=\Theta(1/\epsilon),\qquad
+ \lim_{\epsilon\downarrow0}
+ \frac{\log D_{R,L,r}(\epsilon)}{\log(1/\epsilon)}=1 .
+\]
+\end{enumerate}
+At $R\ge N$ the minimum is the least positive representative of $r$
+modulo $L$, for every $m$ and even at zero error.
+\end{classes}
+\claim{ResidueGrowth.ClassGrowth}
+\claim{ResidueClass.residue_class_growth}
+\claim{ResidueClass.residue_free_growth}
+\claim{ResidueFull.residue_all_ranks}
+\claim{ResiduePower.residue_high_growth}
+\claim{ResidueFull.multi_full_class}
+
+For instance, $N=13,m=15,R=6$ gives $8/6$ in every class.
+For $N=45,m=3$ all ranks from $40$ to $44$ give exponent one,
+even for $d\equiv1\pmod9$. Sections~\ref{sec:classes} and
+\ref{sec:digits} prove Theorem~\ref{thm:classes}.
+\claim{ResidueExamples.residue_thirteen}
+\claim{ResidueExamples.residue_forty_five}
 
 \begin{theorem}\label{thm:rank}
 Suppose $N=Rn$. Then
@@ -1167,6 +1209,252 @@ At eleven itself one can use powers of $X-1$.
 \claim{ElevenSplit.eleven_split}
 \claim{WindowGrowth.odd_split_all_growth}
 
+\section{Prescribing the denominator}\label{sec:classes}
+
+Write $L$ for the class modulus and $\ell$ for the first degree in
+a cover. If $\gcd(d,L)$ divides $r$, some multiple of $d$ between
+$d$ and $Ld$ represents $r$. The same point on the grid therefore
+serves in the required class. In particular, $\gcd(d,L_0)=1$
+suffices, since every common divisor of $d$ and $L=L_0\gcd(L,r)$
+then divides $\gcd(L,r)$.
+\claim{MultiTransport.multi_class_lift}
+\claim{ResidueGrowth.class_growth_bounds}
+
+\subsection{Splitting a constant}
+
+Factor $m=gh$ with $\gcd(g,h)=1$. Fix an auxiliary modulus $J\ge1$
+coprime to $h$. Choose $b\ge1$ prime to $h$. On the $h$ component
+require a cover of degrees $\ell,R$, with $\ell\ge R$. On the
+$gb$ component require monic polynomials $P,Q$ of the same degrees
+and an arbitrary polynomial $W$ such that
+\begin{equation}\label{eq:splitconstant}
+ X^N-1\mid PW,\qquad X^N-1\mid Q(b-W)\qquad
+ \text{over }\Z/(gb)\Z .
+\end{equation}
+A component of modulus one imposes no condition. We claim the
+construction in Section~\ref{sec:cover} can then ensure
+$\gcd(d,J)=\gcd(b,J)$ for every scale $t$.
+\claim{ResidueCover.SplitCover}
+\claim{ResidueUpper.residue_upper}
+
+Combine the two prescriptions for each monic polynomial by the
+Chinese remainder theorem. Reduce the resulting integer polynomials
+modulo $mbJ$ and apply the lifting step of Section~\ref{sec:cover}
+at this modulus. Thus $q$ avoids $mbJ$, and the final integer
+polynomials $P,Q$ still satisfy both prescriptions.
+\claim{WindowLift.window_monic_crt}
+\claim{WindowLift.window_restrict}
+\claim{ResidueMatch.residue_match}
+
+Lift $W$ arbitrarily to the integers. The first divisibility in
+\eqref{eq:splitconstant} kills $W(S)\delta$ under $P(S)$ modulo $gb$.
+Extend its first $\ell$ values by the monic recurrence $P$ to get
+$z_1$ with $P(S)z_1=0$ exactly. Since $z_1\equiv W(S)\delta$
+modulo $gb$, the second divisibility gives
+$Q(S)(b\delta-z_1)\equiv0\pmod{gb}$.
+On the other component the original construction gives $z_0$ and
+$B>0$ prime to $q$ with $P(S)z_0=0$ and
+$Q(S)(B\delta-z_0)\equiv0\pmod{hB}$.
+\claim{ResidueStart.residue_start}
+\claim{WindowMod.window_start}
+
+Write $B=ca$, with $c$ supported on the primes of $gbJ$ and
+$\gcd(a,gbJ)=1$. Since $\gcd(h,gbJ)=1$, we have $\gcd(gbc,ha)=1$.
+Choose integers $u,w$ with $u gbc+wha=1$. Set
+\[
+ z=u g b^2 z_0+w h a^2 z_1,\qquad d_0=ba .
+\]
+The same combination of $B\delta$ and $b\delta$ is $d_0\delta$.
+After applying $Q(S)$ to the two differences, the first term
+is divisible by $gb^2 hca$ and the second by $ha^2 gb$.
+Thus \eqref{eq:fixed} holds with $K=md_0$. Also $P(S)z=0$.
+The rest of the construction multiplies $d_0$ by a power of $q$,
+so $\gcd(d,J)=\gcd(b,J)$ as claimed.
+\claim{ResidueBezout.residue_separate}
+\claim{ResidueBezout.residue_combine}
+\claim{WindowUpper.window_seed_upper}
+
+\subsection{Choosing the local data}
+
+Take $\ell=\lambda$, $J=L_0$, $b=1$ and let $g$ be the product of
+the full prime powers of $m$ at primes dividing $J$. Thus $h=m/g$
+is coprime to $J$, and $\gcd(N,m,L_0)=1$ gives
+$\gcd(g,N)=1$. Reducing the optimal cover gives a cover modulo $h$
+when $h>1$, and one modulo each prime $p$ dividing $g$.
+\claim{ResidueBezout.residue_partition}
+\claim{ResidueMatch.window_cover_reduce}
+
+For each $p^k$ exactly dividing $g$, take an exact monic
+factorization of $X^N-1$ over the field within the degree bounds
+as in Section~\ref{sec:return}. Lift it to a factorization $AB$
+modulo $p^k$. Since $N$ is a unit, the polynomial is separable
+and $UA+VB=1$ for suitable $U,V$. Put $W=VB$. Then $A W$ and
+$B(1-W)$ are multiples of $X^N-1$. Pad $A,B$ independently
+by powers of $X$ and combine all coefficients, including those
+of $W$ and the quotients, by the Chinese remainder theorem.
+This gives \eqref{eq:splitconstant}. The denominators are now coprime to
+$L_0$. Passing to multiples gives the upper bound, and the lower
+bound in \eqref{eq:sharp} applies to every grid, in particular
+to the class minimum.
+\claim{WindowAll.cycle_level_bound}
+\claim{MultiExponent.multi_minimum_spec}
+\claim{ResidueCover.split_cover_free}
+\claim{ResidueClass.residue_class_growth}
+
+At full rank, the unit grid works for exact recovery. Taking
+multiples gives the minimum $r\bmod L$ when this is nonzero and
+$L$ otherwise. For a record law with a cyclic labelling, relabelling
+the three modes preserves each feasible denominator and hence each
+class minimum. At prime cardinality an exact merge with transitive
+action admits such a labelling.
+\claim{ResidueFull.positiveResidue}
+\claim{ResidueFull.positive_residue_spec}
+\claim{ResidueFull.multi_full_class}
+\claim{WindowRecords.window_record_minimum}
+\claim{WindowRecords.record_prime_minimum}
+
+There is a second useful choice. If $s\mid N$, $1\le s\le R$
+and $N-s\le\lambda$, put $c=N/s$. Then \eqref{eq:sharp} holds
+for $D_{R,L,r}$ with an adjusted upper constant whenever
+$\gcd(c,m^c,L)\mid r$. Indeed, take $g=m$, $h=1$, $J=L$ and
+start with $b=c$. The polynomials
+\[
+ P=\sum_{i=0}^{c-1} X^{si},\qquad Q=X^s-1,\qquad W=c-P
+\]
+satisfy \eqref{eq:splitconstant} since $PQ=X^N-1$ and $Q\mid W$.
+Pad both degrees as needed. Replace $b$ by $b'=\gcd(c,m^c)$.
+The removed factor $c/b'$ is a unit modulo $mb'$. Reduce to this
+modulus and divide $W$ and $b-W$ by that unit. This splits $b'$.
+The resulting gcd with $L$ divides $r$, as required.
+\claim{ResidueGeom.split_cover_geom}
+\claim{ResidueGeom.split_cover_scale}
+\claim{ResidueClass.residue_level}
+\claim{ResidueClass.residue_divisor_growth}
+
+\section{A common tensor}\label{sec:digits}
+
+Fix an odd prime $p$ and $q=p^a$ with $a\ge1$. Consider first
+$N=q$, $m=p$. The splitting method has a sharp limitation here.
+If $p\nmid b$ and $p\mid g$, reducing \eqref{eq:splitconstant} modulo $p$
+gives divisibilities by $(X-1)^q$. For $\ell,R<q$, monicity and
+the degrees force $W(1)=0$ and $b-W(1)=0$ in the field, a
+contradiction. We will nevertheless attain exponent one in every
+class at $R=q-1$.
+\claim{ResidueObstruction.split_power_obstruction}
+\claim{ResiduePower.residue_power_separation}
+
+\subsection{A fixed error numerator}
+
+It suffices to find a single integer tensor $F$ such that for
+every positive $d\equiv1\pmod p$,
+\begin{equation}\label{eq:fixederror}
+ \mathcal C_{pd}(dT-F)\le R .
+\end{equation}
+Indeed a lift divided by $d$ gives \eqref{eq:model} with error
+$F/d$. Take $d=1+pLt^R$ for positive integers $t$. The tolerance
+is at most $\max(1,\|F\|_{\F})/t^R$, and a multiple of $d$ up to
+$Ld$ serves in any class. The spacing bound supplies the converse.
+\claim{ResidueSpacing.residue_spacing}
+
+For an integral trilinear form $U$ write $U[A,B,C]$ for its values
+on rows of three integer matrices. An integral lift of $U$ of real
+CP rank at most $R$ induces one for each such image by acting on
+the corresponding factors. For coprime moduli $p,d$, the three
+matrices may be chosen separately modulo $p$ and modulo $d$.
+Apply the Chinese remainder theorem to their entries, then use
+a single lift of $U$ modulo $pd$. This keeps the rank at most $R$.
+\claim{ResidueModes.modeChange}
+\claim{ResidueMaps.residue_cp_modes}
+\claim{ResidueMaps.mode_change_comp}
+\claim{ResidueMaps.residue_cp_modes_crt}
+
+\subsection{The two maps}
+
+On nonnegative indices put $H_j(x,y,z)=\ind_{\{x+y+z=j\}}$.
+Write $q=2s+1$. A binomial change of coordinates gives the addition
+tensor modulo $p$ from $H_{2s}$. We use the identity in the proof
+of Blasiak et al.~\cite[Proposition~4.15]{blasiak}. For a label
+$i$ take the row $(\binom{\bar i}{x})_{0\le x<q}$ with
+$\bar i$ its least nonnegative representative. Denote the matrix
+by $X$. Use $X$ in the first two modes and the row for $-k-1$
+in the last mode, giving a matrix $Z$. The entry of
+$H_{2s}[X,X,Z]$ is
+\[
+ \binom{\bar i+\bar j+\overline{-k-1}}{q-1}.
+\]
+This follows by extracting the coefficient of degree $q-1$ from a
+product of three binomial expansions. By Lucas's theorem only
+the lowest $a$ base-$p$ digits of the upper argument matter.
+The result is one modulo $p$ when all are $p-1$, and zero
+otherwise. This is precisely $T_{ijk}$ modulo $p$.
+\claim{ResidueModes.topSum}
+\claim{ResidueBinomial.residue_power_binomial}
+
+Use the tensor
+\[
+ U=H_{s-1}\otimes H_1
+\]
+on pairs $(x,\eta)$ with $0\le x<q$ and $\eta\in\{0,1\}$.
+For every modulus $M$ it has $\mathcal C_M(U)\le2s$.
+Each indicator sequence in the sum of the indices vanishes from
+index $s$ or $2$ onward, so the zero-coefficient recurrences in
+Lemma~\ref{lem:recurrence} suffice. Multiply the two lifts.
+\claim{ResidueTensor.residue_cp_mul}
+
+Write $e_{x,\eta}$ for the coordinate rows. Define
+\[
+ A_i=\begin{cases}
+ e_{i,0}&i\le s,\\
+ e_{i-s-1,1}&i>s,
+ \end{cases}
+ \qquad
+ B_i=\begin{cases}
+ e_{s-i,0}+(s-i)e_{s-i-1,1}&i\le s,\\
+ 0&i>s.
+ \end{cases}
+\]
+Omit the second term of $B_s$. The maps satisfy the integer identity
+\begin{equation}\label{eq:twoimages}
+ s H_{2s}=s\, U[A,A,A]+ U[B,B,B].
+\end{equation}
+Indeed $U[A,A,A]$ selects the triples of sum $2s$ having exactly
+one index greater than $s$. For three indices at most $s$, reverse
+them to $x=s-i,y=s-j,z=s-k$. A nonzero term must use the $\eta=1$ coordinate from exactly
+one of the $B$ rows. Summing the contributions gives
+$(x+y+z)\ind_{\{x+y+z=s\}}$. This is $s H_{2s}$ on the remaining
+block. Together the images account for every entry.
+\claim{ResidueDigit.residue_digit}
+
+Apply the binomial maps to both images in \eqref{eq:twoimages},
+calling the resulting tensors $U_A,U_B$. Since $-2s=1-q$,
+reduction modulo $p$ gives $T\equiv U_A-2U_B$. Take
+$F=-2U_B$. For $d\equiv1\pmod p$ we obtain
+\[
+ dT-F\equiv U_A\pmod p,\qquad dT-F\equiv 2U_B\pmod d .
+\]
+Absorb the factor two in one mode. Both tensors are images of
+$U$, so the preceding Chinese remainder argument proves
+\eqref{eq:fixederror} with $R=2s=q-1$.
+\claim{ResidueOdd.residue_power_lift}
+
+\subsection{Restoring the other factor}
+
+If $N=qv$ and $p\nmid v$, identify $\Z/N\Z$ with
+$\Z/q\Z\times\Z/v\Z$. Write $T_v$ for the second addition tensor.
+It has a lift of rank at most $v$ modulo $pd$ by the cyclic lift
+of Section~\ref{sec:shift}. Tensor this lift with the one for $dT-F$ on the
+first factor. The fixed error numerator is now $F\otimes T_v$,
+and the rank is at most $v(q-1)=N-v$. Padding proves the second assertion of
+Theorem~\ref{thm:classes}. In particular, on $p$ labels even a
+nonzero class modulo $p$ attains exponent one at rank $p-1$,
+where \eqref{eq:splitconstant} is impossible with two proper degrees
+and a unit constant.
+\claim{RecurrenceTensor.spike_cp}
+\claim{ResidueProduct.residue_product_spacing}
+\claim{ResiduePower.residue_high_growth}
+\claim{ResidueSharp.residue_prime_spacing}
+\claim{ResidueSharp.residue_separation}
+
 \section{Four simultaneous slices}\label{sec:fivecut}
 
 For Theorem~\ref{thm:five} only $R=2,3$ remain after
@@ -1837,7 +2125,8 @@ rank-two limit detects $L_7$ and the rank-three limit detects $H_7$.
 Theorem~\ref{thm:all} concerns unrestricted denominators. The
 general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
-We leave the full residue classification for general $R>1$ open.
+Theorem~\ref{thm:classes} gives sufficient conditions for prescribed
+classes. The general residue classification for $1<R<N$ remains open.
 The results do not bound the heights of the factors or the correction.
 
 The Lean modules under \path{TongWorld/} have the following roles.
@@ -1848,12 +2137,12 @@ The Lean modules under \path{TongWorld/} have the following roles.
 Result & Modules\\
 \midrule
 All cyclic orders & \path{WindowAll}, \path{WindowSearch}\\
+Prescribed classes & \path{ResidueClass}, \path{ResidueFull}, \path{ResiduePower}\\
 Prime-order arithmetic & \path{WindowReturns}, \path{WindowExamples}\\
 Divisor and complementary ranks & \path{MultiExponent}, \path{DeficitExponent}\\
 Prime cycles & \path{PrimeSlices}, \path{RadialLift}, \path{OddExponent}\\
 Complete tables & \path{FiveExponent}, \path{SevenExponent}, \path{ElevenGrowth}\\
-Endpoint records & \path{MultiRecords}, \path{FiveRecords}, \path{SevenRecords}\\
-Cyclic merges & \path{WindowRecords}, \path{OddRecords}\\
+Record merges & \path{MultiRecords}, \path{WindowRecords}, \path{OddRecords}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1868,11 +2157,17 @@ The last command checks declaration names. AI tools assisted with the
 derivations, formal proofs and exposition.
 
 \begin{thebibliography}{99}
-\small\setlength{\itemsep}{2pt}
+\small\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}
 \bibitem{assuena}
 Samir Assuena. Good codes from twisted group algebras.
 \href{https://arxiv.org/pdf/2307.13507\#page=4}{arXiv 2307.13507},
 Theorem~2.1.
+\bibitem{blasiak}
+J. Blasiak, T. Church, H. Cohn, J.~A. Grochow, E. Naslund,
+W.~F. Sawin and C. Umans.
+On cap sets and the group-theoretic approach to matrix multiplication.
+\href{https://arxiv.org/pdf/1605.06702\#page=22}{Discrete Analysis}
+(2017), article 3, Proposition~4.15.
 \bibitem{cs}
 A.~R. Calderbank and N.~J.~A. Sloane.
 Modular and $p$-adic cyclic codes.

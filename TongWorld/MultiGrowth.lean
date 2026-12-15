@@ -8,7 +8,7 @@ open Filter Topology
 
 /-- The least positive parameter meeting the precision target overshoots
 the threshold by a factor of at most two in the parameter. -/
-private theorem multi_growth_parameter {q : ℕ} {B ε : ℝ}
+theorem multi_growth_parameter {q : ℕ} {B ε : ℝ}
     (hq : 0 < q) (hB : 1 ≤ B) (he : 0 < ε) (hu : ε ≤ 1) :
     ∃ t : ℕ, 1 ≤ t ∧ B/(t:ℝ)^q ≤ ε ∧ (t:ℝ)^q * ε ≤ 2^q * B := by
   have hB' : 0 < B := one_pos.trans_le hB

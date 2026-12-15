@@ -12,9 +12,9 @@ open Filter Topology
 variable {I : Type*} [Fintype I] [DecidableEq I] {n m R : ℕ}
 
 /-- Transport a cyclic table through the decoder before taking any limits. -/
-private theorem window_record_minimum [NeZero n] (D : I → I → I) (e : I ≃ ZMod n)
-    (h : ∀ i j, e (D i j) = e i + e j) (m R : ℕ) :
-    multiMinimum D m R 1 0 = multiMinimum (fun i j : ZMod n => i+j) m R 1 0 := by
+theorem window_record_minimum [NeZero n] (D : I → I → I) (e : I ≃ ZMod n)
+    (h : ∀ i j, e (D i j) = e i + e j) (m R L r : ℕ) :
+    multiMinimum D m R L r = multiMinimum (fun i j : ZMod n => i+j) m R L r := by
   funext ε
   unfold multiMinimum
   refine congrArg sInf (Set.ext fun d => and_congr_left' ?_)
@@ -22,6 +22,18 @@ private theorem window_record_minimum [NeZero n] (D : I → I → I) (e : I ≃ 
   intro i j
   apply e.injective
   rw [h,Equiv.apply_symm_apply,Equiv.apply_symm_apply,Equiv.apply_symm_apply]
+
+/-- At prime cardinality every class minimum agrees with the cyclic
+one, including at zero error. -/
+theorem record_prime_minimum [NeZero n] {H : Type*} [Group H] [MulAction H I] (o : I) (D : I → I → I)
+    (ht : Function.Surjective (fun g : H => g • o)) (hD : RecordMerge.Exact H o D)
+    (hI : Fintype.card I = n) (hn : n.Prime) (m R L r : ℕ) :
+    multiMinimum D m R L r = multiMinimum (fun i j : ZMod n => i+j) m R L r := by
+  letI := RecordMerge.recordGroup o D ht hD
+  letI : Fact n.Prime := ⟨hn⟩
+  let e : I ≃+ ZMod n := addEquivOfPrimeCardEq (p := n)
+    (by rw [Nat.card_eq_fintype_card,hI]) (by rw [Nat.card_eq_fintype_card,ZMod.card])
+  exact window_record_minimum D e.toEquiv (fun i j => map_add e i j) m R L r
 
 /-- Prime cardinality forces the merge law to be cyclic, without any
 assumption of faithfulness on the action. -/
@@ -33,11 +45,8 @@ theorem record_prime_rank {H : Type*} [Group H] [MulAction H I] (o : I) (D : I �
       A ≤ (M ε:ℝ)^R * ε^(primeLevel n m R) ∧ (M ε:ℝ)^R * ε^(primeLevel n m R) ≤ B) ∧
     Tendsto (fun ε : ℝ => Real.log (M ε:ℝ) / Real.log ε⁻¹) (𝓝[>] 0)
       (𝓝 ((primeLevel n m R:ℝ)/R)) := by
-  letI := RecordMerge.recordGroup o D ht hD
-  letI : Fact n.Prime := ⟨hn⟩
-  let e : I ≃+ ZMod n := addEquivOfPrimeCardEq (p := n)
-    (by rw [Nat.card_eq_fintype_card,hI]) (by rw [Nat.card_eq_fintype_card,ZMod.card])
-  rw [window_record_minimum D e.toEquiv (fun i j => map_add e i j)]
+  letI : NeZero n := ⟨hn.ne_zero⟩
+  rw [record_prime_minimum o D ht hD hI hn]
   exact prime_rank_growth hn hm hr hR
 
 /-- A cyclic labelling of the merge law suffices at arbitrary orders

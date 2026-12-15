@@ -7090,6 +7090,11 @@
     "line": 68
   },
   {
+    "name": "TongWorld.ArithmeticCuts.multi_growth_parameter",
+    "source": "TongWorld/MultiGrowth.lean",
+    "line": 11
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.multi_growth_bounds",
     "source": "TongWorld/MultiGrowth.lean",
     "line": 44
@@ -11675,6 +11680,31 @@
     "line": 73
   },
   {
+    "name": "TongWorld.ArithmeticCuts.residue_partition",
+    "source": "TongWorld/ResidueBezout.lean",
+    "line": 9
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_separate",
+    "source": "TongWorld/ResidueBezout.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_combine",
+    "source": "TongWorld/ResidueBezout.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_power_binomial",
+    "source": "TongWorld/ResidueBinomial.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_binomial",
+    "source": "TongWorld/ResidueBinomial.lean",
+    "line": 90
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.round_residue_unique",
     "source": "TongWorld/ResidueCapacity.lean",
     "line": 36
@@ -11690,6 +11720,26 @@
     "line": 120
   },
   {
+    "name": "TongWorld.ArithmeticCuts.residue_level",
+    "source": "TongWorld/ResidueClass.lean",
+    "line": 14
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_class_growth",
+    "source": "TongWorld/ResidueClass.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_free_growth",
+    "source": "TongWorld/ResidueClass.lean",
+    "line": 58
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_divisor_growth",
+    "source": "TongWorld/ResidueClass.lean",
+    "line": 67
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.primitive_pair_cancel",
     "source": "TongWorld/ResidueContraction.lean",
     "line": 12
@@ -11700,6 +11750,116 @@
     "line": 40
   },
   {
+    "name": "TongWorld.ArithmeticCuts.split_cover_free",
+    "source": "TongWorld/ResidueCover.lean",
+    "line": 122
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_digit",
+    "source": "TongWorld/ResidueDigit.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_thirteen",
+    "source": "TongWorld/ResidueExamples.lean",
+    "line": 10
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_forty_five",
+    "source": "TongWorld/ResidueExamples.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.positive_residue_spec",
+    "source": "TongWorld/ResidueFull.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.multi_full_class",
+    "source": "TongWorld/ResidueFull.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_all_ranks",
+    "source": "TongWorld/ResidueFull.lean",
+    "line": 39
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.split_cover_geom",
+    "source": "TongWorld/ResidueGeom.lean",
+    "line": 10
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.split_cover_scale",
+    "source": "TongWorld/ResidueGeom.lean",
+    "line": 50
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.class_growth_bounds",
+    "source": "TongWorld/ResidueGrowth.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_cp_modes",
+    "source": "TongWorld/ResidueMaps.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.mode_change_comp",
+    "source": "TongWorld/ResidueMaps.lean",
+    "line": 51
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_cp_modes_crt",
+    "source": "TongWorld/ResidueMaps.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.window_cover_reduce",
+    "source": "TongWorld/ResidueMatch.lean",
+    "line": 11
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_match",
+    "source": "TongWorld/ResidueMatch.lean",
+    "line": 51
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.split_power_obstruction",
+    "source": "TongWorld/ResidueObstruction.lean",
+    "line": 25
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.split_cover_obstruction",
+    "source": "TongWorld/ResidueObstruction.lean",
+    "line": 44
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_power_lift",
+    "source": "TongWorld/ResidueOdd.lean",
+    "line": 26
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_odd_lift",
+    "source": "TongWorld/ResidueOdd.lean",
+    "line": 71
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_high_growth",
+    "source": "TongWorld/ResiduePower.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_power_separation",
+    "source": "TongWorld/ResiduePower.lean",
+    "line": 25
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_product_spacing",
+    "source": "TongWorld/ResidueProduct.lean",
+    "line": 24
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.residue_rank",
     "source": "TongWorld/ResidueRank.lean",
     "line": 10
@@ -11708,6 +11868,26 @@
     "name": "TongWorld.ArithmeticCuts.residue_rows_rank",
     "source": "TongWorld/ResidueRank.lean",
     "line": 58
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_prime_spacing",
+    "source": "TongWorld/ResidueSharp.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_separation",
+    "source": "TongWorld/ResidueSharp.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_spacing",
+    "source": "TongWorld/ResidueSpacing.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_start",
+    "source": "TongWorld/ResidueStart.lean",
+    "line": 12
   },
   {
     "name": "TongWorld.ArithmeticCuts.residue_cp_add",
@@ -11723,6 +11903,11 @@
     "name": "TongWorld.ArithmeticCuts.residue_tensor",
     "source": "TongWorld/ResidueTensor.lean",
     "line": 47
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_upper",
+    "source": "TongWorld/ResidueUpper.lean",
+    "line": 13
   },
   {
     "name": "TongWorld.connectionRicci_antisymmetric",
@@ -15735,6 +15920,16 @@
     "line": 53
   },
   {
+    "name": "TongWorld.ArithmeticCuts.window_monic_crt",
+    "source": "TongWorld/WindowLift.lean",
+    "line": 16
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.window_restrict",
+    "source": "TongWorld/WindowLift.lean",
+    "line": 44
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.window_lift",
     "source": "TongWorld/WindowLift.lean",
     "line": 85
@@ -15800,14 +15995,24 @@
     "line": 95
   },
   {
-    "name": "TongWorld.ArithmeticCuts.record_prime_rank",
+    "name": "TongWorld.ArithmeticCuts.window_record_minimum",
+    "source": "TongWorld/WindowRecords.lean",
+    "line": 15
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.record_prime_minimum",
     "source": "TongWorld/WindowRecords.lean",
     "line": 28
   },
   {
+    "name": "TongWorld.ArithmeticCuts.record_prime_rank",
+    "source": "TongWorld/WindowRecords.lean",
+    "line": 40
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.record_cycle_rank",
     "source": "TongWorld/WindowRecords.lean",
-    "line": 45
+    "line": 54
   },
   {
     "name": "TongWorld.ArithmeticCuts.window_returns",
@@ -15885,8 +16090,13 @@
     "line": 49
   },
   {
+    "name": "TongWorld.ArithmeticCuts.window_seed_upper",
+    "source": "TongWorld/WindowUpper.lean",
+    "line": 13
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.window_upper",
     "source": "TongWorld/WindowUpper.lean",
-    "line": 12
+    "line": 49
   }
 ]

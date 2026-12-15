@@ -13,7 +13,7 @@ Eight self-contained notes give mathematical arguments and the Lean declarations
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
-| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [All cyclic ranks](TongWorld/WindowAll.lean) · [Finite test](TongWorld/WindowSearch.lean) · [Prime orders](TongWorld/WindowReturns.lean) · [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
+| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [All cyclic ranks](TongWorld/WindowAll.lean) · [Finite test](TongWorld/WindowSearch.lean) · [Prescribed classes](TongWorld/ResidueClass.lean) · [Odd primes](TongWorld/ResiduePower.lean) · [Prime orders](TongWorld/WindowReturns.lean) · [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -115,6 +115,15 @@ At **prime order**, [modular powers](TongWorld/WindowReturns.lean) suffice. When
 | 11 | 3 | $11$ or $121$ | $8/3$ or $10/3$, respectively | [Eleven labels](TongWorld/ElevenGrowth.lean) |
 | 13 | 5 | $2,3,5$ | $12/5,9/5,8/5$, respectively | [Three values](TongWorld/WindowExamples.lean) |
 | 13 | 6 | $15$ | $8/6$. The optimal interval allows only $6$ at $p=3$ and only $5$ at $p=5$. | [Mixed modulus](TongWorld/WindowExamples.lean) |
+
+### Prescribed denominators on cyclic tables
+
+Fix $d\equiv r\pmod L$ and put $L_0=L/\gcd(L,r)$. [Theorem D](paper/verified/RankBudgets.pdf#page=3) gives two ways to keep the unrestricted exponent.
+
+* If $\gcd(N,m,L_0)=1$, the [same finite test](TongWorld/ResidueFull.lean) works at every positive rank. For example, $N=13,m=15,R=6$ gives $8/6$ in every class.
+* If $m=p$ is an odd prime and $N=p^a v$ with $a\ge1$ and $p\nmid v$, [every class](TongWorld/ResiduePower.lean) has exponent one for $N-v\le R<N$. On [45 labels at $m=3$](TongWorld/ResidueExamples.lean), this includes ranks $40$ through $44$ with $d\equiv1\pmod9$.
+
+The second case uses an [identity over the integers](TongWorld/ResidueDigit.lean). Two different changes of coordinates on the same tensor give the required lift modulo $p$ and modulo $d$. This works even when the [polynomial splitting](TongWorld/ResidueObstruction.lean) used in the first proof is impossible. A [cyclic labelling](TongWorld/WindowRecords.lean) preserves every class minimum for the corresponding record merge. At $R\ge N$, the [exact minimum](TongWorld/ResidueFull.lean) is the first positive representative of the class for every finite abelian group.
 
 ### Five records
 
@@ -262,7 +271,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,178 public theorems in 712 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 8,269 theorem declarations among 9,971 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,220 public theorems in 732 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 8,421 theorem declarations among 10,133 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

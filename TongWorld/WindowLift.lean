@@ -13,7 +13,7 @@ namespace TongWorld.ArithmeticCuts
 open Polynomial
 
 /-- Lift only the coefficients below the leading term by CRT. -/
-private theorem window_crt {m n d : ℕ} [Nontrivial (ZMod m)] (hc : Nat.Coprime m n)
+theorem window_monic_crt {m n d : ℕ} [Nontrivial (ZMod m)] (hc : Nat.Coprime m n)
     (P : (ZMod m)[X]) (Q : (ZMod n)[X])
     (hp : P.Monic) (hp' : P.natDegree = d)
     (hq : Q.Monic) (hq' : Q.natDegree = d) :
@@ -41,7 +41,7 @@ private theorem window_crt {m n d : ℕ} [Nontrivial (ZMod m)] (hc : Nat.Coprime
   refine ⟨F,hF,?_,hpF,hqF⟩
   rw [← hF.natDegree_map (Int.castRingHom (ZMod m)),hpF,hp']
 
-private theorem window_restrict {a b : ℕ} (hd : a ∣ b) {F G : ℤ[X]}
+theorem window_restrict {a b : ℕ} (hd : a ∣ b) {F G : ℤ[X]}
     (h : F.map (Int.castRingHom (ZMod b)) = G.map (Int.castRingHom (ZMod b))) :
     F.map (Int.castRingHom (ZMod a)) = G.map (Int.castRingHom (ZMod a)) := by
   ext i
@@ -107,9 +107,9 @@ theorem window_lift {m L R : ℕ} (hm : 2 ≤ m) (hL : 0 < L)
     have hi := ha i
     rw [h,ZMod.val_zero] at hi
     omega
-  obtain ⟨Q,hQ,hQR,hQm,hQq⟩ := window_crt hmq Q₀ (X^R) hq hqR
+  obtain ⟨Q,hQ,hQR,hQm,hQq⟩ := window_monic_crt hmq Q₀ (X^R) hq hqR
     (monic_X_pow R) (natDegree_X_pow R)
-  obtain ⟨F,hF,hFL,hFm,hFq⟩ := window_crt hmq P₀ _ hp hpL
+  obtain ⟨F,hF,hFL,hFm,hFq⟩ := window_monic_crt hmq P₀ _ hp hpL
     (monic_prod_X_sub_C a Finset.univ) (by simp)
   obtain ⟨p,hpsize,hpprime⟩ := Nat.exists_infinite_primes (m*q+1)
   have hmp : Nat.Coprime (m*q) (p^2) :=
@@ -118,7 +118,7 @@ theorem window_lift {m L R : ℕ} (hm : 2 ≤ m) (hL : 0 < L)
   letI : Fact (1 < p^2) := ⟨one_lt_pow₀ hpprime.one_lt (by decide)⟩
   letI : Fact (1 < m*q) := ⟨lt_of_lt_of_le hm (Nat.le_mul_of_pos_right _ hqprime.pos)⟩
   let f := Int.castRingHom (ZMod (m*q))
-  obtain ⟨P,hP,hPL,hPF,hPe⟩ := window_crt hmp (F.map f) _ (hF.map f)
+  obtain ⟨P,hP,hPL,hPF,hPe⟩ := window_monic_crt hmp (F.map f) _ (hF.map f)
     ((hF.natDegree_map f).trans hFL) (monic_X_pow_add_C (p:ZMod (p^2)) hL.ne')
     natDegree_X_pow_add_C
   exact ⟨q,P,Q,a,hqprime,hmq,hP,hPL,window_eisenstein hpprime hL P hP hPL hPe,

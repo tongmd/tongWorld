@@ -791,3 +791,25 @@ import TongWorld.WindowRecords
 import TongWorld.ElevenGauss
 import TongWorld.ElevenSplit
 import TongWorld.ElevenGrowth
+
+-- Prescribed denominator classes and the odd-prime tensor construction.
+import TongWorld.ResidueGrowth
+import TongWorld.ResidueBezout
+import TongWorld.ResidueCover
+import TongWorld.ResidueGeom
+import TongWorld.ResidueMatch
+import TongWorld.ResidueStart
+import TongWorld.ResidueUpper
+import TongWorld.ResidueClass
+import TongWorld.ResidueFull
+import TongWorld.ResidueModes
+import TongWorld.ResidueMaps
+import TongWorld.ResidueBinomial
+import TongWorld.ResidueDigit
+import TongWorld.ResidueObstruction
+import TongWorld.ResidueOdd
+import TongWorld.ResidueSpacing
+import TongWorld.ResidueSharp
+import TongWorld.ResidueProduct
+import TongWorld.ResiduePower
+import TongWorld.ResidueExamples
