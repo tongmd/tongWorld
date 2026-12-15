@@ -554,3 +554,23 @@ import TongWorld.BinaryOddLower
 import TongWorld.BinaryCoprimeUpper
 import TongWorld.BinaryEvenLeading
 import TongWorld.BinaryOscillation
+
+-- The exact coprime square rule and its second-order limits.
+import TongWorld.BinaryTriangle
+import TongWorld.BinaryCorner
+import TongWorld.BinarySquare
+import TongWorld.BinarySpacing
+import TongWorld.BinaryThreshold
+import TongWorld.BinarySquareBudget
+import TongWorld.BinaryExamples
+import TongWorld.BinaryCluster
+import TongWorld.BinaryExcess
+
+-- Pell equations govern the exceptional reciprocal tolerances.
+import TongWorld.BinaryFirstRoot
+import TongWorld.BinaryDefect
+import TongWorld.BinaryPell
+import TongWorld.BinaryPellGap
+import TongWorld.BinaryExceptions
+import TongWorld.BinaryCount
+import TongWorld.BinaryLogCount

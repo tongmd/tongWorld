@@ -36,13 +36,15 @@ For sufficiently small error the unrestricted minimum has exactly
 the same gcd with $m$ as $N$. We prove this using two common integer
 kernels of the residual, and construct products from an adjugate
 column of an integral group matrix. For cyclic groups we determine
-the exponent in every residue class of the denominator. For two
-labels the unrestricted leading constant is $\sqrt 2$. Under
-coprimality it is $\sqrt 2$ for odd $m$ and $3/4$ for even $m$. The results include exact merges of endpoint
-records of a transitive group action and are formalized in Lean.
+the exponent in every residue class of the denominator. For two labels we obtain exact rounding rules.
+At even modulus the coprime minimum is eventually a square.
+Rounding its leading term alone fails at logarithmically many
+reciprocal integer scales, detected by a Pell equation with bounded
+right side. The results apply to exact endpoint merges of transitive
+group actions and are formalized in Lean.
 \end{abstract}
 
-\section{One product for the entire table}
+\section{The approximation problem}
 
 Let $I$ be a finite abelian group of order $N\ge2$, written additively.
 For a fixed integer $m\ge2$ consider the array $T_{ijk}=\ind_{\{i+j=k\}}$.
@@ -116,9 +118,11 @@ $\gcd(d,s)=1$ exists exactly when $\gcd(N,s)=1$.
 
 In Sections~\ref{sec:classes} and \ref{sec:binary} we refine these
 results in two directions. If $I$ is cyclic, we allow an arbitrary
-condition $d\equiv r\pmod L$. For two labels we determine both leading constants and give an
-exact rounding rule for the unrestricted minimum. The rule also
-applies to the coprime minimum when $m$ is odd.
+condition $d\equiv r\pmod L$. For two labels we give exact rounding
+rules for both minima. When $m$ is even the coprime minimum has
+leading term $3/(4\epsilon^2)$. We determine every second-order
+limit and count the exceptions to leading-term rounding in
+Section~\ref{sec:pell}.
 
 \subsection{Endpoint records}
 An observer sees the endpoints of two operations from a common origin
@@ -188,9 +192,9 @@ determine which exponent occurs. Section~\ref{sec:cyclic} gives explicit
 constants for cyclic groups.
 \claim{CyclicTolerance.cyclic_tolerance_limit}
 
-\section{The arithmetic constraint from two flattenings}\label{sec:lower}
+\section{Two flattenings}\label{sec:lower}
 
-\subsection{What one slice can detect}
+\subsection{Single-slice bounds}
 The argument from~\cite[Section~4]{merge} gives a baseline for both
 minima. Choose a slice of squared error at most $N\epsilon^2$ and
 permute the columns so the target becomes the identity. On this slice
@@ -301,7 +305,7 @@ nonunit in a residue ring.
 \claim{ResidueContraction.primitive_pair_cancel}
 \claim{RecordContraction.addition_grid_residues}
 
-\subsection{Minimality recovers the reverse divisibility}
+\subsection{The reverse divisibility}
 
 Equation~\eqref{eq:support} forces $g=\gcd(N,m)$ to divide $d$.
 If $d=\Du$, set $q=\gcd(d,m)$ and write $d=qt$.
@@ -325,7 +329,7 @@ This holds at every positive tolerance. In particular it applies to
 any denominator coprime to $m$ when $g>1$.
 \claim{RecordGCD.record_missing_gcd}
 
-\section{One product from an integral group matrix}\label{sec:upper}
+\section{Integral group matrices}\label{sec:upper}
 
 We construct a denominator $b|\Delta|$, where $\Delta$ is a determinant
 coprime to $mb$. We will use either $(b,z)=(N,1)$ or $(b,z)=(1,0)$.
@@ -503,8 +507,7 @@ integers therefore gives both minima.
 For the unrestricted minimum apply \eqref{eq:baseline}. The same bound
 works for the restricted minimum if $\gcd(N,m)=1$. Otherwise use
 \eqref{eq:coplower}. These are the matching lower powers. Taking logs
-and dividing by $\log(1/\epsilon)$ proves the limits. Dividing one
-pair of positive bounds by the other gives the orders of the ratio.
+and dividing by $\log(1/\epsilon)$ proves the limits. Combining the positive lower and upper bounds gives the orders of the ratio.
 \claim{DenominatorExponent.denominator_exponent}
 \claim{RecordDenominators.record_denominator_ratio}
 \claim{AdditionRecords.addition_denominator_bounds}
@@ -523,7 +526,7 @@ forces that prime in any family with bounded $d\epsilon^{N-1}$.
 \claim{AdditionRecords.addition_minimum_primes}
 \claim{AdditionRecords.addition_avoidance_iff}
 
-\section{Explicit constants for cyclic addition}\label{sec:cyclic}
+\section{Cyclic addition}\label{sec:cyclic}
 
 For $I=\Z/N\Z$ the two spectral constructions can be replaced by
 integer powers in a single base. This also identifies the present
@@ -612,7 +615,7 @@ $1/A$ since $(m+1)N^2\ge\sqrt N$.
 \claim{FixedCyclicBounds.fixed_cyclic_coprime_bounds}
 \claim{FixedCyclicBounds.fixed_cyclic_ratio_bounds}
 
-\section{Prescribing the denominator modulo an integer}\label{sec:classes}
+\section{Prescribed residues}\label{sec:classes}
 
 For integers $L\ge1$ and $r\ge0$, let $D_{L,r}(\epsilon)$ be the least
 positive feasible $d$ with $d\equiv r\pmod L$. The condition concerns
@@ -753,7 +756,7 @@ The remaining lower bound is \eqref{eq:baseline}.
 \claim{ClassExponent.cyclic_class_limit}
 \claim{AdditionGCD.addition_class_limit}
 
-\section{Sharp constants for two labels}\label{sec:binary}
+\section{Binary addition}\label{sec:binary}
 
 Let $I=\Z/2\Z$. The four occupied vertices of the cube are
 $000,011,101,110$. This is the graph of the exclusive-or function.
@@ -829,8 +832,7 @@ the main diagonal, gives
  xy-uv=d\big(x+y-d+mK\big)\qquad\text{for some }K\in\Z .
 \end{equation}
 The left side has magnitude at most two, so it vanishes and
-$d\equiv x+y\pmod m$. Apply this to the three pairs of occupied
-vertices among $000,011,101$. Adding two sums and subtracting the
+$d\equiv x+y\pmod m$. Apply this to each occupied pair among $000,011,101$. Adding two sums and subtracting the
 third gives $d\equiv2F_{000}\equiv\pm2\pmod m$.
 \claim{BinaryRigidity.binary_signed_residue}
 \claim{BinaryRigidity.binary_rigidity}
@@ -860,7 +862,7 @@ $\sqrt2\le\epsilon D<\sqrt2+m\epsilon$ for $0<\epsilon\le1/12$.
 \claim{BinaryBudget.binary_small_window}
 \claim{BinaryLeading.binary_window}
 
-\subsection{An odd denominator at even modulus}
+\subsection{Odd denominators}
 Assume $m$ is even and $d$ is odd. The following argument applies
 without any upper bound on $\epsilon$.
 Call an occupied pair matched if the corresponding two entries of
@@ -876,7 +878,7 @@ so for example $|xy-ZW|\ge d$. Then
 \[
  4d\le4|xy-ZW|\le 2x^2+2y^2+4Z^2+W^2 .
 \]
-Summing over the three pairs counts every square at most four
+Summing over the matched triangle counts every square at most four
 times. In either case
 \begin{equation}\label{eq:three}
  S\ge3d,\qquad d\epsilon^2\ge3/4 .
@@ -915,7 +917,153 @@ the proof of Theorem~\ref{thm:binary}.
 \claim{BinaryEvenLeading.binary_coprime_window}
 \claim{BinaryEvenLeading.binary_even_window}
 
-\subsection{The valuation of the actual minimum}
+\subsection{Square denominators}
+
+The extra $m^2$ in the construction is necessary close to the bound
+\eqref{eq:three}. In particular, the congruence on the square root
+can carry more information than the congruence on the denominator.
+
+\begin{theorem}\label{thm:square}
+Suppose $m$ is even, $d>1$, and $400d\epsilon^2<301$.
+Then $d$ is feasible and coprime to $m$ if and only if
+\begin{equation}\label{eq:signed}
+ d=a^2,\quad a\in\Z_{>0},\quad a\equiv\pm1\pmod m,\qquad
+ 3a^2+m^2\le4a^4\epsilon^2 .
+\end{equation}
+The reverse implication holds without the cutoff.
+For $0<m\epsilon\le1/2000$, $\Dc(\epsilon)$ is the square of the
+least positive $a$ satisfying the congruence and energy inequality
+in \eqref{eq:signed}. In particular $\Dc\equiv1\pmod m$
+in this range.
+\end{theorem}
+\claim{BinarySpacing.binaryRoot}
+\claim{BinarySquareBudget.squareBudget}
+\claim{BinarySquareBudget.binary_coprime_iff}
+\claim{BinarySquareBudget.binary_coprime_rounding}
+\claim{BinarySquareBudget.binary_even_residue}
+
+\begin{proof}
+For sufficiency, choose $t=\pm a$ with $t\equiv1\pmod m$ and use
+$t$ in place of $a$ in the three weight-two entries of the preceding
+construction and in $\kappa$. Both the denominator and the squared
+norm are unchanged.
+\claim{BinaryCoprimeUpper.binary_coprime_signed_upper}
+
+Conversely, $d$ is odd and $S<301d/100$. The argument for
+\eqref{eq:three} rules out two disjoint matched pairs. Translate all
+indices by a triple $(i,j,i+j)$ so that the remaining occupied vertex
+outside a matched triple moves to $000$. This preserves $T$ and $S$.
+Use the notation
+\[
+\begin{array}{c|cccc|cccc}
+ v&011&101&110&000&100&010&001&111\\ \hline
+ F_v&x&y&z&w&X&Y&Z&W .
+\end{array}
+\]
+We have $|xy-ZW|, |xz-YW|, |yz-XW|\ge d$. Every flattening minor
+of size two is divisible by $d$, since $F\equiv-A\pmod d$.
+\claim{BinaryOddLower.binary_face_det}
+\claim{BinaryOddLower.binary_parity}
+
+Put $R=w^2+X^2+Y^2+Z^2+W^2$. For the first matched face use
+\[
+ 56d\le56|xy-ZW|\le28(x^2+y^2)+49Z^2+16W^2 .
+\]
+The last two terms come from $(7|Z|-4|W|)^2\ge0$. Summing the
+three inequalities gives $168d\le56S-7R$, hence $10R<d$.
+Consequently every minor of the form $xu-vt$ with $u,v,t$ distinct
+entries from the five in $R$ has magnitude below $d$. Indeed
+$x^2<4d$, $u^2<d/10$, and $|vt|<d/20$. The same holds with $y$ or $z$
+in place of $x$. In particular,
+\[
+ xw-YZ=yY-wW=0 .
+\]
+As equations for $w,Y$ these have determinant $xy-ZW\ne0$.
+The other two matched faces give $X=Z=0$ in the same way.
+Thus $|xy|,|xz|,|yz|$ are positive multiples of $d$ strictly below
+$2d$, so all equal $d$. This forces $x^2=y^2=z^2=d$.
+\claim{BinaryTriangle.binary_triangle}
+
+It remains to control $W$. If $W=0$, the face at third index one
+would satisfy
+\[
+  (dP-x)(dQ-y)=d^2P'Q'
+\]
+for integers $P,Q,P',Q'$ given by entries of $U$.
+Thus $xy=dK$ with $K=Py+Qx+d(P'Q'-PQ)$. We get $K^2=1$,
+yet $x\mid K$ since $y=\pm x$ and $d=x^2$. This contradicts $d>1$.
+
+Modulo $m$ the entry $A_{000}=dU_{000}$ is a unit.
+All three adjacent entries of $A$ vanish modulo $m$. Factoring the product shows
+that every other entry of $A$ vanishes modulo $m$ as well.
+Hence $m\mid W$ and $z\equiv d\pmod m$. The identity $z^2=d$
+now gives $d\equiv1\pmod m$ by cancellation, so $z\equiv1\pmod m$.
+Taking $a=|z|$ gives \eqref{eq:signed} since $S=3d+W^2\ge3d+m^2$.
+\claim{BinaryCorner.binary_corner}
+\claim{BinarySquare.binary_square_energy}
+
+Finally, when $m\epsilon\le1/2000$ and $\epsilon>0$, the upper bound
+in Section~\ref{sec:binary} gives
+$400\epsilon^2\Dc\le400(\sqrt{3/4}+2m\epsilon)^2<301$.
+Also $\Dc\ge6$ by \eqref{eq:baseline}. Applying the equivalence
+to the minimum and the construction to every candidate proves the rule.
+\end{proof}
+\claim{BinaryThreshold.binary_threshold_small}
+
+For $m=2$ and $\epsilon=1/4000$ the rule gives $\Dc=3465^2$.
+For $m=8$ and $\epsilon=1/16001$ it gives $\Dc=13863^2$,
+using the negative sign. The smaller square $13859^2$ is one
+modulo eight and passes the energy inequality. Its root is three
+modulo eight, which rules it out.
+\claim{BinaryExamples.binary_at_two}
+\claim{BinaryExamples.binary_at_eight}
+\claim{BinaryExamples.binary_wrong_root}
+
+\subsection{All second-order limits}
+
+\begin{theorem}\label{thm:limits}
+For fixed even $m$ put $g=\max(2,m-2)$. The set of cluster points of
+\[
+ B(\epsilon)=\frac{\epsilon^2\Dc(\epsilon)-3/4}{\epsilon}
+ \qquad(\epsilon\downarrow0)
+\]
+is exactly $[0,\sqrt3\,g]$.
+\end{theorem}
+\claim{BinarySpacing.binaryGap}
+\claim{BinaryExcess.binaryExcess}
+\claim{BinaryExcess.binary_excess_limits}
+
+\begin{proof}
+Put $c=\sqrt{3/4}$. For a positive $a\equiv\pm1\pmod m$, the energy
+inequality in \eqref{eq:signed} implies $a\epsilon>c$.
+Conversely, $a\epsilon\ge c+m^2\epsilon^2$ suffices, since then
+$4a^2\epsilon^2\ge3+4m^2\epsilon^2$ and $4a^2\epsilon^2\ge1$.
+The longest gap between consecutive allowed roots is $g$, attained
+arbitrarily far out. For $m=2$ there is just one residue class.
+For $m>2$ the gaps alternate between $2$ and $m-2$.
+\claim{BinaryThreshold.binary_threshold_lower}
+\claim{BinaryThreshold.binary_threshold_upper}
+\claim{BinarySpacing.binary_root_near}
+\claim{BinarySpacing.binary_root_gaps}
+
+Round $c/\epsilon+m^2\epsilon$ up to the next allowed root, including
+the endpoint. With $u=g+m^2\epsilon$ the resulting bound is
+\[
+ 0\le B(\epsilon)\le (2c+\epsilon u)u .
+\]
+For the converse fix $0<s<g$ and take arbitrarily large allowed
+roots $a$ preceded by a gap of length $g$. Set $\epsilon=c/(a-s)$.
+Then $a\epsilon=c+s\epsilon\ge c+m^2\epsilon^2$ for large $a$,
+while every smaller allowed root lies below $c/\epsilon$.
+By Theorem~\ref{thm:square}, $B(\epsilon)=(2c+\epsilon s)s$.
+This realizes every interior limit $2cs$. Closedness of the set
+of cluster points supplies both endpoints.
+\end{proof}
+\claim{BinaryExcess.binary_excess_bound}
+\claim{BinaryExcess.binary_root_shift}
+\claim{BinaryCluster.binary_cluster_interval}
+
+\subsection{Valuation oscillations}
 Corollary~\ref{cor:prescribe} constructs a family of feasible
 denominators. The actual minimum can have quite different valuations.
 At $m=2$, every even $d\ge24$ satisfies
@@ -931,6 +1079,97 @@ the valuation takes every positive integer value repeatedly.
 \claim{BinaryOscillation.binary_realize_valuation}
 \claim{BinaryOscillation.binary_oscillation}
 
+\section{Exceptional reciprocal scales}\label{sec:pell}
+
+Continue with $I=\Z/2\Z$ and even $m$. Take $\epsilon=1/n$ for a positive integer $n$.
+For $m=2$ and $n=21728$, the first odd root above $\sqrt3\,n/2$
+is $18817$. Here $4\cdot18817^2-3n^2=4$.
+This square passes the leading threshold strictly, but the extra four
+units of energy rule it out. The minimum is $18819^2=354154761$.
+\claim{BinaryExamples.binary_corner_cost}
+
+In general put
+\[
+ a_n=\min\{a\in\Z_{>0}:a\equiv\pm1\pmod m,\ 4a^2\ge3n^2\},
+ \qquad \Delta_n=4a_n^2-3n^2 .
+\]
+Call $n$ exceptional if $a_n^2<\Dc(1/n)$. These are precisely the
+scales where rounding the leading threshold underestimates the cost.
+
+\begin{theorem}\label{thm:pell}
+Fix even $m\ge2$ and an integer $K\ge\max(2000m,2m^2)$. For $n\ge K$,
+\[
+ n\text{ is exceptional}\quad\Longleftrightarrow\quad 3\Delta_n<4m^2 .
+\]
+For $m=2$ this is equivalent to $\Delta_n\in\{1,4\}$.
+For fixed $m,K$ the number of exceptional $n$ in $(K,X]$ is
+$\Theta(\log X)$ as the integer $X$ tends to infinity.
+\end{theorem}
+\claim{BinaryFirstRoot.binaryFirstRoot}
+\claim{BinaryFirstRoot.binaryMiss}
+\claim{BinaryFirstRoot.binary_first_root}
+\claim{BinaryExceptions.binary_miss_iff}
+\claim{BinaryExceptions.binary_miss_two}
+\claim{BinaryCount.binaryMissCount}
+\claim{BinaryLogCount.binary_miss_log}
+
+\begin{proof}
+Every admissible root in Theorem~\ref{thm:square} is at least $a_n$.
+Thus $n$ is exceptional exactly when $a_n$ fails the energy inequality.
+Substitute $4a_n^2=3n^2+\Delta_n$ to express failure as
+\[
+ (4m^2-3\Delta_n)n^2>\Delta_n^2 .
+\]
+This forces $3\Delta_n<4m^2$. Conversely this strict inequality gives
+$\Delta_n<2m^2\le n$, and the integer coefficient on the left is at
+least one. For $m=2$ we have $\Delta_n\le5$ at a failure. Since
+$a_n$ is odd, $4a_n^2\equiv4\pmod{16}$. The squares modulo sixteen
+are $0,1,4,9$, leaving just $1$ and $4$ for the defect.
+\claim{BinaryFirstRoot.binary_first_test}
+\claim{BinaryDefect.binary_defect_iff}
+\claim{BinaryDefect.binary_defect_two}
+
+For the lower bound use positive solutions to $x^2-3y^2=1$ with
+$x\equiv1\pmod m$. At $n=2y\ge K$, we have $a_n=x$, because
+$(x-1)^2<3y^2$ and $x^2=3y^2+1$. Thus $\Delta_n=4$, giving an
+exception at every such scale.
+\claim{BinaryExceptions.binary_pell_miss}
+
+For background on generalized Pell equations and their unit orbits
+see~\cite[Theorem~1.1]{pell}. Here an elementary recurrence suffices.
+The map $(x,y)\mapsto(2x+3y,x+2y)$ preserves the equation and is
+invertible modulo $m$. Starting at $(1,0)$, a positive iterate
+$(s,t)$ returns to $(1,0)$ modulo $m$. Multiplication by $s+t\sqrt3$
+preserves these residues and sends $y$ to $tx+sy$. For $y>0$ we have
+$x\le2y$. The new second coordinate is therefore larger than $y$ and
+at most $(2t+s)y$. Iterating gives a solution with
+$J<y\le(2t+s)J$ for every positive integer $J$, including $J<t$.
+Hence for an integer $C\ge2$ depending only on $m$, every interval $(J,CJ]$, $J\ge K$,
+contains an exceptional $n$. We may take $C=2(2t+s)$.
+\claim{BinaryPell.binary_pell_supply}
+\claim{BinaryPell.binary_pell_window}
+\claim{BinaryExceptions.binary_miss_window}
+
+For the upper bound take two exceptions $K\le n<k$. Rationalizing
+the difference gives
+\[
+ 0\le 2a_n-\sqrt3\,n=\frac{\Delta_n}{2a_n+\sqrt3\,n}<\frac{m^2}{n},
+\]
+and likewise for $k$. With $u=2(a_k-a_n)$ and $v=k-n$, it follows
+that $|u-\sqrt3\,v|<m^2/n\le1/2$ and $|u+\sqrt3\,v|\le8v$.
+Since $v>0$, $u^2-3v^2$ is a nonzero integer. Multiplying the
+bounds yields $n<8m^2(k-n)$.
+\claim{BinaryPellGap.binary_pell_gap}
+\claim{BinaryExceptions.binary_miss_gap}
+
+For integers $J\ge K$ the map on $(J,CJ]$ given by $n\mapsto\lfloor8m^2n/J\rfloor$ is therefore
+strictly increasing on exceptions, with values between $1$ and
+$8m^2C$. Summing over $r$ consecutive intervals starting at $K$
+gives between $r$ and $8m^2Cr$ exceptions in $(K,KC^r]$.
+Bracketing $X$ between two successive endpoints proves the result.
+\end{proof}
+\claim{BinaryCount.binary_miss_count}
+
 \section{Verification and scope}
 
 The references in blue give the file stem under \path{TongWorld/} and
@@ -938,8 +1177,9 @@ the Lean declaration name. The theorem statements for arbitrary finite
 abelian groups are in \path{AdditionRecords.lean}. The action formulation
 and the gcd identity are in \path{RecordDenominators.lean} and
 \path{RecordGCD.lean}. For residue classes see \path{ClassExponent.lean}.
-The binary results are in \path{BinaryRounding.lean},
-\path{BinaryEvenLeading.lean} and \path{BinaryOscillation.lean}.
+For the two binary rounding rules see \path{BinaryRounding.lean}
+and \path{BinarySquareBudget.lean}. The cluster points are in
+\path{BinaryExcess.lean}. The count is in \path{BinaryLogCount.lean}.
 With the pinned toolchain run
 \begin{verbatim}
 lake build TongWorld
@@ -964,6 +1204,8 @@ remain open here.
 \bibitem{pmns}
 Jean-Claude Bajard, Laurent Imbert and Thomas Plantard.
 \href{https://webusers.imj-prg.fr/~jean-claude.bajard/MesPublis/ARITH17b.pdf}{Arithmetic operations in the polynomial modular number system}. ARITH 17, 2005.
+\bibitem{pell}
+Brian Conrad. \href{https://math.stanford.edu/~conrad/154Page/handouts/genpell}{Generalized Pell equation}. Math 154, Stanford University, Theorem~1.1.
 \bibitem{conrad}
 Keith Conrad. \href{https://kconrad.math.uconn.edu/articles/groupdet.pdf}{The origin of representation theory}. Theorem~2 and pp.~5--6.
 \bibitem{couveignes}

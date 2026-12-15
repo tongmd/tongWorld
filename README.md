@@ -47,6 +47,12 @@ For two labels, [rounding](TongWorld/BinaryRounding.lean) gives the first positi
 
 $$\epsilon D\longrightarrow\sqrt{2},\qquad \epsilon^2D_{\mathrm{cop}}\longrightarrow 3/4.$$
 
+For even $m$ and $0<m\epsilon\le1/2000$, the [coprime minimum](TongWorld/BinarySquareBudget.lean) is exactly $a^2$, where $a$ is the first positive integer satisfying
+
+$$a\equiv\pm1\pmod m,\qquad 3a^2+m^2\le4a^4\epsilon^2.$$
+
+The [cluster points](TongWorld/BinaryExcess.lean) of $(\epsilon^2D_{\mathrm{cop}}-3/4)/\epsilon$ fill the interval $[0,\sqrt3\max(2,m-2)]$. At $\epsilon=1/n$, dropping the corner cost $m^2$ changes the predicted minimum at [logarithmically many](TongWorld/BinaryLogCount.lean) integer scales up to $X$ as $X$ grows. For example, at $m=2$ and $n=21728$ the first odd root above the leading threshold is $18817$. The [actual minimum](TongWorld/BinaryExamples.lean) is $18819^2$.
+
 At $m=2$, [every even integer](TongWorld/BinaryOscillation.lean) $d\ge24$ occurs as the minimum at $\epsilon=\sqrt2/d$. Thus the gcd with $m$ stabilizes while the exponent of two in the minimum takes every positive integer value at arbitrarily small tolerances.
 
 ### The leading constant for a cut
@@ -159,7 +165,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**2,753 public theorems in 509 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 6,861 theorem declarations among 8,382 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,790 public theorems in 525 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,001 theorem declarations among 8,535 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

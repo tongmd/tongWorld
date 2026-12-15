@@ -56,15 +56,23 @@ private theorem binary_coprime_lift {a m : ℤ} (ha : a ≡ 1 [ZMOD m])
 
 variable {m a : ℕ} {ε : ℝ}
 
-theorem binary_coprime_upper (_hm : 2 ≤ m) (ha : 0 < a) (hmod : a ≡ 1 [MOD m])
+/-- Either sign of the square root can realize the three nonzero pair defects. -/
+theorem binary_coprime_signed_upper {t : ℤ} (hm : 2 ≤ m) (ha : 0 < a)
+    (ht : t^2 = (a:ℤ)^2) (hmod : t ≡ 1 [ZMOD (m:ℤ)])
     (herr : 3*(a:ℝ)^2+(m:ℝ)^2 ≤ 4*((a:ℝ)^2)^2*ε^2) :
     CyclicFeasible 2 m (a^2) ε ∧ Nat.Coprime (a^2) m := by
-  have hc : Nat.Coprime (a^2) m :=
-    Nat.Coprime.pow_left 2 (hmod.gcd_eq.trans (Nat.gcd_one_left _))
-  have hc' : IsCoprime (m:ℤ) ((a:ℤ)^2) := by simpa using hc.symm.isCoprime
-  obtain ⟨u,v,h⟩ := binary_coprime_lift (Int.natCast_modEq_iff.mpr hmod) hc'
+  have hA : a^2 ≡ 1 [MOD m] := by
+    apply Int.natCast_modEq_iff.mp
+    simpa only [ht,Int.natCast_pow,Int.natCast_one,one_pow] using hmod.pow 2
+  have hc : Nat.Coprime (a^2) m := by
+    rw [Nat.Coprime,Nat.gcd_comm,Nat.gcd_rec,
+      show a^2 % m = 1 from Eq.trans hA (Nat.mod_eq_of_lt hm),
+      Nat.gcd_one_left]
+  have hc' : IsCoprime (m:ℤ) (t^2) := by simpa [ht] using hc.symm.isCoprime
+  obtain ⟨u,v,h⟩ := binary_coprime_lift hmod hc'
+  simp only [ht] at h
   choose G hG using h
-  let E (i j k : Fin 2) := (binaryDefect a m i j k : ℝ)/(a:ℝ)^2
+  let E (i j k : Fin 2) := (binaryDefect t m i j k : ℝ)/(a:ℝ)^2
   refine ⟨⟨by positivity,fun i => u i,fun j => v j,fun k => (v k:ℝ)/(a:ℝ)^2,
     fun i j k => u i*v j*v k,G,E,?_,?_,?_⟩,hc⟩
   · intro i j k
@@ -78,9 +86,15 @@ theorem binary_coprime_upper (_hm : 2 ≤ m) (ha : 0 < a) (hmod : a ≡ 1 [MOD m
     split_ifs at hh ⊢ <;> linarith only [hh]
   · have he : (∑ i, ∑ j, ∑ k, (E i j k)^2) =
         (3*(a:ℝ)^2+(m:ℝ)^2)/((a:ℝ)^2)^2 := by
-      norm_num [Fin.sum_univ_two,E,binaryDefect]
+      have ht' : (t:ℝ)^2 = (a:ℝ)^2 := by exact_mod_cast ht
+      norm_num [Fin.sum_univ_two,E,binaryDefect,div_pow,ht']
       ring
     rw [he,div_le_iff₀ (by positivity),Nat.cast_ofNat]
     linarith only [herr]
+
+theorem binary_coprime_upper (_hm : 2 ≤ m) (ha : 0 < a) (hmod : a ≡ 1 [MOD m])
+    (herr : 3*(a:ℝ)^2+(m:ℝ)^2 ≤ 4*((a:ℝ)^2)^2*ε^2) :
+    CyclicFeasible 2 m (a^2) ε ∧ Nat.Coprime (a^2) m :=
+  binary_coprime_signed_upper _hm ha rfl (Int.natCast_modEq_iff.mpr hmod) herr
 
 end TongWorld.ArithmeticCuts
