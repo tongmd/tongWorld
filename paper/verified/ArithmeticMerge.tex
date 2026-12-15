@@ -6,7 +6,7 @@
 \usepackage{xcolor,hyperref}
 \definecolor{link}{HTML}{20547B}
 \hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
-pdftitle={The Denominator Cost of Cyclic Addition under Divisible Errors},pdfauthor={Tong Zhang}}
+pdftitle={Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors},pdfauthor={Tong Zhang}}
 \theoremstyle{definition}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -17,14 +17,18 @@ pdftitle={The Denominator Cost of Cyclic Addition under Divisible Errors},pdfaut
 \newcommand{\rk}{\operatorname{rank}}
 \newcommand{\T}{\mathcal T}
 \newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
-\title{The Denominator Cost of Cyclic Addition under Divisible Errors}
+\title{Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors}
 \author{Tong Zhang\\[2pt]\small Fudan University}
 \date{}
 \begin{document}
 \maketitle
 \enlargethispage{\baselineskip}
 \begin{abstract}
-Consider the graph tensor of addition modulo $N$. Allow an arbitrary integer correction multiplied by $m$. How precise must a single real outer product be to approximate the whole tensor? We measure precision by the logarithm of the least common output denominator. For any positive relative Frobenius tolerance $\epsilon\to0$ and any modulus $m\ge2$, the cost is asymptotic to $N\log\max\{m,1/\epsilon\}$ as $N\to\infty$. This includes fixed moduli and remains true under a coprimality constraint. Two determinant estimates control the two scales. One uses the error matrix itself. The construction uses one geometric progression across all cyclic shifts. Under a separate entrywise rounding criterion, we bound the number of arbitrary tables that admit a product with a given denominator budget. The worst-case logarithmic cost grows quadratically in $N$ at fixed modulus, while cyclic addition needs at most $2N\log m$. For general endpoint decoders we also derive lower bounds on communication in a triangle network.
+We study approximation by low-rank rational outputs with a free integral correction divisible by $m\ge2$. For a matrix cut of a shared-index tensor, let $N$ be the product of the crossing dimensions and let $1\le R<N$ be the rank budget. With $N,R,m$ fixed and relative Frobenius tolerance $\epsilon\to0^+$, the least denominator is asymptotic to
+\[
+ \left(\frac{\sqrt{1-R/N}}{\epsilon}\right)^{\max\{1,(N-R)/R\}} .
+\]
+An error minor gives the lower bound when $2R<N$. For the upper bound we distribute coprime factors over cyclic intervals and lift the two matrix factors separately by the Chinese remainder theorem. The result includes ranks that do not divide $N$. For the addition tensor of the cyclic group of order $N$, one outer product must serve every shift. The logarithm of the least denominator is asymptotic to $N\log\max\{m,1/\epsilon\}$ as $N\to\infty$ and $\epsilon\to0^+$, with arbitrary $m\ge2$. Both conclusions hold with or without a coprimality constraint.
 \end{abstract}
 
 \section{The precision problem}
@@ -57,7 +61,9 @@ The modulus may vary arbitrarily or stay fixed. More precisely, for $N\ge2$ and 
 
 At fixed modulus the leading term is $N\log(1/\epsilon)$. When $m$ grows faster than the reciprocal tolerance, it is $N\log m$. The bounds also apply when the larger of the two parameters changes infinitely often.
 
-The lower bound comes from a matrix slice. The rank estimate of OpenAI~\cite[Section~2]{atg} controls a real error and a divisible error at the same time. Nilsson~\cite[Theorem~2 and Section~5]{nilsson} treats arbitrary denominators and rectangular blocks, and gives coprime matrix examples. Both works discuss geometric powers for the identity matrix. The target here is an abelian code tensor in the sense of OpenAI~\cite[Appendix~A]{atg}. To approximate the $N$ permutation slices, the corresponding slices of $Z$ must all be scalar multiples of the same outer product. The construction adapts cyclic Kronecker substitution~\cite[Section~2.6]{hhl} to this constraint. Section~\ref{sec:cycle} proves Theorem~\ref{thm:main} by making the powers wrap around the cycle with a single denominator.
+Sections~\ref{sec:budget} and~\ref{sec:sharp} give the corresponding problem for a single cut with an arbitrary rank budget. Theorem~\ref{thm:sharp} determines the leading constant for fixed dimensions.
+
+The cyclic lower bound comes from a matrix slice. The rank estimate of OpenAI~\cite[Section~2]{atg} controls a real error and a divisible error at the same time. Nilsson~\cite[Theorem~2 and Section~5]{nilsson} treats arbitrary denominators and rectangular blocks, and gives coprime matrix examples. Both works discuss geometric powers for the identity matrix. The target here is an abelian code tensor in the sense of OpenAI~\cite[Appendix~A]{atg}. To approximate the $N$ permutation slices, the corresponding slices of $Z$ must all be scalar multiples of the same outer product. The construction adapts cyclic Kronecker substitution~\cite[Section~2.6]{hhl} to this constraint. Section~\ref{sec:cycle} proves Theorem~\ref{thm:main} by making the powers wrap around the cycle with a single denominator.
 
 \section{Endpoint records}
 
@@ -242,6 +248,243 @@ Take $B=m$ in Lemma~\ref{lem:upper} and keep the factor $1-\epsilon^2$ in Lemma~
 \claim{CyclicPrecision.cyclic_precision_threshold}
 \claim{CyclicPrecision.cyclic_minimum_spec}
 \claim{CyclicPrecision.cyclic_minimum_le}
+
+\section{The price of a rank budget on one cut}\label{sec:budget}
+
+The previous section uses one outer product for all shifts. Consider now a
+single matrix flattening $Y$, with a rank budget $R$. Write $D_R(Y)$ for
+the least positive $d$ such that
+\[
+ Y=Z+mG+E,\qquad dZ,G\ \text{integral},\qquad
+ \rk Z\le R,\qquad \|E\|_{\F}\le\epsilon\|Y\|_{\F}.
+\]
+We may impose $\gcd(d,m)=1$ throughout. The two conventions give the same
+bounds below. Rank is charged only on the chosen cut.
+\claim{CutBudget.CutFeasible}
+\claim{CutBudget.cutMinimum}
+
+\begin{lemma}\label{lem:replicate}
+For the shared indices of Corollary~\ref{cor:shared}, put $N=r_C$.
+For each $d$, feasibility on the cut is equivalent to feasibility on $I_N$.
+\end{lemma}
+\begin{proof}
+The block of least squared error proves the forward implication, as in
+Corollary~\ref{cor:shared}. Conversely, copy an approximation to $I_N$
+to all the consistent blocks and set the remaining entries to zero.
+The resulting output is obtained from the original one by left and right
+multiplication by matrices that copy coordinates or insert zeros. Rank
+cannot increase. The sum of squared errors and the squared target norm
+are both multiplied by the number of blocks. Integrality is unchanged.
+\end{proof}
+\claim{CutReplication.identity_blocks_feasible}
+\claim{CutReplication.shared_index_feasible}
+\claim{CutReplication.shared_index_minimum}
+
+\begin{theorem}\label{thm:cut}
+Let $Y=I_N$ or a shared-index cut of crossing dimension $N$.
+Take $1\le R<N$, $K\ge1$, $N\le R(K+1)$, $0<\epsilon\le1/3$ and
+$L=\log\max\{m,1/\epsilon\}$. Then $D=D_R(Y)$ exists and satisfies
+\[
+ \big((1-\epsilon^2)N-R\big)L-N\log 2\ \le\ R\log D
+ \ \le\ RK(L+\log 3).
+\]
+As $\epsilon\to0$ through positive values with $m\ge2$ arbitrary,
+\begin{align*}
+ N=R(K+1)&\quad\Longrightarrow\quad \frac{\log D}{KL}\to1,\\
+ N\to\infty,\quad R/N\to0&\quad\Longrightarrow\quad \frac{R\log D}{NL}\to1 .
+\end{align*}
+In the first line the dimensions and the rank budget can stay fixed.
+\end{theorem}
+\claim{CutPrecision.identity_minimum_spec}
+\claim{CutPrecision.identity_minimum_bounds}
+\claim{CutPrecision.shared_index_minimum_bounds}
+
+\begin{proof}
+By Lemma~\ref{lem:replicate} it suffices to treat $I_N$.
+If $m\ge1/\epsilon$, apply Theorem~\ref{thm:identity} using
+$\log(1+\epsilon/\sqrt{1-\epsilon^2})\le\log 2$.
+For the other case, repeat the proof of Lemma~\ref{lem:small} with
+$\rk Z\le R$. Now $s=\rk E\ge N-R>0$. In the determinant of a nonsingular
+$s$-rowed minor of $dE=dH-A$, at most $R$ rows can come from $-A$
+in any nonzero term. Hence $|\det E'|\ge d^{-R}$, also when $s<R$
+by integrality of $dE'$. The volume bound yields
+\[
+ d^{-R}\le\epsilon^s(N/s)^{s/2}
+ \le\epsilon^{N-R}(1+R/s)^{s/2}
+ \le\epsilon^{N-R}e^{R/2}.
+\]
+Use $R/2\le N\log 2$ to obtain the lower bound.
+\claim{ResidualMinor.rank_residual_minor}
+\claim{ResidualVolume.rank_residual_log_bound}
+\claim{CutBudget.identity_tolerance_lower}
+\claim{CutBudget.identity_cost_lower}
+
+For the upper bound, take the same multiple $B$ of $m$ as in the proof
+of Theorem~\ref{thm:main}. On $K+1$ coordinates use $d=B^K-1$ and
+\[
+ u_i=B^i\ (0\le i<K),\qquad u_K=d,\qquad
+ v_j=B^{K-j}/d\ (0\le j\le K).
+\]
+The last row of $uv^\top$ is exact modulo $m$. For $i<K$ set
+$E_{ij}=-B^{(i+K-j)\bmod K}/d$. If $i<j$, the two terms cancel.
+For $i\ge j$, their sum is $B^{i-j}$, which is one on the diagonal
+and divisible by $m$ below it. The final row of $E$ is zero.
+Each column has the same squared norm, namely
+\[
+ \frac{\sum_{i=0}^{K-1}B^{2i}}{(B^K-1)^2}
+ =\frac{B^K+1}{(B^K-1)(B^2-1)}
+ \le\frac{1}{(B-1)^2}\le\epsilon^2 .
+\]
+\claim{ShortRadix.short_radix_product}
+\claim{ShortRadix.short_radix_column}
+\claim{ShortRadix.short_radix_energy}
+\claim{ShortRadix.short_radix_energy_le}
+
+Place $R$ copies on the diagonal and retain $N$ matching rows and columns.
+The column estimate still holds. More generally, when only a mean squared
+error estimate is available, cyclically permute the coordinates within
+each copy before restriction. Averaging over a common shift bounds the
+sum of the retained full row energies by $N\epsilon^2$ for some shift.
+Deleting columns can only reduce this sum. The denominator is coprime
+to $m$ and $\log d\le K\log B\le K(L+\log 3)$.
+\claim{BlockRadix.block_radix_transfer}
+\claim{ShortRadix.short_radix_blocks}
+\claim{ShortRadix.short_radix_upper}
+
+For $N=R(K+1)$ the normalized lower bound is at least
+$1-2\epsilon^2-2\log 2/L$. For $R<N$ take $K=\lfloor(N-1)/R\rfloor$,
+so $N\le R(K+1)$ and $RK\le N$. The second normalized ratio is then
+at least $1-\epsilon^2-R/N-\log 2/L$. Both upper bounds are
+$1+\log 3/L$, and $L\to\infty$.
+\end{proof}
+\claim{CutPrecision.equal_block_sandwich}
+\claim{CutPrecision.equal_block_precision_limit}
+\claim{CutSublinear.sublinear_sandwich}
+\claim{CutSublinear.sublinear_precision_limit}
+\claim{CutSublinear.shared_index_sublinear_limit}
+
+Nilsson~\cite[Section~5, p.~5]{nilsson} already gives disjoint geometric
+chains, with denominator $m^K$ for chains of length $K+1$. The two
+coprime examples credited there to Fable coincide with the construction
+above for $K=1$ and $B=4,3$ after reversing both orders and transposing.
+The argument here uses a common coprime denominator for every length
+and combines the modulus bound with the small-tolerance bound. Theorem~\ref{thm:cut}
+concerns one cut at a time. Simultaneous realization on one network is a separate question.
+
+\section{The leading constant for every fixed rank}\label{sec:sharp}
+
+When $R$ is a fixed fraction of $N$, rounding the block length can change
+the exponent in Theorem~\ref{thm:cut}. We now determine the asymptotic equivalent of the minimum
+denominator for every fixed $N,R,m$ with $1\le R<N$. The proof
+also gives a finite interval that allows all three integers to vary.
+
+\begin{theorem}\label{thm:sharp}
+For the targets and either denominator convention of Theorem~\ref{thm:cut},
+let $s=N-R$, $q=\min\{R,s\}$, and set
+\[
+ u=\frac{\sqrt{s/N}}{\epsilon},\qquad x=u^{1/q},\qquad
+ C=1+(1+s)m\,s! .
+\]
+For every $0<\epsilon\le\sqrt{s/N}$,
+\[
+ x^s\le D_R(Y)\le(x+C)^s,\qquad
+ 1\le\frac{D_R(Y)}{x^s}\le \exp(sC/x).
+\]
+Consequently, for fixed $N,R,m$ as $\epsilon\to0^+$,
+\[
+ D_R(Y)\ \sim\
+ \left(\frac{\sqrt{1-R/N}}{\epsilon}\right)^{\max\{1,(N-R)/R\}} .
+\]
+The same equivalence holds along varying parameters whenever $x\ge1$
+eventually and $sC/x\to0$. In the shared-index case apply
+Lemma~\ref{lem:replicate} at each index of the sequence.
+\end{theorem}
+\claim{CutAsymptotics.sharp_cut_sandwich}
+\claim{CutAsymptotics.sharp_cut_relative}
+\claim{CutAsymptotics.fixed_rank_denominator_limit}
+\claim{CutAsymptotics.shared_index_denominator_limit}
+\claim{CutAsymptotics.varying_sharp_cut_limit}
+
+\begin{proof}
+Apply Lemma~\ref{lem:replicate}. The allowed squared error on $I_N$ is
+$s/u^2$. As in Theorem~\ref{thm:cut}, the residual has a nonsingular
+minor $E'$ of size $k\ge s$ with $d^{-R}\le|\det E'|$.
+Since $u\ge1$, the volume estimate gives
+\[
+ d^{-R}\le \left(\frac{s}{ku^2}\right)^{k/2}\le u^{-s}.
+\]
+Thus $d\ge u^{s/R}$. Moreover, $dE$ is integral and has at least $s$
+nonzero rows. Its squared norm is at least $s$, whence $d\ge u$.
+Together these bounds give $d\ge x^s$.
+\claim{CutIntegral.identity_integral_energy}
+\claim{CutIntegral.identity_integral_lower}
+\claim{CutSharpLower.cut_sharp_lower}
+
+For the upper bound let $P=m\,s!$, $t=\lceil x\rceil$, and take
+\[
+ b_j=1+(\lfloor t/P\rfloor+1+j)P,\qquad
+ 0\le j<s,\qquad d=\prod_{j=0}^{s-1} b_j .
+\]
+Each factor lies in $[t,t+(1+s)P]$ and equals one modulo $m$.
+For $i<j$ any common prime factor would divide $(j-i)P$, and hence $P$
+since $j-i$ divides $s!$. This contradicts $b_i\equiv1\bmod P$.
+Thus the factors are pairwise coprime, $\gcd(d,m)=1$, and $d\le(x+C)^s$.
+\claim{CutFactors.cut_factors_add}
+
+Use $s$ coordinates indexed cyclically from $0$ to $s-1$, followed
+by $R$ extra coordinates. For each of the first $s$ let
+\[
+ S_i=\{i,i+1,\ldots,i+q-1\}\bmod s,\qquad
+ w_i=\prod_{j\notin S_i} b_j .
+\]
+For the remaining $R$ set $w_i=0$. Our desired error is diagonal with
+entries $w_i/d$. Each is at most $1/t^q\le1/u$, so the total squared
+error is at most $s/u^2$.
+\claim{CutSlots.cut_slots}
+\claim{CutLift.cut_residual_energy}
+
+Put $c_i=d-w_i$. Modulo $m$ only the last $R$ entries of $c$ can be
+nonzero. Modulo $b_j$ only the $q$ entries indexed by
+$j,j-1,\ldots,j-q+1\bmod s$ can be nonzero. Thus for each modulus
+$\ell\in\{m,b_0,\ldots,b_{s-1}\}$ the support is covered by $R$
+distinct positions $e_\ell(1),\ldots,e_\ell(R)$.
+\claim{CutLift.cut_slots_diagonal}
+\claim{CutLift.cut_adjoin_modulus}
+
+For each $\ell$ prescribe two arrays of residues,
+\[
+ U_{ia}\equiv c_i\mathbf1_{\{i=e_\ell(a)\}},\qquad
+ V_{ak}\equiv\mathbf1_{\{k=e_\ell(a)\}}\pmod\ell,\qquad 1\le a\le R.
+\]
+The Chinese remainder theorem lifts both arrays entry by entry to integer
+matrices. Their product $A=UV$ has real rank at most $R$ and
+$A\equiv\operatorname{diag}(c)\bmod md$. Hence for an integer matrix $G$,
+\[
+ I_N=A/d+mG+\operatorname{diag}(w)/d .
+\]
+The supports were allowed to vary with the modulus. Lifting the two
+factors separately is what preserves the real rank bound.
+\claim{CutCRT.cut_crt}
+\claim{CutLift.cut_of_diagonal_lift}
+\claim{CutSharpUpper.cut_factor_witness}
+\claim{CutSharpUpper.cut_sharp_upper}
+
+Finally $(1+C/x)^s\le\exp(sC/x)$, and
+$x^s=u^{\max\{1,s/R\}}$. At fixed $s,R,m$, $x\to\infty$.
+\end{proof}
+\claim{CutScale.cutScale_spec}
+\claim{CutScale.cutScale_pow}
+\claim{CutScale.cutScale_tendsto}
+
+For $d\ge2$, Nilsson~\cite[Theorem~9]{nilsson} gives the integral lower
+bound and characterizes equality. Taking $d\equiv1\bmod m$ there already
+gives the fixed-parameter equivalent for $s\le R$. For $s>R$ a closely
+related construction is Nilsson's triangular lift in Section~6.2,
+equation~(8), using Smith normal form. Theorems~12 and~13 there study determinant scales and limiting
+sets of lifts as the arithmetic parameters grow. Here we minimize over
+denominators at a prescribed tolerance. The diagonal construction above
+works at fixed modulus and gives the explicit interval in
+Theorem~\ref{thm:sharp}. Its factorial spacing constant can be large.
 
 \section{How many tables admit a short description?}\label{sec:all}
 

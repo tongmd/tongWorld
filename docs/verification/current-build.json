@@ -64,9 +64,9 @@
         "stem": "ObserverConstraints",
         "code": 0,
         "pages": 21,
-        "pdf_sha256": "4eca69a610c5b2fe9add2c964228c178592666481cfaf6c5b13abb4c318afe77",
+        "pdf_sha256": "f21e0e13458294decfaafdc5f8c0f4f4e31344d4e1fb770b02e8ce1eb2240c4f",
         "source_inputs": {
-          "ObserverConstraints.tex": "9c793c8041c62793d71d751dcb0b54ab9bcb931f9b86af2f29f66dc8126932db",
+          "ObserverConstraints.tex": "34f6e3ac81780a86f7f69b84ffd4e877df26f74525a56ba1bffbfeb458bd95d6",
           "derivations/observer-general.tex": "3493969c1491db5b242af44e40eac5b6aab8e1769753f10725027238c64b6d1f",
           "derivations/observer-rates-transfer.tex": "c87e11f2a80bb73c418c16240a1d571c71ca5991ffc1ee97e6bdde046346ff2c",
           "derivations/observer-stochastic-screen.tex": "bedf1daac7a7269dee7a086f2d685977371aa7d78b4bd0ba198db19a95c1e474",
@@ -149,11 +149,11 @@
       {
         "stem": "ArithmeticMerge",
         "source_inputs": {
-          "verified/ArithmeticMerge.tex": "7f3b401c4149eb853a89e3a65a939e962f70964b3dd00e4aedb6507701ba4e78"
+          "verified/ArithmeticMerge.tex": "658d22d4e2e73dbd1f724e52e367d9ca5d36288d40c84ddc1bf2981e6b095d57"
         },
         "code": 0,
-        "pages": 9,
-        "pdf_sha256": "bc7a703307d99b899b740650827080c1089731075bd983cd031e8ccaa7c5789b",
+        "pages": 13,
+        "pdf_sha256": "2f0acae6a47e3e93ee267f39a80122dcca408482b1774c372e8915309b673610",
         "all_fonts_embedded": true,
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
@@ -171,16 +171,29 @@
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
         "warnings": []
+      },
+      {
+        "stem": "ObserverSelection",
+        "source_inputs": {
+          "verified/ObserverSelection.tex": "78ada0570ae680561052496ba3bfd167bd9388cdee0d58d8687fb8085afd3f6a"
+        },
+        "code": 0,
+        "pages": 9,
+        "pdf_sha256": "0e188d0abe91b2e88a2819a6f98ecf81de148208420ec9985c4ffb813ba0d92e",
+        "all_fonts_embedded": true,
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "warnings": []
       }
     ]
   },
-  "updated_utc": "2026-12-15T13:02:42Z",
+  "updated_utc": "2026-12-15T13:49:02Z",
   "lean": {
     "status": "passed",
-    "public_theorems": 2008,
-    "modules": 261,
-    "kernel_theorems": 5318,
-    "safe_declarations": 6691,
+    "public_theorems": 2214,
+    "modules": 308,
+    "kernel_theorems": 5618,
+    "safe_declarations": 7030,
     "dependencies": 9,
     "toolchain": "leanprover/lean4:v4.19.0",
     "compiler": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
@@ -195,12 +208,12 @@
       "propext"
     ],
     "source_policy": "No authored axiom, unsafe declaration or proof placeholder detected by the project check.",
-    "source_manifest_sha256": "4629a4610bddc9d7c688fa5484b05ce7989c768f5b951358cbf049734b3e84fe",
+    "source_manifest_sha256": "091483dab67f93fcf272a16d68fbf6a2e23de2bf0efb6b251e5e2f1f463a51fa",
     "evidence_sha256": {
-      "current-lean-build.log": "b11b53ce0ebb019f767eaffc58f140de31751b39f2bd33eeb130655a28dd7587",
-      "current-proof-source-hashes.json": "4629a4610bddc9d7c688fa5484b05ce7989c768f5b951358cbf049734b3e84fe",
-      "current-axioms.log": "f74b406bbe67ec934f05c583438ff3533f8e7a3205b24950eba8538ac80b14eb",
-      "current-kernel-audit.log": "ad0f9c02086d7a2a2df00a3e7f2a689317a7b6451304c00578d67e1585b0b0ef",
+      "current-lean-build.log": "727e6174ad45357ae4b77250ebeb0563872879cf3c907a01d13dc51c326737a1",
+      "current-proof-source-hashes.json": "091483dab67f93fcf272a16d68fbf6a2e23de2bf0efb6b251e5e2f1f463a51fa",
+      "current-axioms.log": "5e4c01602acc7a12f78f7537011981008e48efc23b9c9cac12e7d7eb0d0d08a3",
+      "current-kernel-audit.log": "2e3b37e893b9b2aadfe5638ed1f1347b2618c2daa4a06d81da424406f9537f3d",
       "current-dependency-integrity.json": "255ac509ba822f1f3497aeb85c88e82a2ef9b020e226ad5b7677c10cb8a4e0b2"
     },
     "commands": [

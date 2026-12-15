@@ -440,7 +440,7 @@ Although Example~\ref{ex:nonlocal-rank1} shows that low operational rank does no
 \section{Formal Verification Correspondence Summary}
 \label{app:lean}
 
-The table lists the scope of selected Lean declarations. Their inputs matter: the Bayes-split lemma takes the good- and bad-class bounds as hypotheses, and the architecture union bound takes a fixed-architecture probability bound as an input. The declaration \texttt{integral\_bayes\_heldout\_bound} also proves this posterior split for an arbitrary directing probability space assuming integrability, positive evidence, and the two conditional bounds. Theorem~\ref{thm:general}, the exchangeable representation, concentration steps, rectangle argument, graph example and measurable-kernel limit are mathematical proofs in this manuscript.
+For Theorem~\ref{thm:general}, the Lean module \texttt{ObserverPopulationSelection} derives the population limit, finite test bound and posterior convergence under the specified product sampling law. It requires continuity in the prediction for each outcome. The proof permits overlapping candidates and uses a fresh test sample. The module \texttt{ObserverNoiseFloor} proves the area bound with a finite prediction grid. The table gives earlier finite examples. Its architecture union bound takes the fixed-code probability bound as an input. The exchangeable representation and the graph example are separate arguments in this manuscript.
 
 \begin{table}[!htbp]
 \centering

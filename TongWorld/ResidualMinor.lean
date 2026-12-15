@@ -4,9 +4,9 @@ import TongWorld.ArithmeticRank
 /-!
 # A large minor of the residual matrix
 
-Subtracting a real matrix of rank at most one from an integral matrix
-congruent to the identity removes at most one independent row. The same
-rank constraint saves all but one factor of the common denominator in
+Subtracting a real matrix of rank at most R from an integral matrix
+congruent to the identity removes at most R independent rows. The same
+rank constraint saves all but R factors of the common denominator in
 each nonzero residual minor.
 -/
 
@@ -27,12 +27,12 @@ private theorem sum_rank_bound (E Z : Matrix I I ℝ) :
     Z.row i, Submodule.subset_span ⟨i,rfl⟩, rfl⟩
 
 /-- A nonvanishing determinant of an integral matrix perturbed by a
-rank-at-most-one numerator has absolute value at least 1/d. -/
-private theorem residual_det_bound {d : ℕ} (hd : 0 < d)
+numerator of rank at most R has absolute value at least 1/d^R. -/
+private theorem residual_det_bound {d R : ℕ} (hd : 0 < d)
     (A H : Matrix I I ℤ) (B : Matrix I I ℝ)
     (hB : ∀ i j, B i j = (A i j : ℝ) / d + H i j)
-    (hr : ((Int.castRingHom ℝ).mapMatrix A).rank ≤ 1) (hne : B.det ≠ 0) :
-    1 ≤ (d : ℝ) * |B.det| := by
+    (hr : ((Int.castRingHom ℝ).mapMatrix A).rank ≤ R) (hne : B.det ≠ 0) :
+    1 ≤ (d : ℝ)^R * |B.det| := by
   let D := (A + (d : ℤ) • H).det
   have hc : (D : ℝ) = (d : ℝ) ^ Fintype.card I * B.det := by
     simpa [D] using clear_minor_denominator (m := 1) hd A H B (by simpa using hB)
@@ -40,26 +40,26 @@ private theorem residual_det_bound {d : ℕ} (hd : 0 < d)
     intro he
     rw [he, Int.cast_zero] at hc
     exact (mul_ne_zero (by positivity : (d : ℝ) ^ Fintype.card I ≠ 0) hne) hc.symm
-  have hdiv : (d : ℤ) ^ Fintype.card I ∣ (d : ℤ) * D := by
-    have ht := mul_dvd_mul_left (d : ℤ) (rank_deficit_dvd_det A H d)
-    rw [← pow_succ'] at ht
+  have hdiv : (d : ℤ) ^ Fintype.card I ∣ (d : ℤ)^R * D := by
+    have ht := mul_dvd_mul_left ((d : ℤ)^R) (rank_deficit_dvd_det A H d)
+    rw [← pow_add] at ht
     exact dvd_trans (pow_dvd_pow _ (by omega)) ht
-  have hp : 0 < |(d : ℤ) * D| := abs_pos.mpr (mul_ne_zero (by positivity) hD)
+  have hp : 0 < |(d : ℤ)^R * D| := abs_pos.mpr (mul_ne_zero (by positivity) hD)
   have hl := Int.le_of_dvd hp ((dvd_abs _ _).mpr hdiv)
-  have hl' : (d : ℝ) ^ Fintype.card I ≤ |(d : ℝ) * D| := by exact_mod_cast hl
+  have hl' : (d : ℝ) ^ Fintype.card I ≤ |(d : ℝ)^R * D| := by exact_mod_cast hl
   rw [hc, mul_left_comm, abs_mul, abs_of_pos (by positivity : 0 < (d : ℝ) ^ Fintype.card I),
-    abs_mul, abs_of_pos (by positivity : 0 < (d : ℝ))] at hl'
+    abs_mul, abs_of_pos (by positivity : 0 < (d : ℝ)^R)] at hl'
   refine le_of_mul_le_mul_left ?_ (by positivity : 0 < (d : ℝ) ^ Fintype.card I)
   simpa only [mul_one] using hl'
 
-/-- On an identity cut, some residual minor of order at least N−1 has
-absolute determinant at least 1/d, even for a composite modulus. -/
-theorem residual_minor {m d : ℕ} (hm : 1 < m) (hd : 0 < d)
+/-- On an identity cut, some residual minor of order at least N−R has
+absolute determinant at least 1/d^R, even for a composite modulus. -/
+theorem rank_residual_minor {m d R : ℕ} (hm : 1 < m) (hd : 0 < d)
     (A G : Matrix I I ℤ) (Z E : Matrix I I ℝ)
-    (ha : ∀ i j, Z i j = (A i j : ℝ) / d) (hz : Z.rank ≤ 1)
+    (ha : ∀ i j, Z i j = (A i j : ℝ) / d) (hz : Z.rank ≤ R)
     (h : Z + (m : ℝ) • G.map (Int.cast : ℤ → ℝ) + E = 1) :
-    ∃ s : ℕ, Fintype.card I ≤ s + 1 ∧
-      ∃ r c : Fin s ↪ I, 1 ≤ (d : ℝ) * |(E.submatrix r c).det| := by
+    ∃ s : ℕ, Fintype.card I ≤ s + R ∧
+      ∃ r c : Fin s ↪ I, 1 ≤ (d : ℝ)^R * |(E.submatrix r c).det| := by
   let H : Matrix I I ℤ := 1 - (m : ℤ) • G
   have hmod : (Int.castRingHom (ZMod m)).mapMatrix H = 1 := by
     ext i j
@@ -74,7 +74,7 @@ theorem residual_minor {m d : ℕ} (hm : 1 < m) (hd : 0 < d)
     simp [Matrix.one_apply, apply_ite Int.cast]
   have hfull := congruent_identity hm H hmod
   rw [hH] at hfull
-  have hr : Fintype.card I ≤ E.rank + 1 := by
+  have hr : Fintype.card I ≤ E.rank + R := by
     rw [← hfull]
     exact (sum_rank_bound E Z).trans (Nat.add_le_add_left hz _)
   have hA : (Int.castRingHom ℝ).mapMatrix (-A) = (-(d : ℝ) • (1 : Matrix I I ℝ)) * Z := by
@@ -85,7 +85,7 @@ theorem residual_minor {m d : ℕ} (hm : 1 < m) (hd : 0 < d)
     have hd' : (d : ℝ) ≠ 0 := by positivity
     field_simp
     ring
-  have hnum : ((Int.castRingHom ℝ).mapMatrix (-A)).rank ≤ 1 := by
+  have hnum : ((Int.castRingHom ℝ).mapMatrix (-A)).rank ≤ R := by
     rw [hA]
     exact (Matrix.rank_mul_le_right _ _).trans hz
   have hE (i j : I) : E i j = ((-A) i j : ℝ) / d + H i j := by
@@ -96,6 +96,16 @@ theorem residual_minor {m d : ℕ} (hm : 1 < m) (hd : 0 < d)
   refine ⟨E.rank, hr, r, c, residual_det_bound hd ((-A).submatrix r c)
     (H.submatrix r c) _ (fun i j => hE (r i) (c j)) ?_ hdet⟩
   exact (rank_selection_le ((Int.castRingHom ℝ).mapMatrix (-A)) r c).trans hnum
+
+/-- On an identity cut, some residual minor of order at least N−1 has
+absolute determinant at least 1/d, even for a composite modulus. -/
+theorem residual_minor {m d : ℕ} (hm : 1 < m) (hd : 0 < d)
+    (A G : Matrix I I ℤ) (Z E : Matrix I I ℝ)
+    (ha : ∀ i j, Z i j = (A i j : ℝ) / d) (hz : Z.rank ≤ 1)
+    (h : Z + (m : ℝ) • G.map (Int.cast : ℤ → ℝ) + E = 1) :
+    ∃ s : ℕ, Fintype.card I ≤ s + 1 ∧
+      ∃ r c : Fin s ↪ I, 1 ≤ (d : ℝ) * |(E.submatrix r c).det| := by
+  simpa only [pow_one] using rank_residual_minor hm hd A G Z E ha hz h
 
 end
 end TongWorld.ArithmeticCuts

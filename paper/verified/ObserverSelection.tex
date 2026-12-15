@@ -1,0 +1,357 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Selection by Optimal Prediction on Overlapping Arrays},pdfauthor={Tong Zhang}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
+\title{Selection by Optimal Prediction on Overlapping Arrays}
+\author{Tong Zhang\\[2pt]\small Fudan University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An observer assigns each column of an array a label and fits a prediction for each row and label. We select a parameter when some candidate array admits a sufficiently small mean loss. Suppose the prior gives positive mass below the risk threshold and zero mass at equality. As both dimensions grow, the posterior converges in total variation to the prior restricted to parameters below the threshold, provided the logarithm of the candidate count grows more slowly than the smaller dimension. The candidates may overlap arbitrarily. For an independent test array at the same parameter, refitting the code gives a pass probability tending to one as both test dimensions grow. We identify the population risk by removing independent cell noise and reducing the remaining optimization to finite partitions of the row and column inputs.
+\end{abstract}
+
+\section{Prediction risk}
+
+Let $(Z,\Pi)$ and $(\Omega,\mu)$ be probability spaces. Draw $z$ from $\Pi$. At fixed $z$, draw independent inputs $U_i,V_j,E_{ij}$ with law $\mu$ and set
+\[
+  Y_{ij}=W(z,U_i,V_j,E_{ij}),\qquad i\in[r],\quad j\in[c].
+\]
+Here $[r]=\{1,\ldots,r\}$ and all array dimensions are positive. The map $W$ from $Z\times\Omega^3$ into a measurable space $\Y$ is jointly measurable. Write $\Prob_z$ and $\E_z$ for probability and expectation under this product experiment at $z$.
+
+The label set $\K$ has finite size $K\ge1$ and measurable singletons. The prediction space $\D$ is a nonempty compact metric space equipped with a sigma algebra. The loss $\ell$ on $\Y\times\D$ is jointly measurable, takes values in $[0,1]$, and is continuous in $d$ for every fixed $y$. The modulus of continuity may depend on $y$.
+
+A code consists of column labels $s\in\K^c$ and a table $g\in\D^{[r]\times\K}$. Define
+\[
+ H_{r,c}(Y)=\inf_{s,g}\frac{1}{rc}\sum_{i=1}^r\sum_{j=1}^c
+       \ell(Y_{ij},g_{i,s_j}),\qquad m_{r,c}(z)=\E_z H_{r,c}.
+\]
+At the population level put
+\[
+ \begin{aligned}
+ L_z(u,v,d)&=\int_\Omega \ell(W(z,u,v,e),d)\,d\mu(e),\\
+ h(z)&=\inf_{s,g}\int_{\Omega^2} L_z(u,v,g_{s(v)}(u))\,d(\mu\otimes\mu)(u,v).
+ \end{aligned}
+\]
+Here $s$ is a measurable map from $\Omega$ to $\K$, and each $g_k$ is a measurable map from $\Omega$ to $\D$. The population code uses the column input to assign its label and the row input to predict at that label.
+
+\begin{theorem}\label{thm:risk}
+For every $z$, $m_{r,c}(z)$ is nondecreasing in each dimension and converges to $h(z)$ as $r,c\to\infty$. The function $h$ is measurable.
+\end{theorem}
+\claim{ObserverPopulationSelection.sampleMean_tendsto_population}
+\claim{ObserverPopulationSelection.population_measurable}
+
+\section{Selection}
+
+A patch uses one coordinate per row, column, and cell. Its index set is
+\[
+ \mathcal I_{r,c}=[r]\sqcup[c]\sqcup([r]\times[c]).
+\]
+Fix a finite set $T$ and injections $e_j\colon \mathcal I_{r,c}\hookrightarrow T$ for $j\in[M]$, with $M\ge1$. Draw one family $(X_t)_{t\in T}$ of independent inputs with law $\mu$. Patch $j$ reads $(X_{e_j(i)})_{i\in \mathcal I_{r,c}}$ and has optimum $H^{(j)}$. The images of the injections may intersect. Each injection preserves the single-patch product law.
+\claim{ObserverProjection.iid_projection}
+
+For a fixed $\delta\in\mathbb R$, select on the event $O=\bigcup_{j=1}^M\{H^{(j)}\le\delta\}$. At the same $z$, generate a fresh $a\times b$ array from independent inputs. Its optimum $H'$ permits a new code. Write
+\[
+ p(z)=\Prob_z(O),\qquad f_x(z)=\Prob_z(H'>x),\qquad Z_O=\int p\,d\Pi.
+\]
+The product law at fixed $z$ gives $\Prob_z(O,H'>x)=p(z)f_x(z)$. For $Z_O>0$, the posterior has density $p/Z_O$ with respect to $\Pi$ and the conditional failure probability equals $\int p f_x\,d\Pi/Z_O$.
+\claim{ObserverPatches.patch_joint_product}
+\claim{ObserverConditioning.training_parameter_mass}
+\claim{ObserverConditioning.training_mass}
+\claim{ObserverConditioning.training_heldout_mass}
+\claim{ObserverConditioning.posterior_parameter}
+\claim{ObserverConditioning.posterior_heldout}
+
+\begin{theorem}\label{thm:selection}
+Let $v_{r,c}=1/r+1/c+1/(rc)$ and $\tau_{r,c}(t)=\exp(-2t^2/v_{r,c})$. If $a\le r$, $b\le c$, $Z_O>0$, and $\epsilon>0$, then
+\[
+ \Prob(H'>\delta+2\epsilon\mid O)
+ \le \tau_{a,b}(\epsilon)+\frac{M\tau_{r,c}(\epsilon)}{Z_O}.
+\]
+For a sequence of training experiments with $r,c\to\infty$, let $S=\{z\mid h(z)<\delta\}$ and assume
+\[
+ \log M=o(\min(r,c)),\qquad
+ \Pi(S)>0,\qquad \Pi\{h=\delta\}=0.
+\]
+Then $Z_O\to\Pi(S)$, so $Z_O>0$ eventually. With subscripts $n$ denoting the experiments,
+\[
+ d_{\TV}\bigl(\Pi(\cdot\mid O_n),\Pi(\cdot\mid S)\bigr)
+ =\frac12\int\left|\frac{p_n}{Z_{O_n}}-\frac{\ind_S}{\Pi(S)}\right|\,d\Pi\longrightarrow0.
+\]
+If also $a_n,b_n\to\infty$, then $\Prob(H'_n>\delta\mid O_n)\to0$ without any size ordering between training and test arrays.
+\end{theorem}
+\claim{ObserverPopulationSelection.population_heldout_bound}
+\claim{ObserverPopulationSelection.posterior_tv_only}
+\claim{ObserverPopulationSelection.population_posterior_tv}
+
+\section{Sample means}
+
+For fixed labels the empirical cost is continuous on the compact space of prediction tables. A minimum exists for each choice of labels, hence also over all the finitely many choices. A countable dense sequence in $\D$ yields a dense set of tables by taking finite products. Restricting to those tables leaves the infimum unchanged. The cost of each fixed code is jointly measurable in $z$ and the sampled inputs. The countable infimum is therefore measurable and lies in $[0,1]$.
+\claim{ObserverSampleCompact.optimum_attained_compact}
+\claim{ObserverSampleCompact.optimum_eq_denseSeq}
+\claim{ObserverSampleJoint.sampleOptimum_joint_of_continuous}
+
+Integration gives measurable $m_{r,c}$. Finite unions and integration give measurable $p$ and $f_x$, including for overlapping patches. The countable supremum
+\[
+ m_*(z)=\sup_{r,c\ge1}m_{r,c}(z)
+\]
+is measurable as well.
+\claim{ObserverPatches.sampleMean_joint_measurable}
+\claim{ObserverPatches.sampleLimit_measurable}
+\claim{ObserverPatches.patchProb_measurable}
+\claim{ObserverPatches.testFailure_measurable}
+
+Suppose $a\le r$ and $b\le c$. On one realized array, take all cyclic translates of the first $a$ rows and first $b$ columns. Every cell occurs in $ab$ of the $rc$ subarrays. Hence the mean of the costs of a fixed code restricted to these subarrays equals its full cost. Optimizing separately on each subarray can only reduce that mean. Taking the infimum over full codes bounds the average subarray optimum by the full optimum.
+\claim{ObserverExtension.optimum_average_subgrid}
+
+Each translated block uses distinct coordinates within its own row, column, and cell sets. Its law is the smaller experiment by projection. Taking expectations gives $m_{a,b}\le m_{r,c}$. Every sequence with both dimensions diverging eventually dominates any fixed pair, so $m_{r,c}\to m_*$.
+\claim{ObserverSubgrid.optimum_iid_subgrid_mono}
+\claim{ObserverSubgridSample.sampleMean_mono_of_integrable}
+\claim{ObserverSubgridSample.sampleMean_tendsto_of_integrable}
+
+Any measurable population code can be evaluated on a sample by setting $s_j=s(V_j)$ and $g_{i,k}=g_k(U_i)$. Measurability of the finite label fibers makes the resulting loss measurable. The triple $(U_i,V_j,E_{ij})$ has law $\mu^{\otimes3}$ at every cell, so this code's expected sample cost equals its population cost. Taking the sample infimum first, then the supremum over dimensions and the infimum over population codes, gives $m_*\le h$.
+\claim{ObserverPopulation.population_code_integrable}
+\claim{ObserverPopulation.sampleMean_le_code}
+\claim{ObserverPopulation.sampleLimit_le_population}
+
+\section{Concentration}
+
+For a bounded measurable function $F$ of finitely many independent inputs let $c_i$ bound the oscillation when only input $i$ changes. We prove the bounded differences estimate of McDiarmid~\cite{mcdiarmid}
+\[
+  \E\exp\bigl(\lambda(F-\E F)\bigr)
+      \le \exp\left(\frac{\lambda^2}{8}\sum_i c_i^2\right).
+\]
+For one input, let $X$ be the centered variable in an interval of length $c$. The log moment generating function $\psi(\lambda)=\log\E e^{\lambda X}$ has $\psi(0)=\psi'(0)=0$. Its second derivative is the variance under the law with density $e^{\lambda X}/\E e^{\lambda X}$. The squared distance from the midpoint of the interval is at most $c^2/4$, so $\psi''\le c^2/4$. This proves the estimate for one input.
+\claim{BoundedDifferencesScalar.oscillation_mgf}
+
+Integrate out input $i$ and write $G$ for the partial mean of $F$. Given the other inputs, the exponential moment of $\lambda(F-G)$ is at most $\exp(\lambda^2 c_i^2/8)$. The function $G$ has the same mean as $F$ and inherits all remaining oscillation bounds by integration. Applying induction to $G$ proves the product estimate. For $t>0$ and $C=\sum_i c_i^2>0$, exponential Markov bounds at $\lambda=4t/C$ for $F$ and $-F$ give each tail at distance $t$ the bound $e^{-2t^2/C}$.
+\claim{BoundedDifferences.bounded_differences_upper}
+\claim{BoundedDifferences.bounded_differences_lower}
+
+A fixed code's cost changes by at most the fraction of entries affected. Comparing the same codes in both directions gives this bound for the infimum as well. At fixed $z$, changing one row input, column input, or cell input affects at most $c$, $r$, or one entry, respectively. Thus
+\[
+ C=r(1/r)^2+c(1/c)^2+rc(1/(rc))^2=v_{r,c}.
+\]
+Each of $\Prob_z(H_{r,c}\ge m_{r,c}+t)$ and $\Prob_z(H_{r,c}\le m_{r,c}-t)$ is at most $\tau_{r,c}(t)$.
+\claim{ObserverExtension.changed_cells}
+\claim{ObserverSample.sampleOptimum_change}
+\claim{ObserverSample.sampleSensitivity_sq_sum}
+\claim{ObserverSample.sampleOptimum_tails_of_measurable}
+
+\section{Cell noise}
+
+Let $|\D|=N<\infty$. Fix $z$ and the row and column inputs $u,v$. For code $q$ write $R_q$ for its empirical cost. Its mean $\bar R_q$ uses the measurable $[0,1]$-valued losses $L_z(u_i,v_j,d)$. Put
+\[
+ A(u,v)=\min_q\bar R_q,\qquad F(u,v)=\E_E\min_q R_q.
+\]
+Testing any fixed code before taking the minimum gives $F\le A$. Regrouping the product inputs and applying Fubini gives $\E_{U,V}F=m_{r,c}$.
+\claim{ObserverCellMean.cellMean_measurable}
+\claim{ObserverCellMean.cellMean_mem}
+\claim{ObserverCellRisk.cellRisk_integral}
+\claim{ObserverCellERM.cellOptimum_integral_le}
+\claim{ObserverFubini.sampleMean_split}
+
+\newpage
+A single cell changes $R_q$ by at most $1/(rc)$. Thus $\Prob_E(\bar R_q-R_q\ge t)\le e^{-2rct^2}$ for each $t>0$. If $A-\min_qR_q\ge t$, any empirical minimizer witnesses this deviation. There are $K^c$ label maps and $N^{rK}$ prediction tables. A union bound gives
+\[
+  \Prob_E(A-\min_qR_q\ge t)\le B_{r,c}(t),
+  \qquad B_{r,c}(t)=K^cN^{rK}e^{-2rct^2}.
+\]
+The difference is at most one everywhere and at most $t$ off this event. Consequently
+\[
+      A(u,v)\le F(u,v)+t+B_{r,c}(t).
+\]
+For fixed $t>0$, $B_{r,c}(t)\to0$ because its logarithm divided by $rc$ tends to $-2t^2$.
+\claim{ObserverCellRisk.cellRisk_lower}
+\claim{ObserverCellERM.card_code}
+\claim{ObserverCellERM.cellOptimum_lower}
+\claim{ObserverCellERM.le_cellOptimum_integral_add}
+\claim{ObserverCellLimit.cellPenalty_tendsto}
+
+\section{Finite partitions}
+
+We prove $h\le m_*$ by constructing population codes from finite tables. For any $\eta>0$ there are measurable maps $\alpha,\beta$ from $\Omega$ to finite sets $A_0,B_0$ and a table $P$ on $A_0\times B_0\times\D$ with values in $[0,1]$ such that
+\[
+  D(u,v)=\sum_{d\in\D}|L_z(u,v,d)-P(\alpha(u),\beta(v),d)|,
+  \qquad e=\int D\,d(\mu\otimes\mu)<\eta .
+\]
+To see this, round the whole vector of $N$ losses down to a mesh smaller than $\eta/(2N)$. Each fiber of the resulting finite map can be approximated in measure by a finite union of measurable rectangles. Indeed, these unions form an algebra generating the product sigma algebra. Sets approximable in measure by this algebra form a sigma algebra because the measure is finite and countable unions can first be truncated. Choose the approximations so the union of the symmetric differences has measure less than $\eta/(2N)$. Refining all row sets and all column sets separately gives common finite partitions. Outside the exceptional union, the pair of partition labels determines the rounded vector. Assign arbitrary values in $[0,1]$ on ambiguous cells. On the exceptional union $D\le N$, giving the stated integral bound.
+\claim{ObserverRectangleSets.rectangle_finite}
+\claim{ObserverRectangle.rectangle_approx}
+
+Let $\widehat p,\widehat q$ be the empirical frequencies of the row and column types and $p_0,q_0$ their laws under $\mu$. Write $A_P$ for the sample optimum with costs $P$ at the observed types. For any code the change in each cost is at most $D(u_i,v_j)$, so
+\[
+     A_P\le A+\frac1{rc}\sum_{i,j}D(u_i,v_j).
+\]
+The same error controls all choices of the code, even when they depend on the full sample.
+\claim{ObserverStepTest.sample_step_test}
+
+\newpage
+Starting with a sample minimizer for $P$, hold its column labels fixed. Rows of a given type face the same cost for each prediction vector in $\D^\K$. Choose a minimizing vector $b_x$ for each row type $x$. With those vectors fixed, choose a minimizing label $s_y$ for each column type $y$. Each operation preserves minimality. The resulting code has cost
+\[
+ \sum_{x,y}\widehat p_x\widehat q_y P(x,y,b_x(s_y))=A_P .
+\]
+For any function taking values in $[0,1]$, replacing one marginal changes the average by at most half the sum of the absolute probability differences. This follows by summing the positive parts of a signed vector with total mass zero. Replacing the marginals in turn gives
+\[
+ \sum_{x,y}(p_0)_x(q_0)_y P(x,y,b_x(s_y))
+ \le A_P+\tfrac12\|\widehat p-p_0\|_1+\tfrac12\|\widehat q-q_0\|_1 .
+\]
+\claim{ObserverStep.step_unsplit}
+\claim{ObserverStep.freq_product_error}
+\claim{ObserverStep.step_purification_tv}
+
+The type code gives a measurable population code by composing its two maps with $\alpha$ and $\beta$. Its population cost for $L_z$ is at most the left side above plus $e$. This comparison holds for each sample separately. We integrate only the resulting inequality for $h$, so no measurable choice of the minimizing vectors is needed. Each sampled pair $(U_i,V_j)$ has law $\mu\otimes\mu$, hence the expected sample average of $D$ also equals $e$.
+\claim{ObserverStepTest.type_integral}
+\claim{ObserverStepTest.population_step_test}
+\claim{ObserverFubini.sampled_avg}
+
+Taking $r=c=n$ and inserting the cell bound now gives
+\[
+ h\le m_{n,n}+\tfrac12\E\|\widehat p-p_0\|_1+
+           \tfrac12\E\|\widehat q-q_0\|_1+2e+t+B_{n,n}(t).
+\]
+For a partition with $m$ types, the empirical frequency $\widehat p_i$ of type $i$ has mean $p_i$ and variance $p_i(1-p_i)/n$. Bounding the mean absolute error by its root mean square and applying the Cauchy inequality gives
+\[
+ \sum_i\E|\widehat p_i-p_i|
+ \le\sum_i\sqrt{\frac{p_i(1-p_i)}{n}}
+ \le\sqrt{\frac{m(1-\sum_i p_i^2)}{n}}
+ \le\sqrt{\frac{m-1}{n}} .
+\]
+The last step uses $1=(\sum_i p_i)^2\le m\sum_i p_i^2$. With the partitions and $t>0$ fixed, let $n\to\infty$. We obtain $h\le m_*+2\eta+t$. Taking $\eta,t$ arbitrarily small proves the finite case.
+\claim{ObserverPopulationApprox.population_rectangle_bound}
+\claim{ObserverStepFrequency.freq_moments}
+\claim{ObserverStepFrequency.freqError_bound}
+\claim{ObserverPopulationApprox.population_le_sampleLimit_finite}
+
+\newpage
+\section{Compact predictions}
+
+Fix a dense sequence $(d_i)$ in $\D$. For $\rho_k=1/(k+1)$ define the measurable function
+\[
+ \omega_k(y)=\sup_{\operatorname{dist}(d_i,d_j)<\rho_k}
+      |\ell(y,d_i)-\ell(y,d_j)|.
+\]
+The supremum is countable and lies in $[0,1]$. By continuity, the same bound applies to every pair in $\D$ at distance strictly less than $\rho_k$. Indeed, such a pair is a limit of dense pairs satisfying the same strict inequality. For each fixed $y$, continuity on the compact space gives uniform continuity in $d$. Hence $\omega_k(y)\to0$. Dominated convergence at fixed $z$ yields
+\[
+  \gamma_k(z)=\E_z\omega_k(Y_{11})\longrightarrow0.
+\]
+\claim{ObserverReadoutContinuous.readoutOsc_measurable}
+\claim{ObserverReadoutContinuous.readoutOsc_bound}
+\claim{ObserverReadoutContinuous.readoutOsc_tendsto}
+\claim{ObserverReadoutContinuous.readoutOsc_integral_tendsto}
+
+Choose a finite grid covering $\D$ by open balls of radius $\rho_k$. On each sample round every prediction to a covering center. This raises the infimum by at most the array average of $\omega_k(Y_{ij})$. Each term has expectation $\gamma_k(z)$, uniformly in the dimensions. Every measurable grid code gives a measurable population code by mapping indices to centers. Rounding acts only on finite tables, so the rounding map needs no measurability assumption. The finite result gives
+\[
+      m_*\le h\le h^{\rm grid}\le m_*^{\rm grid}\le m_*+\gamma_k(z).
+\]
+Taking $k\to\infty$ gives $m_*=h$ and completes Theorem~\ref{thm:risk}.
+\claim{ObserverReadoutGrid.population_le_grid}
+\claim{ObserverReadoutContinuous.sampleMean_grid_envelope}
+\claim{ObserverReadoutContinuous.sampleLimit_grid_envelope}
+\claim{ObserverReadoutContinuous.sampleLimit_eq_population_of_continuous_grids}
+\claim{ObserverPopulationSelection.sampleLimit_eq_population}
+
+\section{Posterior selection}
+
+To prove the finite bound of Theorem~\ref{thm:selection}, split the parameter space at $m_{r,c}(z)=\delta+\epsilon$. Where $m_{r,c}(z)\le\delta+\epsilon$, monotonicity implies $m_{a,b}(z)\le\delta+\epsilon$, so $f_{\delta+2\epsilon}(z)\le\tau_{a,b}(\epsilon)$. Elsewhere each training patch passes with probability at most $\tau_{r,c}(\epsilon)$ by the lower tail. The union bound gives $p(z)\le M\tau_{r,c}(\epsilon)$ regardless of overlap. In either case,
+\[
+ p(z)f_{\delta+2\epsilon}(z)
+   \le p(z)\tau_{a,b}(\epsilon)+M\tau_{r,c}(\epsilon).
+\]
+Integrating and dividing by $Z_O$ gives the result.
+\claim{ObserverPatchBounds.patchProb_small}
+\claim{ObserverPatchBounds.testFailure_small}
+\claim{ObserverPosterior.sample_heldout_bound}
+
+For the limit, write $d_n=\min(r_n,c_n)$. Because $v_{r_n,c_n}\le3/d_n$, the growth condition gives
+\[
+ M_n\tau_{r_n,c_n}(t)\le
+ \exp\bigl(\log M_n-2t^2d_n/3\bigr)\longrightarrow0
+ \qquad (t>0).
+\]
+\newpage
+For $z\in S$, every sample mean is at most $h(z)<\delta$. The upper tail at distance $\delta-h(z)$ shows that the first training patch passes with probability tending to one. It also shows that $f_{\delta,n}(z)=\Prob_z(H'_n>\delta)\to0$ as both test dimensions diverge. For $h(z)>\delta$, take $t=(h(z)-\delta)/2$. Eventually $m_{r_n,c_n}(z)>\delta+t$, so $p_n(z)\le M_n\tau_{r_n,c_n}(t)\to0$.
+\claim{ObserverTails.many_tail_limit}
+\claim{ObserverLikelihood.one_sub_testFailure_le_patchProb}
+\claim{ObserverLikelihood.testFailure_limit}
+\claim{ObserverLikelihood.patchProb_limit}
+
+The null boundary gives $p_n\to\ind_S$ almost everywhere, hence $Z_{O_n}\to\Pi(S)>0$ by dominated convergence. Eventually $Z_{O_n}>\Pi(S)/2$. Thus the difference of densities in Theorem~\ref{thm:selection} is bounded in absolute value by $3/\Pi(S)$ and tends to zero almost everywhere. Dominated convergence proves the total variation limit.
+
+Also $p_n f_{\delta,n}\to0$ almost everywhere. The failure factor vanishes in the limit on $S$, the selection factor on $\{h>\delta\}$. The product is bounded by one. Integrating and dividing by $Z_{O_n}$ proves the held-out conclusion.
+\claim{ObserverExtension.evidence_limit}
+\claim{ObserverExtension.posterior_L1}
+\claim{ObserverExtension.failure_limit}
+\claim{ObserverPosterior.sample_posterior_limit}
+
+For densities $f,g$ of equal mass, the positive and negative parts of $f-g$ have equal integral. The discrepancy on any measurable event is at most that common integral. Taking the nonnegative set of a measurable representative of $f-g$ attains the bound. Thus half the integral of the absolute difference equals the supremum over measurable events. Applying the identity to the two normalized densities above gives convergence uniformly over all events of the directing parameter under the conditional laws of the joint experiment.
+\claim{ObserverTV.density_tv_isGreatest}
+\claim{ObserverTV.density_tv_eq_half_L1}
+\claim{ObserverEventLimit.event_tv_transfer}
+\claim{ObserverEventLimit.posterior_event_limit}
+
+\section{A noise floor}
+
+Fix $z$. Suppose $L_z(u,v,d)\ge\eta$ for all $d$ at almost every $(u,v)$ under $\mu\otimes\mu$. Assume a rounding map $R$ to a grid of $N$ predictions satisfies $\ell(y,R(d))\le\ell(y,d)+\xi$ for every $y,d$, with $\Delta=\eta-\delta-\xi>0$. Then
+\[
+ p(z)\le M K^c N^{rK}\exp\bigl(-2rc(\eta-\delta-\xi)^2\bigr).
+\]
+Almost surely all sampled pairs satisfy the floor, so each grid code has conditional mean cost at least $\eta$. A pass implies a grid optimum at most $\delta+\xi$. Apply the cell bound, integrate over the rows and columns, and sum over patches.
+\claim{ObserverReadoutGrid.loss_readout_grid}
+\claim{ObserverExtension.grid_cost}
+\claim{ObserverNoiseFloor.sample_noise_floor}
+\claim{ObserverNoiseFloor.patchProb_noise_floor}
+
+Let $r_n,c_n\to\infty$ with this grid fixed. If
+\[
+ \frac{\log M_n}{r_nc_n}\longrightarrow\rho<2\Delta^2,
+ \qquad 0<\gamma<2\Delta^2-\rho ,
+\]
+then $p_n(z)\le e^{-\gamma r_nc_n}$ eventually and $p_n(z)\to0$. The log code count per cell is $(\log K)/r_n+K(\log N)/c_n\to0$.
+\claim{ObserverNoiseFloor.patchProb_noise_floor_eventually}
+\claim{ObserverNoiseFloor.patchProb_noise_floor_tendsto}
+
+If the losses have a common modulus in $d$ over all $y$, then $\eta>\delta$ and $\rho<2(\eta-\delta)^2$ suffice for $p_n(z)\to0$. Choose $\xi>0$ small enough that $\Delta>0$ and $\rho<2\Delta^2$. Compactness and the common modulus supply a finite grid at this error.
+\claim{ObserverNoiseFloor.patchProb_noise_floor_compact}
+
+\section*{Related work and verification}
+
+The observation model is given directly in the form used for separately exchangeable arrays~\cite{hoover,aldous}. For co-clustering and population risk in bipartite data see Choi and Wolfe~\cite{choiwolfe} and Choi~\cite{choi}. Here each column receives one of $K$ labels, each row has its own prediction vector, and the selection event may involve many overlapping arrays.
+
+\par\medskip\hrule\smallskip
+{\small\raggedright\noindent Each Lean reference gives a file stem in \path{TongWorld/} and a declaration name in \path{TongWorld.ObserverExtension}. To build and check the proofs, run the following commands from the repository root.\par
+\smallskip
+\texttt{lake build TongWorld}\\
+\texttt{lake env lean scripts/KernelAudit.lean}\par
+\smallskip
+AI tools assisted with the derivations, Lean proofs, and exposition.\par}
+
+\begin{thebibliography}{9}
+\bibitem{aldous}
+D. J. Aldous. \href{https://doi.org/10.1016/0047-259X(81)90099-3}{Representations for partially exchangeable arrays of random variables}. \emph{J. Multivariate Anal.} 11, 581--598, 1981.
+\bibitem{choi}
+D. Choi. Co-clustering of nonsmooth graphons.
+\href{https://arxiv.org/abs/1507.06352}{arXiv 1507.06352}.
+\bibitem{choiwolfe}
+D. Choi and P. J. Wolfe. Co-clustering separately exchangeable network data.
+\href{https://arxiv.org/abs/1212.4093}{arXiv 1212.4093}.
+\bibitem{hoover}
+D. N. Hoover. Relations on probability spaces and arrays of random variables. Institute for Advanced Study preprint, 1979.
+\bibitem{mcdiarmid}
+C. McDiarmid. On the method of bounded differences. \emph{Surveys in Combinatorics}, London Math. Soc. Lecture Note Ser. 141, 148--188, 1989.
+\end{thebibliography}
+\end{document}
