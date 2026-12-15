@@ -13,7 +13,7 @@ Eight self-contained notes give mathematical arguments and the Lean declarations
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
-| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
+| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -111,7 +111,16 @@ A small denominator would force a [common integer relation](TongWorld/FlatCut.le
 
 ### Prime cycles and seven records
 
-For prime $N$ and $1\le R<N-1$, [Theorem 4](TongWorld/PrimeSlices.lean) gives $d^R(N\epsilon)^{N-1}\ge1$ if either $N^2$ divides $m$ or some prime divisor $p\ne N$ of $m$ has multiplicative order greater than $R$ modulo $N$. In the first case an [integral cyclotomic basis](TongWorld/PrimeSquareCut.lean) rules out two simultaneous relations. In the second case [translation orbits](TongWorld/PrimeCut.lean) rule out even one. For $N=2r+1\ge5$ prime and two terms, the exponent under this condition is exactly $r$. The [two-term upper bound](TongWorld/RadialLift.lean) holds on every odd cycle for every modulus.
+For prime $N$ and $1\le R<N-1$, [Theorem 4](TongWorld/PrimeSlices.lean) gives $d^R(N\epsilon)^{N-1}\ge1$ if either $N^2$ divides $m$ or some prime divisor $p\ne N$ of $m$ has multiplicative order greater than $R$ modulo $N$. In the first case an [integral cyclotomic basis](TongWorld/PrimeSquareCut.lean) rules out two simultaneous relations. In the second case [translation orbits](TongWorld/PrimeCut.lean) rule out even one.
+
+For $N=2r+1\ge5$ prime the [two-product exponent](TongWorld/OddExponent.lean) is completely determined by the correction modulus. Here $D_2(\epsilon)=\Theta(\epsilon^{-\alpha_2})$ without a residue restriction on $d$.
+
+| Condition on $m$ | $\alpha_2$ | Examples at $N=11$ |
+|---|---|---|
+| $N^2$ divides $m$ or some prime divisor $p\ne N$ has $p^2\not\equiv1\pmod N$ | $(N-1)/2$ | $m=2,22,121$ |
+| All remaining moduli | $(N-2)/2$ | $m=11,23,43,11\cdot23^2$ |
+
+The smaller exponent occurs [if and only if](TongWorld/OddRecords.lean) $X^N-1$ factors modulo $m$ as $X-1$ times monic quadratics with constant term one. This criterion also applies to transitive exact merges of $N$ records. On cyclic groups of odd composite order $N\ge5$ such a factorization is still sufficient. For example $N=p^k$ and $m=p$ for an odd prime $p$ always give exponent $(N-2)/2$. The [odd-cycle upper bound](TongWorld/RadialLift.lean) gives $O(\epsilon^{-(N-1)/2})$ for every modulus.
 
 On seven labels [Theorem 5](TongWorld/SevenExponent.lean) gives the following complete list. Check the rows from top to bottom, using the first one that applies. Here the exponent $\alpha_R$ means $D_R(\epsilon)=\Theta(\epsilon^{-\alpha_R})$ at fixed $m$ without a residue restriction on $d$.
 
@@ -123,7 +132,7 @@ On seven labels [Theorem 5](TongWorld/SevenExponent.lean) gives the following co
 
 For every row the exponents at ranks one and six are six and one respectively. At rank seven and above $D_R=1$. These limits apply to any transitive [exact merge of seven records](TongWorld/SevenRecords.lean). For instance $7,14,49$ agree modulo seven but give three different exponent lists.
 
-The two-term exponent for the cyclic group of order eleven at $m=11$ and the general residue classification for several products remain open here.
+The three-term exponent for the cyclic group of order eleven and the general residue classification for several products remain open here.
 
 ### The leading constant for a cut
 
@@ -235,7 +244,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,084 public theorems in 667 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,934 theorem declarations among 9,593 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,108 public theorems in 681 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 8,039 theorem declarations among 9,719 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

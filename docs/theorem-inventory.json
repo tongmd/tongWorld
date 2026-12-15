@@ -8820,6 +8820,126 @@
     "line": 1343
   },
   {
+    "name": "TongWorld.ArithmeticCuts.odd_act_quad",
+    "source": "TongWorld/OddAction.lean",
+    "line": 25
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_act_cube",
+    "source": "TongWorld/OddAction.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_act_spike",
+    "source": "TongWorld/OddAction.lean",
+    "line": 44
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_denominator",
+    "source": "TongWorld/OddError.lean",
+    "line": 11
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_error",
+    "source": "TongWorld/OddError.lean",
+    "line": 40
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_split_exponent",
+    "source": "TongWorld/OddExponent.lean",
+    "line": 15
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_factors_of_no_obstruction",
+    "source": "TongWorld/OddExponent.lean",
+    "line": 40
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_unobstructed",
+    "source": "TongWorld/OddExponent.lean",
+    "line": 57
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.prime_two_exponent",
+    "source": "TongWorld/OddExponent.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_factors",
+    "source": "TongWorld/OddFactors.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_glue",
+    "source": "TongWorld/OddGlue.lean",
+    "line": 70
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_hensel",
+    "source": "TongWorld/OddHensel.lean",
+    "line": 152
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_inverse",
+    "source": "TongWorld/OddInverse.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_peel",
+    "source": "TongWorld/OddPeel.lean",
+    "line": 10
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_decomposition",
+    "source": "TongWorld/OddPeel.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_prime_factors",
+    "source": "TongWorld/OddPrimeFactors.lean",
+    "line": 65
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_power_exponent",
+    "source": "TongWorld/OddRecords.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.prime_two_iff",
+    "source": "TongWorld/OddRecords.lean",
+    "line": 42
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.record_prime_two",
+    "source": "TongWorld/OddRecords.lean",
+    "line": 62
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_reps",
+    "source": "TongWorld/OddRepresentatives.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_scale",
+    "source": "TongWorld/OddScale.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_quad_lift",
+    "source": "TongWorld/OddSequence.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_cube_lift",
+    "source": "TongWorld/OddSequence.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.odd_upper",
+    "source": "TongWorld/OddUpper.lean",
+    "line": 14
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.prime_power_sign",
     "source": "TongWorld/OffsetUpper.lean",
     "line": 12

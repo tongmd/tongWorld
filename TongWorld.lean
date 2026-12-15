@@ -742,3 +742,19 @@ import TongWorld.SevenLinear
 import TongWorld.SevenPeriods
 import TongWorld.SevenExponent
 import TongWorld.SevenRecords
+
+-- Reciprocal splitting and the two-product exponent at every prime order.
+import TongWorld.OddPrimeFactors
+import TongWorld.OddHensel
+import TongWorld.OddFactors
+import TongWorld.OddInverse
+import TongWorld.OddRepresentatives
+import TongWorld.OddAction
+import TongWorld.OddSequence
+import TongWorld.OddPeel
+import TongWorld.OddScale
+import TongWorld.OddError
+import TongWorld.OddGlue
+import TongWorld.OddUpper
+import TongWorld.OddExponent
+import TongWorld.OddRecords

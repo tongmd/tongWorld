@@ -32,14 +32,13 @@ encodes carries by cyclic matrices with distinct real eigenvalues.
 A second construction uses short recurrences modulo $md$. For every
 proper divisor $s$ of $N$, the exponent is one throughout
 $N-s\le R<N$. We also give bounds in prescribed residue classes.
-For cyclic groups of orders five and seven we determine all
-unrestricted exponents. At order seven the exponents for two through
-five terms are $(5/2,4/3,1,1)$ for $m=7$, $(3,4/3,1,1)$ for $m=14$
-and $(3,2,3/2,6/5)$ for $m=49$. These three lists exhaust the
-possibilities. A general lower bound at prime order uses simultaneous
-relations among $N-1$ slices. We match it for two terms whenever
-the arithmetic condition for the bound holds. The proofs are
-formalized in Lean.
+For every prime $N\ge5$ we determine the two-product exponent.
+It is $(N-2)/2$ if $X^N-1$ factors modulo $m$ as $X-1$ times
+monic quadratics with constant term one. Otherwise it is $(N-1)/2$.
+This follows from an obstruction on $N-1$ simultaneous slices and
+an integral decomposition of the period recurrence. At orders five
+and seven we determine the exponent for every positive rank budget.
+All these results are formalized in Lean.
 \end{abstract}
 
 \section{Main results}
@@ -137,25 +136,52 @@ slices. We prove Theorem~\ref{thm:five} in Sections~\ref{sec:fivecut}
 and~\ref{sec:fivelift}.
 
 \begin{theorem}\label{thm:prime}
-Let $N$ be prime and $1\le R<N-1$. Suppose that
+Let $N$ be prime and $1\le R<N-1$. Consider the condition
 \begin{equation}\label{eq:prime}
  N^2\mid m\qquad\text{or}\qquad
  \operatorname{ord}_N(p)>R\quad\text{for some prime }p\mid m,\quad p\ne N.
 \end{equation}
 Here $\operatorname{ord}_N(p)$ is the multiplicative order modulo $N$.
-Every feasible $d$ satisfies
+Under \eqref{eq:prime}, every feasible $d$ satisfies
 \[
  d^R(N\epsilon)^{N-1}\ge1 .
 \]
-For $N=2r+1\ge5$ prime and $R=2$, condition~\eqref{eq:prime}
-therefore gives $D_2(\epsilon)=\Theta(\epsilon^{-r})$.
-The upper bound $D_2(\epsilon)=O(\epsilon^{-r})$ holds on every
-cyclic group of order $2r+1\ge3$, for all $m$.
+For $N=2r+1\ge5$ prime the unrestricted two-product exponent
+is given by
+\begin{equation}\label{eq:prime-two}
+ D_2(\epsilon)=\Theta(\epsilon^{-\alpha_2}),\qquad
+ \alpha_2=
+ \begin{cases}
+ r &\text{if \eqref{eq:prime} holds with }R=2,\\
+ r-1/2 &\text{otherwise.}
+ \end{cases}
+\end{equation}
+Equivalently, the smaller exponent occurs precisely when
+\begin{equation}\label{eq:split}
+ X^N-1=(X-1)\prod_{i=1}^r(X^2-a_i X+1)
+ \qquad\text{over }\Z/m\Z
+\end{equation}
+for some $a_i\in\Z/m\Z$.
+On every cyclic group of odd order $N=2r+1\ge5$ the upper bound
+$D_2(\epsilon)=O(\epsilon^{-r})$ holds and \eqref{eq:split}
+suffices for exponent $r-1/2$.
 \end{theorem}
 \claim{PrimeSlices.primeObstruction}
 \claim{PrimeSlices.prime_slice_bound}
 \claim{PrimeSlices.radial_exponent}
 \claim{RadialLift.radial_upper}
+\claim{OddExponent.odd_split_exponent}
+\claim{OddExponent.prime_two_exponent}
+\claim{OddRecords.OddSplit}
+\claim{OddRecords.prime_two_iff}
+
+For example, at $N=11$ the exponent is $9/2$ when $m=11$
+and $5$ when $m=121$. More generally, on a cyclic group of odd
+prime-power order $N=p^k\ge5$ with $m=p$, we have $X^N-1=(X-1)^N$
+in characteristic $p$.
+Thus all $a_i=2$ work, giving exponent $(N-2)/2$ even at composite
+orders such as $N=9$.
+\claim{OddRecords.odd_power_exponent}
 
 \begin{theorem}\label{thm:seven}
 For $I=\Z/7\Z$ there are three possible lists of exponents.
@@ -256,7 +282,13 @@ and the integer numerator of the error. They require no reduction
 of individual real factors.
 
 We use classical facts on cyclotomic fields
-\cite[Chapter~4]{deshalit}. Both period identities at order seven
+\cite[Chapter~4]{deshalit}. The residue classes $\pm1$ in the
+two-product criterion also occur in the splitting of primes in the
+maximal real cyclotomic subfield~\cite[Section~4]{miller}.
+Lifting factors of $X^N-1$ to powers of $p$ when $p\nmid N$ is classical
+\cite[Theorem~1]{cs}. Section~\ref{sec:odd} gives a finite argument
+directly in the coefficients of reciprocal pairs.
+Both period identities at order seven
 appear in Stevenhagen~\cite[Example~24.10]{stevenhagen}.
 The second-order difference equation~\eqref{eq:radial} is the
 Green function equation on a cycle, studied for example in
@@ -1034,10 +1066,160 @@ For $d_j=a_j+2b_{j-1}$ with $d_0=1$ we have $a_j,b_j\le d_j$
 and $d_{j+1}=a_j+(u+2)b_j\le(u+3)d_j$. It follows that
 $d\le(m+3)^r t^r$. At prime order under \eqref{eq:prime},
 the lower bound for $R=2$ reads $D_2\cdot(N\epsilon)^r\ge1$,
-where $D_2=D_2(\epsilon)$. This completes Theorem~\ref{thm:prime}.
+where $D_2=D_2(\epsilon)$. This proves the first case of \eqref{eq:prime-two}.
 \claim{RadialCycle.radial_size}
 \claim{RadialCycle.radial_error}
 \claim{RadialLift.radial_lift}
+
+\section{Reciprocal factors}\label{sec:odd}
+
+\subsection{Splitting the period}
+
+Let $N=2r+1\ge5$ be prime. When \eqref{eq:prime} fails at $R=2$,
+we have $N^2\nmid m$ and $p^2\equiv1\pmod N$ for every prime $p\mid m$
+other than $N$. For such a $p$ choose a primitive $N$th root $\zeta$
+in $\mathbb F_{p^2}$. Frobenius either fixes $\zeta$ or sends it to its
+inverse. Thus each $a_i=\zeta^i+\zeta^{-i}$ belongs to $\mathbb F_p$.
+Pairing inverse roots gives \eqref{eq:split} modulo $p$.
+Write $Q_a=X^2-aX+1$. The traces $a_i$ are distinct, since
+$X^N-1$ is separable in this characteristic.
+\claim{OddPrimeFactors.odd_prime_factors}
+
+Here is a finite lifting argument preserving the shape of each pair.
+Let $A=\Z/p^e\Z$, $J=pA$, and choose lifts $b_i$ of $a_i$.
+For $z\in J^r$ form
+\[
+ L_z=(X-1)\prod_i Q_{b_i+z_i}.
+\]
+Send $z$ to the coefficients of degrees $1$ through $r$ of $L_z$.
+They lie in $J$ by reduction modulo $p$. These coefficients determine
+the full polynomial since the constant term is $-1$ and reversal
+in degree $N$ sends $L_z$ to $-L_z$.
+
+The map $J^r\to J^r$ is injective. If $L_z=L_w$, cancel the monic
+factor $X-1$. For $i\ne j$ the factors $Q_{b_i+z_i}$ and
+$Q_{b_j+w_j}$ are coprime. Their difference is a unit times $X$,
+and their constant terms are one. Hence $Q_{b_i+z_i}$ divides
+$Q_{b_i+w_i}$. Monicity and equal degree imply equality, so $z=w$.
+By finiteness the zero vector is attained, giving \eqref{eq:split}
+modulo $p^e$. For a single factor $N$ use $a_i=2$ for all $i$.
+Combining coefficients across prime powers proves \eqref{eq:split}.
+\claim{OddHensel.odd_hensel}
+\claim{OddFactors.odd_factors}
+\claim{OddExponent.odd_factors_of_no_obstruction}
+
+\subsection{Integral components}
+
+Now assume only \eqref{eq:split}, allowing composite $N=2r+1\ge5$.
+Write $\ell=r-2$. Choose distinct integer representatives
+$c,a,b_1,\ldots,b_\ell\ge3$ of the $r$ parameters, using disjoint
+intervals of length $m$. Set $P_c=(X-1)Q_c$. The polynomial
+$P_c Q_a \prod_i Q_{b_i}$ annihilates $\delta$ modulo $m$.
+We seek an integer $d_0>0$ and integer sequences with
+\begin{equation}\label{eq:oddstart}
+ \begin{split}
+ &P_c(S)s=0,\qquad Q_a(S)y=0,\qquad Q_{b_i}(S)v_i=0,\\
+ &d_0\delta\equiv Ss+y+\sum_i v_i\pmod{md_0}.
+ \end{split}
+\end{equation}
+\claim{OddRepresentatives.odd_reps}
+\claim{OddAction.odd_act_spike}
+\claim{OddAction.odd_act_quad}
+\claim{OddAction.odd_act_cube}
+
+To remove a quadratic $Q_b$, write the remaining product as $P$.
+There are $U,V\in\Z[X]$ and $d>0$ with
+\[
+ PU=d+Q_b V .
+\]
+Indeed, modulo $Q_b$ we have
+\[
+ (X-1)(X-b+1)\equiv b-2,\qquad Q_e(X)\cdot(b-X)\equiv b-e
+ \quad(e\ne b).
+\]
+Multiply the identities and clear the sign by multiplying once
+more by the resulting nonzero integer.
+\claim{OddInverse.oddQuad}
+\claim{OddInverse.OddInverse}
+\claim{OddInverse.odd_inverse}
+
+Suppose $Q_b(S)P(S)x\equiv0\pmod M$. Take the exact integral
+solution $z$ of $Q_b$ with the same first two entries as $P(S)x$.
+It agrees with $P(S)x$ modulo $M$ at every index. Set $v=U(S)z$.
+Then $Q_b(S)v=0$ and
+\[
+ P(S)(dx-v)=d(P(S)x-z)\equiv0\pmod{Md}.
+\]
+Continue with $dx-v$ and modulus $Md$, multiplying the components
+already removed by each subsequent scale. When only $P_c$ remains,
+lift the first three entries to an exact cubic solution. Since
+$P_c(0)=-1$, this solution extends to index $-1$ over the integers
+and so has the form $Ss$. Starting at $x=\delta$, $M=m$, this proves
+\eqref{eq:oddstart} with $d_0$ the product of the scales.
+\claim{OddSequence.odd_quad_lift}
+\claim{OddSequence.odd_cube_lift}
+\claim{OddPeel.odd_peel}
+\claim{OddPeel.odd_decomposition}
+
+\subsection{Combining the quadratics}
+
+Put $K=md_0$ and $u_i=c+i-1$ for $1\le i\le\ell$. With $t\ge1$
+integral set
+\[
+ T=K\big((c+\ell)^2+1\big)!\,t,\qquad
+ B=(T+1)(T^2+cT+1),\qquad D_i=(1+u_i T)^2 .
+\]
+The moduli $K,B,D_1,\ldots,D_\ell$ are pairwise coprime.
+All moving factors are one modulo $K$. A common prime divisor of
+two distinct linear factors $1+uT$, including $u=1$, divides
+the difference of their slopes and hence $T$, which is impossible.
+A prime dividing both $1+u_iT$ and $T^2+cT+1$ would divide
+$1+u_i(u_i-c)$ by multiplying the latter by $u_i^2$.
+This positive integer also divides the factorial.
+\claim{OddScale.odd_scale}
+
+Set $W=\prod_i D_i$, $W_i=\prod_{j\ne i}D_j$ and take
+\[
+ d=d_0BW,\qquad f=W(S+T)s+B\sum_i W_i v_i,\qquad F=d\delta-f.
+\]
+The reductions are as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Modulus & Reduction of $F$ & Annihilator\\
+\midrule
+$K$ & $y$ & $Q_a(X)$\\
+$D_i$ & $-BW_i v_i$ & $Q_{b_i}(X)$\\
+$B$ & $-W(S+T)s$ & $(P_c(X)-P_c(-T))/(X+T)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row follows from \eqref{eq:oddstart}. For the last row
+use $P_c(-T)=-B$. The monic quadratics combine into one recurrence
+modulo $KBW=md$.
+\claim{OddGlue.odd_glue}
+
+Here $d$ has order $t^{2\ell+3}=t^{N-2}$. Since $t^2T\le B$,
+$t^2\le D_i$ and $t\le T$, the triangle inequality gives
+\[
+ t^2|f_k|\le d\left(|s_{k+1}|+|s_k|+\sum_i |v_{i,k}|\right).
+\]
+Only $0\le k\le3(N-1)$ matter. Thus the tolerance is at most a
+fixed multiple of $t^{-2}$, giving the upper exponent $(N-2)/2$.
+The volume bound in Lemma~\ref{lem:lower} gives the same lower exponent.
+\claim{OddError.odd_denominator}
+\claim{OddError.odd_error}
+\claim{OddUpper.odd_upper}
+\claim{OddExponent.odd_unobstructed}
+
+For prime $N$ the two exponents in \eqref{eq:prime-two} are
+different. Uniqueness of the logarithmic limit therefore excludes
+\eqref{eq:split} under \eqref{eq:prime} at $R=2$.
+This proves both directions of the criterion in Theorem~\ref{thm:prime}.
+Additive relabeling gives the same equivalences for a transitive
+exact merge of $N$ records.
+\claim{OddRecords.TwoLimit}
+\claim{OddRecords.record_prime_two}
 
 \section{Seven labels}\label{sec:sevenlift}
 
@@ -1101,7 +1283,7 @@ using $S^7s=s$ and $(1+S+\cdots+S^6)s=0$.
 Since $T\ge14$, the three denominators have orders $t^2,t^3,t^6$
 respectively, with errors of order at most $t^{-1},t^{-2},t^{-5}$.
 Combining the two recurrences therefore gives the full $H_7$ row.
-The odd-cycle bound already settles rank two whenever $L_7$ holds.
+Theorem~\ref{thm:prime} settles rank two in every row.
 
 \subsection{Factoring the period}
 
@@ -1151,7 +1333,10 @@ Lift $\eta$ and take
 \]
 The difference $CQ-(X^7-1)$ is
 $(\eta^2+\eta+2)(X^2+X^3-X^4-X^5)$.
-Combine coefficients across prime powers and choose $u,v,w\ge0$.
+For $p=2$ this is the factorization of Calderbank and Sloane
+\cite[Example~1]{cs} with $\lambda=-\eta$, grouping $X-1$ with the
+second cubic. Combine coefficients across prime powers and choose
+$u,v,w\ge0$.
 \claim{SevenOps.sevenC}
 \claim{SevenOps.sevenQ}
 \claim{SevenSplit.seven_split}
@@ -1199,7 +1384,9 @@ is affine in $t$, the resulting exponent is $4/3$.
 
 \subsection{The quintic denominator}
 
-Suppose $L_7$ fails. Return to \eqref{eq:sevenfactor}. We need a positive integer $d_0$
+Suppose $L_7$ fails. We give an explicit alternative to the general
+construction in Section~\ref{sec:odd}. Its scale avoids the factorial.
+For \eqref{eq:sevenfactor} we need a positive integer $d_0$
 and integer sequences $s,v$ with
 \begin{equation}\label{eq:sevenstart}
  P_c(S)s=0,\quad Q_b(S)v=0,\quad
@@ -1268,9 +1455,7 @@ rank-two limit detects $L_7$ and the rank-three limit detects $H_7$.
 
 \section{Verification and scope}
 
-For example, at order eleven and $m=11$ the lower bound for
-two products has exponent $9/2$ and the odd-cycle upper bound has
-exponent $5$. Our arguments leave this case open.
+At order eleven the case $R=3$ remains open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
 We leave the full residue classification for general $R>1$ open.
 The results do not bound the heights of the factors or the correction.
@@ -1283,9 +1468,10 @@ The Lean modules under \path{TongWorld/} have the following roles.
 Result & Modules\\
 \midrule
 Divisor and complementary ranks & \path{MultiExponent}, \path{DeficitExponent}\\
-Prime cycles & \path{PrimeSlices}, \path{RadialLift}\\
+Prime cycles & \path{PrimeSlices}, \path{RadialLift}, \path{OddExponent}\\
 Complete tables & \path{FiveExponent}, \path{SevenExponent}\\
 Endpoint records & \path{MultiRecords}, \path{FiveRecords}, \path{SevenRecords}\\
+Prime-order criterion & \path{OddRecords}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1300,11 +1486,17 @@ The last command checks declaration names. AI tools assisted with the
 derivations, formal proofs and exposition.
 
 \begin{thebibliography}{99}
-\small
+\small\setlength{\itemsep}{2pt}
 \bibitem{assuena}
 Samir Assuena. Good codes from twisted group algebras.
 \href{https://arxiv.org/pdf/2307.13507\#page=4}{arXiv 2307.13507},
 Theorem~2.1.
+\bibitem{cs}
+A.~R. Calderbank and N.~J.~A. Sloane.
+Modular and $p$-adic cyclic codes.
+\href{https://arxiv.org/pdf/math/0311319\#page=5}{Designs, Codes and Cryptography 6}
+(1995), 21--35. See also
+\href{https://arxiv.org/pdf/math/0311319\#page=10}{Example~1}.
 \bibitem{carmona}
 A. Carmona, A.~M. Encinas, S. Gago, M.~J. Jim\'enez and M. Mitjana.
 The inverse matrix of some circulant matrices.
@@ -1314,6 +1506,9 @@ Section~3.
 Ehud de Shalit.
 \href{https://math.huji.ac.il/~deshalit/new_site/files/NTcourse.pdf\#page=41}{Algebraic Number Fields},
 Chapter~4, Sections~1 and 2.
+\bibitem{miller}
+John C. Miller. Real cyclotomic fields of prime conductor and their class numbers.
+\href{https://arxiv.org/pdf/1407.2373\#page=4}{arXiv 1407.2373}, Section~4.
 \bibitem{milne}
 J.~S. Milne and Junecue Suh.
 \href{https://www.jmilne.org/math/articles/2010.pdf\#page=10}{Nonhomeomorphic conjugates of connected Shimura varieties}.
