@@ -663,3 +663,43 @@ import TongWorld.GridEnergy
 import TongWorld.FiniteEnergy
 import TongWorld.UniformReconstruction
 import TongWorld.GridDecision
+
+-- Several real products on an addition tensor, with one common grid.
+import TongWorld.MultiMerge
+import TongWorld.MultiTransport
+import TongWorld.MultiScale
+import TongWorld.MultiSpacing
+import TongWorld.MultiLower
+
+-- Real lifts of weighted shifts and the non-split carry construction.
+import TongWorld.ShiftRoots
+import TongWorld.ShiftSpectrum
+import TongWorld.ShiftWrap
+import TongWorld.TwistedTable
+import TongWorld.TwistedCycle
+import TongWorld.TwistedProduct
+import TongWorld.RealTableLift
+import TongWorld.TableLiftProduct
+import TongWorld.MixedCoordinates
+import TongWorld.CarryTransfer
+import TongWorld.CarryGrid
+import TongWorld.MultiUpper
+import TongWorld.MultiClasses
+import TongWorld.MultiExponent
+
+-- Short recurrences for rank deficits dividing the order.
+import TongWorld.ResidueCP
+import TongWorld.ResidueTensor
+import TongWorld.RealRecurrence
+import TongWorld.RecurrenceLift
+import TongWorld.RecurrenceTensor
+import TongWorld.PeriodicRecurrence
+import TongWorld.SpacedRecurrence
+import TongWorld.DeficitDigit
+import TongWorld.DeficitWeights
+import TongWorld.DeficitTransfer
+import TongWorld.DeficitProduct
+import TongWorld.DeficitGrid
+import TongWorld.CyclicDeficit
+import TongWorld.DeficitExponent
+import TongWorld.MultiRecords

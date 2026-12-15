@@ -1,0 +1,649 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Arithmetic Approximation of Addition Tensors at Prescribed CP Rank},pdfauthor={Tong Zhang}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathrm F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
+\title{Arithmetic Approximation of Addition Tensors\\at Prescribed CP Rank}
+\author{Tong Zhang\\[2pt]\small Fudan University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $T$ be the addition tensor of a finite abelian group of order $N$.
+We approximate $T$ by a sum of $R$ real products with common denominator
+$d$ on the sum. We allow an arbitrary integral correction divisible
+by a fixed $m\ge2$ and a relative Frobenius error of at most $\epsilon$.
+For each positive divisor $R$ of $N$ the least denominator has order
+$\epsilon^{-(N/R-1)}$ as $\epsilon$ decreases to zero. The construction
+encodes carries by cyclic matrices with distinct real eigenvalues.
+A second construction uses short recurrences modulo $md$. For every
+proper divisor $s$ of $N$, the exponent is one throughout
+$N-s\le R<N$. We also give bounds in prescribed residue classes.
+The proofs are formalized in Lean.
+\end{abstract}
+
+\section{Two rank ranges}
+
+Let $I$ be a finite abelian group of order $N\ge2$, written additively.
+For $i,j,k\in I$ put $T_{ijk}=\ind_{\{i+j=k\}}$. Fix $m\ge2$ and
+a positive rank budget $R$. We seek the least positive integer $d$ for which
+\begin{equation}\label{eq:model}
+ \begin{split}
+ Z_{ijk}&=\sum_{\ell=1}^{R}a_{\ell i}b_{\ell j}c_{\ell k},
+    \qquad dZ\in\Z^{I^3},\\
+ T&=Z+mG+E,\qquad G\in\Z^{I^3},\qquad \|E\|_{\F}\le N\epsilon .
+ \end{split}
+\end{equation}
+All factors are real. Only the sum needs to lie on the grid. We impose no
+rationality assumption on individual products. Since $\|T\|_{\F}=N$,
+the tolerance is relative. Write $D_R(\epsilon)$ for the minimum
+and $D_{R,L,r}(\epsilon)$ when the additional condition
+$d\equiv r\pmod L$ is imposed, with $L\ge1$ and $r\ge0$.
+Multiples of a clearing denominator are allowed. In particular,
+$D_R=D_{R,1,0}$.
+\claim{MultiMerge.MultiFeasible}
+\claim{MultiMerge.multiMinimum}
+\claim{MultiTransport.multi_multiple}
+
+\begin{theorem}\label{thm:rank}
+Suppose $N=Rn$. Then
+\[
+ D_R(\epsilon)=\Theta(\epsilon^{-(n-1)}).
+\]
+The same conclusion holds for $D_{R,L,r}$ whenever
+$\gcd(n,m^n,L)\mid r$. In this case there is $C>0$ such that
+\[
+ \tfrac12\le D_{R,L,r}(\epsilon)\epsilon^{n-1}\le C
+ \qquad(0<\epsilon\le1).
+\]
+\end{theorem}
+\claim{MultiExponent.multi_class_bounds}
+\claim{MultiExponent.multi_class_limit}
+\claim{MultiExponent.multi_exponent}
+
+\begin{theorem}\label{thm:deficit}
+Suppose $N=sn$, $n\ge2$, and $N-s\le R<N$. Then
+$D_R(\epsilon)=\Theta(1/\epsilon)$. More precisely, if
+$\gcd(n,L)\mid r$, then for $D=D_{R,L,r}(\epsilon)$ and $\epsilon>0$,
+\begin{equation}\label{eq:bounds}
+ \sqrt{1-R/N}\le D\epsilon\le
+ L\big(\sqrt n+(n+mn^2L)\epsilon\big).
+\end{equation}
+\end{theorem}
+\claim{DeficitExponent.deficit_bounds}
+\claim{DeficitExponent.deficit_limit}
+
+The parameters other than $\epsilon$ are fixed. Both assertions give
+limits of $\log D/\log(1/\epsilon)$ with the indicated exponents.
+The residue conditions are sufficient. At zero error the least number
+of terms allowing any denominator is exactly $N$, and $d=1$ works.
+\claim{MultiExponent.multi_exact_iff}
+\claim{TableLiftProduct.multi_exact_upper}
+
+\subsection{Examples}
+
+At order nine, three terms give exponent two for both the cyclic
+group and the plane over the field of three elements. The cyclic
+case has a carry when the two low digits add to at least three.
+At order fifteen the two theorems give the following values.
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Budget $R$ & $1$ & $3$ & $5$ & $10$ & $11$ to $14$ & $15$\\
+\midrule
+Exponent of $D_R$ & $14$ & $4$ & $2$ & $1$ & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $N=15$, $R=10$, $m=2$ and $\epsilon=1/10$ the lower bound
+excludes $d\le5$. The progression in Section~\ref{sec:deficit}
+admits $d=21$, so $6\le D_{10}(1/10)\le21$.
+\claim{DeficitGrid.deficit_grid}
+\claim{MultiSpacing.multi_integral_energy}
+
+These results apply to an exact merge of endpoint records. Suppose
+a group acts transitively on $I$ and the merge rule $D$ at origin $o$
+satisfies $D(go,ho)=(gh)o=(hg)o$. Then $D(go,x)=gx$ by transitivity.
+This identity gives associativity and the identity $o$, and $g^{-1}o$
+is inverse to $go$. The order condition gives commutativity.
+Thus the records themselves form the abelian group in \eqref{eq:model}.
+\claim{AbelianRecords.recordGroup}
+\claim{MultiRecords.record_multi_exact}
+\claim{MultiRecords.record_multi_limit}
+\claim{MultiRecords.record_deficit_limit}
+
+\subsection{Related work}
+
+Arithmetic tensor geometry~\cite[Section~2 and Appendix~A]{atg}
+studies ranks subject to real errors and divisible corrections.
+Nilsson~\cite[Sections~5 to 7]{nilsson} develops matrix bounds
+in this model. A translation slice gives the lower bounds here.
+The upper bounds must use the same three families of factors for the
+whole table. For $R=1$ the residue classification is known from
+the companion paper~\cite[Theorem~1]{record}. We use a translation
+property of its numerator construction in Section~\ref{sec:translation}.
+\claim{MultiRecords.multi_one_iff}
+\claim{MultiRecords.multi_one_minimum}
+
+There are two classical ingredients in our constructions. A scalar
+weight on wrapping around a cycle occurs in twisted group algebras,
+for instance in the unit case of~\cite[Theorem~2.1]{assuena}.
+Real decomposition after splitting a polynomial is also familiar
+from the multiplication rank of quotient algebras
+\cite[Theorem~3]{ye}. Below the weights can be arbitrary integers.
+They depend on the numerator congruences of a second tensor.
+Our other construction chooses a short recurrence for a difference
+of periodic sequences and lifts all its coefficients at one common
+modulus. The resulting lengths add up to the required rank budget.
+
+\section{A slice bound}\label{sec:lower}
+
+\begin{lemma}\label{lem:lower}
+For each feasible $d$,
+\[
+ N-R\le N(d\epsilon)^2.
+\]
+For $0<\epsilon\le1$ we also have
+\[
+ (N-R)\log(1/\epsilon)-R/2\le R\log d.
+\]
+\end{lemma}
+\begin{proof}
+Fix the second input at a value for which the squared error of the
+slice is at most $N\epsilon^2$. Permute the columns to make this
+translation slice the identity. On the slice write $H=I_N-mG=Z+E$.
+As $\det H\equiv1\pmod m$, $H$ has full rank. The product sum
+factors through $\R^R$, so $E$ has rank $k\ge N-R$. Its nonzero rows
+each contribute at least $1/d^2$ by integrality of $dE$.
+This proves the first bound and excludes $R<N$ at zero error.
+\claim{CutIntegral.identity_integral_energy}
+\claim{MultiSpacing.multi_integral_energy}
+\claim{MultiLower.multi_exact_lower}
+
+If $k=0$ the second bound is immediate. Otherwise let $B$ be a
+nonsingular $k$ by $k$ minor matrix of $E$. Expand its determinant
+by columns using $E=H-Z$. Each surviving term uses at most $R$
+columns of $Z$, so $d^R\det B$ is a nonzero integer. By the
+arithmetic-geometric mean inequality on squared singular values,
+\[
+ 1\le d^R|\det B|\le d^R\epsilon^k(N/k)^{k/2}
+ \le d^R\epsilon^{N-R}\exp(R/2).
+\]
+The last inequality uses $N\le k+R$ and $\epsilon\le1$. Take logarithms.
+\end{proof}
+\claim{ResidualMinor.rank_residual_minor}
+\claim{ArithmeticVolume.det_le_frobenius}
+\claim{ResidualVolume.rank_residual_log_bound}
+\claim{MultiLower.multi_log_lower}
+
+For $N=Rn$ this implies $d\epsilon^{n-1}\ge e^{-1/2}\ge1/2$.
+Both inequalities in Lemma~\ref{lem:lower} apply in every residue class.
+\claim{MultiLower.multi_lower}
+\claim{MultiSpacing.multi_spacing}
+
+\section{A translated numerator}\label{sec:translation}
+
+Let $K$ be an abelian group of order $n$. We need a one-product
+approximation on $K$ with extra control on the integer numerator
+$A=dZ$. For every $g\in K$ we require an integer $z_g$ with
+\begin{equation}\label{eq:translate}
+ A_{i+g,j,k}\equiv z_g A_{i,j,k}\pmod{md}.
+\end{equation}
+After division by $d$, this congruence leaves an integral multiple of $m$.
+\claim{RecordLift.TranslatedGrid}
+
+\begin{lemma}\label{lem:grid}
+There are two families satisfying \eqref{eq:translate}. In the first,
+$d=nq$ with $\gcd(q,m)=1$ and $d\epsilon^{n-1}$ bounded.
+In the second, $\gcd(d,m)=1$ and $d\epsilon^n$ bounded.
+Each family is available for $0<\epsilon\le1$.
+\end{lemma}
+\begin{proof}
+We give the details of the group matrix construction
+of~\cite[Section~3]{record} needed for the scalar action.
+Choose integer weights $w$ so that the matrix $B_{ij}=w(j-i)$
+has distinct eigenvalues $\lambda_\chi=\sum_i w(i)\chi(i)$
+on the complex characters $\chi$. Indeed, vary one coefficient at
+a time. At coordinate $i$, each pair with $\chi(i)\ne\psi(i)$
+excludes at most one value. Pairs agreeing there retain their
+difference. After passing through all coordinates, change $w(0)$ to
+give either a zero at the trivial character or no zero at all.
+Use $(b,h)=(n,1)$ in the first case and $(b,h)=(1,0)$ in the second.
+\claim{CharacterWeights.separating_weights}
+\claim{CharacterWeights.nonsingular_weights}
+\claim{RecordOrbit.record_eigenvector}
+
+Let $S$ have rows $e_0^\top B^j$ for $0\le j<n$.
+Its product with the character matrix is a Vandermonde matrix, so
+$c=\det S\ne0$. For positive multiples $t$ of $mb|c|$ put
+\[
+ P=I_n+tB,\qquad \Delta=\det P,\qquad v=\operatorname{adj}(P)e_0 .
+\]
+As $\Delta\equiv1\pmod t$ and $t\ge2$, $\Delta$ is nonzero and
+coprime to $t$. The equation $Pv=\Delta e_0$ gives
+$v_i\equiv\Delta\ind_{\{i=0\}}\pmod{mb}$. Modulo $|\Delta|$,
+$Bv\equiv-t^{-1}v$. The adjugate of $S$ expresses $ce_g^\top$
+as an integer combination of its rows. Translating the identity by
+$i$ and using commutation of $B$ with translations gives
+\[
+ c v_{i+g}=\sum_{j=0}^{n-1}\alpha_{gj}(B^jv)_i.
+\]
+Since $c$ is a unit modulo $|\Delta|$, there are integers $q_g$ with
+$v_{i+g}\equiv q_g v_i\pmod{|\Delta|}$. This last assertion is
+automatic if $|\Delta|=1$.
+\claim{RecordSpan.orbit_spans}
+\claim{OrbitResidue.orbit_residue}
+\claim{RecordCongruence.record_congruence}
+
+The character decomposition gives
+\[
+ \Delta=\prod_{\chi}(1+t\lambda_\chi),\qquad
+ \frac{v_i}{\Delta}=\frac1n\sum_\chi\frac{\chi(i)}{1+t\lambda_\chi}.
+\]
+Writing $k$ for the number of nonzero eigenvalues, we obtain
+$|\Delta|=O(t^k)$ and $v_i/\Delta=h/b+O(1/t)$ uniformly in $i$.
+The implied constants depend on the chosen matrix. Taking the next
+multiple of $mb|c|$ above a sufficiently large constant times
+$1/\epsilon$ makes $n|v_i/\Delta-h/b|\le\epsilon$ and keeps
+$t\epsilon$ bounded.
+\claim{RecordResolvent.record_det}
+\claim{RecordResolvent.record_column}
+\claim{RecordEstimate.record_estimate}
+\claim{SpectralError.spectral_error}
+
+For $\ell=i+j-k'$ consider the integer
+\[
+ W_{ijk'}=b(\Delta\ind_{\{\ell=0\}}-v_\ell)+h\Delta.
+\]
+It is constant $h\Delta$ modulo $mb$ and congruent to
+$-b v_i q_j q_{-k'}$ modulo $|\Delta|$. Apply the Chinese remainder
+theorem to each pair of factor residues
+\[
+ (h\Delta,-b v_i),\qquad(1,q_j),\qquad(1,q_{-k'}).
+\]
+This gives an integral product $U$ congruent to $W$ modulo $mb|\Delta|$.
+Put $d=b|\Delta|$ and $Z=U/(b\Delta)$. The signed numerator
+$A=\operatorname{sgn}(\Delta)U$ satisfies \eqref{eq:translate} with
+$z_g\equiv1\pmod{mb}$ and $z_g\equiv q_g\pmod{|\Delta|}$.
+The remaining error is $E_{ijk'}=v_\ell/\Delta-h/b$.
+Its entry bound gives $\|E\|_{\F}\le n\epsilon$. The determinant
+estimate gives the two stated costs.
+\end{proof}
+\claim{RecordLift.translated_lift}
+\claim{RecordLift.translated_grid}
+\claim{RecordUpper.spectral_grid}
+\claim{RecordUpper.addition_thin_grid}
+
+\section{Weighted cyclic shifts}\label{sec:shift}
+
+For a cyclic group of order $a$ represent each label by its integer
+in $[0,a)$. Define $P(x,y)=\ind_{\{x+y\ge a\}}$ using ordinary
+addition of the representatives. In group expressions $x+y$ denotes
+the reduced label. Fix a modulus $M\ge2$.
+
+\begin{lemma}\label{lem:twist}
+For every integer $z$, the array
+\[
+ z^{P(x,y)}\ind_{\{x+y=k\}}
+\]
+is congruent modulo $M$ to an integral array of real CP rank at most $a$.
+Here $z^0=1$ even for $z=0$.
+\end{lemma}
+\begin{proof}
+Let $C$ send a column $v$ to the column with entries $v_{i+1}$ for
+$i<a-1$ and last entry $zv_0$. Put
+\[
+ r=|z|+1,\quad h_i=M(2r+a)i,\qquad B=C+\operatorname{diag}(h_i).
+\]
+The polynomial $\prod_i(X-h_i)-z$ has a real root in every interval
+$[h_i-r,h_i+r]$. The intervals are disjoint, and the product at
+the two endpoints has opposite signs and magnitude at least $r$.
+Indeed all other factors there are nonzero integers with unchanged
+sign. Subtracting $z$ preserves the sign difference.
+\claim{ShiftRoots.shift_roots}
+
+For each such root $\lambda$ the vector with entries
+$v_i=\prod_{j<i}(\lambda-h_j)$ has $v_0=1$ and $Bv=\lambda v$,
+including at the last row. The distinct eigenvalues give a real basis,
+so with $V$ its matrix,
+\[
+ (B^x)_{yk}=\sum_{\ell=1}^{a}\lambda_\ell^x V_{y\ell}(V^{-1})_{\ell k}.
+\]
+This is a sum of $a$ real products. Its entries are integers, and
+$B^x\equiv C^x\pmod M$ gives the desired weights since a shift by
+$x<a$ wraps at most once.
+\end{proof}
+\claim{ShiftSpectrum.shift_spectrum}
+\claim{ShiftWrap.shift_wrap}
+\claim{TwistedTable.TwistedTable}
+\claim{TwistedCycle.twisted_cycle}
+
+Take products over cyclic coordinates. The product of the individual
+real expansions has one term for each tuple of summand indices.
+For $X=\prod_t C_{a_t}$ this realizes the weight
+$\prod_t z_t^{P_t(x_t,y_t)}$ on the graph of addition with at most
+$|X|$ terms, still modulo $M$. Taking all weights equal to one and
+using the structure theorem for finite abelian groups produces an
+exact integral lift at $d=1$ for every group. This proves the
+zero-error assertion together with Lemma~\ref{lem:lower}.
+\claim{TwistedProduct.twisted_product}
+\claim{RealTableLift.RealTableLift}
+\claim{TableLiftProduct.table_lift_reindex}
+\claim{TableLiftProduct.table_lift_pi}
+\claim{TableLiftProduct.table_lift_product}
+\claim{TableLiftProduct.addition_table_lift}
+
+\section{Carrying between coordinates}\label{sec:carry}
+
+Suppose $N=Rn$. Choose a decomposition $I\simeq\prod_t C_{a_t b_t}$
+with $\prod_t a_t=R$ and $\prod_t b_t=n$. Indeed, distribute
+the prime powers in $R$ among the cyclic orders, using at most the
+available multiplicity at each coordinate. Label each element uniquely
+by $(x,u)\in X\times K$ with $X=\prod_t C_{a_t}$ and
+$K=\prod_t C_{b_t}$. Its coordinate $t$ is represented by
+$x_t+a_tu_t$. Under this bijection the law is
+\begin{equation}\label{eq:carry}
+ (x,u)+(y,v)=(x+y,u+v+p(x,y)),\qquad
+ p(x,y)_t=P_t(x_t,y_t)\bmod b_t .
+\end{equation}
+For instance, $C_9$ with $R=3$ uses the two digits of $x+3u$.
+\claim{CyclicCoordinates.cyclic_equiv}
+\claim{MixedCoordinates.mixedDigit}
+\claim{MixedCoordinates.mixed_carry}
+\claim{MixedCoordinates.mixed_coordinates}
+\claim{MultiTransport.multi_reindex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rank}]
+Take the first family of Lemma~\ref{lem:grid} on $K$. For each unit
+coordinate vector $g_t\in K$ choose the scalar $z_t$ from
+\eqref{eq:translate}. Applying the congruence once at each carry gives
+\[
+ A_{u+p(x,y),v,w}\equiv
+   \left(\prod_t z_t^{P_t(x_t,y_t)}\right) A_{u,v,w}\pmod{md}.
+\]
+No compatibility between the choices of scalars is needed.
+By Lemma~\ref{lem:twist} and its product version with $M=md$ choose
+an integral array $U$ on $X$ representing this weight on the graph
+of addition. Define
+\[
+ Z'_{(x,u),(y,v),(z,w)}=U_{xyz}\frac{A_{u,v,w}}d .
+\]
+Since $A/d$ is a single product, $Z'$ has real CP rank at most $R$.
+Its numerator is congruent to
+$\ind_{\{x+y=z\}} A_{u+p(x,y),v,w}$ modulo $md$. Thus the correction
+absorbs the entire difference after division by $d$ and the new error is
+\[
+ E'_{(x,u),(y,v),(z,w)}
+   =\ind_{\{x+y=z\}} E_{u+p(x,y),v,w}.
+\]
+For every fixed $(x,y)$ the translation in $u$ is a
+permutation. Hence $\|E'\|_{\F}^2=R^2\|E\|_{\F}^2\le N^2\epsilon^2$.
+This proves the unrestricted upper bound. The second family of
+Lemma~\ref{lem:grid} gives a coprime grid of cost $O(\epsilon^{-n})$.
+\claim{CarryTransfer.carry_transfer}
+\claim{CarryGrid.carry_grid}
+\claim{MultiUpper.multi_transfer}
+\claim{MultiUpper.multi_factored_upper}
+\claim{MultiUpper.multi_unit_upper}
+
+To treat residue classes, use the first construction at modulus $mL$.
+It supplies $d=nq$ with $\gcd(q,L)=1$. Write
+$S=\gcd(n,m^n)$ and $n=uS$. For every prime dividing $m$, its entire
+power in $n$ divides $m^n$, so $\gcd(u,m)=1$.
+Choose a positive multiple $c$ of $u$ congruent to one modulo $m$.
+Use tolerance $\epsilon/c$, then multiply both the product sum
+and the error by $c$. In the identity for $T$ the new integer
+correction is $cLG-((c-1)/m)T$. Now $Sq$ clears the product sum,
+has bounded cost after multiplication by $\epsilon^{n-1}$, and
+has gcd with $L$ equal to $\gcd(S,L)$.
+If this divides $r$, multiplying the grid by some integer in $[1,L]$
+suffices to reach $r$ modulo $L$. This proves the claimed upper
+bound. Lemma~\ref{lem:lower} supplies the lower bound.
+\end{proof}
+\claim{SupportedOrder.supported_order_split}
+\claim{ScaleGrid.strip_multiplier}
+\claim{MultiScale.multi_reduce_modulus}
+\claim{MultiScale.multi_strip}
+\claim{MultiClasses.multi_supported_witness}
+\claim{MultiTransport.multi_class_lift}
+\claim{MultiClasses.multi_class_upper}
+
+The coprime construction at modulus $mL$ similarly gives an upper
+bound of order $\epsilon^{-n}$ in every class. With budget one
+this gives existence at every positive tolerance by taking a smaller
+tolerance if needed. Extra summands may always be set to zero.
+\claim{MultiClasses.multi_class_full}
+\claim{MultiSpacing.multi_promote}
+\claim{MultiExponent.multi_minimum_spec}
+
+\section{Short recurrences}\label{sec:recurrence}
+
+For an integral array $T'$ write $\mathcal C_M(T')\le h$ if some
+integral array congruent to $T'$ modulo $M$ has real CP rank at most
+$h$. Thus an integer grid can be constructed by finding an appropriate
+residue class of numerators.
+\claim{ResidueCP.ResidueCP}
+
+\begin{lemma}\label{lem:recurrence}
+Suppose $M,h\ge1$ and an integer sequence $F$ satisfies
+\[
+ F(t+h)\equiv\sum_{i=0}^{h-1}c_i F(t+i)\pmod M\qquad(t\ge0)
+\]
+for some integers $c_i$. For any three maps $u,v,w$ to the
+nonnegative integers, the array $F(u(x)+v(y)+w(z))$ has
+$\mathcal C_M$ at most $h$.
+\end{lemma}
+\begin{proof}
+First choose $b_i\equiv c_i\pmod M$ such that
+$X^h-\sum_{i<h}b_iX^i$ has $h$ distinct real roots. Prescribing
+congruences while retaining real roots is a classical approximation
+argument, as in~\cite[proof of Proposition~2.3]{milne}.
+Here is a direct integral construction. Write
+\[
+ P(Y)=\prod_{j=0}^{h-1}(Y-4j)=Y^h+\sum_{i<h}a_iY^i.
+\]
+For a large positive multiple $S$ of $M$ put $b_i=c_i-a_i S^{h-i}$.
+At $X=SY$ the new polynomial divided by $S^h$ equals
+\[
+ P(Y)-\sum_{i<h}c_i S^{i-h}Y^i.
+\]
+At the finitely many endpoints $4j\pm1$ the perturbation tends to zero
+and $P$ has opposite nonzero signs on the two ends of each interval.
+There is a real root in each of the disjoint scaled intervals.
+\claim{RealRecurrence.real_recurrence}
+
+Denote the roots by $\lambda_j$. Choose real $\alpha_j$ so that
+$V(t)=\sum_{j=1}^h\alpha_j\lambda_j^t$ agrees with $F(t)$ for
+$0\le t<h$. This is an invertible Vandermonde system. The root
+equations give an exact recurrence with coefficients $b_i$.
+Induction now proves both $V(t)\in\Z$ and $V(t)\equiv F(t)\pmod M$.
+Splitting each power over the three labels gives the assertion.
+\end{proof}
+\claim{RecurrenceLift.recurrence_lift}
+\claim{RecurrenceTensor.recurrence_cp}
+
+Vandermonde decompositions of Hankel tensors are treated
+in~\cite[Theorem~3]{qi}. The feature used here is the length of a
+specified recurrence modulo $M$, even if its original characteristic
+polynomial has repeated or nonreal roots.
+
+\subsection{Two periodic sequences}
+
+Take positive integers $a,b$ with $b\ge2$, a positive modulus $M$,
+and a nonnegative integer $D$ such that $M\mid D(D-b)$. Define
+\[
+ F(t)=D\ind_{\{ab\mid t\}}-\ind_{\{a\mid t\}} .
+\]
+If $a\mid t$, exactly one of $t,t+a,\ldots,t+(b-1)a$ is a multiple
+of $ab$. If $a\nmid t$, none is a multiple of $a$. Consequently
+\begin{equation}\label{eq:short}
+ \sum_{j=0}^{b-1}F(t+aj)+(D-b)F(t)
+     =D(D-b)\ind_{\{ab\mid t\}}\equiv0\pmod M .
+\end{equation}
+The coefficient of the last term $F(t+ab-a)$ is one.
+\claim{SpacedRecurrence.spaced_recurrence}
+
+In $C_{ab}$ use the standard representatives of $x,y,-z$ as
+the three maps in Lemma~\ref{lem:recurrence}. Write $\bar x$ for
+reduction to $C_a$. It follows that
+\begin{equation}\label{eq:onefactor}
+ \mathcal C_M\left(D\ind_{\{x+y=z\}}-
+       \ind_{\{\bar x+\bar y=\bar z\}}\right)\le ab-a.
+\end{equation}
+The same bound holds for $b=1$ and $D=1$ because the array vanishes.
+\claim{MixedCoordinates.mixed_digit_injective}
+\claim{MixedCoordinates.mixed_digit_reduce}
+\claim{DeficitDigit.deficit_digit}
+
+On $C_N$ at rank $N-1$, take $a=1$, $b=N$, $M=md$ and $D=d$.
+Then $d\equiv N\pmod m$ gives $M\mid D(D-b)$. After division by
+$d$ the remaining error on every entry is $1/d$, so any positive
+$d$ in this class with $d\epsilon\ge\sqrt N$ works.
+\claim{PeriodicRecurrence.periodic_recurrence}
+\claim{CyclicDeficit.cyclic_deficit}
+
+\section{A prescribed deficit}\label{sec:deficit}
+
+We now prove Theorem~\ref{thm:deficit}. Write $N=sn$ with $n\ge2$.
+Use \eqref{eq:carry} with $s$ in place of $R$, so
+$\prod_t a_t=s$ and $\prod_t b_t=n$. The low coordinate $x_t$ is
+reduction modulo $a_t$ of the original coordinate in $C_{a_tb_t}$.
+
+\begin{lemma}\label{lem:progression}
+For every integer $q\ge0$ put $d=n(1+mnq)$. This grid works at
+rank $N-s$ whenever $d\epsilon\ge\sqrt n$.
+\end{lemma}
+\begin{proof}
+Set $M=md$. Pick a coordinate $j$ with $b_j>1$.
+Use $D_j=b_j(1+mnq)$ and $D_t=b_t$ elsewhere. Then
+\[
+ \prod_t D_t=d,\qquad M\mid D_t(D_t-b_t)\quad\text{for every }t .
+\]
+Indeed $D_j(D_j-b_j)=M b_j^2 q$. Thus the same modulus works
+in all applications of \eqref{eq:onefactor}.
+\claim{DeficitWeights.deficit_weights}
+
+Let $A_t$ be $D_t$ times the addition indicator on the full cyclic
+coordinate and $B_t$ the addition indicator on its low coordinate.
+Regard them as functions of the three full labels by projection.
+By the cyclic lift of Section~\ref{sec:shift} and
+\eqref{eq:onefactor},
+\[
+ \mathcal C_M(A_t)\le a_tb_t,\qquad
+ \mathcal C_M(B_t)\le a_t,\qquad
+ \mathcal C_M(A_t-B_t)\le a_tb_t-a_t .
+\]
+Products hereafter are entrywise. Sum and product of integral
+representatives give bounds on $\mathcal C_M$ by the sum and product
+of their term counts. For multiplication, distribute the two CP
+sums and multiply corresponding factors in each mode.
+Consequently
+\[
+ \begin{split}
+ \prod_t A_t-\prod_t B_t
+ &=\sum_t\left(\prod_{j<t}B_j\right)(A_t-B_t)
+           \left(\prod_{j>t}A_j\right),\\
+ \mathcal C_M\left(\prod_t A_t-\prod_t B_t\right)
+ &\le\sum_t\left(\prod_{j<t}a_j\right)(a_tb_t-a_t)
+                  \left(\prod_{j>t}a_jb_j\right)=N-s .
+ \end{split}
+\]
+The last equality is the same telescoping identity on the counts.
+\claim{RecurrenceTensor.spike_cp}
+\claim{ResidueTensor.residue_cp_add}
+\claim{ResidueTensor.residue_cp_mul}
+\claim{ResidueTensor.residue_tensor}
+\claim{DeficitProduct.deficit_product}
+
+The difference on the left is $dT-B$ with
+$B_{(x,u),(y,v),(z,w)}=\ind_{\{x+y=z\}}$. Divide its integral
+representative by $d$. The correction absorbs multiples of $m$,
+leaving $E=B/d$. For each input pair there are $n$ outputs with the
+specified low label. Hence $\|E\|_{\F}^2=N^2n/d^2$, as required.
+\end{proof}
+\claim{DeficitTransfer.deficit_energy}
+\claim{DeficitTransfer.deficit_transfer}
+\claim{DeficitGrid.deficit_grid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deficit}]
+Use the grid of Lemma~\ref{lem:progression} with
+\[
+ q=L\left\lceil\frac{\sqrt n}{mn^2L\epsilon}\right\rceil .
+\]
+Then $\sqrt n\le d\epsilon\le\sqrt n+(n+mn^2L)\epsilon$.
+As $d\equiv n\pmod L$, the hypothesis $\gcd(n,L)\mid r$ allows
+a multiple of $d$ by a factor at most $L$ to meet the required
+residue. Zero summands cover all budgets above $N-s$.
+Lemma~\ref{lem:lower} gives the other inequality in \eqref{eq:bounds}.
+\end{proof}
+\claim{DeficitWeights.deficit_scale}
+\claim{DeficitExponent.deficit_bounds}
+
+In particular, for even $N$ every $N/2\le R<N$ has unrestricted
+exponent one. When $m$ is odd, Theorem~\ref{thm:rank} at $R=N/2$ gives the upper
+bound for all residues. Zero padding preserves this bound at higher
+ranks, and the spacing inequality in Lemma~\ref{lem:lower} supplies
+the lower bound at each $R<N$.
+\claim{MultiExponent.multi_half_bounds}
+
+\section{Verification and scope}
+
+The two ranges need not cover all ranks. For example, neither
+theorem determines $D_2$ for the cyclic group of order five.
+The upper and lower constants in \eqref{eq:bounds} need not agree.
+We leave the full residue classification for general $R>1$ open.
+The results do not bound the heights of the factors or the correction.
+
+The Lean library records the main results in
+\path{TongWorld/MultiExponent.lean} and
+\path{TongWorld/DeficitExponent.lean}. The endpoint versions are in
+\path{TongWorld/MultiRecords.lean}. In the accompanying repository run
+\begin{verbatim}
+lake build TongWorld
+lake env lean scripts/KernelAudit.lean
+lake env lean scripts/PublicAudit.lean
+python3 scripts/check-note-references.py
+\end{verbatim}
+The last command checks declaration names. AI tools assisted with the
+derivations, formal proofs and exposition.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{assuena}
+Samir Assuena. Good codes from twisted group algebras.
+\href{https://arxiv.org/pdf/2307.13507\#page=4}{arXiv 2307.13507},
+Theorem~2.1.
+\bibitem{milne}
+J.~S. Milne and Junecue Suh.
+\href{https://www.jmilne.org/math/articles/2010.pdf\#page=10}{Nonhomeomorphic conjugates of connected Shimura varieties}.
+Proposition~2.3.
+\bibitem{nilsson}
+Willy Nilsson. Rank with unrestricted divisible errors.
+\href{https://certxiv.org/abs/certxiv:2612.00081/rank-with-unrestricted-divisible-errors}{certXiv 2612.00081}.
+\bibitem{atg}
+OpenAI. Arithmetic tensor geometry.
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Preprint source}, December 2026.
+\bibitem{qi}
+Liqun Qi. Hankel tensors: associated Hankel matrices and Vandermonde decomposition.
+\href{https://arxiv.org/pdf/1310.5470\#page=7}{arXiv 1310.5470}, Theorem~3.
+\bibitem{ye}
+Ke Ye and Lek-Heng Lim. Fast structured matrix computations: tensor rank and Cohn--Umans method.
+\href{https://www.stat.uchicago.edu/~lekheng/work/struct.pdf\#page=18}{Foundations of Computational Mathematics 18} (2018), Theorem~3.
+\bibitem{record}
+Tong Zhang. Denominator exponents for finite abelian addition under divisible errors.
+\href{https://github.com/tongmd/tongWorld/blob/main/paper/verified/RecordDenominators.pdf}{Companion paper}, Sections~1 and 3.
+\end{thebibliography}
+\end{document}

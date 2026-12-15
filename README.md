@@ -8,11 +8,12 @@ When does a pattern in one record help predict the next? TongWorld studies how f
 
 ## Start with the proofs
 
-Seven self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
+Eight self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
+| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -82,6 +83,20 @@ $$a\equiv\pm1\pmod m,\qquad 3a^2+m^2\le4a^4\epsilon^2.$$
 The [cluster points](TongWorld/BinaryExcess.lean) of $(\epsilon^2D_{\mathrm{cop}}-3/4)/\epsilon$ fill the interval $[0,\sqrt3\max(2,m-2)]$. At $\epsilon=1/n$, dropping the corner cost $m^2$ changes the predicted minimum at [logarithmically many](TongWorld/BinaryLogCount.lean) integer scales up to $X$ as $X$ grows. For example, at $m=2$ and $n=21728$ the first odd root above the leading threshold is $18817$. The [actual minimum](TongWorld/BinaryExamples.lean) is $18819^2$.
 
 At $m=2$, [every even integer](TongWorld/BinaryOscillation.lean) $d\ge24$ occurs as the unrestricted minimum at $\epsilon=\sqrt2/d$. Thus the gcd with $m$ stabilizes while the exponent of two in the minimum takes every positive integer value at arbitrarily small tolerances.
+
+### Several products on an addition table
+
+Allow a sum of at most $R$ real products. The common grid clears the sum. Keep the same correction and Frobenius error as above. For fixed $N,m,R$ the [least denominator](paper/verified/RankBudgets.pdf) has the following orders.
+
+| Budget | Unrestricted order | Construction |
+|---|---|---|
+| $R$ divides $N$ | $\Theta(\epsilon^{-(N/R-1)})$ | [Mixed radix carries](TongWorld/MultiUpper.lean) |
+| $N-s\le R<N$ for some positive proper divisor $s$ of $N$ | $\Theta(1/\epsilon)$ | [Short recurrences](TongWorld/DeficitGrid.lean) |
+| $R\ge N$ | Exactly one, even at zero error | [Real integral lift](TongWorld/TableLiftProduct.lean) |
+
+For instance, on the cyclic group of order nine, three terms give exponent two. A wrap in the low digit translates the high digit by one. A scalar congruence for the [high numerator](TongWorld/RecordLift.lean) absorbs that translation modulo $md$. An [integer matrix with real spectrum](TongWorld/TwistedCycle.lean) realizes the scalar on the low digit.
+
+On fifteen labels with $m=2$ and ten terms, the [integral energy bound](TongWorld/MultiSpacing.lean) excludes all $d\le5$ at $\epsilon=1/10$. The [progression](TongWorld/DeficitGrid.lean) admits $d=21$. The two rank ranges leave other cases open, including two terms on five labels. The residue conditions in [Theorem 1](TongWorld/MultiExponent.lean) and [Theorem 2](TongWorld/DeficitExponent.lean) are sufficient.
 
 ### The leading constant for a cut
 
@@ -193,7 +208,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**2,951 public theorems in 598 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,320 theorem declarations among 8,898 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,019 public theorems in 632 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,477 theorem declarations among 9,063 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -231,7 +246,7 @@ lake exe cache get
 make check
 ```
 
-Run `make verified` to check the note references and build all seven proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
+Run `make verified` to check the note references and build all eight proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
 
 Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all four active manuscripts in `build/latex-intermediates/`. It copies the four active PDFs to `paper/`. The original releases are indexed in the archive. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 

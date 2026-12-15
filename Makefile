@@ -1,5 +1,5 @@
 PAPER_SOURCES := ObserverConstraints.tex OrderSelection.tex ConfigurationStatisticalMechanics.tex TongWorld.tex
-NOTE_SOURCES := RecordDenominators.tex ArithmeticMerge.tex ExactDenominators.tex TournamentWindow.tex RecordGeometry.tex ObserverSelection.tex SparsePressure.tex
+NOTE_SOURCES := RecordDenominators.tex RankBudgets.tex ArithmeticMerge.tex ExactDenominators.tex TournamentWindow.tex RecordGeometry.tex ObserverSelection.tex SparsePressure.tex
 LATEX_BUILD := build/latex-intermediates
 
 .PHONY: lean paper verified check clean

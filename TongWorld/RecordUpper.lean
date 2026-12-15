@@ -34,12 +34,12 @@ def recordExponent (N m : ℕ) (restrict : Bool) : ℕ :=
 variable {I : Type*} [Fintype I] [DecidableEq I] {m : ℕ}
 
 /-- The number of nonzero eigenvalues controls the denominator. -/
-theorem spectral_product [AddCommGroup I] (w : I → ℤ) (hw : Function.Injective (recordEigen w))
+theorem spectral_grid [AddCommGroup I] (w : I → ℤ) (hw : Function.Injective (recordEigen w))
     (hm : 2 ≤ m) (b : ℕ) (z : ℤ) (hb : 0 < b)
     (hz : ∀ i : I, (∑ χ ∈ (activeCharacters w)ᶜ, χ i) =
       (Fintype.card I:ℂ)*((z:ℂ)/b)) :
     ∃ K : ℝ, 0 < K ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
-      ∃ d : ℕ, MergeFeasible (fun i j : I => i+j) m d ε ∧
+      ∃ d : ℕ, TranslatedGrid I m d ε ∧
         (∃ q : ℕ, d = b*q ∧ Nat.Coprime q m) ∧
         (d:ℝ)*ε^(activeCharacters w).card ≤ K := by
   have hm' : 2 ≤ m*b := hm.trans (Nat.le_mul_of_pos_right _ hb)
@@ -54,7 +54,7 @@ theorem spectral_product [AddCommGroup I] (w : I → ℤ) (hw : Function.Injecti
   obtain ⟨hbnd,herr⟩ := hest t htC hd
   rw [Nat.cast_mul] at hcop
   simp only [Nat.cast_mul] at hr
-  refine ⟨b*D.natAbs,record_lift_feasible hcop hb hd z _ q hr hq
+  refine ⟨b*D.natAbs,translated_grid hcop hb hd z _ q hr hq
     (fun i => (herr i).trans he'),⟨D.natAbs,rfl,?_⟩,?_⟩
   · have h' : IsCoprime (m:ℤ) D :=
       hcop.of_isCoprime_of_dvd_left (dvd_mul_right _ _)
@@ -65,24 +65,47 @@ theorem spectral_product [AddCommGroup I] (w : I → ℤ) (hw : Function.Injecti
   rw [← mul_pow,mul_assoc]
   exact pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_left htu hc0.le) n
 
+theorem spectral_product [AddCommGroup I] (w : I → ℤ) (hw : Function.Injective (recordEigen w))
+    (hm : 2 ≤ m) (b : ℕ) (z : ℤ) (hb : 0 < b)
+    (hz : ∀ i : I, (∑ χ ∈ (activeCharacters w)ᶜ, χ i) =
+      (Fintype.card I:ℂ)*((z:ℂ)/b)) :
+    ∃ K : ℝ, 0 < K ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
+      ∃ d : ℕ, MergeFeasible (fun i j : I => i+j) m d ε ∧
+        (∃ q : ℕ, d = b*q ∧ Nat.Coprime q m) ∧
+        (d:ℝ)*ε^(activeCharacters w).card ≤ K := by
+  obtain ⟨K,hK,h⟩ := spectral_grid w hw hm b z hb hz
+  refine ⟨K,hK,fun ε he hu => ?_⟩
+  obtain ⟨d,hf,hq,hbnd⟩ := h ε he hu
+  exact ⟨d,hf.feasible,hq,hbnd⟩
+
 /-- Removing the trivial eigenvalue only charges the group order.
 The remaining denominator factor avoids every prime of the modulus. -/
-theorem addition_thin_upper (I : Type*) [Fintype I] [DecidableEq I] [AddCommGroup I]
+theorem addition_thin_grid (I : Type*) [Fintype I] [DecidableEq I] [AddCommGroup I]
     (hm : 2 ≤ m) :
     ∃ C : ℝ, 0 < C ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
-      ∃ q : ℕ, MergeFeasible (fun i j : I => i+j) m (Fintype.card I*q) ε ∧
+      ∃ q : ℕ, TranslatedGrid I m (Fintype.card I*q) ε ∧
         Nat.Coprime q m ∧ ((Fintype.card I*q:ℕ):ℝ)*ε^(Fintype.card I-1) ≤ C := by
   obtain ⟨w,hw,hw0⟩ := separating_weights I 0
   rw [Int.cast_zero] at hw0
   obtain ⟨hcard,hzero⟩ := estimate_zero w hw hw0
   have hn : 0 < Fintype.card I := Fintype.card_pos
-  obtain ⟨C,hC,h⟩ := spectral_product w hw hm _ 1 hn (by
+  obtain ⟨C,hC,h⟩ := spectral_grid w hw hm _ 1 hn (by
     intro i
     rw [hzero,Int.cast_one,mul_one_div,div_self (by exact_mod_cast hn.ne')])
   rw [hcard] at h
   refine ⟨C,hC,fun ε he hu => ?_⟩
   obtain ⟨_,hf,⟨q,rfl,hc⟩,hb⟩ := h ε he hu
   exact ⟨q,hf,hc,hb⟩
+
+theorem addition_thin_upper (I : Type*) [Fintype I] [DecidableEq I] [AddCommGroup I]
+    (hm : 2 ≤ m) :
+    ∃ C : ℝ, 0 < C ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
+      ∃ q : ℕ, MergeFeasible (fun i j : I => i+j) m (Fintype.card I*q) ε ∧
+        Nat.Coprime q m ∧ ((Fintype.card I*q:ℕ):ℝ)*ε^(Fintype.card I-1) ≤ C := by
+  obtain ⟨K,hK,h⟩ := addition_thin_grid I hm
+  refine ⟨K,hK,fun ε he hu => ?_⟩
+  obtain ⟨q,hf,hc,hbnd⟩ := h ε he hu
+  exact ⟨q,hf.feasible,hc,hbnd⟩
 
 theorem addition_upper (I : Type*) [Fintype I] [DecidableEq I] [AddCommGroup I]
     (hm : 2 ≤ m) (r : Bool) :
