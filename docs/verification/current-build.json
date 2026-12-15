@@ -147,19 +147,15 @@
       {
         "stem": "RankBudgets",
         "source_inputs": {
-          "verified/RankBudgets.tex": "f00cd66d9e12be3cc1c71019bd3830e810c20b99f4aa4a9f1a8e2428bdcc128a"
+          "verified/RankBudgets.tex": "8f260720dd773e0b98a87ccd8771a3b87a871127ff36cef262ca6c9526dd9f61"
         },
         "code": 0,
         "pages": 61,
-        "pdf_sha256": "66a74a39afbf57c7cc4bd371f01e013c3cc50132e4a0ae09ee173148b7092fe3",
+        "pdf_sha256": "397b662e26e10b720d513f389547fd4798f4a06fede34028d21b06d021b288d6",
         "all_fonts_embedded": true,
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
-        "warnings": [
-          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
-          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):",
-          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
-        ]
+        "warnings": []
       },
       {
         "stem": "TournamentWindow",
@@ -241,7 +237,7 @@
       }
     ]
   },
-  "updated_utc": "2026-12-15T23:35:55Z",
+  "updated_utc": "2026-12-15T23:37:51Z",
   "lean": {
     "status": "passed",
     "public_theorems": 3501,
