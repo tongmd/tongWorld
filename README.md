@@ -12,7 +12,7 @@ Six self-contained notes give mathematical arguments and the Lean declarations b
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
-| When can a finite search recover the minimum across many cuts? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Reduction](TongWorld/CapacityReduction.lean) · [All precisions](TongWorld/CapacityMinimum.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) · [Prime formula](TongWorld/PrimeProfile.lean) |
+| How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/CoordinateRatio.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
 | How many three-vertex cycles survive as components, and where do they occur? | [A Poisson Window for Three-Vertex Components in Labelled Tournaments](paper/verified/TournamentWindow.pdf) · [TeX](paper/verified/TournamentWindow.tex) | [Actual trimer count](TongWorld/TournamentTV.lean) · [Locations](TongWorld/IntervalProbabilities.lean) · [Calibration drift](TongWorld/BurnsideDrift.lean) |
@@ -37,7 +37,19 @@ The integer minima can differ even when the leading terms agree. Take $1\le N-R\
 
 More generally, suppose two constrained cuts each identify the occupied words on both sides and the two occupied blocks intersect only on those words. With the same rank range, the minimum under either tensor budget is the first integer at least $u$ congruent to $\pm1$ modulo $m$ whenever $u\ge3m/\sqrt{2}$. The [energy bound](TongWorld/DoubleEnergy.lean) explains this rounding rule. The [coefficient is optimal uniformly in the modulus](TongWorld/SharpRounding.lean), already for three labels and rank two. At modulus 255, [a case below the threshold](TongWorld/RoundingExamples.lean) has minimum 749 while rounding gives 764.
 
-For three pairwise independent cuts and a prime power $m\ge3$, [the signed rule holds for $u>(m-2)/2$](TongWorld/TripleRounding.lean). At equality every odd prime power $m\ge5$ gives $m-2$ instead of $m-1$. With $K\ge\lfloor m/2\rfloor^2$ independent cuts and prime $m\ge5$, [the full formula](TongWorld/PrimeProfile.lean) gives $1$ for $u\le1$, $\lceil mu/(u+1)\rceil$ for $1<u\le m-1$, and signed rounding thereafter.
+### How the family of cuts changes the denominator
+
+For the diagonal tensor on $N$ labels, require one output with rank at most $N-1$ on each chosen cut. Write $D_{\rm mode}$ for all one-coordinate cuts, $D_{\rm all}$ for all bipartitions, and $D_{\rm CP}$ for the CP rank constraint. The [ratio theorem](TongWorld/CoordinateRatio.lean) gives, for any factor $M$, instances at arbitrarily small positive tolerance with
+
+$$M D_{\rm mode} < D_{\rm all} = D_{\rm CP}.$$
+
+The prime modulus and dimensions vary. Choose $p\mid d^2+1$ with $p/d$ sufficiently large, take $K=\lfloor(d^2-1)/2\rfloor$ coordinates, $N=3K$ and $\epsilon=\sqrt{2/3}/d$. The [three minima](TongWorld/CoordinateGap.lean) are $d$, $\lceil pu/(u+1)\rceil$ and $\lceil pu/(u+1)\rceil$ under either coprimality convention. For $p=13$ and $d=5$ there are 12 coordinates and 36 labels. The answers are **5, 7 and 7**. The [construction](TongWorld/SlotPacking.lean) assigns a different triple of labels to each mode. The [lower bound](TongWorld/PrimeGap.lean) counts errors in both triangular parts of each block.
+
+### Exact arithmetic tests
+
+For three pairwise independent cuts and a prime power $m\ge3$, [signed rounding holds for $u>(m-2)/2$](TongWorld/TripleRounding.lean). At equality every odd prime power $m\ge5$ gives $m-2$ instead of $m-1$. For primes $m\ge5$, [two cuts suffice](TongWorld/PrimeLarge.lean) above the same threshold.
+
+For $m\ge5$ a prime power, the [full formula](TongWorld/PowerProfile.lean) holds with $K\ge\lceil m/2\rceil^2$ independent cuts. For [primes](TongWorld/PrimeProfile.lean) it suffices that $2K\ge\lfloor m/2\rfloor^2$. The minimum is $1$ for $u\le1$ and follows signed rounding for $u>m-1$. In between, take $c=\lceil mu/(u+1)\rceil$ if $\gcd(c,m)=1$, and $c+1$ otherwise. The answer is unchanged by imposing coprimality.
 
 For arbitrary $m\ge2$, put $s=N-R$ and retain $1\le s\le R$. The [finite reduction](TongWorld/CapacityMinimum.lean) works at every positive tolerance when $K\ge\min\{(3m-2)^2,\max\{(m-2)^2,4s\}\}$. The [integer search](TongWorld/RationalMinimum.lean) takes $s,R,m$, the numerator and denominator of $\epsilon^2$, and a coprimality flag. It can take exponential time in $N$. For the eight-way diagonal on three labels the seven unreserved coordinates give 127 independent cuts. The [example at modulus ten](TongWorld/TenExample.lean) gives denominators 6 and 7 for unrestricted and coprime search, respectively. After building the project, run the following in a Lean file.
 
@@ -117,7 +129,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**2,516 public theorems in 425 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 6,273 theorem declarations among 7,752 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,584 public theorems in 453 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 6,485 theorem declarations among 7,983 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

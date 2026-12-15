@@ -24,23 +24,26 @@ pdftitle={Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors
 \maketitle
 \enlargethispage{\baselineskip}
 \begin{abstract}
-A low-rank tensor is allowed two errors, one small in Frobenius norm and
-one an unrestricted integral multiple of a modulus $m$. What is the least
-common denominator of its entries? For an indicator of $N$ words we give
-a finite arithmetic test at all positive tolerances when $1\le s=N-R\le R$
-and sufficiently many rank-$R$ cuts distinguish the words. Their occupied
-blocks must meet pairwise only on the support. At a fixed denominator $d$,
-$d^2$ such blocks suffice to reduce feasibility to $N$ bounded integers
-and a counting constraint at each prime power dividing $md$. The
-minimum is the same for CP rank and for simultaneous flattening rank.
-For primes $m\ge5$ and at least $\lfloor m/2\rfloor^2$ blocks we give
-a closed formula. For prime powers $m\ge3$, three blocks suffice for signed rounding
-when $\sqrt{s/N}/\epsilon>(m-2)/2$. At equality the rule fails for
-every odd prime power $m\ge5$.
-A three-label example separates matrices and tensors even when both
-denominators must be coprime to $m$. The proofs and the integer algorithm
-for rational squared tolerance are formalized in Lean.
+Consider the diagonal tensor on $N$ labels. A single rational tensor
+approximates it up to a small Frobenius error and an unrestricted
+integral multiple of a modulus. How much does its least common
+denominator depend on which flattening ranks we bound?
+At rank $N-1$, the minimum for all bipartitions can exceed the
+minimum for all one-coordinate cuts by an arbitrarily large factor.
+This happens at arbitrarily small positive tolerances as the prime
+modulus and dimensions vary. We compute both minima exactly.
+The larger one also equals the minimum for CP rank, and imposing
+coprimality changes neither answer.
+
+More generally, for indicators of words distinguished by sufficiently
+many independent cuts, we reduce feasibility at denominator $d$ to a bounded
+integer test. The sufficient count $d^2$ is sharp at every prime-power
+$d$ for a suitable modulus. For prime-power moduli at least five
+we give a closed formula at all positive tolerances under an explicit
+cut count. The proofs and an integer algorithm for rational squared
+tolerance are formalized in Lean.
 \end{abstract}
+
 
 \section{One output for several cuts}
 
@@ -94,6 +97,46 @@ are $u\le D_P(T)\le d_\pm<u+m$. We recall their proof below.
 \claim{TensorBudget.support_energy}
 \claim{RoundBudget.roundedBudget}
 \claim{TensorVarying.tensor_high_rank_bounds}
+\claim{TensorChoice.tensor_budget_bounds}
+
+For the diagonal tensor, the words are $(i,\ldots,i)$, $1\le i\le N$.
+Consider three choices for $P$. Write $D_{\rm mode}$ for the minimum
+with the same rank bound on every one-coordinate cut, $D_{\rm all}$
+for all bipartitions, and $D_{\rm CP}$ for CP rank. A mode cut
+separates one coordinate from all the others. With at least three
+coordinates, any two such cuts are independent, since a third
+coordinate records the outside label of both splices.
+
+\begin{theorem}\label{thm:ratio}
+Given nonnegative integers $M,H$, there are a prime $p$ and
+$d\ge5$ with $d>H$ and $p\mid d^2+1$ for which the following holds.
+Use modulus $p$ and set
+\[
+ K=\lfloor(d^2-1)/2\rfloor,\quad N=3K,\quad R=N-1,\quad
+ \epsilon=\frac{\sqrt{2/3}}{d}.
+\]
+On the diagonal with $K$ coordinates and $N$ labels,
+$H\epsilon<1$ and
+\[
+ D_{\rm mode}=d,\qquad
+ D_{\rm all}=D_{\rm CP}=\left\lceil\frac{pu}{u+1}\right\rceil>Md .
+\]
+The same parameters work under both denominator conventions.
+\end{theorem}
+\claim{CoordinateGap.coordinateTensor}
+\claim{CoordinateGap.coordinateConstraints}
+\claim{CoordinateRatio.unbounded_coordinate_ratio}
+
+For example, take $p=13$, $d=5$, $K=12$. On 36 labels with rank
+bound 35 these minima are $5,7,7$. The proof in Section~\ref{sec:modes}
+places one three-label matrix at each coordinate. Its two off-diagonal
+errors together with the integral correction reduce the rank
+at that coordinate. A lower bound that counts
+both triangular parts of each block rules out smaller denominators.
+\claim{RootExample.example_budget}
+\claim{CoordinateGap.coordinate_example}
+
+We next give a criterion that applies beyond the diagonal.
 
 \begin{theorem}\label{thm:main}
 Suppose $P$ enforces the rank bound on $K$ independent cuts.
@@ -129,8 +172,7 @@ separating cut. Two spliced words that agree must have the same
 outside label by the reserved coordinate. A coordinate where the
 cuts differ forces an inside label to equal that outside label.
 The common word is constant. This gives $K=2^r-1$ independent cuts.
-In particular the two rank constraints in the abstract have identical
-minima whenever $2^r-1\ge K_0$.
+In particular $D_{\rm CP}=D_{\rm all}$ whenever $2^r-1\ge K_0$.
 \claim{ManyDiagonal.manyDiagonalWords}
 \claim{ManyDiagonal.manyPartCut}
 \claim{ManyDiagonal.many_part_separates}
@@ -143,8 +185,15 @@ The two-error model comes from arithmetic tensor geometry
 \cite[Section~2]{atg}. Nilsson~\cite[Lemma~8 and Theorem~9]{nilsson}
 gives the minimum matrix rank in an integral congruence class via
 Smith factors and characterizes the first loss level of the identity.
-His work on simultaneous cuts \cite{simultaneous} studies logarithmic
-order. Huang~\cite[Theorem~A.16]{huang} uses the Chinese remainder
+The energy-two chain on three labels already appears in his
+Theorem~11. The local two-cycle for $p\mid d^2+1$ also follows
+from his Smith criterion. His simultaneous-cut analysis
+\cite[Theorem~2 and Section~5]{simultaneous} shares off-support
+error across cuts and compares flattening ranks on orthogonal
+arrays. Here the target is diagonal and every nontrivial flattening
+of the target has the same rank. We compare the least denominators
+of approximations by assigning the three-label matrices to different
+coordinates and proving matching lower bounds. Huang~\cite[Theorem~A.16]{huang} uses the Chinese remainder
 theorem on individual factors to obtain shared products. We use
 that construction for sufficiency. The key step for necessity is to
 replace all erroneous rows of one carefully selected block without
@@ -152,7 +201,8 @@ increasing the total error. A companion paper~\cite{companion} gives
 asymptotics and the sharp two-cut uniform threshold. Here we use
 the latter bound to make the candidate list independent of precision.
 Sections~\ref{sec:levels} and~\ref{sec:prime} analyze three cuts and
-prime moduli. Section~\ref{sec:single} gives the single-cut comparison.
+prime-power moduli. Section~\ref{sec:single} gives the single-cut
+comparison. Section~\ref{sec:modes} proves Theorem~\ref{thm:ratio}.
 
 \section{The finite reduction}
 
@@ -448,7 +498,7 @@ These lower bounds do not require $2s\le R$.
 \claim{BlockCosts.three_cut_gap}
 
 \begin{theorem}\label{thm:half}
-Suppose $K\ge3$ and $m\ge3$ is a prime power. Then
+Suppose $P$ enforces the bound on $K\ge3$ independent cuts and $m\ge3$ is a prime power. Then
 \[
  u>(m-2)/2\quad\Longrightarrow\quad D_P(T)=d_\pm .
 \]
@@ -483,54 +533,126 @@ Finally $(m-2)/(2m)$ exceeds any $c<1/2$ for arbitrarily large primes.
 \claim{TripleRounding.tensor_offset_minimum}
 \claim{HalfBudget.half_budget_prime}
 
-\section{All precisions for prime moduli}\label{sec:prime}
+\section{Residue distances and prime powers}\label{sec:prime}
+
+For $b>1$ let $q_b=\min_{z\in\Z}|d-bz|$. A rank obstruction
+on a diagonal submatrix gives a useful bound even when the number
+of cuts is too small for Theorem~\ref{thm:main}.
+
+\begin{lemma}\label{lem:residue}
+For any prime power $b\mid md$ and $K$ independent constrained cuts,
+\[
+ L\ge s\min(q_b^2,K).
+\]
+For $m=p$ prime one has the stronger inequality
+$L\ge s\min(q_p^2,2K)$.
+\end{lemma}
+\claim{PowerResidue.residueDistance}
+\claim{PowerResidue.residue_distance_lower}
+\claim{PowerGap.power_cut_gap_min}
+\claim{PrimeGap.prime_cut_gap_min}
+
+\begin{proof}
+Put $q=q_b$. Let $r_q$ count the support entries with $|F_{ii}|\ge q$
+and $H$ be the support energy, so $H\ge q^2r_q$.
+In each block at most $R$ rows have $|F_{ii}|<q$ and zero off-diagonal
+error. Indeed $b\nmid d-F_{ii}$ on these rows. The prime-power
+argument of Section~2 on their principal submatrix gives full rank.
+All other rows with small diagonal error cost at least one unit
+off the diagonal. Thus $L_U-H\ge s-r_q$.
+
+When $b=m=p$ is prime, order the labels. Select rows with
+$|F_{ii}|<q$ and zero error strictly above the diagonal. On the
+corresponding principal submatrix $dZ$ is triangular modulo $p$,
+with nonzero diagonal. Its determinant is nonzero over the integers,
+so there are at most $R$ selected rows. At least $s-r_q$ units
+of error lie strictly above the diagonal. Reversing the order
+gives the same estimate below. Hence $L_U-H\ge2(s-r_q)$.
+If $r_q\ge s$, use $H$ alone. Otherwise sum the off-diagonal
+costs, which belong to disjoint sets of words, and add $H$ once.
+\end{proof}
+\claim{PrimeTriangle.prime_triangle_rows}
+\claim{PrimeCharge.prime_triangle_cost}
+\claim{PrimeGap.prime_cut_gap}
+
+For $m=p^a$ take $b=p^{a+v_p(d)}$. Every prime power dividing $md$
+divides $b$ or $d$. Take a nearest multiple of $b$ to $d$ on $s$
+labels and $d$ on the remaining $R$ labels. The nearest multiple
+can be chosen in $[0,2d]$. For divisors of $b$ at most $R$ entries
+are visible, and for divisors of $d$ at most $s\le R$ are visible.
+Section~2 therefore gives a common CP construction with cost $sq_b^2$.
+Consequently at $K\ge q_b^2$ feasibility is equivalent to
+$W(d)\ge sq_b^2$. For $m=p$ and $p\nmid d$, $2K\ge q_p^2$ suffices.
+\claim{PowerResidue.activePower}
+\claim{PowerResidue.active_power_spec}
+\claim{PowerResidue.nearest_multiple}
+\claim{PowerResidue.distance_upper}
+\claim{PowerFixed.power_loss_bound}
+\claim{PowerFixed.power_distance_upper}
+\claim{PowerFixed.power_fixed_iff}
+\claim{PrimeGap.prime_fixed_iff}
 
 \begin{theorem}\label{thm:prime}
-If $m\ge5$ is prime and $K\ge\lfloor m/2\rfloor^2$, then
+Let $m=p^a\ge5$ with $p$ prime and $a\ge1$. Let $P$ enforce the rank
+bound on $K$ independent cuts. Suppose $K\ge\lceil m/2\rceil^2$ or,
+when $a=1$, that $2K\ge\lfloor m/2\rfloor^2$. Put
+$c=\lceil mu/(u+1)\rceil$. Then
 \[
  D_P(T)=
  \begin{cases}
- 1,& u\le1,\\
- \lceil mu/(u+1)\rceil,&1<u\le m-1,\\
+ 1,&u\le1,\\
+ c,&1<u\le m-1,\ p\nmid c,\\
+ c+1,&1<u\le m-1,\ p\mid c,\\
  d_\pm,&u>m-1 .
  \end{cases}
 \]
-In particular this holds for either rank constraint on the diagonal
-with $r+1$ coordinates when $2^r-1\ge\lfloor m/2\rfloor^2$.
+On the diagonal with $r+1$ coordinates one can use $K=2^r-1$
+for $D_{\rm all}$ and $D_{\rm CP}$.
 \end{theorem}
+\claim{PowerProfile.powerProfile}
+\claim{PowerProfile.power_profile}
+\claim{PowerProfile.diagonal_power_profile}
 \claim{PrimeProfile.primeProfile}
-\claim{PrimeProfile.prime_profile}
-\claim{PrimeProfile.diagonal_prime_profile}
+\claim{PrimeProfile.prime_profile_half}
+\claim{PrimeProfile.diagonal_prime_profile_half}
 
 \begin{proof}
-For $u\le1$ use the signed construction at one. For $u>m-1$
-apply Theorem~\ref{thm:half}. In the middle range the proposed
-denominator is positive and at most $m-1$, hence coprime to $m$.
-It satisfies $(m-d)u\le d$. The offset construction with numerator
-$m$ on $s$ labels gives the required approximation.
+For $u\le1$ use the signed construction at one. For $u>m-1$,
+Theorem~\ref{thm:half} suffices if $K\ge3$. In fact when $m$ is
+prime, two cuts suffice throughout $u>(m-2)/2$. As in that theorem,
+$d<d_\pm$ implies $W(d)<4s$. A residue outside $0,\pm1$ is
+excluded by Lemma~\ref{lem:residue}. At a multiple of $m$,
+$d\ge5$ and $d-1<u$, so $d<5u/4$ and $W(d)<2s$.
+The two-cut energy bound excludes it as well.
 \claim{PrimeProfile.unit_minimum}
-\claim{ManyBudget.manyBudget}
-\claim{ManyBudget.many_budget_upper}
+\claim{PrimeLarge.prime_pair_rounding}
+\claim{PrimeLarge.prime_large}
 
-For a smaller positive $d$, put $q=\min(d,m-d)$. Then
-$d<qu$ and $q^2\le K$. We show $L\ge q^2s$, contradicting
-$W(d)<q^2s$. Let $r_q$ count support entries of $F$ with
-absolute value at least $q$. Each block has at most $R$ rows
-with both $|F_{ii}|<q$ and zero off-diagonal error. On that
-principal submatrix none of the diagonal numerators $d-F_{ii}$
-is divisible by $m$. Their product is a unit modulo the prime,
-so scaling the rows as in Section~2 gives full rank. Consequently
+In the middle range $m/2<c\le m-1$. The proposed denominator
+is at most $m-1$ since $p\nmid m-1$, and is coprime to $m$.
+It satisfies $(m-d)u\le d$. Use the offset construction with
+$c_i=m$ on $s$ labels. Any $0<d<c$ satisfies $d<q_m u$
+with $q_m=\min(d,m-d)\le\lfloor m/2\rfloor$, contradicting
+Lemma~\ref{lem:residue}.
+\claim{ManyBudget.manyBudget}
+\claim{ManyBudget.many_budget_lower_general}
+\claim{PowerBudget.powerBudget}
+\claim{PowerBudget.power_budget_upper}
+
+It remains to exclude $d=c$ when $p\mid c$. Here $a>1$.
+The prime power $mp$ divides $md$ and $q_{mp}=d$.
+Set $t=\lceil m/2\rceil$. We have $d/u<d$ and also $d/u<t$.
+Indeed, for $d>t$ one has $d+t\ge m+2$. For odd $m$ this follows
+from $2t=m+1$. For even $m$, $4\mid m$ and the even integer $d$
+cannot be $t+1$. By the ceiling inequality $d-1<mu/(u+1)$,
 \[
- L_U-H\ge s-r_q,\qquad H\ge q^2r_q .
+ d<(m+1-d)u+1\le(t-1)u+1<tu .
 \]
-If $r_q\ge s$ the support alone suffices. Otherwise
-$L\ge H+K(s-r_q)\ge q^2s$.
+Now $L\ge s\min(d^2,K)>W(d)$ as $K\ge t^2$.
 \end{proof}
-\claim{ManyBudget.many_budget_lower}
-\claim{ManyCost.many_diagonal_cap}
-\claim{ManyCost.many_diagonal_cost}
-\claim{ManyCost.many_diagonal_charge}
-\claim{ManyGap.many_cut_gap}
+\claim{PowerDivisor.power_divisor}
+\claim{PowerBudget.power_budget_alternatives}
+\claim{PowerGap.power_cut_gap}
 
 \section{What changes on a single cut?}\label{sec:single}
 
@@ -733,10 +855,198 @@ $q=5$ costs four and $W(3)=9/2$. Hence under either convention
 \claim{DiagonalThree.diagonal_three_blocks}
 \claim{ThreeContrast.three_contrast}
 
+\section{From individual modes to all cuts}\label{sec:modes}
+
+\subsection{Assigning a triple of labels to a coordinate}
+
+On a diagonal with at least two coordinates, specify $K\ge1$
+distinct coordinates. Use $N=3Ks$ labels and rank bound $R=N-s$.
+Partition the labels into triples and assign $s$ triples to each
+specified coordinate. Start with any solution for $I_3$ of rank
+at most two at the same $m,d,\epsilon$.
+
+For a triple assigned to coordinate $j$, place its matrix entries at
+the words whose $j$th letter is the row label and whose other letters
+all equal the column label. Extend by zero. Do this for the output,
+the correction and the error and sum over triples. Distinct triples
+use disjoint alphabets, so the supports of their extensions are
+disjoint. The identity matrices sum to the target diagonal. Squared
+errors add, giving at most $Ks\cdot3\epsilon^2=N\epsilon^2$.
+\claim{SplicePad.padSplice}
+\claim{SplicePad.pad_splice_energy}
+\claim{CoordinateGroups.group_disjoint}
+\claim{CoordinateGroups.group_support}
+\claim{SlotPacking.packGroups}
+\claim{SlotPacking.pack_energy}
+
+For the mode cut at $j$ the assigned matrix is a copy with zero
+padding and contributes rank at most two. Every other triple
+contributes at most three since the rows use only its three labels.
+The rank is bounded by $2s+3(Ks-s)=R$. This works even when
+every coordinate has triples assigned to it.
+\claim{SplicePad.pad_splice_rank}
+\claim{CutSum.row_image_bound}
+\claim{CutSum.tabulate_sum_rank}
+\claim{CoordinateGroups.group_rank}
+\claim{CoordinateGroups.group_sum_rank}
+\claim{SlotPacking.pack_groups_feasible}
+
+\begin{theorem}\label{thm:sharp}
+Take $K+1$ coordinates and impose the rank bound on precisely
+$K$ specified mode cuts. For $N=3Ks$, $R=N-s$, the following
+are exact feasibility tests.
+\begin{enumerate}
+\item If $m$ is a prime power and $d=m$, the test is
+$W(m)\ge s\min(m^2,K)$.
+\item If $m=p$ is prime, $p\nmid d$ and $\mathcal Q(d)$ holds,
+the test is $W(d)\ge s\min(q_p^2,2K)$. In particular if $2d\le p$
+and $p\mid d^2+1$ then the right side is $s\min(d^2,2K)$.
+\end{enumerate}
+\end{theorem}
+\claim{SlotPacking.slotTensor}
+\claim{SlotPacking.slotConstraints}
+\claim{SlotPower.slot_power_iff}
+\claim{SlotPrime.slot_prime_quadratic_iff}
+\claim{SlotPrime.slot_prime_iff}
+
+\begin{proof}
+The unused coordinate ensures independence. For the lower bounds apply
+Lemma~\ref{lem:residue} with $b=m^2$ in the first case and $b=p$
+in the second. The diagonal construction of Section~\ref{sec:prime}
+attains $sm^2$ or $sq_p^2$, respectively. For the other term, use
+the preceding assignment with the energy-one matrix at a multiple
+of the modulus, or with the energy-two matrix from
+Section~\ref{sec:quadratic}. This costs $Ks$ or $2Ks$.
+\end{proof}
+\claim{SlotPacking.pack_slots_feasible}
+
+If $d=m$ is a prime power and $K<m^2$, take
+$\epsilon=\sqrt{1/3}/m$. Here $W(m)=sK$ and the tensor is feasible.
+In \eqref{eq:capacity}, at least $s$ coefficients must be multiples
+of $m^2$, each at distance at least $m$ from $m$. Thus
+$\mathcal C(m)$ fails. This proves sharpness of the $d^2$ bound
+in the fixed-denominator test at these $d$. Taking $s=1$ also
+shows why $K>W(d)$ is strict.
+\claim{SlotPower.power_self_capacity_lower}
+\claim{SlotPower.slot_power_sharp}
+
+\subsection{The two exact minima}
+
+Suppose $p$ is prime, $d\ge5$, $2d\le p$ and $p\mid d^2+1$.
+Use the parameters of Theorem~\ref{thm:ratio}, in particular
+$K=\lfloor(d^2-1)/2\rfloor$. We have
+\[
+ K\ge3,\qquad (d-1)^2\le 2K<d^2,\qquad
+ \lfloor p/2\rfloor^2\le 2(2^{K-1}-1).
+\]
+Indeed $p\le d^2+1$ implies $\lfloor p/2\rfloor\le K+1$,
+and $(k+2)^2\le2(2^k-1)$ for $k\ge5$ by induction.
+\claim{RootWindow.root_window_parameters}
+
+There are now exactly $K$ coordinates, each assigned one triple.
+At denominator $d$ the error budget is $W(d)=2K$. Use the
+energy-two solution for $p\mid d^2+1$ on every triple.
+As $d<p$ this is allowed under either coprimality convention.
+The mode cuts are independent. For $1\le j<d$, the nearest-multiple
+distance at denominator $j$ is $j$ and $j^2\le2K$. Thus the prime
+bound gives $L\ge j^2$, whereas $W(j)=2Kj^2/d^2<j^2$.
+It follows that $D_{\rm mode}=d$.
+\claim{CoordinateGroups.group_family_separates}
+\claim{CoordinateGroups.group_family_independent}
+\claim{RootScale.rootTolerance}
+\claim{RootScale.root_scale}
+\claim{RootMinimum.root_minimum}
+
+For all cuts there are $2^{K-1}-1$ independent blocks, so
+Theorem~\ref{thm:prime} applies. We have $1<u=d/\sqrt{2K}\le p-1$,
+and the middle branch gives
+\[
+ D_{\rm CP}=D_{\rm all}=\left\lceil\frac{pu}{u+1}\right\rceil>p/2 .
+\]
+Thus the same formula that excludes smaller denominators on all
+cuts is attained by a CP construction.
+\claim{RootMinimum.root_all_cuts}
+\claim{CoordinateGap.coordinate_gap}
+
+An additive gap alone follows by taking a prime divisor $p$ of
+$(B!)^2+1$ for large $B$ and letting $d$ be the least absolute
+residue of $B!$ modulo $p$. Then $p>B$, $p\mid d^2+1$ and
+$p\mid(p-2d)^2+4$, so both $d$ and $p-2d$ can be made arbitrarily
+large. The ratio requires more information about the roots.
+\claim{LargeRoot.large_negative_root}
+\claim{RootWindow.root_window_all}
+\claim{CoordinateGap.unbounded_coordinate_gap}
+
+\subsection{A prime divisor large relative to its root}
+
+We include the arithmetic step to give a complete formal proof.
+The required prime-factor estimate is classical. See Markow~\cite{markow}
+for the product argument on even inputs and Merikoski~\cite[Theorem~1]{merikoski}
+for a much stronger bound.
+
+\begin{lemma}\label{lem:large}
+For every integer $C\ge1$ there exist $d\ge1$ and a prime $p$
+with $p\mid d^2+1$ and $p>Cd$.
+\end{lemma}
+\claim{RootSurplus.root_prime_ratio}
+
+\begin{proof}
+Put $A=7+8C$. The divergence of the sum of $(\log p)/p$ over
+primes $p\equiv3\bmod4$ gives a finite set $S$ of these primes
+with sum greater than $A$. Take $b=\prod_{p\in S}p$, $X=b^2$ and
+\[
+ U=\prod_{i=1}^{X}(i^2+1),\qquad
+ V=\prod_{p\in S}p^{X/p}.
+\]
+Then $V\mid X!$, $\gcd(U,V)=1$ since $-1$ is a nonsquare at every
+prime in $S$, and $\log V>AX$. In particular $V>2^{AX}$.
+\claim{InertMass.inert_mass}
+\claim{InertProduct.inertProduct}
+\claim{InertProduct.inert_dvd_factorial}
+\claim{InertProduct.inert_coprime}
+\claim{InertProduct.inert_growth}
+
+For a prime $p$ choose $j\in[1,X]$ maximizing $v_p(j^2+1)$.
+For $i\ne j$, $p^{v_p(i^2+1)}$ divides $(j+i)|j-i|$.
+The sums $j+i$ and the positive differences $j-i$ for $i<j$
+occupy distinct positions in $(X+j)!$. The other differences
+occupy positions in $(X-j)!$. As $(X+j)!(X-j)!\mid(2X)!$,
+\[
+ v_p(U)\le v_p((2X)!)+v_p(j^2+1).
+\]
+\claim{RootFactor.root_factor}
+
+Suppose every prime dividing $i^2+1$ is at most $Ci$ for
+$1\le i\le X$. For $p\le b$ include the largest power of $p$
+at most $X^2+1$ in an integer $W$. For $b<p\le CX$ the fourth
+power suffices since $p^4>X^2$. More explicitly, one can take
+\[
+ W=\left(\prod_{q=1}^b q^{\lfloor\log_q(X^2+1)\rfloor}\right)
+       \left(\prod_{p\le CX,\ p\ {\rm prime}}p\right)^4
+\]
+with the $q=1$ factor defined to be one.
+The first product is at most $2^{5X}$ since $b^4+1\le2^{5b}$.
+The primorial bound $\prod_{p\le y}p\le4^y$ gives
+$W\le2^{(5+8C)X}$. Thus $U\mid(2X)!\,W$ and coprimality gives
+$UV\mid(2X)!\,W$. Using $U\ge(X!)^2$ we obtain
+\[
+ V\le\binom{2X}{X}W\le 2^{AX},
+\]
+a contradiction.
+\end{proof}
+\claim{RootEnvelope.root_envelope}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}]
+Take $C=2M+H+5$ in Lemma~\ref{lem:large}. Since
+$Cd<p\le d^2+1$ and $d\ge1$, we have $d\ge C$, so $H\epsilon<1$.
+The preceding calculation of the minima applies, and $p/2>Md$.
+\end{proof}
+
 \section{Verification}
 
 The references above give the file stem under \path{TongWorld/} and
-the Lean declaration. The main reduction is in
+the Lean declaration. The ratio theorem is in
+\path{CoordinateRatio.lean}. The finite reduction is in
 \path{CapacityReduction.lean} and \path{CapacityMinimum.lean}.
 The integer implementation is specified by
 \path{RationalMinimum.tensor_search}. To check the library with the
@@ -757,7 +1067,7 @@ The two results are also proved in \path{TenExample.lean} directly
 from the capacity inequalities. AI tools assisted with the derivations,
 formal proofs and exposition.
 
-\begin{thebibliography}{5}
+\begin{thebibliography}{7}
 \setlength{\itemsep}{3pt}
 \bibitem{atg}
 OpenAI. Arithmetic tensor geometry. December 2026.
@@ -771,6 +1081,14 @@ Willy Nilsson. Simultaneous tensor cuts through logarithmic order.
 \bibitem{huang}
 Wanhong Huang. Arithmetic Tensor Fields for Formal and Computational Language.
 \href{https://huang-wanhong.com/pdfs/huang2026_g8s5p_npd88.pdf\#page=81}{Preprint}, December 2026, Appendix~A.4.1.
+\bibitem{markow}
+A. Markow. Sur les diviseurs premiers des nombres de la forme $1+4x^2$.
+\href{https://www.mathnet.ru/eng/im4224}{Bulletin de l'Acad\'emie
+Imp\'eriale des Sciences} 3 (1895), 55--58. In Russian.
+\bibitem{merikoski}
+Jori Merikoski. On the largest prime factor of $n^2+1$.
+\href{https://doi.org/10.4171/JEMS/1216}{Journal of the European
+Mathematical Society} 25 (2023), 1253--1284.
 \bibitem{companion}
 Tong Zhang. Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors.
 \href{https://github.com/tongmd/tongWorld/blob/ae3d60689582db535962719b29b3dca1f4ef5827/paper/verified/ArithmeticMerge.pdf}{Companion manuscript}, Section~9.

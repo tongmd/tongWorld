@@ -12,12 +12,12 @@ noncomputable def manyBudget (m s N : ℕ) (ε : ℝ) : ℕ :=
 
 variable {s N m d : ℕ} {ε : ℝ}
 
-private theorem many_budget_lt (hs : 0 < s) (hn : 0 < N) (hm : Nat.Prime m)
+private theorem many_budget_lt (hs : 0 < s) (hn : 0 < N) (hm : 0 < m)
     (hm5 : 5 ≤ m) (he : 0 < ε) (hu : Real.sqrt ((s:ℝ)/N)/ε ≤ (m:ℝ)-1) :
     manyBudget m s N ε < m := by
   have hle : manyBudget m s N ε ≤ m-1 := by
     refine max_le (by omega) (Nat.ceil_le.mpr ?_)
-    rw [Nat.cast_sub hm.pos, Nat.cast_one]
+    rw [Nat.cast_sub hm, Nat.cast_one]
     apply (div_le_iff₀ (by positivity)).mpr
     linarith only [hu]
   omega
@@ -37,7 +37,7 @@ theorem many_budget_upper (hs : 0 < s) (hn : 0 < N) (hm : Nat.Prime m)
   let u := Real.sqrt ((s:ℝ)/N) / ε
   let d := manyBudget m s N ε
   have hd : 0 < d := lt_of_lt_of_le Nat.zero_lt_one (le_max_left _ _)
-  have hd' : d < m := many_budget_lt hs hn hm hm5 he hu.2
+  have hd' : d < m := many_budget_lt hs hn hm.pos hm5 he hu.2
   refine ⟨hd,hm.coprime_iff_not_dvd.mpr (fun h => not_le_of_gt hd' (Nat.le_of_dvd hd h)),?_⟩
   have hu0 : 0 < u := by unfold u; positivity
   have hceil : (m:ℝ)*u/(u+1) ≤ d :=
@@ -57,7 +57,7 @@ theorem many_budget_upper (hs : 0 < s) (hn : 0 < N) (hm : Nat.Prime m)
 
 /-- Every smaller positive denominator has a least absolute residue
 strictly too large for the prescribed energy. -/
-theorem many_budget_lower (hs : 0 < s) (hn : 0 < N) (hm : Nat.Prime m)
+theorem many_budget_lower_general (hs : 0 < s) (hn : 0 < N) (hm : 0 < m)
     (hm5 : 5 ≤ m) (he : 0 < ε)
     (hu : 1 < Real.sqrt ((s:ℝ)/N)/ε ∧ Real.sqrt ((s:ℝ)/N)/ε ≤ (m:ℝ)-1)
     (hd : 0 < d) (hlt : d < manyBudget m s N ε) :
@@ -89,5 +89,13 @@ theorem many_budget_lower (hs : 0 < s) (hn : 0 < N) (hm : Nat.Prime m)
       (d:ℝ)^2*(ε^2*N) < ((q:ℝ)*u)^2*(ε^2*N) :=
         mul_lt_mul_of_pos_right (pow_lt_pow_left₀ hmul (by positivity) (by decide)) (by positivity)
       _ = (q:ℝ)^2*s := by rw [mul_pow,mul_assoc,heq]
+
+theorem many_budget_lower (hs : 0 < s) (hn : 0 < N) (hm : Nat.Prime m)
+    (hm5 : 5 ≤ m) (he : 0 < ε)
+    (hu : 1 < Real.sqrt ((s:ℝ)/N)/ε ∧ Real.sqrt ((s:ℝ)/N)/ε ≤ (m:ℝ)-1)
+    (hd : 0 < d) (hlt : d < manyBudget m s N ε) :
+    ∃ q : ℕ, q^2 ≤ (m/2)^2 ∧ (∀ x : ℤ, x.natAbs < q → ¬(m:ℤ) ∣ (d:ℤ)-x) ∧
+      (d:ℝ)^2*(ε^2*N) < (q:ℝ)^2*s :=
+  many_budget_lower_general hs hn hm.pos hm5 he hu hd hlt
 
 end TongWorld.ArithmeticCuts

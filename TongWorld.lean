@@ -450,3 +450,39 @@ import TongWorld.CapacityDecision
 import TongWorld.RationalBudget
 import TongWorld.RationalMinimum
 import TongWorld.TenExample
+
+-- Residue distance and the three precision ranges for prime powers.
+import TongWorld.PowerResidue
+import TongWorld.PowerGap
+import TongWorld.PowerFixed
+import TongWorld.PowerBudget
+import TongWorld.PowerDivisor
+import TongWorld.PowerProfile
+
+-- The triangular rank bound and its consequences over a prime field.
+import TongWorld.PrimeTriangle
+import TongWorld.PrimeCharge
+import TongWorld.PrimeGap
+import TongWorld.PrimeLarge
+
+-- Sharpness using disjoint triples and the gap between mode and cut ranks.
+import TongWorld.SplicePad
+import TongWorld.CutSum
+import TongWorld.CoordinateGroups
+import TongWorld.SlotPacking
+import TongWorld.SlotPower
+import TongWorld.SlotPrime
+import TongWorld.LargeRoot
+import TongWorld.RootWindow
+import TongWorld.RootScale
+import TongWorld.RootMinimum
+import TongWorld.RootExample
+import TongWorld.CoordinateGap
+
+-- A factorial proof of the prime-factor estimate for the unbounded ratio.
+import TongWorld.RootFactor
+import TongWorld.RootEnvelope
+import TongWorld.InertMass
+import TongWorld.InertProduct
+import TongWorld.RootSurplus
+import TongWorld.CoordinateRatio

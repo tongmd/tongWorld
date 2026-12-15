@@ -1,5 +1,6 @@
 import TongWorld.ManyBudget
 import TongWorld.ManyGap
+import TongWorld.PrimeLarge
 import TongWorld.ManyDiagonal
 import TongWorld.TripleRounding
 
@@ -39,19 +40,20 @@ theorem unit_minimum (e : I ↪ Entries A) (C : V → Prop) (hc : Separates e C)
   intro d hd hf _
   exact ((not_lt_of_ge hf.1) (hd.trans_le hle)).elim
 
-theorem prime_profile (e : I ↪ Entries A) (C : J → V → Prop)
+theorem prime_profile_half (e : I ↪ Entries A) (C : J → V → Prop)
     (hc : ∀ j, Separates e (C j)) (hi : ∀ a b, a ≠ b → IndependentBlock e (C a) (C b))
     (hn : Fintype.card I = s + R) (hs : 0 < s) (hr : s ≤ R)
-    (hm : Nat.Prime m) (hm5 : 5 ≤ m) (hk : (m/2)^2 ≤ Fintype.card J)
+    (hm : Nat.Prime m) (hm5 : 5 ≤ m) (hk : (m/2)^2 ≤ 2*Fintype.card J)
     (P : (Entries A → ℝ) → Prop) (hp : ∀ Z, CPBound R Z → P Z)
     (hz : ∀ Z, P Z → ∀ j, (tabulate (C j) Z).rank ≤ R)
     (he : 0 < ε) (restrict : Bool) :
     tensorMinimum (supportTensor e) P m ε restrict = primeProfile m s (Fintype.card I) ε := by
   have hn' : 0 < Fintype.card I := by omega
-  have hk' : Fintype.card (Fin 3) ≤ Fintype.card J := by
-    rw [Fintype.card_fin]
-    exact le_trans (by decide : 3 ≤ 2^2) ((Nat.pow_le_pow_left (by omega : 2 ≤ m/2) 2).trans hk)
-  obtain ⟨f⟩ := Function.Embedding.nonempty_of_card_le hk'
+  have htwo : 2 ≤ Fintype.card J := by
+    have hpow := Nat.pow_le_pow_left (by omega : 2 ≤ m/2) 2
+    omega
+  obtain ⟨f⟩ := Function.Embedding.nonempty_of_card_le
+    (show Fintype.card (Fin 2) ≤ Fintype.card J by rwa [Fintype.card_fin])
   unfold primeProfile
   dsimp only
   split
@@ -65,15 +67,21 @@ theorem prime_profile (e : I ↪ Entries A) (C : J → V → Prop)
       apply tensor_offset_minimum e hn hs hr P hp hm.two_le hd hcop herr _ restrict
       rintro d hlt ⟨hd',B,G,Z,E,hP,ha,h,hE⟩
       obtain ⟨q,hq,hbad,hsmall⟩ := many_budget_lower hs hn' hm hm5 he hscale hd' hlt
-      have gap := many_cut_gap e C hc hi hn hm hd' hbad (hq.trans hk) B G Z E (hz Z hP) ha h
+      have gap := prime_cut_gap e C hc hi hn hm hd' hbad (hq.trans hk) B G Z E (hz Z hP) ha h
       rw [support_energy] at hE
       exact (not_le_of_gt hsmall) (gap.trans (mul_le_mul_of_nonneg_left hE (sq_nonneg _)))
     next hu =>
-      apply triple_rounding e _ _ _ (hc (f 0)) (hi _ (f 1) (f.injective.ne (by decide)))
-        (hi _ (f 2) (f.injective.ne (by decide))) (hi _ _ (f.injective.ne (by decide)))
-        hn hs hr P hp (fun Z h => hz Z h _) (fun Z h => hz Z h _) (fun Z h => hz Z h _)
-        (by omega) hm.isPrimePow he
-      linarith only [lt_of_not_ge hu, Nat.cast_nonneg (α := ℝ) m]
+      exact prime_large e C hc hi hn hs hr hm hm5 htwo P hp hz he (lt_of_not_ge hu) restrict
+
+theorem prime_profile (e : I ↪ Entries A) (C : J → V → Prop)
+    (hc : ∀ j, Separates e (C j)) (hi : ∀ a b, a ≠ b → IndependentBlock e (C a) (C b))
+    (hn : Fintype.card I = s + R) (hs : 0 < s) (hr : s ≤ R)
+    (hm : Nat.Prime m) (hm5 : 5 ≤ m) (hk : (m/2)^2 ≤ Fintype.card J)
+    (P : (Entries A → ℝ) → Prop) (hp : ∀ Z, CPBound R Z → P Z)
+    (hz : ∀ Z, P Z → ∀ j, (tabulate (C j) Z).rank ≤ R)
+    (he : 0 < ε) (restrict : Bool) :
+    tensorMinimum (supportTensor e) P m ε restrict = primeProfile m s (Fintype.card I) ε := by
+  exact prime_profile_half e C hc hi hn hs hr hm hm5 (by omega) P hp hz he restrict
 
 /-- With one reserved coordinate there is a distinct independent
 block for every nonempty subset of the remaining coordinates. -/
@@ -86,6 +94,19 @@ theorem diagonal_prime_profile (J : Type*) [Fintype J]
     tensorMinimum T (CPBound R) m ε restrict = a ∧ tensorMinimum T (EveryCut R) m ε restrict = a := by
   have hcard : (m/2)^2 ≤ Fintype.card (ManyParts J) := by rwa [many_parts_card]
   have h := prime_profile (ε := ε) (manyDiagonalWords I J) manyPartCut (many_part_separates I)
+    (many_part_independent I) hn hs hr hm hm5 hcard
+  exact ⟨h _ (fun _ hp => hp) (fun _ hp _ => cp_every_cut hp _) he restrict,
+    h _ (fun _ hp => cp_every_cut hp) (fun _ hp _ => hp _) he restrict⟩
+
+theorem diagonal_prime_profile_half (J : Type*) [Fintype J]
+    (hn : Fintype.card I = s + R) (hs : 0 < s) (hr : s ≤ R)
+    (hm : Nat.Prime m) (hm5 : 5 ≤ m) (hk : (m/2)^2 ≤ 2*(2^Fintype.card J-1))
+    (he : 0 < ε) (restrict : Bool) :
+    let T := supportTensor (manyDiagonalWords I J)
+    let a := primeProfile m s (Fintype.card I) ε
+    tensorMinimum T (CPBound R) m ε restrict = a ∧ tensorMinimum T (EveryCut R) m ε restrict = a := by
+  have hcard : (m/2)^2 ≤ 2*Fintype.card (ManyParts J) := by rwa [many_parts_card]
+  have h := prime_profile_half (ε := ε) (manyDiagonalWords I J) manyPartCut (many_part_separates I)
     (many_part_independent I) hn hs hr hm hm5 hcard
   exact ⟨h _ (fun _ hp => hp) (fun _ hp _ => cp_every_cut hp _) he restrict,
     h _ (fun _ hp => cp_every_cut hp) (fun _ hp _ => hp _) he restrict⟩
