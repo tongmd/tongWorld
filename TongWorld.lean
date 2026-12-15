@@ -210,6 +210,16 @@ import TongWorld.SignedTournamentWindow
 import TongWorld.TournamentTV
 import TongWorld.MovingWindow
 import TongWorld.BurnsideDrift
+import TongWorld.MarkedEnumeration
+import TongWorld.TrimerIdentity
+import TongWorld.DistinctGrid
+import TongWorld.MarkedTransfer
+import TongWorld.MarkedProcess
+import TongWorld.IntervalGrid
+import TongWorld.MarkedIntervals
+import TongWorld.PoissonIntervals
+import TongWorld.PoissonCoefficients
+import TongWorld.IntervalProbabilities
 
 -- Finite configuration laws and observer estimates.
 import TongWorld.LawSelectionExtension
@@ -219,6 +229,21 @@ import TongWorld.ObserverExtension
 import TongWorld.RecordMerge
 import TongWorld.RecordTest
 import TongWorld.LocalLatticeClock
+import TongWorld.LazyOrbit
+import TongWorld.LazyOrbitMixing
+import TongWorld.PairOrbitWalk
+import TongWorld.LazyRecordTest
+import TongWorld.WalkRejection
+import TongWorld.WalkProtocol
+import TongWorld.ReachableSelection
+import TongWorld.SelectedKernels
+import TongWorld.LatticeNormal
+import TongWorld.LatticeBoxes
+import TongWorld.KernelResidues
+import TongWorld.KernelIncidence
+import TongWorld.ShortRelations
+import TongWorld.SelectedGeometry
+import TongWorld.ContinuumBall
 import TongWorld.RecordQuotient
 
 -- Arithmetic tensor geometry and endpoint records.
@@ -237,5 +262,15 @@ import TongWorld.PrecisionLower
 import TongWorld.CyclicDecoder
 import TongWorld.CyclicEnergy
 import TongWorld.CyclicPrecision
+import TongWorld.CyclicRadix
+import TongWorld.ResidualMinor
+import TongWorld.ResidualVolume
+import TongWorld.ToleranceLower
+import TongWorld.CyclicTolerance
+import TongWorld.IntegralOuter
+import TongWorld.ResidueCapacity
+import TongWorld.UniversalPacking
+import TongWorld.UniversalPrecision
+import TongWorld.CyclicGrid
 import TongWorld.InverseCuts
 import TongWorld.JointCuts

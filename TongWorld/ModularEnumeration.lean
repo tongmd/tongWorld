@@ -149,9 +149,9 @@ private theorem triangle_card_strong_three {u : TournamentWorld 3} (hu : u ∈ s
 residual observable is indexed by the size of the deleted block. -/
 private theorem source_observable (hk : 0 < k) (f : TournamentWorld k → ℝ)
     (a : ∀ s, TournamentWorld s → ℝ) (b : ∀ s, TournamentWorld (k-s) → ℝ)
-    (hmul : ∀ s ∈ Finset.Icc 1 k, ∀ (e : Fin s ⊕ Fin (k-s) ≃ Fin k)
+    (hmul : ∀ s ∈ Finset.Icc 1 k, ∀ (S : Finset (Fin k)) (hS : S.card = s)
       (u : TournamentWorld s) (v : TournamentWorld (k-s)), u ∈ strongWorlds s →
-      f (sourceJoin e u v) = a s u * b s v) :
+      f (sourceJoin (sourceLabels S hS) u v) = a s u * b s v) :
     (∑ w, f w) / k.factorial = ∑ s ∈ Finset.Icc 1 k,
       ((∑ w ∈ strongWorlds s, a s w) / s.factorial) *
       ((∑ w, b s w) / (k-s).factorial) := by
@@ -164,7 +164,8 @@ private theorem source_observable (hk : 0 < k) (f : TournamentWorld k → ℝ)
       (u : {u : TournamentWorld s.val // ∀ i j, SameSCC (tournamentEdge u) i j})
       (v : TournamentWorld (k-s.val)) :
       f (sourceCompose ⟨s,S,u,v⟩) = a s.val u.val * b s.val v :=
-    hmul s.val s.property _ u.val v (Finset.mem_filter.mpr ⟨Finset.mem_univ _, u.property⟩)
+    hmul s.val s.property S.val S.property u.val v
+      (Finset.mem_filter.mpr ⟨Finset.mem_univ _, u.property⟩)
   change (∑ d : {S : Finset (Fin k) // S.card = s.val} ×
       {u : TournamentWorld s.val // ∀ i j, SameSCC (tournamentEdge u) i j} ×
       TournamentWorld (k-s.val), f (sourceCompose ⟨s,d⟩)) / k.factorial = _
@@ -184,7 +185,8 @@ private theorem source_observable (hk : 0 < k) (f : TournamentWorld k → ℝ)
   field_simp
   ring
 
-private def modPart (f : ∀ k, TournamentWorld k → ℝ) (k m : ℕ) : ℝ :=
+/-- Sum of weights on a modular class, divided by the number of labellings. -/
+def modPart (f : ∀ k, TournamentWorld k → ℝ) (k m : ℕ) : ℝ :=
   (∑ w ∈ Finset.univ.filter (fun w : TournamentWorld k =>
     ModularTournament (tournamentEdge w) m), f k w) / k.factorial
 
@@ -194,14 +196,14 @@ private def modSource (f : ∀ k, TournamentWorld k → ℝ) (m s : ℕ) (w : To
 private def modTest (f : ∀ k, TournamentWorld k → ℝ) (m : ℕ) (w : TournamentWorld k) : ℝ :=
   if ModularTournament (tournamentEdge w) m then f k w else 0
 
-private theorem modPart_join (f : ∀ k, TournamentWorld k → ℝ)
-    (hs : 0 < s) (m : ℕ) (e : Fin s ⊕ Fin r ≃ Fin k)
-    (u : TournamentWorld s) (v : TournamentWorld r) (hu : u ∈ strongWorlds s)
-    (hmul : f k (sourceJoin e u v) = f s u * f r v) :
-    modTest f m (sourceJoin e u v) =
-      modSource f m s u * modTest f (if s = 1 then m else m-1) v := by
-  unfold modTest modSource
-  rw [sourceJoin_modular_iff, hmul]
+/-- Removing the first component preserves the triangle count for a singleton
+and reduces it by one for a trimer. These are the only modular possibilities. -/
+theorem modular_source_iff (hs : 0 < s) (m : ℕ) (e : Fin s ⊕ Fin r ≃ Fin k)
+    (u : TournamentWorld s) (v : TournamentWorld r) (hu : u ∈ strongWorlds s) :
+    ModularTournament (tournamentEdge (sourceJoin e u v)) m ↔
+      (s = 1 ∨ s = 3 ∧ 0 < m) ∧
+      ModularTournament (tournamentEdge v) (if s = 1 then m else m-1) := by
+  rw [sourceJoin_modular_iff]
   by_cases h : s = 1
   · subst s
     have hu' := small_tournament_modular (E := tournamentEdge u) (by decide) u.property
@@ -211,7 +213,7 @@ private theorem modPart_join (f : ∀ k, TournamentWorld k → ℝ)
       fun m => ⟨fun h => ⟨h.2.1, h.2.1.symm ▸ h⟩, fun ⟨h,hm⟩ => h ▸ hm⟩
     simp only [if_true, true_or, hu', true_and]
     rw [hv m]
-    simp [triangle_card_lt_three (s := 1) (by decide), mul_ite]
+    simp [triangle_card_lt_three (s := 1) (by decide)]
   by_cases h3 : s = 3
   · subst s
     have hu' := small_tournament_modular (E := tournamentEdge u) le_rfl u.property
@@ -226,30 +228,34 @@ private theorem modPart_join (f : ∀ k, TournamentWorld k → ℝ)
         exact ⟨by omega, by rwa [hc]⟩
     simp only [hu', true_and]
     simp only [triangle_card_strong_three hu, hiff, h, false_or, if_false]
-    by_cases hm : 0 < m <;> simp [hm, mul_ite]
   · have hbad : ¬ModularTournament (tournamentEdge u) (directedTriangles (tournamentEdge u)).card :=
       fun ht => h3 ((strong_modular_sizes hs hu ht).resolve_left h)
     simp [hbad,h,h3]
 
-private theorem modPart_recurrence (f : ∀ k, TournamentWorld k → ℝ)
+/-- The two source weights and the residual observable may depend on different
+functions. This allows a change of coordinates after the source is removed. -/
+theorem modPart_recurrence (f left right : ∀ k, TournamentWorld k → ℝ)
     (z : ℝ) (hk : 0 < k)
-    (h1 : (∑ w ∈ strongWorlds 1, f 1 w) / (1 : ℕ).factorial = 1)
-    (h3 : 3 ≤ k → (∑ w ∈ strongWorlds 3, f 3 w) / (3 : ℕ).factorial = z)
-    (hmul : ∀ s ∈ Finset.Icc 1 k, ∀ (e : Fin s ⊕ Fin (k-s) ≃ Fin k)
-      (u : TournamentWorld s) (v : TournamentWorld (k-s)),
-      f k (sourceJoin e u v) = f s u * f (k-s) v) (m : ℕ) :
-    modPart f k m = modPart f (k-1) m +
-      if 3 ≤ k ∧ 0 < m then z * modPart f (k-3) (m-1) else 0 := by
-  let a := modSource f m
-  let b := fun s => @modTest (k-s) f (if s = 1 then m else m-1)
+    (h1 : (∑ w ∈ strongWorlds 1, left 1 w) / (1 : ℕ).factorial = 1)
+    (h3 : 3 ≤ k → (∑ w ∈ strongWorlds 3, left 3 w) / (3 : ℕ).factorial = z)
+    (hmul : ∀ s ∈ Finset.Icc 1 k, ∀ (S : Finset (Fin k)) (hS : S.card = s)
+      (u : TournamentWorld s) (v : TournamentWorld (k-s)), u ∈ strongWorlds s →
+      f k (sourceJoin (sourceLabels S hS) u v) = left s u * right (k-s) v) (m : ℕ) :
+    modPart f k m = modPart right (k-1) m +
+      if 3 ≤ k ∧ 0 < m then z * modPart right (k-3) (m-1) else 0 := by
+  let a := modSource left m
+  let b := fun s => @modTest (k-s) right (if s = 1 then m else m-1)
   let F := fun s => ((∑ w ∈ strongWorlds s, a s w) / s.factorial) *
       ((∑ w, b s w) / (k-s).factorial)
   have hrec : modPart f k m = ∑ s ∈ Finset.Icc 1 k, F s := by
     unfold modPart
     rw [Finset.sum_filter]
-    exact source_observable hk (modTest f m) a b (fun s hs e u v hu =>
-      modPart_join f (Finset.mem_Icc.mp hs).1 m e u v hu (hmul s hs e u v))
-  have hleft : F 1 = modPart f (k-1) m := by
+    apply source_observable hk (modTest f m) a b
+    intro s hs S hS u v hu
+    unfold a b modTest modSource
+    rw [modular_source_iff (Finset.mem_Icc.mp hs).1 m _ u v hu, hmul s hs S hS u v hu]
+    by_cases ha : s = 1 ∨ s = 3 ∧ 0 < m <;> simp [ha, mul_ite]
+  have hleft : F 1 = modPart right (k-1) m := by
     simp only [F, a, modSource, true_or, if_true, h1, one_mul, b, modTest, modPart, Finset.sum_filter]
   have hzero (s : ℕ) (h : s ≠ 1) (h' : ¬(s = 3 ∧ 0 < m)) : F s = 0 := by
     simp [F, a, modSource, h, h']
@@ -310,8 +316,9 @@ theorem weighted_modular_enumeration {n : ℕ} (f : ∀ k, TournamentWorld k →
         rwa [triangle_card_lt_three (by decide) w] at ht
       simp [modPart, hall, h0]
     have hpos : 0 < k := by omega
-    rw [modPart_recurrence f z hpos (h1 (by omega)) (fun h => h3 (h.trans hkn))
-      (hmul k hpos hkn), ih (k-1) (by omega) (by omega)]
+    rw [modPart_recurrence f f f z hpos (h1 (by omega)) (fun h => h3 (h.trans hkn))
+      (fun s hs S hS u v _ => hmul k hpos hkn s hs (sourceLabels S hS) u v),
+      ih (k-1) (by omega) (by omega)]
     cases j with
     | zero => simp
     | succ j =>

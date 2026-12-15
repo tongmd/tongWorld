@@ -97,34 +97,43 @@ private theorem tournament_prior_bound (n : ℕ) :
       (by linarith [Real.add_one_le_exp 1]) _
     _ = _ := by rw [← Real.exp_nat_mul]; simp [pow_two]
 
-/-- Any event whose clean class partition has a continuous limit can be
-conditioned on genuine positive records. The total clean limit is derived
-from the critical window theorem on the full tournament sample space. -/
-theorem noisy_tournament_event_limit (κ a b : ℕ → ℝ)
+/-- A bounded test can see all labels and all positions in the tournament. -/
+def weightedObservation (κ : ℕ → ℝ) (t : ℝ)
+    (H : ∀ n, TournamentWorld n → ℝ) (n : ℕ) : ℝ :=
+  (∑ w, H n w * tournamentWeight n (groupCriticalEpisodes (κ n) t n) (κ n) n w) /
+    n.factorial
+
+def noisyObservation (κ a b : ℕ → ℝ) (t : ℝ)
+    (H : ∀ n, TournamentWorld n → ℝ) (n : ℕ) : ℝ :=
+  let N := groupCriticalEpisodes ((1 - b n / a n) * κ n) t n
+  (∑ w, H n w * positiveTournamentWeight (κ n) (a n) (b n) N w) /
+    ∑ w : TournamentWorld n, positiveTournamentWeight (κ n) (a n) (b n) N w
+
+/-- Transfer a bounded observable with a continuous limiting partition
+function to the actual positive-record experiment. -/
+theorem noisy_tournament_observation_limit (κ a b : ℕ → ℝ)
     (hκ : ∀ n, 0 < κ n) (hu : ∀ n, κ n ≤ 1) (hb : ∀ n, b n ∈ Ico 0 (a n))
-    (P : ∀ n, TournamentWorld n → Prop) {Y : ℝ → ℝ} (hY : Continuous Y)
-    (hclass : ∀ t, Tendsto (eventPartition κ t P) atTop (nhds (Y t))) (t : ℝ) :
-    Tendsto (noisyTournamentPosterior κ a b t P) atTop
+    (H : ∀ n, TournamentWorld n → ℝ) (hH : ∀ n w, H n w ∈ Icc (0:ℝ) 1)
+    {Y : ℝ → ℝ} (hY : Continuous Y)
+    (hclass : ∀ t, Tendsto (weightedObservation κ t H) atTop (nhds (Y t))) (t : ℝ) :
+    Tendsto (noisyObservation κ a b t H) atTop
       (nhds (Y t / Real.exp (Real.exp (-t) / 3))) := by
   let F (n) (w : TournamentWorld n) := ambientAlphaScore n (κ n) (tournamentEdge w)
   let W (n) (_ : TournamentWorld n) := (1 : ℝ) / n.factorial
-  let V (n) (w : TournamentWorld n) := if P n w then W n w else 0
+  let V (n) (w : TournamentWorld n) := H n w * W n w
   let Z (s : ℝ) := Real.exp (Real.exp (-s) / 3)
   have hV (n w) : V n w ∈ Icc 0 (W n w) := by
     have hnn : 0 ≤ W n w := by dsimp [W]; positivity
-    dsimp only [V]
-    split_ifs
-    · exact ⟨hnn, le_rfl⟩
-    · exact ⟨le_rfl, hnn⟩
+    exact ⟨mul_nonneg (hH n w).1 hnn, mul_le_of_le_one_left hnn (hH n w).2⟩
   have hF (n w) : F n w ∈ Icc 0 1 := by
     obtain ⟨hpos, hle⟩ := tournament_score_mem_Ioc ⟨(hκ n).le, hu n⟩ w
     exact ⟨hpos.le, hle⟩
   have hc (s : ℝ) : Tendsto (fun n => ∑ w, V n w * F n w ^ groupCriticalEpisodes (κ n) s n)
       atTop (nhds (Y s)) := by
     refine (hclass s).congr fun n => ?_
-    simp only [eventPartition, tournamentWeight, F, V, W, ite_mul, zero_mul,
-      ← Finset.sum_filter, ← Finset.mul_sum]
-    rw [one_div, div_eq_mul_inv, mul_comm]
+    simp only [weightedObservation, tournamentWeight, F, V, W, Finset.sum_div]
+    refine Finset.sum_congr rfl fun _ _ => ?_
+    ring
   have ht (s : ℝ) : Tendsto (fun n => ∑ w, W n w * F n w ^ groupCriticalEpisodes (κ n) s n)
       atTop (nhds (Z s)) := by
     refine (criticalPartition_limit κ hκ hu s).congr fun n => ?_
@@ -134,9 +143,37 @@ theorem noisy_tournament_event_limit (κ a b : ℕ → ℝ)
   have h := fallible_record_posterior_limit hV tournament_prior_bound hF
     (fun n => ⟨hκ n, hu n⟩) hb hY hZ hc ht t (Real.exp_pos _)
   refine h.congr fun n => ?_
-  simp only [noisyTournamentPosterior, positiveTournamentPosterior, positiveTournamentWeight,
-    F, V, W, ite_mul, zero_mul, ← Finset.sum_filter, ← Finset.mul_sum]
-  exact mul_div_mul_left _ _ (by positivity : (1 : ℝ) / n.factorial ≠ 0)
+  simp only [noisyObservation, positiveTournamentWeight, V, W]
+  rw [show (∑ w, H n w * (1 / (n.factorial : ℝ)) *
+      (a n * F n w + b n * (1 - F n w)) ^
+        groupCriticalEpisodes ((1 - b n / a n) * κ n) t n) =
+      (1 / (n.factorial : ℝ)) * ∑ w, H n w *
+        (a n * F n w + b n * (1 - F n w)) ^
+          groupCriticalEpisodes ((1 - b n / a n) * κ n) t n by
+        rw [Finset.mul_sum]; exact Finset.sum_congr rfl (fun _ _ => by ring)]
+  rw [← Finset.mul_sum, mul_div_mul_left _ _ (by positivity : (1 : ℝ) / n.factorial ≠ 0)]
+
+/-- Any event whose clean class partition has a continuous limit can be
+conditioned on genuine positive records. The total clean limit is derived
+from the critical window theorem on the full tournament sample space. -/
+theorem noisy_tournament_event_limit (κ a b : ℕ → ℝ)
+    (hκ : ∀ n, 0 < κ n) (hu : ∀ n, κ n ≤ 1) (hb : ∀ n, b n ∈ Ico 0 (a n))
+    (P : ∀ n, TournamentWorld n → Prop) {Y : ℝ → ℝ} (hY : Continuous Y)
+    (hclass : ∀ t, Tendsto (eventPartition κ t P) atTop (nhds (Y t))) (t : ℝ) :
+    Tendsto (noisyTournamentPosterior κ a b t P) atTop
+      (nhds (Y t / Real.exp (Real.exp (-t) / 3))) := by
+  let H (n) (w : TournamentWorld n) := if P n w then (1:ℝ) else 0
+  have hH (n w) : H n w ∈ Icc (0:ℝ) 1 := by
+    unfold H
+    split_ifs <;> simp
+  have hobs (s : ℝ) : weightedObservation κ s H = eventPartition κ s P := by
+    funext n
+    simp [weightedObservation, H, eventPartition, Finset.sum_filter]
+  have h := noisy_tournament_observation_limit κ a b hκ hu hb H hH hY
+    (fun s => hobs s ▸ hclass s) t
+  refine h.congr fun n => ?_
+  simp [noisyObservation, noisyTournamentPosterior, positiveTournamentPosterior,
+    H, Finset.sum_filter]
 
 /-- Fallible observations preserve the modular mass, each fixed trimer class,
 and the acyclic mass at the contrast-adjusted episode count. -/

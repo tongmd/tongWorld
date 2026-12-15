@@ -48,7 +48,8 @@ Section~\ref{sec:equations} gives examples of these weights from constraints on 
 Let \(\HC_m\) consist of tournaments with exactly \(m\) directed triangles, all pairwise
 vertex-disjoint. Put \(\HC=\bigcup_{m\ge0}\HC_m\). Acyclicity is the event
 \(\DAG=\HC_0\). For every \(G\), let \(C_3(G)\) count its strongly connected
-components with exactly three vertices.
+components with exactly three vertices. Theorem~\ref{thm:intervals} gives the joint
+Poisson limit for counts in disjoint intervals of the component order.
 
 \begin{theorem}\label{thm:main}
 Take any sequence \(0<\kappa_n\le 1\) and fix \(t\in\mathbb R\). With natural
@@ -293,9 +294,11 @@ The likelihood of \(N\) positive records is
 \]
 The normalizing sum is positive. The common factor \(u_n^N\) cancels. In the
 separate case \(v_n=u_n>0\) the posterior is uniform for every \(N\).
+The normalized weights remain defined for any \(0\le v_n<u_n\).
+Interpreting \(u_n,v_n\) as probabilities also requires \(u_n\le1\).
 
 \begin{theorem}\label{thm:noisy}
-For \(0<\kappa_n\le1\) and \(0<\rho_n\le1\) as above, take
+For \(0<\kappa_n\le1\), \(0\le v_n<u_n\), and \(\rho_n=1-v_n/u_n\), take
 \(N=N_n(t;\rho_n\kappa_n)\) with \(t\) fixed. Under the positive-record
 posterior all the limits in Theorem~\ref{thm:main} hold with the same
 \(\mu=e^{-t}/3\). Both \(\rho_n\) and \(\kappa_n\) may tend to zero.
@@ -334,6 +337,265 @@ mass and apply the overlap argument to obtain Theorem~\ref{thm:noisy}.
 \lean{FallibleRecords}{\decl{positive_record_ratio}, \decl{fallible_power_comparison}, \decl{fallible_record_partition_limit_varying}, \decl{fallible_record_posterior_limit}}
 \lean{NoisyTournamentWindow}{\decl{positive_tournament_mass_pos}, \decl{positive_tournament_equal_record_prior}, \decl{noisy_tournament_event_limit}, \decl{noisy_tournament_poisson_limits}}
 \lean{TournamentTV}{\decl{noisy_tournament_count_tv}, \decl{noisy_tournament_trimer_count_tv}}
+\end{sources}
+
+\newpage
+\section{Trimer locations}\label{sec:positions}
+Counts on disjoint intervals of the component order approach independent
+Poisson laws. Each mean is proportional to the interval length. Call a component of
+size three a trimer. To locate the trimers, repeatedly remove the source
+component as in Section~\ref{sec:renewal}. Let \(D=D(G)\) be the number
+of components and \(d_0,\ldots,d_{D-1}\) their sizes in removal order.
+The set of trimer ranks and their locations are
+\[
+ I(G)=\{i\mid 0\le i<D,\ d_i=3\},\qquad x_i=\frac{i+1}{D}\quad (i\in I(G)).
+\]
+Every component contributes to \(D\) and advances the rank by one.
+This definition applies to all labelled tournaments, including those with
+components larger than three. Since no path from the remainder can
+return to the source, removal preserves every remaining strong component.
+Thus \(|I(G)|=C_3(G)\) on the entire sample space.
+
+Write \(\Prob_n^+\) for the normalized positive-record weights of
+Section~\ref{sec:records} and \(\Expect_n^+\) for the corresponding expectation.
+Throughout the position results take
+\[
+ 0<\kappa_n\le1,\quad 0\le v_n<u_n,\quad
+ \rho_n=1-v_n/u_n,\quad N=N_n(t;\rho_n\kappa_n)
+\]
+with fixed \(t\in\mathbb R\) and \(\mu=e^{-t}/3\).
+The choice \(u_n=1,\ v_n=0\) gives the clean law of Theorem~\ref{thm:main}.
+
+\begin{theorem}\label{thm:marks}
+For each \(D\ge1\), let \(0\le f_D(i)\le1\) for \(0\le i<D\).
+If \(D^{-1}\sum_{i=0}^{D-1}f_D(i)\to a\) as \(D\to\infty\), then
+\begin{equation}\label{eq:positions}
+ \Expect_n^+ H_f(G)\longrightarrow \exp\{\mu(a-1)\},
+ \qquad H_f(G)=\prod_{i\in I(G)}f_{D(G)}(i).
+\end{equation}
+For every continuous \(g\colon\mathbb R\to\mathbb R\) nonnegative on \([0,1]\),
+the Laplace functional satisfies
+\[
+ \Expect_n^+\!\left[\prod_{i\in I(G)}e^{-g(x_i)}\right]
+ \longrightarrow
+ \exp\!\left\{\mu\left(\int_0^1 e^{-g(x)}\,dx-1\right)\right\}.
+\]
+\end{theorem}
+
+On \(\HC_m\), the source decomposition gives \(m\) trimers and
+\(n-3m\) singletons. The denominator \(D=n-2m\) is therefore fixed in
+this class, and \(I(G)\) is an \(m\)-subset of \(\{0,\ldots,D-1\}\).
+The key step is to count the labelled tournaments for each such subset.
+
+\begin{sources}
+\lean{MarkedEnumeration}{\decl{componentSizes}, \decl{componentSizes_sourceCompose}, \decl{componentSizes_modular}, \decl{trimerRanks}, \decl{trimerRanks_card}, \decl{trimerRanks_modular}}
+\lean{TrimerIdentity}{\decl{componentSizes_countP}, \decl{componentSizes_length_eq_sccCount}, \decl{componentSizes_count_three}, \decl{trimerRanks_card_eq_trimerCount}}
+\lean{MarkedProcess}{\decl{positionTest}, \decl{positionTest_mem}, \decl{noisy_position_limit}, \decl{trimer_laplace_limit}}
+\end{sources}
+
+\newpage
+\section{Placement averages}\label{sec:placements}
+Each placement of \(m\) trimers on \(\HC_m\) has the same clean weight.
+Let \(N_0=N_n(t;\kappa_n)\), \(z_n=(1-\kappa_n/n^3)^{N_0}/3\) and
+\(D=n-2m\) for \(3m\le n\). For any real marks \(f(i)\) put
+\[
+ E_{D,m}(f)=
+ \sum_{\substack{S\subseteq\{0,\ldots,D-1\}\\ |S|=m}}\ \prod_{i\in S}f(i).
+\]
+The marked form of \eqref{eq:class} is
+\begin{equation}\label{eq:marked}
+ \frac1{n!}\sum_{G\in\HC_m}F_{\kappa_n}(G)^{N_0}
+       \prod_{i\in I(G)} f(i)=z_n^m E_{D,m}(f).
+\end{equation}
+To see this, keep the ambient size \(n\) fixed in the source decomposition.
+A singleton contributes \(1\) and a trimer contributes \(z_n f(0)\).
+Either removal shifts the remaining marks to \(f'(i)=f(i+1)\).
+Splitting the subsets according to membership of rank zero gives the same
+recursion for the right side, because
+\[
+ E_{D,m}(f)=E_{D-1,m}(f')+f(0)E_{D-1,m-1}(f') \qquad (D,m\ge1).
+\]
+The empty placement has product one and infeasible classes have zero mass.
+With \(f=\mathbf 1_S\) for a fixed admissible \(S\), only \(I(G)=S\)
+contributes, giving mass \(z_n^m\). With unit tournament weights, the same
+recursion replaces \(z_n\) by \(1/3\), giving \(n!/3^m\) labelled tournaments
+per placement.
+
+For the rows of Theorem~\ref{thm:marks}, set \(A_D=\sum_{i<D}f_D(i)\)
+and abbreviate \(E_k=E_{D,k}(f_D)\). Adding an unused rank \(j\) to \(S\) counts
+the enlarged set once for each choice of its distinguished member \(j\). Thus
+\[
+ (k+1)E_{k+1}=\sum_{\substack{S\subseteq\{0,\ldots,D-1\}\\ |S|=k}}
+ \left(\prod_{i\in S}f_D(i)\right)\sum_{\substack{j<D\\j\notin S}}f_D(j).
+\]
+The excluded marks sum to at most \(k\), so
+\[
+ E_k(A_D-k)\le(k+1)E_{k+1}\le E_k A_D .
+\]
+Divide by \(D\binom Dk\) for \(D>k\). The middle term becomes
+\((1-k/D)E_{k+1}/\binom D{k+1}\). Starting from \(E_0=1\), induction gives
+\(E_m/\binom Dm\to a^m\) for every fixed \(m\).
+
+\begin{sources}
+\lean{SourceDecomposition}{\decl{sourceDecomposition}}
+\lean{MarkedEnumeration}{\decl{markedProduct_cons}, \decl{markedProduct_eq_prod}, \decl{weighted_marked_modular_enumeration}, \decl{marked_modularClass_partition}, \decl{modular_placement_enumeration}, \decl{modular_placement_partition}}
+\lean{DistinctGrid}{\decl{distinctGrid_limit}}
+\end{sources}
+
+\newpage
+\section{Marked observations}\label{sec:marked}
+With \(m\) fixed, put \(D=n-2m\) and take \(f=f_D\) in \eqref{eq:marked}.
+The marked mass of \(\HC_m\) factors as the unmarked class mass from
+Section~\ref{sec:poisson} times the placement average. Thus
+\[
+ \frac1{n!}\sum_{G\in\HC_m}F_{\kappa_n}(G)^{N_0}H_f(G)
+ =\binom Dm z_n^m\,\frac{E_{D,m}(f_D)}{\binom Dm}
+ \longrightarrow \frac{\mu^m}{m!}a^m .
+\]
+
+The full clean mass with the mark \(H_f\) therefore satisfies
+\[
+ \frac1{n!}\sum_{G\in\TT_n}F_{\kappa_n}(G)^{N_0}H_f(G)
+ \longrightarrow \sum_{m\ge0}\frac{(\mu a)^m}{m!}=e^{\mu a}.
+\]
+For the lower bound, sum over finitely many classes before letting the
+cutoff grow. Applying the same bound to \(1-H_f\) gives lower limit
+at least \(e^\mu-e^{\mu a}\) for the complementary mass. The full unmarked
+mass tends to \(e^\mu\), proving the upper bound.
+
+Let \(R_n(r,s;H_f)\) denote the sum from Section~\ref{sec:records} with
+each term multiplied by \(H_f(G)\). Because \(0\le H_f\le1\), the same
+comparison gives, for each fixed \(\delta>0\) and all sufficiently large \(n\),
+\[
+ R_n(1,t+\delta;H_f)-e^{-n}\le R_n(\rho_n,t;H_f)
+ \le R_n(1,t-\delta;H_f)+e^{-n}.
+\]
+The clean limits \(e^{\mu a}\) and \(e^\mu\) vary continuously with \(t\).
+Letting \(\delta\) decrease to zero and dividing the marked mass by the
+full mass gives \eqref{eq:positions} under \(\Prob_n^+\).
+
+For a continuous \(h\colon\mathbb R\to\mathbb R\),
+\[
+ \frac1D\sum_{i=0}^{D-1} h((i+1)/D)\longrightarrow\int_0^1 h(x)\,dx .
+\]
+Uniform continuity on \([0,1]\) bounds the error on each interval by its
+length times the maximum oscillation over distances at most \(1/D\).
+Taking \(h(x)=e^{-g(x)}\) proves the Laplace formula.
+
+\begin{sources}
+\lean{TournamentPosterior}{\decl{modularClass_limit}}
+\lean{TournamentWindow}{\decl{criticalPartition_limit}}
+\lean{MarkedTransfer}{\decl{marked_class_transfer}, \decl{marked_exp_series}}
+\lean{NoisyTournamentWindow}{\decl{weightedObservation}, \decl{noisyObservation}, \decl{noisy_tournament_observation_limit}}
+\lean{MarkedProcess}{\decl{marked_class_limit}, \decl{marked_partition_limit}, \decl{noisy_position_limit}, \decl{trimer_laplace_limit}}
+\lean{DistinctGrid}{\decl{rightGrid_limit}, \decl{continuous_distinctGrid_limit}}
+\end{sources}
+
+\newpage
+\section{Interval counts}\label{sec:intervals}
+Let \(J\) be finite and fix pairwise disjoint intervals
+\(B_j=(l_j,r_j]\) with \(0\le l_j\le r_j\le1\). Set
+\[
+ X_j(G)=|\{i\in I(G)\mid x_i\in B_j\}|,\qquad
+ \mu_j=\mu(r_j-l_j),\qquad X=(X_j)_{j\in J}.
+\]
+
+\begin{theorem}\label{thm:intervals}
+Under the assumptions of Section~\ref{sec:positions}, every
+\(m\in\mathbb N^J\) satisfies
+\[
+ P_n(m)=\Prob_n^+(X=m)\longrightarrow
+ Q(m)=\prod_{j\in J}e^{-\mu_j}\frac{\mu_j^{m_j}}{m_j!}.
+\]
+The joint laws converge in total variation,
+\[
+ d_{\TV}(P_n,Q)=\frac12\sum_{m\in\mathbb N^J}|P_n(m)-Q(m)|\longrightarrow0 .
+\]
+\end{theorem}
+
+To compute the joint probability generating function, take \(s_j\in[0,1]\).
+At a point \(x\) the mark is \(s_j\) if \(x\in B_j\), and one outside
+the union. More precisely, put
+\[
+ h(x)=\prod_{j:\,x\in B_j}s_j
+     =1+\sum_{j\in J}(s_j-1)\mathbf 1_{B_j}(x),\qquad
+ f_D(i)=h((i+1)/D).
+\]
+Disjointness gives the sum representation. Reordering the factors in
+the product gives \(H_f(G)=\prod_j s_j^{X_j(G)}\).
+
+For \(0\le x\le1\), exactly \(\lfloor Dx\rfloor\) of the grid points
+\(1/D,\ldots,D/D\) are at most \(x\). Subtracting the counts at the two
+ends of \(B_j\) includes its right endpoint and excludes its left endpoint.
+The resulting mean satisfies
+\[
+ \frac1D\sum_{i<D} f_D(i)
+ =1+\sum_{j\in J}(s_j-1)\frac{\lfloor Dr_j\rfloor-\lfloor Dl_j\rfloor}{D}
+ \longrightarrow 1+\sum_{j\in J}(s_j-1)(r_j-l_j).
+\]
+Equation~\eqref{eq:positions} now yields
+\begin{equation}\label{eq:joint-pgf}
+ \Expect_n^+\!\left[\prod_{j\in J}s_j^{X_j}\right]
+ \longrightarrow \prod_{j\in J}\exp\{\mu_j(s_j-1)\}.
+\end{equation}
+
+\begin{sources}
+\lean{IntervalGrid}{\decl{intervalMark}, \decl{intervalMark_mem}, \decl{intervalGrid_limit}, \decl{interval_distinctGrid_limit}}
+\lean{MarkedIntervals}{\decl{trimerIntervalCount}, \decl{markedProduct_intervals}}
+\lean{PoissonIntervals}{\decl{trimer_interval_pgf}}
+\lean{IntervalProbabilities}{\decl{trimerIntervalEvent}, \decl{trimer_interval_probability}, \decl{trimer_interval_tv}}
+\end{sources}
+
+\newpage
+\section{Joint probabilities}\label{sec:coefficients}
+To recover the individual probabilities in Theorem~\ref{thm:intervals},
+we extract one coefficient at a time. Suppose
+\(F_n(s)=\sum_{i\ge0}p_{n,i}s^i\), with \(p_{n,i}\ge0\) and
+\(\sum_i p_{n,i}\le1\). Suppose also that \(F_n(s)\to F(s)=\sum_i q_i s^i\)
+on \([0,1]\), with \(q_i\ge0\). At \(s=1\) we get \(\sum_i q_i\le1\).
+For \(0<s\le1\),
+\[
+ p_{n,k}\le
+ \frac{F_n(s)-\sum_{i<k}p_{n,i}s^i}{s^k}
+ \le p_{n,k}+s .
+\]
+Each term of higher degree contributes at most \(s p_{n,i}\).
+The same bounds hold for \(F\) and \(q\). If all lower coefficients
+converge, the middle expression converges for fixed \(s\).
+Letting \(s\) decrease to zero gives \(p_{n,k}\to q_k\) by induction
+starting with \(k=0\).
+
+Fix the remaining arguments in \eqref{eq:joint-pgf}. Their powers multiply
+the posterior weights by factors in \([0,1]\), so the preceding estimate
+applies to the chosen coordinate \(j\). Its coefficient of degree \(m_j\)
+inserts the indicator of \(X_j=m_j\) into the expectation. On the right,
+the exponential series gives
+\[
+ e^{\mu_j(s_j-1)}
+ =\sum_{k\ge0}e^{-\mu_j}\frac{\mu_j^k}{k!}s_j^k .
+\]
+For example, after extracting the coefficient in coordinate \(j\), the
+remaining function on the left is
+\[
+ \Expect_n^+\!\left[\mathbf 1_{\{X_j=m_j\}}
+          \prod_{i\in J\setminus\{j\}}s_i^{X_i}\right].
+\]
+The indicator keeps the weights nonnegative with total at most one.
+The other arguments are arbitrary, so the next extraction applies to
+this function. Repeating over \(J\) proves \(P_n(m)\to Q(m)\).
+
+Finally, summing \(Q\) over \(0\le m_j<L\) gives a product of partial
+sums, each tending to one. Every finite set of count vectors lies in some
+such box, so \(\sum_m Q(m)=1\). Each tournament gives exactly one vector,
+hence \(\sum_m P_n(m)=1\). Dominated convergence yields
+\[
+ d_{\TV}(P_n,Q)=1-\sum_m\min\{P_n(m),Q(m)\}\longrightarrow0
+\]
+with majorant \(Q\) for the overlap. This proves Theorem~\ref{thm:intervals}.
+
+\begin{sources}
+\lean{PoissonCoefficients}{\decl{pgf_coefficient_limit}, \decl{poissonCoefficient}, \decl{poissonCoefficient_nonneg}, \decl{poissonCoefficient_hasSum}, \decl{joint_poisson_coefficient_limit}}
+\lean{IntervalProbabilities}{\decl{poissonProduct_hasSum}, \decl{trimer_interval_probability}, \decl{trimer_interval_tv}}
 \end{sources}
 
 \newpage
@@ -377,7 +639,8 @@ The moving-offset result gives the shifted law
 \]
 
 \noindent
-This note covers the tournament window in \decl{paper/OrderSelection.tex}.
+This note treats the tournament window in \decl{paper/OrderSelection.tex}
+and the locations of three-vertex components at fixed offsets.
 AI tools assisted with the Lean proofs and the writing of this note.
 
 \begin{sources}

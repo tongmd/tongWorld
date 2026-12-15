@@ -92,9 +92,9 @@
         "stem": "OrderSelection",
         "code": 0,
         "pages": 31,
-        "pdf_sha256": "37a5bb09153350ce51f703d6813b2d776cae1d167b304484da1e6cdcedbec8ef",
+        "pdf_sha256": "cd9ba64405e94e95c5ec8c2d0054d18e1687dfceb79239591e5cbaccc5d7c469",
         "source_inputs": {
-          "OrderSelection.tex": "521203dbf72e8017ef5f08264b89d95e732633125b8d26b873c177ee490cbc19",
+          "OrderSelection.tex": "cea9c1551cfafe7efa86cbf7267ec4717966d2fb5934b4d34a31be07432db3ff",
           "figures/fig1_crystallization_mechanism.pdf": "8e15587c28689377a857f4713dface8a83e94890ecc550724cf4ea695e309c7a",
           "figures/fig2_statmech_eos_scaling.pdf": "1592d503cc5538bb3dcce9c44bc8127ab5b440ad9e9fa499935f9fff5717514b",
           "figures/fig3_cross_model_universality.pdf": "261c0701aaeb7560918e675ed494323eb18114d209e029f4aac379f89a466750",
@@ -136,11 +136,11 @@
       {
         "stem": "TournamentWindow",
         "source_inputs": {
-          "verified/TournamentWindow.tex": "2dc7ce5d21e6824f3cd8e42ee3951f9c6f06936d8b069c1ba8a57417bbff9832"
+          "verified/TournamentWindow.tex": "476eb7efa09a8fd01a03046eba1c6601573039e9394b694b3d2b27eb7691dea6"
         },
         "code": 0,
-        "pages": 7,
-        "pdf_sha256": "99799794dd7b9db6425d95d825dcaa4c3b31a6c829fde6d8c8697706ce2e9a98",
+        "pages": 12,
+        "pdf_sha256": "e69706a7ac1d9950c5ca6e413253b7768795fcf8de6b809d62ead558505cf4f4",
         "all_fonts_embedded": true,
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
@@ -149,11 +149,24 @@
       {
         "stem": "ArithmeticMerge",
         "source_inputs": {
-          "verified/ArithmeticMerge.tex": "3fce1d92c75b3b370cf9f9544582d17595b3e78db42492f410b4e30a02f84f2b"
+          "verified/ArithmeticMerge.tex": "7f3b401c4149eb853a89e3a65a939e962f70964b3dd00e4aedb6507701ba4e78"
         },
         "code": 0,
-        "pages": 6,
-        "pdf_sha256": "803b066b37dc89a1849030bc0b6679b64a0d637bf14c4bf725417693095db4a3",
+        "pages": 9,
+        "pdf_sha256": "bc7a703307d99b899b740650827080c1089731075bd983cd031e8ccaa7c5789b",
+        "all_fonts_embedded": true,
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "warnings": []
+      },
+      {
+        "stem": "RecordGeometry",
+        "source_inputs": {
+          "verified/RecordGeometry.tex": "83e87554185aaffe060bc70156856b52cfba6995534e66d3c606b375e9576258"
+        },
+        "code": 0,
+        "pages": 9,
+        "pdf_sha256": "050466418d8a2d7b708cc013383adf805fb85eab5e77b8186b9ea187b183f6d4",
         "all_fonts_embedded": true,
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
@@ -161,13 +174,13 @@
       }
     ]
   },
-  "updated_utc": "2026-12-15T12:22:02Z",
+  "updated_utc": "2026-12-15T13:02:42Z",
   "lean": {
     "status": "passed",
-    "public_theorems": 1870,
-    "modules": 226,
-    "kernel_theorems": 4955,
-    "safe_declarations": 6263,
+    "public_theorems": 2008,
+    "modules": 261,
+    "kernel_theorems": 5318,
+    "safe_declarations": 6691,
     "dependencies": 9,
     "toolchain": "leanprover/lean4:v4.19.0",
     "compiler": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
@@ -182,12 +195,12 @@
       "propext"
     ],
     "source_policy": "No authored axiom, unsafe declaration or proof placeholder detected by the project check.",
-    "source_manifest_sha256": "78d233dbcb6ede813bfbe161ade8ef0063326a89b7454f1cff82801950989cb9",
+    "source_manifest_sha256": "4629a4610bddc9d7c688fa5484b05ce7989c768f5b951358cbf049734b3e84fe",
     "evidence_sha256": {
-      "current-lean-build.log": "84506b63dd85e10d3b481ff453e90ff2863cc853a6af1780ab276bc099dc2d7a",
-      "current-proof-source-hashes.json": "78d233dbcb6ede813bfbe161ade8ef0063326a89b7454f1cff82801950989cb9",
-      "current-axioms.log": "8dc3e673efc43124cb88961fe187854b9059f6bfde3d3a43b38aa69ef5c2d1a6",
-      "current-kernel-audit.log": "545a00748c09e6ad3718e8fc3fe953ddac391e37b8fdef0557f53bddaa6a362f",
+      "current-lean-build.log": "b11b53ce0ebb019f767eaffc58f140de31751b39f2bd33eeb130655a28dd7587",
+      "current-proof-source-hashes.json": "4629a4610bddc9d7c688fa5484b05ce7989c768f5b951358cbf049734b3e84fe",
+      "current-axioms.log": "f74b406bbe67ec934f05c583438ff3533f8e7a3205b24950eba8538ac80b14eb",
+      "current-kernel-audit.log": "ad0f9c02086d7a2a2df00a3e7f2a689317a7b6451304c00578d67e1585b0b0ef",
       "current-dependency-integrity.json": "255ac509ba822f1f3497aeb85c88e82a2ef9b020e226ad5b7677c10cb8a4e0b2"
     },
     "commands": [

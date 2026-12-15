@@ -55,6 +55,7 @@ jobs:
             TongWorld.tex
             verified/ArithmeticMerge.tex
             verified/TournamentWindow.tex
+            verified/RecordGeometry.tex
       - uses: actions/upload-artifact@v4
         with:
           name: TongWorld-papers
@@ -66,6 +67,7 @@ jobs:
             build/latex-intermediates/TongWorld.pdf
             build/latex-intermediates/ArithmeticMerge.pdf
             build/latex-intermediates/TournamentWindow.pdf
+            build/latex-intermediates/RecordGeometry.pdf
   hierarchical-experiments:
     runs-on: ubuntu-latest
     steps:

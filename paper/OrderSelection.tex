@@ -522,7 +522,7 @@ Index vertices by ternary words of length $L$. Connect blocks within each parent
 For the plotted scale posterior, every quotient starts with a prescribed set of disjoint triples. Give each cyclic orientation equal prior mass. At that layer, allow one optional reverse edge per directed triple. Take these additions to be independent. Each reverse edge lies wholly inside a new SCC, and it cannot connect separate parent blocks. It is inherited in the underlying graph but is internal to a contracted SCC by the next level. Therefore each defect increases the total quotient energy by exactly one edge cost across the whole filtration, and the clean and decorated worlds have the same SCC partitions. The defect-free probability at scale $\ell$ is $(1+e^{-\beta\gamma})^{-3^{L-1-\ell}}$. The joint curve is the product of the scale masses. The exact SCC census checks the clean nested graphs directly through $L=5$.
 
 \subsection{Formal verification}
-The checked chain for Eq.~\eqref{eq:full-critical-window} starts with the finite signed trial or the permutation action and ends with probabilities under the full labelled posterior. Table~\ref{tab:lean} lists supporting modules. The build record in \path{docs/verification/current-build.json} identifies the source manifest. Table~\ref{tab:os-boundary} distinguishes count laws from the additional spatial statement about positions.
+The checked chain for Eq.~\eqref{eq:full-critical-window} starts with the finite signed trial or the permutation action and ends with probabilities under the full labelled posterior. Table~\ref{tab:lean} lists supporting modules. The build record in \path{docs/verification/current-build.json} identifies the source manifest. Table~\ref{tab:os-boundary} lists the count and position laws for the same sampling model.
 
 \begin{center}\begin{minipage}{\linewidth}\small\captionsetup{hypcap=false}
 \captionof{table}{Lean modules supporting the results. The full inventory covers the monograph library as well.}
@@ -562,7 +562,8 @@ Result & Lean modules & Scope \\
 \midrule
 Finite selection and memory & \texttt{TemporalSelectionMain}, \texttt{Computational\allowbreak Crystallization} & Finite DAG bounds, feedback-set bound, minimum wiring, trimer root and derivative identities. \\
 Full signed window & \texttt{SignedTournament\allowbreak Window}, \texttt{SharpTournament\allowbreak Window} & Actual zero-budget event probabilities and divergent offsets. \\
-Trimer count & \texttt{TournamentTV}, \texttt{NoisyTournament\allowbreak Window} & Total variation under clean or fallible recording. The marked point process is a separate analytic argument. \\
+Trimer count & \texttt{TournamentTV}, \texttt{NoisyTournament\allowbreak Window} & Total variation under clean or fallible recording. \\
+Trimer locations & \texttt{MarkedEnumeration}, \texttt{MarkedProcess}, \texttt{Interval\allowbreak Probabilities} & Laplace functionals and joint total variation for counts on finitely many disjoint intervals of the form $(a,b]$. \\
 Action and drift & \texttt{MovingWindow}, \texttt{BurnsideDrift} & Varying positive penalty and the shifted law under first-order calibration. \\
 \bottomrule
 \end{tabularx}

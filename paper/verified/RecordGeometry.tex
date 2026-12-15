@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Local Lattice Geometry from Repeated Endpoint Tests},pdfauthor={Tong Zhang}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
+\title{Local Lattice Geometry from Repeated Endpoint Tests}
+\author{Tong Zhang\\[2pt]\small Fudan University}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A repeated test of endpoint prediction selects a common lattice geometry at every state of a finite permutation action. A lazy walk on pairs and rejection sampling implement the test with the order of composition hidden. Under the uniform prior on reachable tuples, the posterior error splits into contributions from noncommutation and short lattice relations. A double count bounds the latter for every index. The resulting coordinates preserve ambient distances and button labels, and positive words give a unique local clock.
+\end{abstract}
+
+\section{The endpoint test}
+
+Two sequences of operations start at the same state. Each records only its endpoint. Can we recover the endpoint of their concatenation when the order of the sequences is hidden?
+
+Fix a labelled set $X$ of size $n\ge 2$, an origin $o\in X$, and $d\ge 1$ named buttons $\sigma_i\in\operatorname{Sym}(X)$. A world is a tuple $\sigma=(\sigma_1,\ldots,\sigma_d)$. It is reachable if $G=\langle\sigma_1,\ldots,\sigma_d\rangle$ acts transitively. Give each button and its inverse unit cost. Write $\rho(x,y)$ for the minimum cost of a word taking $x$ to $y$. Draw the world uniformly from the reachable tuples and keep it fixed throughout the experiment.
+
+One round chooses independent uniform target labels $u,v\in X$. To generate an output, use a fair coin to choose either $(u,v)$ or $(v,u)$. Set the tolerance and the walk length to
+\[
+ \delta=\frac{1}{128n},\qquad L=\left\lceil 2dn^4\log(n/\delta)\right\rceil .
+\]
+For the first choice, run $L$ steps from $(o,v)$. At each step hold with probability $1/2$. Otherwise apply the same uniform signed button to both coordinates. If the first coordinate ends at $u$, return the second. On failure restart independently at $(o,v)$ with the same target and order. For the other choice interchange $u$ and $v$. Generate two independent outputs for the same targets, each with a fresh order. The round passes if they agree. Let $E_M$ be the event that $M$ rounds pass. The rounds are independent given the world.
+
+\begin{theorem}\label{thm:main}
+Let $\eta_M=\Pr(G\text{ is nonabelian}\mid E_M)$. For nonnegative integers $M,r$, outside a set of posterior probability at most
+\[
+ \eta_M+\frac{(12r)^d}{n},\qquad \text{where}\quad \eta_M\le(n!)^d(27/32)^M,
+\]
+every radius-$r$ ball with its ambient distance is isometric to the radius-$r$ ball of $\Z^d$ in the $\ell^1$ norm. For $r\ge1$ every internal signed button agrees with its labelled unit step. With $M=\lceil10dn\log n\rceil$ one has $\eta_M\le 1/n$. For fixed $d$ the stated geometry thus holds with probability tending to one along every sequence with $n\to\infty$ and $r^d/n\to0$.
+\end{theorem}
+
+\newpage
+\section{Prediction with hidden order}
+
+The test controls the first error term by detecting ambiguity in the order of composition. The second term concerns relations among the named buttons even when all orders agree. To separate these effects, consider a prediction problem in a single reachable world.
+
+Draw $g,h$ independently and uniformly from $G$. The records $U=go$ and $V=ho$ are independent uniform labels by transitivity. Given only these labels, a decoder $D\colon X^2\to X$ predicts either $gho$ or $hgo$, chosen by an independent fair coin. Write $S$ for the largest success probability.
+
+\begin{theorem}\label{thm:gap}
+The optimum $S$ is one exactly when $G$ is abelian. In this case the unique exact decoder satisfies $D(go,x)=gx$ for every $x$. For nonabelian $G$ the sharp bound is $S\le13/16$. If $g\mapsto go$ fails to be injective, the stronger bound $3/4$ holds even for a prescribed order.
+\end{theorem}
+\begin{proof}
+The set of decoders is finite, so an optimizer exists. All pairs and both orders have positive probability. Thus a perfect score implies $D(go,ho)=gho=hgo$. Taking $ho=x$ gives the asserted rule. Thus operations with the same record agree on all states and are equal as permutations. Applying injectivity to $gho=hgo$ gives commutativity. Conversely, in an abelian group any element fixing $o$ fixes every $ho$. The records therefore determine the operations and the stated rule works in both orders.
+
+Suppose the stabilizer $H=G_o$ is nontrivial. Fix $h$ and consider the target $gho$. All elements of $H$ fix $ho$ precisely when $H\subseteq hHh^{-1}$, or equivalently $hHh^{-1}=H$ by finiteness. The normalizer of $H$ is proper, because a normal stabilizer fixes every state. It contains at most half of $G$. For each $h$ outside it, choose $a\in H$ moving $ho$. Replacing $g$ by $ga$ preserves both records and changes the answer. At most one of these predictions can succeed, and $g$ and $ga$ have the same law. Averaging first over $g$ and then over $h$ gives at most $3/4$. Reversing the order gives the same bound.
+
+If $H$ is trivial, the two possible answers coincide exactly when $gh=hg$. Always predicting $gho$ attains the optimum
+\[
+ S=\tfrac12\bigl(1+\Pr(gh=hg)\bigr).
+\]
+For nonabelian $G$, Gustafson's bound~\cite{gust} gives $\Pr(gh=hg)\le5/8$. Indeed, for any noncentral $a$ the disjoint sets $Z(G)$ and $aZ(G)$ lie in the proper centralizer of $a$. Thus the center occupies at most a quarter of $G$, and every noncentral element commutes with at most half of $G$. The eight symmetries of a square acting on themselves by left multiplication attain the bound. The two central elements commute with all eight, and each of the six others commutes with four, giving forty commuting pairs.
+\end{proof}
+\claim{RecordTest.endpoint_uniform}
+\claim{RecordMerge.unique_merge_of_commutative}
+\claim{RecordMerge.ordered_nonregular}
+\claim{RecordMerge.regular_optimum}
+\claim{RecordMerge.noncommuting_five_eighths}
+\claim{RecordMerge.merge_gap}
+\claim{RecordMerge.sharp_noncommutative_bound}
+
+\newpage
+\section{Agreement on pairs}
+
+For fixed $v$, let $P_v(u,y)=\Pr(go=u,gv=y)$ under a uniform $g\in G$. Let $Q_v$ be the law of the two coordinates after the walk from $(o,v)$. For either family $J$ write
+\[
+ j_v(u)=\sum_y J_v(u,y),\qquad
+ F_J(y\mid u,v)=\tfrac12\left(\frac{J_v(u,y)}{j_v(u)}
+                      +\frac{J_u(v,y)}{j_u(v)}\right)
+\]
+when the marginals are positive. Write $p_v,q_v$ for the marginals of $P_v,Q_v$. Here $p_v(u)=1/n$. Conditional on the records $u,v$, the uniform group experiment gives the law $F_P$ because the operation with record $u$ acts on the supplied state $v$ in the first order. In the second order the roles reverse.
+
+The agreement probability for two independent draws from $F_J$ at the same uniform targets is
+\[
+ C(J)=\E_{u,v}\sum_y F_J(y\mid u,v)^2 .
+\]
+Each conditional sum of squares is bounded by the largest conditional mass. Choosing a maximizing label at each pair defines a decoder, so $C(P)\le S$.
+\claim{RecordTest.ideal_mass}
+\claim{RecordTest.score_identity}
+\claim{RecordTest.independent_outputs}
+\claim{RecordTest.agreement_le_decoder}
+
+\begin{lemma}\label{lem:transfer}
+If $\TV(P_v,Q_v)\le\delta$ for every $v$, then $q_v(u)\ge1/n-\delta>0$ and $C(Q)\le C(P)+4\delta$.
+\end{lemma}
+\begin{proof}
+Total variation is half the sum of the absolute differences. The probability of the event that the first coordinate is $u$ changes by at most $\delta$. For a fixed $v$, insert the joint law $p_v(u)Q_v(y\mid u)$ between $P_v$ and $Q_v$, where $Q_v(y\mid u)=Q_v(u,y)/q_v(u)$. The distance of the inserted law from $Q_v$ is the marginal distance. Hence
+\[
+ \frac1n\sum_u \TV\bigl(P_v(\cdot\mid u),Q_v(\cdot\mid u)\bigr)
+ \le \TV(P_v,Q_v)+\TV(p_v,q_v)\le2\delta .
+\]
+Convexity of total variation and averaging over $v$ and both orders give the same bound for the mean conditional distance between $F_P$ and $F_Q$. For probability vectors $a,b$,
+\[
+ \sum_y (b_y^2-a_y^2)
+ \le 2\sum_{y\,:\,b_y>a_y}(b_y-a_y)=2\TV(a,b).
+\]
+Applying this inequality at each pair proves the claim.
+\end{proof}
+\claim{RecordTest.acceptance_lower}
+\claim{RecordTest.conditional_tv}
+\claim{RecordTest.collision_stability}
+\claim{RecordTest.agreement_stability}
+
+\newpage
+\section{The lazy walk}
+
+The law $P_v$ is uniform on the orbit $\Omega_v=G(o,v)$ and zero elsewhere, because each fibre of the orbit map is a coset of the stabilizer. The walk stays on this orbit of size at most $n^2$. The simultaneous button permutations and their inverses connect it.
+\claim{PairOrbitWalk.pair_connected}
+\claim{PairOrbitWalk.pair_card_le}
+\claim{PairOrbitWalk.ideal_on_orbit}
+\claim{PairOrbitWalk.pairWalk_supported}
+\claim{PairOrbitWalk.pairWalk_tv}
+
+\begin{lemma}\label{lem:mix}
+On a connected orbit of $m$ states, the lazy walk from any state has total variation distance at most
+\[
+ \frac{\sqrt m}{2}\exp\left(-\frac{L}{2dm^2}\right)
+\]
+from uniform after $L$ steps. In particular $\TV(P_v,Q_v)\le\delta$ for every $v$ at the prescribed length.
+\end{lemma}
+\begin{proof}
+Write $\tau_i$ for the permutations on the orbit. The averaging operator $T$ and the forward energy are
+\[
+ Tf(x)=\frac{f(x)}2+\frac{1}{4d}\sum_i\bigl(f(\tau_i x)+f(\tau_i^{-1}x)\bigr),
+ \qquad
+ \mathcal E(f)=\sum_{x,i}\bigl(f(\tau_i x)-f(x)\bigr)^2 .
+\]
+The operator preserves total mass and is symmetric. A shortest path between points of minimum and maximum uses at most $m-1$ edges. Its edges are distinct, and each squared difference occurs in the forward energy even if the path traverses the edge backwards. By the Cauchy inequality, $(b-a)^2\le m\mathcal E(f)$ for $a=\min f$ and $b=\max f$. If $\sum_x f(x)=0$, summing $(f(x)-a)(b-f(x))\ge0$ yields
+\[
+ 4\sum_x f(x)^2\le -4mab\le m(b-a)^2\le m^2\mathcal E(f).
+\]
+For the dissipation estimate, $Tf(x)$ averages the $2d$ values $(f(x)+f(\tau_i^{\pm1}x))/2$. Apply convexity of the square and use
+\[
+ \left(\frac{s+t}2\right)^2=\frac{s^2+t^2}{2}-\frac{(s-t)^2}{4}.
+\]
+Summation over $x$ gives $\sum_x(Tf(x))^2\le\sum_x f(x)^2-\mathcal E(f)/(4d)$, because the inverse permutations give the same energy. The squared norm of a function of mean zero contracts by a factor at most $1-1/(dm^2)\le\exp(-1/(dm^2))$.
+
+The initial point mass differs from uniform by a vector of squared norm $1-1/m$. Iteration and the bound $\|f\|_1\le\sqrt m\,\|f\|_2$ prove the estimate. For $m\le n^2$ our choice of $L$ makes the exponential factor at most $\delta/n$.
+\end{proof}
+\claim{LazyOrbitMixing.oscillation_sq}
+\claim{LazyOrbitMixing.poincare}
+\claim{LazyOrbitMixing.dissipation}
+\claim{LazyOrbitMixing.contraction}
+\claim{LazyOrbitMixing.mixing}
+\claim{LazyRecordTest.sampledPair_tv}
+
+\newpage
+\section{Rejection and selection}
+
+\begin{theorem}\label{thm:round}
+The round terminates almost surely. For each target pair it uses at most $(256/127)nL$ walk steps in expectation. Its pass probability, averaged over the targets, is one for abelian $G$ and at most $27/32$ otherwise.
+\end{theorem}
+\begin{proof}
+For the first order let $q=q_v(u)$. Lemmas~\ref{lem:transfer} and~\ref{lem:mix} give $q\ge127/(128n)$. Independent restarts give probability $(1-q)^k Q_v(u,y)$ for $k$ rejections followed by acceptance with output $y$. Summing over $k\ge0$ gives $Q_v(y\mid u)$, a probability law. Counting the final attempt gives the expectation $\sum_{k\ge0}(k+1)q(1-q)^k=1/q$. The fair choice of order gives output law $F_Q$. For two repetitions the expected cost is
+\[
+ L\bigl(q_v(u)^{-1}+q_u(v)^{-1}\bigr)\le (256/127)nL.
+\]
+Each accepted pair comes from a group element. For abelian $G$, the exact decoder therefore predicts the same output in both orders. For nonabelian $G$, Theorem~\ref{thm:gap} and Lemma~\ref{lem:transfer} give
+\[
+ C(Q)\le C(P)+4\delta\le 13/16+4\delta\le 27/32.\qedhere
+\]
+\end{proof}
+\claim{WalkRejection.firstHit_geometric}
+\claim{WalkRejection.firstHit_total}
+\claim{WalkRejection.expected_trials}
+\claim{WalkRejection.two_repeat_steps_eq}
+\claim{WalkProtocol.sampledPair_rejection}
+\claim{LazyRecordTest.sampledPair_commuting}
+\claim{LazyRecordTest.sampledPair_noncommuting}
+
+\medskip
+Let $A$ denote the event that $G$ is abelian, equivalently that the buttons commute pairwise. Let $\alpha=\Pr(A)$ under the uniform prior on reachable tuples. A cycle through all $n$ labels together with $d-1$ identity buttons is reachable and commuting. There are at most $(n!)^d$ reachable tuples, so $\alpha\ge(n!)^{-d}$. Theorem~\ref{thm:round} gives
+\begin{equation}\label{eq:selection}
+ 0\le\eta_M\le\frac{1-\alpha}{\alpha}(27/32)^M
+ \le(n!)^d(27/32)^M .
+\end{equation}
+Indeed, a world of pass probability $p$ receives likelihood $p^M$, and the commuting worlds contribute $\alpha$ to the normalizing sum. At $M=\lceil10dn\log n\rceil$, the last bound in \eqref{eq:selection} is at most $1/n$. To see this, use $n!\le n^n$ and $27/32\le e^{-5/32}$. The logarithm of the bound is at most $-(9/16)dn\log n\le-\log n$.
+\claim{ReachableSelection.commutingWorld_iff_buttons}
+\claim{ReachableSelection.reachablePrior_lower}
+\claim{LazyRecordTest.sampledPair_posterior}
+\claim{ReachableSelection.reachable_posterior}
+\claim{ReachableSelection.selectionRounds_bound}
+\claim{ReachableSelection.reachable_selection_bound}
+
+\newpage
+\section{Uniform kernels}
+
+Commuting tuples all have likelihood one. Their relative weights therefore stay uniform. The correspondence between transitive $\Z^d$ actions and subgroups of finite index is classical~\cite[Section~5]{torres}. We need the precise count at a fixed origin.
+
+\begin{lemma}\label{lem:uniform}
+Write $\K$ for the subgroups of $\Z^d$ of index $n$. Every reachable commuting tuple realizes translations by the coordinate vectors on a unique quotient $\Z^d/K$ with $K\in\K$. For every $\mathcal F\subseteq\K$,
+\[
+ \Pr(A,\ K\in\mathcal F\mid E_M)=(1-\eta_M)\frac{|\mathcal F|}{|\K|}.
+\]
+\end{lemma}
+\begin{proof}
+Identify $G$ with $X$ by $g\mapsto go$, a bijection in the commuting case. The map $u\mapsto\prod_i\sigma_i^{u_i}$ sends $\Z^d$ onto $G$. Its kernel $K$ has index $n$. The induced labelling $e\colon\Z^d/K\to X$ sends zero to $o$. For the quotient projection $\pi$ and the coordinate vectors $e_i$,
+\[
+ \sigma_i(e(y))=e(y+\pi(e_i)).
+\]
+Conversely, every such labelling defines a reachable commuting tuple. The labelled buttons determine the endpoint of every signed word at $o$, hence determine the map $u\mapsto e(\pi(u))$. Its fibre over $o$ recovers $K$, and surjectivity of $\pi$ then recovers $e$. Thus every $K$ gives exactly $(n-1)!$ tuples. Uniformity and the common likelihood on $A$ give the identity.
+\end{proof}
+\claim{RecordQuotient.good_iff_unique_kernel}
+\claim{RecordQuotient.quotient_coordinates}
+\claim{RecordQuotient.kernel_fiber_card}
+\claim{RecordQuotient.uniform_kernel_law}
+\claim{SelectedKernels.selectedKernel_identity}
+
+\medskip
+Fix an axis $i$ and let $k_K$ be the order of $\pi(e_i)$ in $\Z^d/K$. It divides $n$, and $g e_i\in K$ exactly when $k_K\mid g$.
+
+\begin{lemma}\label{lem:incidence}
+For each $x\in\Z^d$,
+\[
+ \sum_{K\in\K}\mathbf 1_{\{x\in K\}}
+ =\sum_{K\in\K}\mathbf 1_{\{k_K\mid x_j\ \text{for every }j\}} .
+\]
+\end{lemma}
+\begin{proof}
+Choose an automorphism $U$ of $\Z^d$ with $Ux=g e_i$. For $x=0$ take the identity. Otherwise minimize the absolute value of a nonzero coordinate over all images under lattice automorphisms. Let $g$ be such a coordinate. Subtract integer multiples of it from each other coordinate to leave remainders in $[0,|g|)$. This simultaneous shear is invertible over $\Z$, so minimality forces every remainder to vanish. Swap the surviving coordinate onto axis $i$.
+
+For any positive integer $k$, the automorphism preserves $k\Z^d$. Thus $k\mid g$ exactly when $k$ divides every coordinate of $x$. The map $K\mapsto UK$ permutes $\K$. Reindex the first sum using $x\in K$ if and only if $g e_i\in UK$. The choice of $U$ can depend on $x$ because the sum over kernels is taken separately for each vector.
+\end{proof}
+\claim{LatticeNormal.lattice_normal}
+\claim{LatticeNormal.lattice_normal_dvd}
+\claim{KernelResidues.axisOrder_mem_iff}
+\claim{KernelIncidence.kernel_incidence}
+
+\newpage
+\section{Short relations}
+
+\begin{theorem}\label{thm:short}
+For $K$ uniform in $\K$ and any nonnegative integer $R$,
+\[
+ \Pr\{\exists x\in K,\ 0<\|x\|_1\le R\}\le\frac{(3R)^d}{n}.
+\]
+\end{theorem}
+\begin{proof}
+Sum Lemma~\ref{lem:incidence} over the complete residue box $\{0,\ldots,n-1\}^d$. The quotient has order $n$, so $n\Z^d\subseteq K$. The map from $(\Z/n\Z)^d$ onto $\Z^d/K$ has fibres of size $n^d/n$. On the divisibility side, $k_K\mid n$ gives $(n/k_K)^d$ vectors. Consequently
+\[
+ \sum_{K\in\K}\left(\frac n{k_K}\right)^d=|\K|\frac{n^d}{n}.
+\]
+Now sum the same lemma over $B_R=\{x\in\Z^d\setminus\{0\}:\max_j|x_j|\le R\}$. A vector in this box divisible by $k_K$ requires $k_K\le R$. When this holds there are at most $(2\lfloor R/k_K\rfloor+1)^d\le(3R/k_K)^d$ choices. The preceding identity gives
+\[
+ \sum_{K\in\K}|K\cap B_R|\le\left(\frac{3R}{n}\right)^d
+ \sum_{K\in\K}\left(\frac n{k_K}\right)^d=|\K|\frac{(3R)^d}{n}.
+\]
+Every kernel with a nonzero relation of length at most $R$ contributes at least one incidence.
+\end{proof}
+\claim{KernelResidues.kernel_residue_card}
+\claim{KernelIncidence.kernel_box_sum}
+\claim{KernelIncidence.axis_residue_sum}
+\claim{LatticeBoxes.residue_multiple_count}
+\claim{LatticeBoxes.axis_box_count}
+\claim{ShortRelations.short_box_incidence}
+\claim{ShortRelations.short_relation_bound}
+
+\medskip
+To apply this count, let $\mathcal H_r$ be the event that the buttons commute and their kernel has no nonzero vector of $\ell^1$ length at most $4r$. By Lemma~\ref{lem:uniform} and Theorem~\ref{thm:short},
+\[
+ \Pr(\mathcal H_r^c\mid E_M)
+ \le \eta_M+(1-\eta_M)\frac{(12r)^d}{n}
+ \le \eta_M+\frac{(12r)^d}{n}.
+\]
+With $M=\lceil10dn\log n\rceil$, the bound tends to zero for fixed $d$ and $r^d/n\to0$ as $n\to\infty$.
+
+\claim{ShortRelations.noShort_iff}
+\claim{SelectedGeometry.selected_local_geometry}
+\claim{SelectedGeometry.selected_geometry_limit}
+
+\newpage
+\section{Local coordinates}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The posterior estimates above reduce the problem to $\mathcal H_r$. Use the quotient coordinates of Lemma~\ref{lem:uniform}. Write $\B_r=\{u\in\Z^d:\|u\|_1\le r\}$. For each center $x$ in the quotient the map
+\[
+ \Psi_x(u)=x+\pi(u),\qquad u\in\B_r,
+\]
+covers the radius-$r$ ball. Indeed, a signed word of length at most $r$ has a net displacement in $\B_r$, and every $u$ is the displacement of a word of length $\|u\|_1$. Two displacements in $\B_r$ with equal images differ by a kernel vector of length at most $2r$ and hence coincide.
+
+For $u,v\in\B_r$, a shortest word from $\Psi_x(u)$ to $\Psi_x(v)$ has displacement $w$ satisfying
+\[
+ \|w\|_1\le\rho(\Psi_x(u),\Psi_x(v))\le\|v-u\|_1\le2r .
+\]
+Then $w-(v-u)\in K$ has length at most $4r$, so $w=v-u$. This proves equality of the ambient distances even for a shortest word allowed to leave the ball. If a signed button of displacement $s=\pm e_i$ takes $\Psi_x(u)$ to $\Psi_x(v)$, then $u+s-v\in K$ has length at most $2r+1\le4r$ for $r\ge1$. Thus $u+s=v$, and the converse follows by projection. Every center uses the same kernel.
+\end{proof}
+\claim{LocalLatticeClock.shortest_word}
+\claim{LocalLatticeClock.localChart_apply}
+\claim{LocalLatticeClock.ambient_distance}
+\claim{LocalLatticeClock.internal_label}
+\claim{SelectedGeometry.selected_geometry_chart}
+
+\medskip
+On $\mathcal H_r$ fix $r\ge1$ and a center $x$. Call the buttons $\sigma_i$ positive. Their words of length at most $r$ reach a positive region from $x$. A clock here takes nonnegative integer values, starts at zero at $x$, and increases by one on each internal positive edge.
+
+\begin{theorem}
+Two positive words of length at most $r$ have the same endpoint from $x$ exactly when one is a permutation of the other. The unique clock on the positive region is the ambient distance from $x$. The layer of time $t$, for $0\le t\le r$, has $\binom{d+t-1}{t}$ states. From the endpoint of one such word, a positive continuation within the remaining budget reaches the endpoint of another exactly when all button counts weakly increase.
+\end{theorem}
+\begin{proof}
+A positive word has a count vector $u\ge0$ with $\|u\|_1$ equal to its length. Its endpoint is $\Psi_x(u)$. Injectivity identifies equality of endpoints with equality of all counts. Every positive edge internal to the region adds one coordinate unit, so the ambient distance from $x$ increases by one. Conversely, each prefix stays in the region, forcing any clock reading at the final endpoint to equal the word length. The vectors at time $t$ are precisely the weak compositions of $t$ into $d$ parts, giving the layer count.
+
+A continuation adds a nonnegative vector. Conversely, if $u\le v$ coordinatewise, a word with counts $v-u$ uses $\|v\|_1-\|u\|_1\le r-\|u\|_1$ steps and reaches the target.
+\end{proof}
+\claim{LocalLatticeClock.endpoint_eq_iff_perm}
+\claim{LocalLatticeClock.local_clock}
+\claim{LocalLatticeClock.timeLayer_card}
+\claim{LocalLatticeClock.forward_reach_iff}
+
+\smallskip
+No clock can increase strictly under a fixed button everywhere on a finite state space, because its value attains a maximum.
+\claim{LocalLatticeClock.no_global_clock}
+
+\newpage
+\section{Ball growth and scaling}
+
+\begin{theorem}
+On $\mathcal H_r$, the ambient ball $B(x,r)$ has cardinality
+\[
+ |B(x,r)|=\sum_{j=0}^{\min(d,r)}2^j\binom dj\binom rj .
+\]
+For fixed $d$ along any sequence of such quotients with $r\to\infty$, the ratio $|B(x,r)|/r^d$ tends to $2^d/d!$ for arbitrary choices of centers. For $r\ge1$, the ball with distances divided by $r$ embeds isometrically into the real $\ell^1$ unit ball with image a $d/r$ net.
+\end{theorem}
+\begin{proof}
+Choose the $j$ nonzero coordinates and their signs. The ordered positive magnitudes have total at most $r$, so their partial sums form a $j$-element subset of $\{1,\ldots,r\}$. Taking successive differences inverts this correspondence. After division by $r^d$, the terms with $j<d$ vanish and the term with $j=d$ tends to $2^d/d!$ by the falling product.
+
+Map $\Psi_x(u)$ to $u/r$. Theorem~\ref{thm:main} gives the required distance identity. For any $z\in\R^d$ with $\|z\|_1\le1$, round every coordinate of $rz$ toward zero to obtain $u$. Then $\|u\|_1\le r$ and $\|z-u/r\|_1\le d/r$.
+\end{proof}
+\claim{LocalLatticeClock.ambient_ball_card}
+\claim{ContinuumBall.ball_growth_limit}
+\claim{ContinuumBall.ambient_ball_growth_limit}
+\claim{ContinuumBall.scaledGrid_net}
+\claim{ContinuumBall.ambient_ball_net}
+
+\section{Verification}
+
+Each Lean reference gives a file stem in \path{TongWorld/} and a declaration name. For example, \path{KernelIncidence.kernel_incidence} refers to the double count in \path{KernelIncidence.lean}. The project pins Lean and Mathlib. To build the proofs and check their axiom dependencies, run the following commands from the repository root.
+\begin{verbatim}
+lake build TongWorld
+lake env lean scripts/KernelAudit.lean
+\end{verbatim}
+The file \path{Audit.lean} lists the individual axiom queries. AI tools assisted with the derivations, Lean proofs, and exposition.
+
+\begin{thebibliography}{2}
+\bibitem{gust}
+W. H. Gustafson. \href{https://doi.org/10.1080/00029890.1973.11993437}{What is the probability that two group elements commute?}
+American Mathematical Monthly 80 (1973), 1031--1034.
+\bibitem{torres}
+Enrique Torres-Giese. \href{https://arxiv.org/abs/1005.3876}{Higher commutativity and nilpotency in finite groups}. arXiv 1005.3876, 2010.
+\end{thebibliography}
+\end{document}

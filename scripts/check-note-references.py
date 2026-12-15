@@ -44,5 +44,8 @@ def check(path):
 
 
 if __name__ == '__main__':
-    for stem in ('ArithmeticMerge', 'TournamentWindow'):
-        check(SOURCES / f'{stem}.tex')
+    files = sorted(SOURCES.glob('*.tex'))
+    if not files:
+        raise SystemExit('No proof notes found')
+    for source in files:
+        check(source)

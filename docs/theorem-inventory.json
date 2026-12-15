@@ -1420,6 +1420,46 @@
     "line": 98
   },
   {
+    "name": "TongWorld.LocalLatticeClock.ball_growth_limit",
+    "source": "TongWorld/ContinuumBall.lean",
+    "line": 52
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.gridBall_growth_limit",
+    "source": "TongWorld/ContinuumBall.lean",
+    "line": 65
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.scaledGrid_mem",
+    "source": "TongWorld/ContinuumBall.lean",
+    "line": 82
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.scaledGrid_distance",
+    "source": "TongWorld/ContinuumBall.lean",
+    "line": 89
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.scaledGrid_injective",
+    "source": "TongWorld/ContinuumBall.lean",
+    "line": 94
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.scaledGrid_net",
+    "source": "TongWorld/ContinuumBall.lean",
+    "line": 124
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.ambient_ball_net",
+    "source": "TongWorld/ContinuumBall.lean",
+    "line": 147
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.ambient_ball_growth_limit",
+    "source": "TongWorld/ContinuumBall.lean",
+    "line": 173
+  },
+  {
     "name": "TongWorld.euclideanHeatKernel_integrable",
     "source": "TongWorld/ContinuumResolvent.lean",
     "line": 43
@@ -1650,6 +1690,16 @@
     "line": 70
   },
   {
+    "name": "TongWorld.ArithmeticCuts.cyclic_grid_budget",
+    "source": "TongWorld/CyclicGrid.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_is_exceptional",
+    "source": "TongWorld/CyclicGrid.lean",
+    "line": 58
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.cyclic_denominator_coprime",
     "source": "TongWorld/CyclicPrecision.lean",
     "line": 19
@@ -1688,6 +1738,41 @@
     "name": "TongWorld.ArithmeticCuts.cyclic_precision_threshold",
     "source": "TongWorld/CyclicPrecision.lean",
     "line": 194
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_admissible_radix",
+    "source": "TongWorld/CyclicRadix.lean",
+    "line": 17
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_radix_minimum",
+    "source": "TongWorld/CyclicRadix.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_radix_log",
+    "source": "TongWorld/CyclicRadix.lean",
+    "line": 62
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_radix_reciprocal",
+    "source": "TongWorld/CyclicRadix.lean",
+    "line": 71
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_radix_spec",
+    "source": "TongWorld/CyclicRadix.lean",
+    "line": 83
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_tolerance_sandwich",
+    "source": "TongWorld/CyclicTolerance.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_tolerance_limit",
+    "source": "TongWorld/CyclicTolerance.lean",
+    "line": 45
   },
   {
     "name": "TongWorld.TemporalSelection.dag_wellFounded",
@@ -1903,6 +1988,21 @@
     "name": "TongWorld.TemporalSelection.operationalSuccess_disjoint_triangles_bound",
     "source": "TongWorld/DisjointTriangleSelection.lean",
     "line": 192
+  },
+  {
+    "name": "TongWorld.TemporalSelection.distinctGrid_limit",
+    "source": "TongWorld/DistinctGrid.lean",
+    "line": 85
+  },
+  {
+    "name": "TongWorld.TemporalSelection.rightGrid_limit",
+    "source": "TongWorld/DistinctGrid.lean",
+    "line": 121
+  },
+  {
+    "name": "TongWorld.TemporalSelection.continuous_distinctGrid_limit",
+    "source": "TongWorld/DistinctGrid.lean",
+    "line": 168
   },
   {
     "name": "TongWorld.eikonal_hessian_characteristic",
@@ -3335,6 +3435,41 @@
     "line": 116
   },
   {
+    "name": "TongWorld.ArithmeticCuts.integral_outer",
+    "source": "TongWorld/IntegralOuter.lean",
+    "line": 51
+  },
+  {
+    "name": "TongWorld.TemporalSelection.intervalMark_mem",
+    "source": "TongWorld/IntervalGrid.lean",
+    "line": 52
+  },
+  {
+    "name": "TongWorld.TemporalSelection.intervalGrid_limit",
+    "source": "TongWorld/IntervalGrid.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.TemporalSelection.interval_distinctGrid_limit",
+    "source": "TongWorld/IntervalGrid.lean",
+    "line": 97
+  },
+  {
+    "name": "TongWorld.TemporalSelection.poissonProduct_hasSum",
+    "source": "TongWorld/IntervalProbabilities.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trimer_interval_probability",
+    "source": "TongWorld/IntervalProbabilities.lean",
+    "line": 112
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trimer_interval_tv",
+    "source": "TongWorld/IntervalProbabilities.lean",
+    "line": 137
+  },
+  {
     "name": "TongWorld.InterventionRepair.all_clamped_satisfies",
     "source": "TongWorld/InterventionRepair.lean",
     "line": 34
@@ -3790,6 +3925,41 @@
     "line": 862
   },
   {
+    "name": "TongWorld.RecordQuotient.transportKernel_mem",
+    "source": "TongWorld/KernelIncidence.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.RecordQuotient.kernel_incidence",
+    "source": "TongWorld/KernelIncidence.lean",
+    "line": 43
+  },
+  {
+    "name": "TongWorld.RecordQuotient.kernel_box_sum",
+    "source": "TongWorld/KernelIncidence.lean",
+    "line": 55
+  },
+  {
+    "name": "TongWorld.RecordQuotient.axis_residue_sum",
+    "source": "TongWorld/KernelIncidence.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.RecordQuotient.axisOrder_dvd",
+    "source": "TongWorld/KernelResidues.lean",
+    "line": 24
+  },
+  {
+    "name": "TongWorld.RecordQuotient.axisOrder_mem_iff",
+    "source": "TongWorld/KernelResidues.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.RecordQuotient.kernel_residue_card",
+    "source": "TongWorld/KernelResidues.lean",
+    "line": 60
+  },
+  {
     "name": "TongWorld.kleinGordonAction_first_variation",
     "source": "TongWorld/KleinGordonAction.lean",
     "line": 13
@@ -3840,6 +4010,21 @@
     "line": 18
   },
   {
+    "name": "TongWorld.LocalLatticeClock.mem_shortBox",
+    "source": "TongWorld/LatticeBoxes.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.axis_box_count",
+    "source": "TongWorld/LatticeBoxes.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.residue_multiple_count",
+    "source": "TongWorld/LatticeBoxes.lean",
+    "line": 92
+  },
+  {
     "name": "TongWorld.bloch_eigenvalue",
     "source": "TongWorld/LatticeDispersion.lean",
     "line": 17
@@ -3853,6 +4038,16 @@
     "name": "TongWorld.lattice_dispersion_zero_slope",
     "source": "TongWorld/LatticeDispersion.lean",
     "line": 61
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.lattice_normal",
+    "source": "TongWorld/LatticeNormal.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.LocalLatticeClock.lattice_normal_dvd",
+    "source": "TongWorld/LatticeNormal.lean",
+    "line": 69
   },
   {
     "name": "TongWorld.LatticeWalk.sqNorm_zero",
@@ -3973,6 +4168,71 @@
     "name": "TongWorld.mixed_harmonic_empirical_identity",
     "source": "TongWorld/LawSelectionExtension.lean",
     "line": 250
+  },
+  {
+    "name": "TongWorld.LazyOrbit.walk_law",
+    "source": "TongWorld/LazyOrbit.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.LazyOrbit.oscillation_sq",
+    "source": "TongWorld/LazyOrbitMixing.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.LazyOrbit.poincare",
+    "source": "TongWorld/LazyOrbitMixing.lean",
+    "line": 90
+  },
+  {
+    "name": "TongWorld.LazyOrbit.dissipation",
+    "source": "TongWorld/LazyOrbitMixing.lean",
+    "line": 140
+  },
+  {
+    "name": "TongWorld.LazyOrbit.contraction",
+    "source": "TongWorld/LazyOrbitMixing.lean",
+    "line": 162
+  },
+  {
+    "name": "TongWorld.LazyOrbit.mixing",
+    "source": "TongWorld/LazyOrbitMixing.lean",
+    "line": 239
+  },
+  {
+    "name": "TongWorld.LazyOrbit.mixing_tolerance",
+    "source": "TongWorld/LazyOrbitMixing.lean",
+    "line": 257
+  },
+  {
+    "name": "TongWorld.RecordTest.sampledPair_tv",
+    "source": "TongWorld/LazyRecordTest.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.RecordTest.sampledPair_acceptance",
+    "source": "TongWorld/LazyRecordTest.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.RecordTest.sampledPair_positive",
+    "source": "TongWorld/LazyRecordTest.lean",
+    "line": 39
+  },
+  {
+    "name": "TongWorld.RecordTest.sampledPair_noncommuting",
+    "source": "TongWorld/LazyRecordTest.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.RecordTest.sampledPair_commuting",
+    "source": "TongWorld/LazyRecordTest.lean",
+    "line": 55
+  },
+  {
+    "name": "TongWorld.RecordTest.sampledPair_posterior",
+    "source": "TongWorld/LazyRecordTest.lean",
+    "line": 64
   },
   {
     "name": "TongWorld.leviCivita_lowering",
@@ -4188,6 +4448,111 @@
     "name": "TongWorld.exists_rest_lorentz_boost",
     "source": "TongWorld/LorentzBoost.lean",
     "line": 171
+  },
+  {
+    "name": "TongWorld.TemporalSelection.componentSizes_zero",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.TemporalSelection.componentSizes_sourceCompose",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.TemporalSelection.markedProduct_nil",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.TemporalSelection.markedProduct_cons",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.TemporalSelection.componentSizes_modular",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 52
+  },
+  {
+    "name": "TongWorld.TemporalSelection.weighted_marked_modular_enumeration",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 109
+  },
+  {
+    "name": "TongWorld.TemporalSelection.marked_modularClass_partition",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 169
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trimerRanks_card",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 194
+  },
+  {
+    "name": "TongWorld.TemporalSelection.markedProduct_eq_prod",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 202
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trimerRanks_modular",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 211
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modular_placement_enumeration",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 244
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modular_placement_partition",
+    "source": "TongWorld/MarkedEnumeration.lean",
+    "line": 257
+  },
+  {
+    "name": "TongWorld.TemporalSelection.markedProduct_intervals",
+    "source": "TongWorld/MarkedIntervals.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.TemporalSelection.markedProduct_mem",
+    "source": "TongWorld/MarkedProcess.lean",
+    "line": 24
+  },
+  {
+    "name": "TongWorld.TemporalSelection.positionTest_mem",
+    "source": "TongWorld/MarkedProcess.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.TemporalSelection.marked_class_limit",
+    "source": "TongWorld/MarkedProcess.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.TemporalSelection.marked_partition_limit",
+    "source": "TongWorld/MarkedProcess.lean",
+    "line": 78
+  },
+  {
+    "name": "TongWorld.TemporalSelection.noisy_position_limit",
+    "source": "TongWorld/MarkedProcess.lean",
+    "line": 105
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trimer_laplace_limit",
+    "source": "TongWorld/MarkedProcess.lean",
+    "line": 120
+  },
+  {
+    "name": "TongWorld.TemporalSelection.marked_class_transfer",
+    "source": "TongWorld/MarkedTransfer.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.TemporalSelection.marked_exp_series",
+    "source": "TongWorld/MarkedTransfer.lean",
+    "line": 77
   },
   {
     "name": "TongWorld.matrix_field_coordinate_hasDerivAt",
@@ -4525,14 +4890,24 @@
     "line": 73
   },
   {
+    "name": "TongWorld.TemporalSelection.modular_source_iff",
+    "source": "TongWorld/ModularEnumeration.lean",
+    "line": 201
+  },
+  {
+    "name": "TongWorld.TemporalSelection.modPart_recurrence",
+    "source": "TongWorld/ModularEnumeration.lean",
+    "line": 237
+  },
+  {
     "name": "TongWorld.TemporalSelection.weighted_modular_enumeration",
     "source": "TongWorld/ModularEnumeration.lean",
-    "line": 286
+    "line": 292
   },
   {
     "name": "TongWorld.TemporalSelection.modular_enumeration",
     "source": "TongWorld/ModularEnumeration.lean",
-    "line": 325
+    "line": 332
   },
   {
     "name": "TongWorld.TemporalSelection.triangleOddEvent_mass",
@@ -4995,14 +5370,19 @@
     "line": 78
   },
   {
+    "name": "TongWorld.TemporalSelection.noisy_tournament_observation_limit",
+    "source": "TongWorld/NoisyTournamentWindow.lean",
+    "line": 114
+  },
+  {
     "name": "TongWorld.TemporalSelection.noisy_tournament_event_limit",
     "source": "TongWorld/NoisyTournamentWindow.lean",
-    "line": 103
+    "line": 159
   },
   {
     "name": "TongWorld.TemporalSelection.noisy_tournament_poisson_limits",
     "source": "TongWorld/NoisyTournamentWindow.lean",
-    "line": 143
+    "line": 180
   },
   {
     "name": "TongWorld.sqrt_cubic_remainder",
@@ -5720,6 +6100,66 @@
     "line": 67
   },
   {
+    "name": "TongWorld.RecordTest.connected_of_generators",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.RecordTest.pair_reach",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 57
+  },
+  {
+    "name": "TongWorld.RecordTest.pair_connected",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.RecordTest.extendPair_supported",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.RecordTest.pair_card_le",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 86
+  },
+  {
+    "name": "TongWorld.RecordTest.extendPair_sum",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 91
+  },
+  {
+    "name": "TongWorld.RecordTest.extendPair_joint",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 102
+  },
+  {
+    "name": "TongWorld.RecordTest.extendPair_dist",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 113
+  },
+  {
+    "name": "TongWorld.RecordTest.ideal_on_orbit",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 119
+  },
+  {
+    "name": "TongWorld.RecordTest.pairWalk_joint",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 149
+  },
+  {
+    "name": "TongWorld.RecordTest.pairWalk_supported",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 154
+  },
+  {
+    "name": "TongWorld.RecordTest.pairWalk_tv",
+    "source": "TongWorld/PairOrbitWalk.lean",
+    "line": 158
+  },
+  {
     "name": "TongWorld.inverse_metric_component_compatible",
     "source": "TongWorld/PalatiniDivergence.lean",
     "line": 8
@@ -5900,6 +6340,26 @@
     "line": 138
   },
   {
+    "name": "TongWorld.TemporalSelection.pgf_coefficient_limit",
+    "source": "TongWorld/PoissonCoefficients.lean",
+    "line": 59
+  },
+  {
+    "name": "TongWorld.TemporalSelection.poissonCoefficient_nonneg",
+    "source": "TongWorld/PoissonCoefficients.lean",
+    "line": 91
+  },
+  {
+    "name": "TongWorld.TemporalSelection.poissonCoefficient_hasSum",
+    "source": "TongWorld/PoissonCoefficients.lean",
+    "line": 103
+  },
+  {
+    "name": "TongWorld.TemporalSelection.joint_poisson_coefficient_limit",
+    "source": "TongWorld/PoissonCoefficients.lean",
+    "line": 193
+  },
+  {
     "name": "TongWorld.poisson_count_expectation",
     "source": "TongWorld/PoissonGeometry.lean",
     "line": 69
@@ -5918,6 +6378,11 @@
     "name": "TongWorld.minkowski_diamond_slice_integral",
     "source": "TongWorld/PoissonGeometry.lean",
     "line": 104
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trimer_interval_pgf",
+    "source": "TongWorld/PoissonIntervals.lean",
+    "line": 14
   },
   {
     "name": "TongWorld.heatCoefficient_bound",
@@ -6670,6 +7135,51 @@
     "line": 432
   },
   {
+    "name": "TongWorld.RecordQuotient.markedButtons_generate",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.RecordQuotient.commutingWorld_iff_buttons",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 40
+  },
+  {
+    "name": "TongWorld.RecordQuotient.reachablePrior_sum",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 65
+  },
+  {
+    "name": "TongWorld.RecordQuotient.reachablePrior_commuting",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 72
+  },
+  {
+    "name": "TongWorld.RecordQuotient.reachablePrior_lower",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 79
+  },
+  {
+    "name": "TongWorld.RecordQuotient.reachable_posterior",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 94
+  },
+  {
+    "name": "TongWorld.RecordQuotient.selectionRounds_bound",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 116
+  },
+  {
+    "name": "TongWorld.RecordQuotient.reachable_selection_bound",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 138
+  },
+  {
+    "name": "TongWorld.RecordQuotient.reachable_selection_limit",
+    "source": "TongWorld/ReachableSelection.lean",
+    "line": 144
+  },
+  {
     "name": "TongWorld.reversibleCopy_involutive",
     "source": "TongWorld/RecordInformation.lean",
     "line": 11
@@ -6877,97 +7387,97 @@
   {
     "name": "TongWorld.RecordTest.endpoint_uniform",
     "source": "TongWorld/RecordTest.lean",
-    "line": 100
+    "line": 101
   },
   {
     "name": "TongWorld.RecordTest.ideal_mass",
     "source": "TongWorld/RecordTest.lean",
-    "line": 112
+    "line": 113
   },
   {
     "name": "TongWorld.RecordTest.ideal_law",
     "source": "TongWorld/RecordTest.lean",
-    "line": 123
+    "line": 124
   },
   {
     "name": "TongWorld.RecordTest.score_identity",
     "source": "TongWorld/RecordTest.lean",
-    "line": 163
+    "line": 164
   },
   {
     "name": "TongWorld.RecordTest.agreement_le_decoder",
     "source": "TongWorld/RecordTest.lean",
-    "line": 172
+    "line": 173
   },
   {
     "name": "TongWorld.RecordTest.marginal_difference",
     "source": "TongWorld/RecordTest.lean",
-    "line": 206
+    "line": 207
   },
   {
     "name": "TongWorld.RecordTest.conditional_tv",
     "source": "TongWorld/RecordTest.lean",
-    "line": 247
+    "line": 248
   },
   {
     "name": "TongWorld.RecordTest.collision_stability",
     "source": "TongWorld/RecordTest.lean",
-    "line": 265
+    "line": 266
   },
   {
     "name": "TongWorld.RecordTest.agreement_stability",
     "source": "TongWorld/RecordTest.lean",
-    "line": 277
+    "line": 278
   },
   {
     "name": "TongWorld.RecordTest.agreement_nonneg",
     "source": "TongWorld/RecordTest.lean",
-    "line": 320
+    "line": 321
   },
   {
     "name": "TongWorld.RecordTest.acceptance_lower",
     "source": "TongWorld/RecordTest.lean",
-    "line": 329
+    "line": 330
   },
   {
     "name": "TongWorld.RecordTest.commuting_agreement",
     "source": "TongWorld/RecordTest.lean",
-    "line": 338
+    "line": 339
   },
   {
     "name": "TongWorld.RecordTest.noncommuting_agreement",
     "source": "TongWorld/RecordTest.lean",
-    "line": 365
+    "line": 366
   },
   {
     "name": "TongWorld.RecordTest.one_round_bound",
     "source": "TongWorld/RecordTest.lean",
-    "line": 376
+    "line": 377
   },
   {
     "name": "TongWorld.RecordTest.independent_outputs",
     "source": "TongWorld/RecordTest.lean",
-    "line": 393
+    "line": 394
   },
   {
     "name": "TongWorld.RecordTest.orbitLaw_supported",
     "source": "TongWorld/RecordTest.lean",
-    "line": 408
+    "line": 409
   },
   {
     "name": "TongWorld.RecordTest.orbitLaw_joint",
     "source": "TongWorld/RecordTest.lean",
-    "line": 421
+    "line": 422
   },
   {
     "name": "TongWorld.RecordTest.posterior_bound",
     "source": "TongWorld/RecordTest.lean",
-    "line": 454
+    "line": 455
   },
   {
     "name": "TongWorld.RecordTest.word_test_posterior",
     "source": "TongWorld/RecordTest.lean",
-    "line": 495
+    "line": 496
   },
   {
     "name": "TongWorld.finite_field_linear_constraint_card",
@@ -7085,6 +7595,31 @@
     "line": 221
   },
   {
+    "name": "TongWorld.ArithmeticCuts.residual_minor",
+    "source": "TongWorld/ResidualMinor.lean",
+    "line": 57
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residual_log_bound",
+    "source": "TongWorld/ResidualVolume.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.round_residue_unique",
+    "source": "TongWorld/ResidueCapacity.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_capacity",
+    "source": "TongWorld/ResidueCapacity.lean",
+    "line": 86
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.residue_table_card",
+    "source": "TongWorld/ResidueCapacity.lean",
+    "line": 120
+  },
+  {
     "name": "TongWorld.connectionRicci_antisymmetric",
     "source": "TongWorld/RicciSymmetry.lean",
     "line": 9
@@ -7168,6 +7703,36 @@
     "name": "TongWorld.scalar_mode_energy_momentum",
     "source": "TongWorld/ScalarDispersion.lean",
     "line": 45
+  },
+  {
+    "name": "TongWorld.RecordQuotient.selected_local_geometry",
+    "source": "TongWorld/SelectedGeometry.lean",
+    "line": 25
+  },
+  {
+    "name": "TongWorld.RecordQuotient.selected_geometry_finite",
+    "source": "TongWorld/SelectedGeometry.lean",
+    "line": 60
+  },
+  {
+    "name": "TongWorld.RecordQuotient.selected_geometry_chart",
+    "source": "TongWorld/SelectedGeometry.lean",
+    "line": 70
+  },
+  {
+    "name": "TongWorld.RecordQuotient.selected_geometry_limit",
+    "source": "TongWorld/SelectedGeometry.lean",
+    "line": 91
+  },
+  {
+    "name": "TongWorld.RecordQuotient.selectedKernel_identity",
+    "source": "TongWorld/SelectedKernels.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.RecordQuotient.reachableDeficit_bounds",
+    "source": "TongWorld/SelectedKernels.lean",
+    "line": 78
   },
   {
     "name": "TongWorld.observational_refinement",
@@ -7373,6 +7938,31 @@
     "name": "TongWorld.TemporalSelection.binary_action_window",
     "source": "TongWorld/SharpTournamentWindow.lean",
     "line": 110
+  },
+  {
+    "name": "TongWorld.RecordQuotient.short_box_incidence",
+    "source": "TongWorld/ShortRelations.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.RecordQuotient.short_relation_count",
+    "source": "TongWorld/ShortRelations.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.RecordQuotient.indexKernel_pos",
+    "source": "TongWorld/ShortRelations.lean",
+    "line": 78
+  },
+  {
+    "name": "TongWorld.RecordQuotient.short_relation_bound",
+    "source": "TongWorld/ShortRelations.lean",
+    "line": 86
+  },
+  {
+    "name": "TongWorld.RecordQuotient.noShort_iff",
+    "source": "TongWorld/ShortRelations.lean",
+    "line": 95
   },
   {
     "name": "TongWorld.TemporalSelection.kappa_bool",
@@ -8410,6 +9000,16 @@
     "line": 71
   },
   {
+    "name": "TongWorld.ArithmeticCuts.rank_one_tolerance_lower",
+    "source": "TongWorld/ToleranceLower.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cyclic_two_scale_lower",
+    "source": "TongWorld/ToleranceLower.lean",
+    "line": 57
+  },
+  {
     "name": "TongWorld.TemporalSelection.orderedWorldOfPerm_edge",
     "source": "TongWorld/TournamentCounting.lean",
     "line": 44
@@ -8855,6 +9455,26 @@
     "line": 76
   },
   {
+    "name": "TongWorld.TemporalSelection.componentSizes_countP",
+    "source": "TongWorld/TrimerIdentity.lean",
+    "line": 93
+  },
+  {
+    "name": "TongWorld.TemporalSelection.componentSizes_length_eq_sccCount",
+    "source": "TongWorld/TrimerIdentity.lean",
+    "line": 107
+  },
+  {
+    "name": "TongWorld.TemporalSelection.componentSizes_count_three",
+    "source": "TongWorld/TrimerIdentity.lean",
+    "line": 111
+  },
+  {
+    "name": "TongWorld.TemporalSelection.trimerRanks_card_eq_trimerCount",
+    "source": "TongWorld/TrimerIdentity.lean",
+    "line": 116
+  },
+  {
     "name": "TongWorld.twoFieldAction_amplitude_variation",
     "source": "TongWorld/TwoFieldAction.lean",
     "line": 131
@@ -9230,6 +9850,36 @@
     "line": 859
   },
   {
+    "name": "TongWorld.ArithmeticCuts.universal_packing",
+    "source": "TongWorld/UniversalPacking.lean",
+    "line": 82
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.universal_coprime_budget",
+    "source": "TongWorld/UniversalPrecision.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.universal_budget_necessary",
+    "source": "TongWorld/UniversalPrecision.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.universal_log_lower",
+    "source": "TongWorld/UniversalPrecision.lean",
+    "line": 41
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.rare_small_denominators",
+    "source": "TongWorld/UniversalPrecision.lean",
+    "line": 67
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.hard_residue_table",
+    "source": "TongWorld/UniversalPrecision.lean",
+    "line": 77
+  },
+  {
     "name": "TongWorld.kl_term_lower_bound",
     "source": "TongWorld/Variational.lean",
     "line": 14
@@ -9293,6 +9943,46 @@
     "name": "TongWorld.entropy_le_log_card",
     "source": "TongWorld/Variational.lean",
     "line": 155
+  },
+  {
+    "name": "TongWorld.RecordTest.sampledPair_rejection",
+    "source": "TongWorld/WalkProtocol.lean",
+    "line": 14
+  },
+  {
+    "name": "TongWorld.RecordTest.firstHit_geometric",
+    "source": "TongWorld/WalkRejection.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.RecordTest.firstHit_total",
+    "source": "TongWorld/WalkRejection.lean",
+    "line": 60
+  },
+  {
+    "name": "TongWorld.RecordTest.firstHit_output",
+    "source": "TongWorld/WalkRejection.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.RecordTest.expected_trials",
+    "source": "TongWorld/WalkRejection.lean",
+    "line": 77
+  },
+  {
+    "name": "TongWorld.RecordTest.fairFirstHit_output",
+    "source": "TongWorld/WalkRejection.lean",
+    "line": 93
+  },
+  {
+    "name": "TongWorld.RecordTest.two_repeat_steps_eq",
+    "source": "TongWorld/WalkRejection.lean",
+    "line": 152
+  },
+  {
+    "name": "TongWorld.RecordTest.two_repeat_steps",
+    "source": "TongWorld/WalkRejection.lean",
+    "line": 174
   },
   {
     "name": "TongWorld.InterventionRepair.weightedCost_unit",

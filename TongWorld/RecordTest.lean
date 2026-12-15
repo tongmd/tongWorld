@@ -9,7 +9,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 A joint law for the orbit pair is conditioned on the first target. Two
 independent draws from the fair-order mixture are compared. We transfer
 the joint total variation bound through this conditioning and recover
-the multi-round posterior estimate. The mixing bound itself is an input.
+the multi-round posterior estimate. Here we take the mixing bound as an input.
+LazyOrbitMixing proves it for the walk used in LazyRecordTest.
 -/
 
 namespace TongWorld.RecordTest

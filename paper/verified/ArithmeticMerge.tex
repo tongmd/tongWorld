@@ -22,8 +22,9 @@ pdftitle={The Denominator Cost of Cyclic Addition under Divisible Errors},pdfaut
 \date{}
 \begin{document}
 \maketitle
+\enlargethispage{\baselineskip}
 \begin{abstract}
-Consider the graph tensor of addition modulo $N$. Allow an arbitrary integer correction multiplied by $m$. How precise must a single real outer product be to approximate the whole tensor? We measure precision by the logarithm of the least common output denominator. At relative Frobenius tolerance $1/(m-1)$ the cost is asymptotic to $N\log m$ as $N$ and $m$ independently tend to infinity. The same law holds if the denominator must be coprime to $m$. The construction uses one geometric progression across all cyclic shifts. For general endpoint decoders we also derive lower bounds on communication in a triangle network.
+Consider the graph tensor of addition modulo $N$. Allow an arbitrary integer correction multiplied by $m$. How precise must a single real outer product be to approximate the whole tensor? We measure precision by the logarithm of the least common output denominator. For any positive relative Frobenius tolerance $\epsilon\to0$ and any modulus $m\ge2$, the cost is asymptotic to $N\log\max\{m,1/\epsilon\}$ as $N\to\infty$. This includes fixed moduli and remains true under a coprimality constraint. Two determinant estimates control the two scales. One uses the error matrix itself. The construction uses one geometric progression across all cyclic shifts. Under a separate entrywise rounding criterion, we bound the number of arbitrary tables that admit a product with a given denominator budget. The worst-case logarithmic cost grows quadratically in $N$ at fixed modulus, while cyclic addition needs at most $2N\log m$. For general endpoint decoders we also derive lower bounds on communication in a triangle network.
 \end{abstract}
 
 \section{The precision problem}
@@ -40,16 +41,21 @@ For $0\le\epsilon<1$, call a positive integer $d$ feasible if there are real vec
 The normalization uses $\|T\|_{\F}=N$. The correction $G$ may have arbitrary rank and magnitude. Only the product needs the common denominator $d$. Write $d_*$ for the least feasible $d$ and $d_*^\times$ for the least one coprime to $m$, whenever these minima exist.
 
 \begin{theorem}\label{thm:main}
-Suppose $1/(m-1)\le\epsilon\le1/3$. Both minima exist. For either minimum $D$,
+For every $0<\epsilon<1$ both minima exist. Put $X=\max\{m,1/\epsilon\}$. For either minimum $D$, as $N\to\infty$ and $\epsilon\to0$ through positive values,
 \[
- (1-\epsilon^2)\left(1-\frac{\log 2}{\log m}\right)-\frac1N
- \ \le\ \frac{\log D}{N\log m}\ \le\ 1 .
+ \frac{\log D}{N\log X}\longrightarrow 1 .
 \]
-Along every sequence with $N,m\to\infty$ and $\epsilon\to0$ satisfying the lower restriction on $\epsilon$ eventually, the ratio tends to one. In particular this holds at $\epsilon=1/(m-1)$.
+The modulus may vary arbitrarily or stay fixed. More precisely, for $N\ge2$ and $0<\epsilon\le1/3$,
+\[
+ 1-\epsilon^2-\frac1N-\frac{\log 2}{\log X}
+ \ \le\ \frac{\log D}{N\log X}\ \le\ 1+\frac{\log 3}{\log X}.
+\]
 \end{theorem}
-\claim{CyclicPrecision.cyclic_precision_sandwich}
-\claim{CyclicPrecision.cyclic_precision_limit}
-\claim{CyclicPrecision.cyclic_precision_threshold}
+\claim{CyclicRadix.cyclic_radix_minimum}
+\claim{CyclicTolerance.cyclic_tolerance_sandwich}
+\claim{CyclicTolerance.cyclic_tolerance_limit}
+
+At fixed modulus the leading term is $N\log(1/\epsilon)$. When $m$ grows faster than the reciprocal tolerance, it is $N\log m$. The bounds also apply when the larger of the two parameters changes infinitely often.
 
 The lower bound comes from a matrix slice. The rank estimate of OpenAI~\cite[Section~2]{atg} controls a real error and a divisible error at the same time. Nilsson~\cite[Theorem~2 and Section~5]{nilsson} treats arbitrary denominators and rectangular blocks, and gives coprime matrix examples. Both works discuss geometric powers for the identity matrix. The target here is an abelian code tensor in the sense of OpenAI~\cite[Appendix~A]{atg}. To approximate the $N$ permutation slices, the corresponding slices of $Z$ must all be scalar multiples of the same outer product. The construction adapts cyclic Kronecker substitution~\cite[Section~2.6]{hhl} to this constraint. Section~\ref{sec:cycle} proves Theorem~\ref{thm:main} by making the powers wrap around the cycle with a single denominator.
 
@@ -147,6 +153,33 @@ At least one slice with $j$ fixed has squared error at most $\epsilon^2 N$. Perm
 \claim{PrecisionLower.rank_one_precision_lower}
 \claim{PrecisionLower.rank_one_precision_third}
 
+\begin{lemma}\label{lem:small}
+For any Latin square of order $N\ge2$, every feasible single product with $0<\epsilon<1$ satisfies
+\[
+ \log d\ \ge\ (N-1)\log(1/\epsilon)-\tfrac12 .
+\]
+\end{lemma}
+\begin{proof}
+Use the same low-energy slice and column permutation. On this slice write $I_N=Z+mG+E$, with $A=dZ$ integral of rank at most one. The integer matrix $H=I_N-mG$ has determinant congruent to one modulo $m$, so it is nonsingular over $\R$. Since $H=Z+E$, the rank $s$ of $E$ is at least $N-1$.
+
+Choose a nonsingular $s$-rowed minor $E'$ of $E$. In the corresponding minor of $dE=dH-A$, each nonzero determinant term in the row expansion takes at most one row from $-A$. Thus $d^{s-1}$ divides the nonzero integer $\det(dE')$. This gives $d|\det E'|\ge1$.
+\claim{ArithmeticCuts.congruent_identity}
+\claim{ArithmeticMinor.rank_deficit_dvd_det}
+\claim{ResidualMinor.residual_minor}
+
+The Gram determinant bound and $N\le s+1$ now give
+\[
+ 1/d \le |\det E'|
+ \le \left(\frac{\|E'\|_{\F}^2}{s}\right)^{s/2}
+ \le \epsilon^s(1+1/s)^{s/2}
+ \le \epsilon^{N-1}e^{1/2}.
+\]
+Taking logarithms proves the claim.
+\end{proof}
+\claim{ArithmeticVolume.det_le_frobenius}
+\claim{ResidualVolume.residual_log_bound}
+\claim{ToleranceLower.rank_one_tolerance_lower}
+
 \begin{lemma}\label{lem:upper}
 For any positive multiple $B$ of $m$, the denominator $d=B^N-1$ is coprime to $m$ and supports a product with relative error at most $1/(B-1)$.
 \end{lemma}
@@ -177,10 +210,95 @@ where the inequality uses $B^N\ge B$.
 \claim{CyclicPrecision.cyclic_product}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Set $B=m$ in Lemma~\ref{lem:upper}. Both feasible sets contain $m^N-1$, hence both minima exist and are less than $m^N$. Apply Lemma~\ref{lem:lower} to either minimizer, replace the last logarithm by $\log 2$ and divide by $N\log m$. Both ends of the resulting interval tend to one under the stated hypotheses.
+For $K=\lceil 1/\epsilon\rceil$ choose $B=m(\lfloor K/m\rfloor+1)$. Then $K<B\le m+K\le3X$. Lemma~\ref{lem:upper} gives a feasible coprime denominator $B^N-1$ for both minima. In particular
+\[
+ \log D<N\log(m+\lceil 1/\epsilon\rceil)\le N(\log X+\log 3).
+\]
+\claim{CyclicRadix.cyclic_admissible_radix}
+\claim{CyclicRadix.cyclic_radix_log}
+\claim{CyclicRadix.cyclic_radix_spec}
+
+For the lower bound take $N\ge2$ and $0<\epsilon\le1/3$. When $X=m$, use Lemma~\ref{lem:lower} and bound its last logarithm by $\log 2$. When $X=1/\epsilon$, use Lemma~\ref{lem:small} and $1/2\le N\log 2$. Both give
+\[
+ \log D\ge\big((1-\epsilon^2)N-1\big)\log X-N\log 2 .
+\]
+Divide by $N\log X$. Since $X\ge1/\epsilon$, both normalized bounds tend to one.
 \end{proof}
+\claim{ToleranceLower.cyclic_two_scale_lower}
+
+\begin{corollary}
+If $1/(m-1)\le\epsilon\le1/3$, then
+\[
+ (1-\epsilon^2)\left(1-\frac{\log 2}{\log m}\right)-\frac1N
+ \ \le\ \frac{\log D}{N\log m}\ \le\ 1 .
+\]
+In particular, the ratio tends to one at $\epsilon=1/(m-1)$ as $N,m\to\infty$.
+\end{corollary}
+\begin{proof}
+Take $B=m$ in Lemma~\ref{lem:upper} and keep the factor $1-\epsilon^2$ in Lemma~\ref{lem:lower}.
+\end{proof}
+\claim{CyclicPrecision.cyclic_precision_sandwich}
+\claim{CyclicPrecision.cyclic_precision_limit}
+\claim{CyclicPrecision.cyclic_precision_threshold}
 \claim{CyclicPrecision.cyclic_minimum_spec}
 \claim{CyclicPrecision.cyclic_minimum_le}
+
+\section{How many tables admit a short description?}\label{sec:all}
+
+We now compare cyclic addition with arbitrary tables under a common entrywise criterion. Here $m$ serves as both the modulus and the number of possible values. A table $T$ on $\{0,\ldots,N-1\}^3$ has entries in $\{0,\ldots,m-1\}$. It fits a positive denominator $d$ if there are real vectors $a,b,c$ and an integer tensor $G$ such that
+\[
+ Z_{ijk}=a_i b_j c_k,\qquad dZ\ \text{integral},\qquad
+ |T_{ijk}-Z_{ijk}-mG_{ijk}|<\tfrac12\quad\text{for all }i,j,k.
+\]
+Write $C(D)$ for the number of tables fitting some $d\le D$. Each table may choose its own denominator. The pointwise error here permits rounding each entry unambiguously. Theorem~\ref{thm:main} instead measures total squared error relative to the target.
+
+\begin{theorem}\label{thm:capacity}
+For integers $N\ge1$, $m\ge2$ and $D\ge1$,
+\[
+ C(D)\le D(Dm)^{3N}.
+\]
+In particular, if every table fits the budget, then
+\[
+  (3N+1)\log D \ge (N^3-3N)\log m.
+\]
+Conversely, one denominator $d=(5m)^{N^2}-1$, coprime to $m$, works for all tables.
+\end{theorem}
+
+\begin{proof}
+First consider the integral numerator $A=dZ$. It has an integer factorization $A_{ijk}=u_i v_j w_k$. To see this, flatten along the first coordinate. If the matrix is nonzero, take a nonzero column $x$ and let $g$ be the positive generator of the ideal of its entries. There is an integral linear form $L$ with $L(x)=g$. Each column $y$ is a real multiple of $x$, hence $y=(x/g)L(y)$. The vector $x/g$ is integral and the remaining array of coefficients $L(y)$ is an integral matrix admitting a real outer product. Repeat the argument on that matrix. The zero case permits zero factors.
+\claim{IntegralOuter.integral_outer}
+
+Record $d$ and the $3N$ residues of $u,v,w$ modulo $dm$. Equal records give numerators that agree modulo $dm$, so the corrected outputs differ entrywise by multiples of $m$. Subtracting this multiple from the difference of the two target entries leaves an integer of absolute value strictly less than one. The entries therefore agree modulo $m$, hence agree in the given alphabet. There are at most $D(Dm)^{3N}$ records. Comparing with $m^{N^3}$ gives the logarithmic bound.
+\claim{ResidueCapacity.round_residue_unique}
+\claim{ResidueCapacity.residue_capacity}
+\claim{ResidueCapacity.residue_table_card}
+\claim{UniversalPrecision.universal_budget_necessary}
+\claim{UniversalPrecision.universal_log_lower}
+
+For the construction, put $B=5m$, $L=N^2$ and $p=i+Nj$. For each $k$ form the integer $P_k=\sum_{q=0}^{L-1} T_{qk}B^q$, where $q$ indexes the input pair. One product gives
+\[
+ Z_{ijk}=\frac{B^{L-p} P_k}{B^L-1}
+ =B^{N-1-i}\, B^{N(N-1-j)}\,\frac{B P_k}{B^L-1}.
+\]
+Apply the exponent reduction from Lemma~\ref{lem:upper} with period $L$ to each term of the numerator. Only $q=p$ contributes the target digit. The exponents of the remainders run once through $0,\ldots,L-1$. Their total is at most
+\[
+ \frac{m\sum_{s=0}^{L-1} B^s}{B^L-1}=\frac{m}{B-1}<\tfrac12.
+\]
+This uses the same denominator for every output coordinate and every table.
+\end{proof}
+\claim{UniversalPacking.universal_packing}
+\claim{UniversalPrecision.universal_coprime_budget}
+
+\begin{corollary}\label{cor:rare}
+For $N\ge4$ the fraction of tables fitting $D=m^{\lfloor N^2/6\rfloor}$ is at most $m^{-\lfloor N^3/4\rfloor}$. The cyclic addition indicator fits a denominator at most $m^{2N}$ coprime to $m$. Consequently it belongs to this exceptional family for every $N\ge12$.
+\end{corollary}
+\begin{proof}
+For $s=\lfloor N^2/6\rfloor$ and $N\ge4$ we have $s+3N(s+1)+\lfloor N^3/4\rfloor\le N^3$. Substitute $D=m^s$ in Theorem~\ref{thm:capacity}. For cyclic addition use Lemma~\ref{lem:upper} with $B=2m$. Each residual has magnitude at most $B^{N-1}/(B^N-1)\le1/(B-1)<1/2$. Finally $2m\le m^2$ and $2N\le\lfloor N^2/6\rfloor$ for $N\ge12$.
+\end{proof}
+\claim{UniversalPrecision.rare_small_denominators}
+\claim{UniversalPrecision.hard_residue_table}
+\claim{CyclicGrid.cyclic_grid_budget}
+\claim{CyclicGrid.cyclic_is_exceptional}
 
 \section{Communication cost}
 
@@ -251,7 +369,9 @@ Thus Theorem~\ref{thm:merge} depends on the precision assumption. The constructi
 
 \section{Verification}
 
-The identifiers below the proofs give the file stem in \path{TongWorld/} and the declaration. The two endpoint and Latin lemmas use the namespaces \path{TongWorld.RecordMerge} and \path{TongWorld.ArithmeticCuts}. The packing result uses \path{TongWorld.ArithmeticCuts.Packing}. The repository pins Lean and Mathlib. From its root, run \path{lake build TongWorld} and \path{lake env lean scripts/KernelAudit.lean}. The companion \path{Audit.lean} lists individual axiom queries. AI tools assisted with the derivations, formal proofs and exposition.
+Each proof lists a file stem in \path{TongWorld/} and a declaration name. The endpoint and Latin lemmas belong to \path{TongWorld.RecordMerge} and \path{TongWorld.ArithmeticCuts}, respectively. The last theorem belongs to \path{TongWorld.ArithmeticCuts.Packing}.
+
+With the pinned Lean and Mathlib versions, run \path{lake build TongWorld}. Check the declarations with \path{lake env lean scripts/KernelAudit.lean}. The file \path{Audit.lean} lists individual axiom queries. AI tools assisted with the derivations, formal proofs and exposition.
 
 \begin{thebibliography}{1}
 \bibitem{atg}

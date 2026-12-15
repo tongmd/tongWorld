@@ -8,12 +8,13 @@ When does a pattern in one record help predict the next? TongWorld studies how f
 
 ## Start with the proofs
 
-Two self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
+Three self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
-| How many cyclic components survive repeated feasibility tests? | [A Poisson Window for Three-Vertex Components in Labelled Tournaments](paper/verified/TournamentWindow.pdf) · [TeX](paper/verified/TournamentWindow.tex) | [Actual trimer count](TongWorld/TournamentTV.lean) · [Calibration drift](TongWorld/BurnsideDrift.lean) |
-| How much precision does a single product need to approximate cyclic addition? | [The Denominator Cost of Cyclic Addition under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicPrecision.lean) · [Network bit bound](TongWorld/RobustMerge.lean) |
+| How much precision does a single product need to approximate cyclic addition or arbitrary residue tables? | [The Denominator Cost of Cyclic Addition under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Cyclic comparison](TongWorld/CyclicGrid.lean) |
+| How many three-vertex cycles survive as components, and where do they occur? | [A Poisson Window for Three-Vertex Components in Labelled Tournaments](paper/verified/TournamentWindow.pdf) · [TeX](paper/verified/TournamentWindow.tex) | [Actual trimer count](TongWorld/TournamentTV.lean) · [Locations](TongWorld/IntervalProbabilities.lean) · [Calibration drift](TongWorld/BurnsideDrift.lean) |
+| When do repeated endpoint tests select a common local lattice at every state? | [Local Lattice Geometry from Repeated Endpoint Tests](paper/verified/RecordGeometry.pdf) · [TeX](paper/verified/RecordGeometry.tex) | [Walk protocol](TongWorld/WalkProtocol.lean) · [Short relations](TongWorld/ShortRelations.lean) · [Posterior geometry](TongWorld/SelectedGeometry.lean) |
 
 [Proof dependencies, assumptions and remaining questions](docs/RESEARCH_NOTES.md#proof-map) · [All public declarations](docs/theorem-inventory.json)
 
@@ -86,7 +87,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**1,870 public theorems in 226 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 4,955 theorem declarations among 6,263 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,008 public theorems in 261 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 5,318 theorem declarations among 6,691 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -124,7 +125,7 @@ lake exe cache get
 make check
 ```
 
-Run `make verified` to check the note references and build both proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
+Run `make verified` to check the note references and build all three proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
 
 Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all four active manuscripts in `build/latex-intermediates/`. It copies the four active PDFs to `paper/`. The original releases are indexed in the archive. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 
