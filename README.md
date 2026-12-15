@@ -12,7 +12,7 @@ Seven self-contained notes give mathematical arguments and the Lean declarations
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
-| Can a denominator constraint distinguish addition tables of the same order? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [Residue classes](TongWorld/ClassExponent.lean) · [Prime planes](TongWorld/PlaneDivergence.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
+| Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -41,9 +41,22 @@ $$\gcd(D,m)=\gcd(N,m).$$
 
 In fact, every feasible $d$ with $d(\sqrt N\epsilon)^N<1$ is divisible by $\gcd(N,m)$. The [proof](paper/verified/RecordDenominators.pdf) uses primitive integer relations on the rows of two flattenings of the same residual. The upper bound uses an adjugate column of an integral group matrix.
 
-For cyclic addition, impose $d\equiv r\pmod L$ for any fixed $L\ge1$. The [exponent](TongWorld/ClassExponent.lean) is $N-1$ if $\gcd(N,m,L)$ divides $r$, and $N$ otherwise. The [same rule](TongWorld/OrderClasses.lean) holds for arbitrary finite abelian groups when $\gcd(N,L)$ divides $m$. The residue condition concerns the chosen grid size, so every positive multiple of a feasible denominator is allowed before imposing the residue.
+### Every residue class
 
-### Distinguishing two groups of the same order
+Fix any period $L\ge1$ and require $d\equiv r\pmod L$. The condition applies to a grid clearing the product, so every positive multiple of a feasible denominator is allowed. Write $\tau_m$ for the [number of records killed by multiplication by $m$](TongWorld/TorsionSize.lean). For cyclic factors of orders $n_j$ this is $\prod_j\gcd(n_j,m)$. The [least denominator in the class](TongWorld/TorsionExponent.lean) satisfies
+
+$$D_{L,r}(\epsilon)=\begin{cases}
+\Theta(\epsilon^{1-N}) & \gcd(\tau_m,L)\mid r,\\
+\Theta(\epsilon^{-N}) & \gcd(\tau_m,L)\nmid r.
+\end{cases}$$
+
+Every feasible grid satisfying $2d(N^2\epsilon)^N<1$ is [divisible by $\tau_m$](TongWorld/TorsionObstruction.lean). The [matching construction](TongWorld/TorsionUpper.lean) changes one row of each cyclic shift and gives $d=\tau_m q$ with $\gcd(q,L)=1$ and bounded $d\epsilon^{N-1}$. Multiplying this grid by at most $L$ reaches any compatible class.
+
+### Recovering the group
+
+Set $L=N$. For any two nonisomorphic abelian groups of order $N$ there are divisors $m,r$ of $N$ with $m\ge2$ and $r<N$ for which [one minimum divided by the other](TongWorld/TorsionSeparation.lean) grows as $1/\epsilon$. Isomorphic groups have [identical minima](TongWorld/EquivMinimum.lean) at every positive tolerance.
+
+At $\epsilon=1/t$, record whether the class contains a feasible $d$ with $2dN^{2N}<t^N$. The [integer test](TongWorld/GridDecision.lean) enumerates denominators and three vectors modulo $md$. For all sufficiently large $t$, agreement on the indicated pairs $(m,r)$ characterizes isomorphism simultaneously for all abelian group laws on two fixed sets of size $N$. The theorem gives no numerical threshold for $t$.
 
 Fix a prime $p$ and put $N=p^2$. For [addition on the plane](TongWorld/PlaneClasses.lean) $\mathbb F_p^2$, the exponent is $N$ if $p$ divides $m$ and $\gcd(N,L)$ fails to divide $r$. In every other class it is $N-1$.
 
@@ -180,7 +193,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**2,877 public theorems in 558 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,159 theorem declarations among 8,720 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,951 public theorems in 598 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,320 theorem declarations among 8,898 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
