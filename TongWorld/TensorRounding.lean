@@ -42,13 +42,14 @@ def IndependentBlock (e : I ↪ Entries A) (C D : V → Prop) : Prop :=
   Separates e D ∧ ∀ i j k l, splice e C (i,j) = splice e D (k,l) → i = j
 
 include hc hn hs hr hm in
-theorem tensor_exact_rounding
+theorem tensor_rounding_of_residues
     (P : (Entries A → ℝ) → Prop)
     (hp : ∀ Z, CPBound R Z → P Z)
     (hz : ∀ Z, P Z → (tabulate C Z).rank ≤ R)
-    (he : 0 < ε) (hu : (2*(s:ℝ)+1)*m ≤ Real.sqrt ((s:ℝ)/Fintype.card I) / ε)
-    (restrict : Bool) (hlock : restrict = true ∨
-      ∃ D, IndependentBlock e C D ∧ ∀ Z, P Z → (tabulate D Z).rank ≤ R) :
+    (he : 0 < ε) (restrict : Bool)
+    (hres : ∀ d < roundedBudget m s (Fintype.card I) ε false,
+      TensorFeasible (supportTensor e) P m d ε → (restrict = true → Nat.Coprime d m) →
+        (m:ℤ) ∣ (d:ℤ)-1 ∨ (m:ℤ) ∣ (d:ℤ)+1) :
     tensorMinimum (supportTensor e) P m ε restrict =
       roundedBudget m s (Fintype.card I) ε false := by
   let D := roundedBudget m s (Fintype.card I) ε false
@@ -69,11 +70,30 @@ theorem tensor_exact_rounding
   have lo' : (s:ℝ)/((sInf S : ℕ):ℝ)^2 ≤ ε^2 * Fintype.card I := by
     rw [hn, Nat.cast_add]
     exact lo
+  have hsign := hres _ hd' hf hcop
+  apply not_le_of_gt hd'
+  unfold D roundedBudget
+  apply Nat.sInf_le
+  exact ⟨hf.1,lo',hsign.imp_right Or.inl⟩
+
+include hc hn hs hr hm in
+theorem tensor_rounding_window
+    (P : (Entries A → ℝ) → Prop)
+    (hp : ∀ Z, CPBound R Z → P Z)
+    (hz : ∀ Z, P Z → (tabulate C Z).rank ≤ R)
+    (he : 0 < ε) (hsmall : ∀ d < roundedBudget m s (Fintype.card I) ε false,
+      (d:ℝ)^2 * (ε^2*Fintype.card I) < s+1)
+    (restrict : Bool) (hlock : restrict = true ∨
+      ∃ D, IndependentBlock e C D ∧ ∀ Z, P Z → (tabulate D Z).rank ≤ R) :
+    tensorMinimum (supportTensor e) P m ε restrict =
+      roundedBudget m s (Fintype.card I) ε false := by
+  apply tensor_rounding_of_residues e C hc hn hs hr hm P hp hz he restrict
+  intro d hd' hf hcop
   obtain ⟨hd,B,G,Z,E,hP,ha,h,hE⟩ := hf
   rw [support_energy] at hE
-  have ht := lt_of_le_of_lt (mul_le_mul_of_nonneg_left hE (sq_nonneg ((sInf S : ℕ):ℝ)))
-    (below_rounded_energy hm hs hn' he hu hd')
-  have hsign : (m:ℤ) ∣ ((sInf S : ℕ):ℤ)-1 ∨ (m:ℤ) ∣ ((sInf S : ℕ):ℤ)+1 := by
+  have ht := lt_of_le_of_lt (mul_le_mul_of_nonneg_left hE (sq_nonneg (d:ℝ)))
+    (hsmall d hd')
+  have hsign : (m:ℤ) ∣ (d:ℤ)-1 ∨ (m:ℤ) ∣ (d:ℤ)+1 := by
     rcases splice_residue e C hc hn hs hm hd B G Z E (hz Z hP) ha h ht with h1|h2|⟨h0,i,j,hij,hne⟩
     · exact Or.inl h1
     · exact Or.inr h2
@@ -83,10 +103,20 @@ theorem tensor_exact_rounding
       omega
     obtain ⟨⟨k,l⟩,heq⟩ := splice_localization e D' hsep hn hm hd B G Z E (hz' Z hP) ha h ht _ hne
     exact hij (hdis i j k l heq.symm)
-  apply not_le_of_gt hd'
-  unfold D roundedBudget
-  apply Nat.sInf_le
-  exact ⟨hd,lo',hsign.imp_right Or.inl⟩
+  exact hsign
+
+include hc hn hs hr hm in
+theorem tensor_exact_rounding
+    (P : (Entries A → ℝ) → Prop)
+    (hp : ∀ Z, CPBound R Z → P Z)
+    (hz : ∀ Z, P Z → (tabulate C Z).rank ≤ R)
+    (he : 0 < ε) (hu : (2*(s:ℝ)+1)*m ≤ Real.sqrt ((s:ℝ)/Fintype.card I) / ε)
+    (restrict : Bool) (hlock : restrict = true ∨
+      ∃ D, IndependentBlock e C D ∧ ∀ Z, P Z → (tabulate D Z).rank ≤ R) :
+    tensorMinimum (supportTensor e) P m ε restrict =
+      roundedBudget m s (Fintype.card I) ε false := by
+  exact tensor_rounding_window e C hc hn hs hr hm P hp hz he
+    (fun _ hd => below_rounded_energy hm hs (by omega) he hu hd) restrict hlock
 
 end TongWorld.ArithmeticCuts
 end

@@ -12,7 +12,7 @@ Five self-contained notes give mathematical arguments and the Lean declarations 
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
-| How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/TensorParity.lean) |
+| How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
 | How many three-vertex cycles survive as components, and where do they occur? | [A Poisson Window for Three-Vertex Components in Labelled Tournaments](paper/verified/TournamentWindow.pdf) · [TeX](paper/verified/TournamentWindow.tex) | [Actual trimer count](TongWorld/TournamentTV.lean) · [Locations](TongWorld/IntervalProbabilities.lean) · [Calibration drift](TongWorld/BurnsideDrift.lean) |
 | When do repeated endpoint tests select a common local lattice at every state? | [Local Lattice Geometry from Repeated Endpoint Tests](paper/verified/RecordGeometry.pdf) · [TeX](paper/verified/RecordGeometry.tex) | [Walk protocol](TongWorld/WalkProtocol.lean) · [Short relations](TongWorld/ShortRelations.lean) · [Posterior geometry](TongWorld/SelectedGeometry.lean) |
@@ -32,7 +32,9 @@ $$
 
 If one cut crosses every shared index, [the same leading term holds for one tensor serving all cuts](TongWorld/TensorShared.lean). It holds both under a CP rank budget and under a common rank budget on all flattenings. The [construction](TongWorld/TensorUpper.lean) works for any indicator tensor. The matching lower bound uses a cut that can identify the occupied entries from either side.
 
-The integer minima can differ even when the leading terms agree. For $N=2$, rank budget $R=1$, modulus $m=2$ and $\epsilon=\sqrt{1/2}/6$, the unrestricted minimum for the identity matrix is **6**. For the three-way diagonal, which accepts exactly the two constant words, the minimum is **7** under either tensor budget. [The general parity theorem](TongWorld/TensorParity.lean) explains how a second cut rules out even denominators at the integral error bound.
+The integer minima can differ even when the leading terms agree. Take $1\le N-R\le R$ and $u=\sqrt{1-R/N}/\epsilon$. At every positive multiple $u$ of $m$, the unrestricted minimum for the identity matrix is $u$. The three-way diagonal needs $u+1$ under either tensor budget. For instance, at $N=m=2$, $R=1$ and $\epsilon=\sqrt{1/2}/2$, [the minima are 2 and 3](TongWorld/RoundingExamples.lean).
+
+More generally, suppose two constrained cuts each identify the occupied words on both sides and the two occupied blocks intersect only on those words. With the same rank range, the minimum under either tensor budget is the first integer at least $u$ congruent to $\pm1$ modulo $m$ whenever $u\ge3m/\sqrt{2}$. The [energy bound](TongWorld/DoubleEnergy.lean) explains this rounding rule. The [coefficient is optimal uniformly in the modulus](TongWorld/SharpRounding.lean), already for three labels and rank two. At modulus 255, [a case below the threshold](TongWorld/RoundingExamples.lean) has minimum 749 while rounding gives 764.
 
 ## Try the observer test
 
@@ -103,7 +105,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**2,371 public theorems in 355 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 5,866 theorem declarations among 7,314 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,400 public theorems in 368 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 5,935 theorem declarations among 7,389 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

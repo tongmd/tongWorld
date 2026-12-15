@@ -28,7 +28,7 @@ We study approximation by low-rank rational outputs with a free integral correct
 \[
  \left(\frac{\sqrt{1-R/N}}{\epsilon}\right)^{\max\{1,(N-R)/R\}} .
 \]
-An error minor gives the lower bound when $2R<N$. For the upper bound we distribute coprime factors over cyclic intervals and lift the two matrix factors separately by the Chinese remainder theorem. If one cut crosses every shared index, the same formula holds for a single tensor of CP rank at most $R$ and for a single tensor whose every flattening has rank at most $R$. For the addition tensor of the cyclic group of order $N$, one outer product must serve every shift. The logarithm of the least denominator is asymptotic to $N\log\max\{m,1/\epsilon\}$ as $N\to\infty$ and $\epsilon\to0^+$, with arbitrary $m\ge2$. The asymptotics hold with or without coprimality. When $2R\ge N$, a third copy of a label can change the exact minimum. For $m=2$, at every sufficiently large even value of $u=\sqrt{1-R/N}/\epsilon$, the unrestricted minimum is $u$ on the identity matrix and $u+1$ on the three-way diagonal.
+The same leading term holds for one tensor obeying all flattening budgets, or a CP rank budget, when some cut crosses every shared index. For $2R\ge N$ put $u=\sqrt{1-R/N}/\epsilon$. At each positive multiple of $m$ the unrestricted minimum equals $u$ on the identity and $u+1$ on the three-way diagonal. In this same rank range, imposing rank at most $R$ on two separating cuts whose occupied blocks intersect only on the support gives the following rule. The minimum is the first integer at least $u$ congruent to $\pm1$ modulo $m$ whenever $u\ge 3m/\sqrt{2}$. The coefficient $3/\sqrt{2}$ is optimal even for the three-way diagonal of size three and rank budget two. For cyclic addition, one product must serve every shift. The logarithm of its least denominator is asymptotic to $N\log\max\{m,1/\epsilon\}$ as $N\to\infty$ and $\epsilon\to0^+$.
 \end{abstract}
 
 \section{The precision problem}
@@ -61,7 +61,7 @@ The modulus may vary arbitrarily or stay fixed. More precisely, for $N\ge2$ and 
 
 At fixed modulus the leading term is $N\log(1/\epsilon)$. When $m$ grows faster than the reciprocal tolerance, it is $N\log m$. The bounds also apply when the larger of the two parameters changes infinitely often.
 
-Sections~\ref{sec:budget} and~\ref{sec:sharp} give the corresponding problem for a single cut with an arbitrary rank budget. Theorem~\ref{thm:sharp} determines the leading constant for fixed dimensions. Theorem~\ref{thm:common} gives a common output for all cuts when one cut separates the support. Theorem~\ref{thm:round} shows how a second cut can remove an entire residue class of candidate denominators.
+Sections~\ref{sec:budget} and~\ref{sec:sharp} give the corresponding problem for a single cut with an arbitrary rank budget. Theorem~\ref{thm:sharp} determines the leading constant for fixed dimensions. Theorem~\ref{thm:common} gives a common output for all cuts when one cut separates the support. Theorem~\ref{thm:round} shows how a second cut can remove a residue class of candidate denominators. Theorem~\ref{thm:optimal} gives the optimal uniform threshold and a family where rounding to a signed class overestimates the minimum.
 
 The cyclic lower bound comes from a matrix slice. The rank estimate of OpenAI~\cite[Section~2]{atg} controls a real error and a divisible error at the same time. Nilsson~\cite[Theorem~2 and Section~5]{nilsson} treats arbitrary denominators and rectangular blocks, and gives coprime matrix examples. Both works discuss geometric powers for the identity matrix. The target here is an abelian code tensor in the sense of OpenAI~\cite[Appendix~A]{atg}. To approximate the $N$ permutation slices, the corresponding slices of $Z$ must all be scalar multiples of the same outer product. The construction adapts cyclic Kronecker substitution~\cite[Section~2.6]{hhl} to this constraint. Section~\ref{sec:cycle} proves Theorem~\ref{thm:main} by making the powers wrap around the cycle with a single denominator.
 
@@ -542,6 +542,13 @@ bound of Theorem~\ref{thm:sharp}.
 \claim{TensorBudget.support_energy}
 \claim{TensorAsymptotics.tensor_identity_lower}
 
+For diagonal tensors, Huang~\cite[Theorem~A.16]{huang} combines
+different lists of labels at different prime powers by lifting the
+individual factors with the Chinese remainder theorem. We use the
+same operation on the integer numerator of an approximation to a
+word tensor. Here the moduli multiply to $md$, so the congruence
+controls the correction after division by $d$.
+
 Use $b_j,d,w_i,c_i$ and the injections $e_\ell$ from the preceding
 construction. For each modulus $\ell$ and term $r$, let $i=e_\ell(r)$
 and prescribe integer factors by
@@ -691,23 +698,163 @@ admissible denominator in each case proves the theorem.
 \claim{MatrixZeroUpper.identity_zero_upper}
 
 \begin{corollary}\label{cor:parity}
-Under the hypotheses of Theorem~\ref{thm:round}, for the three-way diagonal $T(i,j,k)=\mathbf1_{\{i=j=k\}}$ the answer
-is $d_\pm$ under either a CP rank budget or simultaneous flattening
-budgets, with either denominator convention. In particular, let $m=2$,
-let $u\ge 4s+2$ be an even integer and take $\epsilon=\sqrt{s/N}/u$.
-With unrestricted positive denominators the matrix minimum is $u$ and
-both tensor minima are $u+1$.
+Let $1\le s=N-R\le R$ and $m\ge2$. For the three-way diagonal
+$T(i,j,k)=\mathbf1_{\{i=j=k\}}$, every positive integer multiple $u$
+of $m$ gives the following minima at $\epsilon=\sqrt{s/N}/u$.
+\[
+\begin{array}{lcc}
+ & \text{unrestricted} & \text{coprime to }m\\
+ I_N &u&u+1\\
+ T\text{ with CP rank at most }R &u+1&u+1\\
+ T\text{ with all flattening ranks at most }R &u+1&u+1
+\end{array}
+\]
+In particular, at $m=N=u=2$ and $R=1$ the unrestricted minimum
+increases from $2$ to $3$.
 \end{corollary}
 \begin{proof}
 The first two singleton cuts give words $(i,j,j)$ and $(l,k,l)$.
-Equality forces $i=j=k=l$. Apply Theorem~\ref{thm:round}. For $m=2$,
-the signed classes are exactly the odd integers.
+Equality forces $i=j=k=l$. Here $d_{0,\pm}=u$ and $d_\pm=u+1$.
+For any $d<u+1$, the energy bound is $\|dE\|_{\F}^2\le s$.
+This is enough for the localization and minor argument in
+Theorem~\ref{thm:round} at every positive multiple.
 \end{proof}
 \claim{TensorDiagonal.diagonal_separates}
 \claim{TensorDiagonal.diagonal_splice}
-\claim{TensorParity.diagonal_exact_rounding}
-\claim{RoundParity.round_even_pair}
-\claim{TensorParity.even_denominator_gap}
+\claim{MatrixRounding.identity_rounding_window}
+\claim{TensorRounding.tensor_rounding_window}
+\claim{AlignedBudget.aligned_budget}
+\claim{AlignedBudget.aligned_small_energy}
+\claim{AlignedGap.aligned_denominator_gap}
+\claim{RoundingExamples.two_labels_gap}
+
+\section{The optimal uniform threshold for two cuts}\label{sec:uniform}
+
+Throughout this section $m\ge2$, $1\le s=N-R\le R$ and $\epsilon>0$.
+Assume that $P$ admits all outputs of CP rank at most $R$ and bounds
+the rank on a separating cut $U$ by $R$. Under either denominator
+convention, the integral lower bound and the construction at $d_\pm$
+give
+\[
+ u\le D_P(T)\le d_\pm<u+m .
+\]
+Consequently $D_P(T)/u\to1$ whenever $m/u\to0$. The support size,
+alphabets, cuts, ranks and denominator convention may all vary.
+\claim{TensorVarying.tensor_high_rank_bounds}
+\claim{TensorVarying.tensor_high_rank_varying}
+
+\begin{theorem}\label{thm:optimal}
+Suppose $P$ bounds the rank on a second separating cut $V'$ by $R$
+and $B_U\cap B_{V'}$ consists exactly of the support of $T$. Then
+\[
+ u\ge \frac{3}{\sqrt{2}}m\quad\Longrightarrow\quad D_P(T)=d_\pm .
+\]
+The coefficient $3/\sqrt{2}$ is the least uniform coefficient for
+either denominator convention. This remains true for the single
+three-way diagonal with $N=3$, $R=2$, under the CP rank constraint
+or under the constraint on all flattenings.
+\end{theorem}
+\claim{DoubleEnergy.two_cut_exact_rounding}
+\claim{SharpRounding.two_cut_threshold_sharp}
+\claim{SharpRounding.diagonal_threshold_iff}
+
+\begin{lemma}\label{lem:twice}
+With the two cuts of Theorem~\ref{thm:optimal}, any feasible
+denominator $d\not\equiv\pm1\pmod m$ satisfies
+$\|dE\|_{\F}^2\ge 2s$.
+\end{lemma}
+\begin{proof}
+Fix one occupied block, identified with $I_N$. Let $F=dE$ on this
+block, $L_U=\sum_{i,j}F_{ij}^2$ and $H=\sum_i F_{ii}^2$.
+For each $\sigma\in\{1,-1\}$ keep the rows with no off-diagonal
+error and with $F_{ii}\in\{0,\sigma\}$. We claim that at most $R$
+rows survive for each sign.
+
+Take the principal submatrix of $Z$ on the surviving indices.
+Multiply each row by $d-\sigma$ if $F_{ii}=0$ and by $d$ otherwise.
+This gives $aI-mK$ for $a=d-\sigma$ and some integer matrix $K$.
+Since $m\nmid a$, dividing by $g=\gcd(a,m)$ gives a matrix whose
+determinant is a unit modulo $m/g>1$. Indeed, it reduces to the scalar
+matrix $(a/g)I$ and $\gcd(a/g,m/g)=1$. Thus the scaled submatrix has
+full rank, proving the claim.
+\claim{ResidueRank.residue_rank}
+\claim{ResidueRank.residue_rows_rank}
+
+At least $2s$ rows are discarded, counting the two signs separately.
+A row with any off-diagonal error can be charged twice to a single
+nonzero off-diagonal entry of the integral matrix $F$. Without such
+an error the row is discarded zero times if $F_{ii}=0$, once for
+$F_{ii}=\pm1$, and twice for $|F_{ii}|\ge2$. Thus
+\[
+ 2s\le H+2(L_U-H)=2L_U-H.
+\]
+The same inequality holds with $V'$ in place of $U$. The support
+contributes $H$ to each block and is the entire intersection. Hence
+\[
+ 2s\le L_U+L_{V'}-H\le\|dE\|_{\F}^2 .
+\]
+\end{proof}
+\claim{RowEnergy.sign_row_energy}
+\claim{DoubleEnergy.bad_residue_energy}
+\claim{BlockOverlap.splice_pair_energy}
+\claim{DoubleEnergy.two_cut_energy_gap}
+
+\begin{proof}[Proof of Theorem~\ref{thm:optimal}]
+Suppose $u\ge 3m/\sqrt{2}$ and $d<d_\pm$. If $u\le 3m-1$ then
+$d<3m-1$, since $3m-1$ is in a signed class. Thus $d<\sqrt{2}u$.
+Otherwise $u>3m-1\ge (1+\sqrt{2})m$ for $m\ge2$, and again
+$d< u+m\le\sqrt{2}u$. A feasible $d$ would satisfy
+$\|dE\|_{\F}^2\le s(d/u)^2<2s$. Lemma~\ref{lem:twice} forces
+a signed class. This contradicts $u\le d<d_\pm$.
+\claim{DoubleBudget.below_rounded_double_sqrt}
+\claim{DoubleBudget.below_rounded_three_minus_two}
+\claim{DoubleBudget.below_rounded_optimal}
+\claim{TensorRounding.tensor_rounding_of_residues}
+
+For sharpness take the three-way diagonal with $N=3$ and $R=2$.
+For $n=0,1,\ldots$ set
+\[
+ q=2n+15,\qquad p=q+2,\qquad m=pq,\qquad d=3m-(q+1),
+ \qquad u=d/\sqrt{2}.
+\]
+Take $\epsilon=\sqrt{1/3}/u$. The odd numbers $p,q$ are coprime,
+$d\equiv1\pmod p$ and $d\equiv-1\pmod q$. In particular $d$ is
+coprime to $m$. Direct substitution gives
+\[
+ 2m+1<u<d<3m-1,\qquad \frac{u}{m}\longrightarrow\frac{3}{\sqrt{2}}.
+\]
+\claim{SplitScale.splitMod}
+\claim{SplitScale.splitDen}
+\claim{SplitScale.split_parameters}
+\claim{SplitScale.split_scale_limit}
+\claim{SplitMinimum.splitTolerance}
+\claim{SplitMinimum.split_tolerance_scale}
+
+Prescribe numerators $d-1,d+1,d$ on the three words. Modulo $p,q,d$
+respectively, the first, second and third coefficient vanishes.
+Each local tensor therefore uses at most two products. Lift the
+coefficients and mode factors as in Section~\ref{sec:joint} with these
+three moduli. The result has CP rank at most two, and after the
+divisible correction the two errors are $1/d$ and $-1/d$.
+The squared error $2/d^2$ equals $3\epsilon^2$.
+\claim{SplitUpper.split_upper}
+
+Any smaller feasible denominator would have scaled energy strictly
+below two. The lemma forces a signed class, but no such integer
+lies between $u$ and $d$. Hence both minima equal $d<d_\pm$ under
+either convention. Taking $n$ large rules out every coefficient
+below $3/\sqrt{2}$. At $n=0$ the modulus is $255$, the minimum
+is $749$, and rounding to a signed class would give $764$.
+\end{proof}
+\claim{SplitMinimum.split_minimum}
+\claim{SharpRounding.split_example}
+\claim{RoundingExamples.split_255}
+
+The matrix lift also follows from Nilsson~\cite[Lemma~8]{nilsson}.
+The diagonal tensor lift uses Huang's factor construction~\cite[Theorem~A.16]{huang}.
+The two-cut energy bound proves minimality. Nilsson's threshold
+in~\cite[Theorem~10]{nilsson} concerns the modulus needed to recover
+the integral loss at fixed denominator.
 
 \section{How many tables admit a short description?}\label{sec:all}
 
@@ -844,7 +991,7 @@ lake env lean scripts/KernelAudit.lean
 \end{verbatim}
 The file \path{Audit.lean} lists individual axiom queries. AI tools assisted with the derivations, formal proofs and exposition.
 
-\begin{thebibliography}{4}
+\begin{thebibliography}{5}
 \setlength{\itemsep}{2pt}
 \bibitem{atg}
 OpenAI. Arithmetic tensor geometry. December 2026.
@@ -855,6 +1002,9 @@ Willy Nilsson. Rank with unrestricted divisible errors.
 \bibitem{simultaneous}
 Willy Nilsson. Simultaneous tensor cuts through logarithmic order.
 \href{https://certxiv.org/abs/certxiv:2612.00078/simultaneous-tensor-cuts-through-logarithmic-order}{certXiv 2612.00078}, December 2026.
+\bibitem{huang}
+Wanhong Huang. Arithmetic Tensor Fields for Formal and Computational Language.
+\href{https://huang-wanhong.com/pdfs/huang2026_g8s5p_npd88.pdf\#page=81}{Preprint}, December 2026, Appendix~A.4.1.
 \bibitem{hhl}
 David Harvey, Joris van der Hoeven and Gr\'egoire Lecerf.
 Even faster integer multiplication. \href{https://arxiv.org/abs/1407.3360}{arXiv 1407.3360}.

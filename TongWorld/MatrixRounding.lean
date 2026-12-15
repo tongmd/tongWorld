@@ -14,9 +14,10 @@ noncomputable section
 namespace TongWorld.ArithmeticCuts
 open scoped Classical
 
-theorem identity_exact_rounding {s R m : ℕ} {ε : ℝ}
+theorem identity_rounding_window {s R m : ℕ} {ε : ℝ}
     (hs : 0 < s) (hr : s ≤ R) (hm : 2 ≤ m) (he : 0 < ε)
-    (hu : (2*(s:ℝ)+1)*m ≤ Real.sqrt ((s:ℝ)/(s+R:ℕ)) / ε) (restrict : Bool) :
+    (restrict : Bool) (hsmall : ∀ d < roundedBudget m s (s+R) ε (!restrict),
+      (d:ℝ)^2 * (ε^2*(s+R:ℕ)) < s+1) :
     identityMinimum (s+R) m R ε restrict = roundedBudget m s (s+R) ε (!restrict) := by
   let D := roundedBudget m s (s+R) ε (!restrict)
   let I := Fin (s+R)
@@ -41,7 +42,7 @@ theorem identity_exact_rounding {s R m : ℕ} {ε : ℝ}
   obtain ⟨hd,A,G,Z,E,hz,ha,h,hE⟩ := hf
   rw [identity_energy,hcard] at hE
   have ht := lt_of_le_of_lt (mul_le_mul_of_nonneg_left hE (sq_nonneg ((sInf S : ℕ):ℝ)))
-    (below_rounded_energy hm hs hn he hu hd')
+    (hsmall _ hd')
   have hr' := saturated_residue hcard hs hm hd A G Z E hz ha h ht
   apply not_le_of_gt hd'
   unfold D roundedBudget
@@ -53,6 +54,13 @@ theorem identity_exact_rounding {s R m : ℕ} {ε : ℝ}
   · rfl
   · have h1 := Nat.eq_one_of_dvd_coprimes (hcop rfl) hdv (dvd_refl m)
     omega
+
+theorem identity_exact_rounding {s R m : ℕ} {ε : ℝ}
+    (hs : 0 < s) (hr : s ≤ R) (hm : 2 ≤ m) (he : 0 < ε)
+    (hu : (2*(s:ℝ)+1)*m ≤ Real.sqrt ((s:ℝ)/(s+R:ℕ)) / ε) (restrict : Bool) :
+    identityMinimum (s+R) m R ε restrict = roundedBudget m s (s+R) ε (!restrict) := by
+  exact identity_rounding_window hs hr hm he restrict
+    (fun _ hd => below_rounded_energy hm hs (by omega) he hu hd)
 
 end TongWorld.ArithmeticCuts
 end
