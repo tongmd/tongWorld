@@ -486,3 +486,8 @@ import TongWorld.InertMass
 import TongWorld.InertProduct
 import TongWorld.RootSurplus
 import TongWorld.CoordinateRatio
+
+-- A common high-precision separation for a whole interval of mode counts.
+import TongWorld.LinearScale
+import TongWorld.LinearWindow
+import TongWorld.HighPrecision

@@ -31,9 +31,12 @@ denominator depend on which flattening ranks we bound?
 At rank $N-1$, the minimum for all bipartitions can exceed the
 minimum for all one-coordinate cuts by an arbitrarily large factor.
 This happens at arbitrarily small positive tolerances as the prime
-modulus and dimensions vary. We compute both minima exactly.
-The larger one also equals the minimum for CP rank, and imposing
-coprimality changes neither answer.
+modulus $p$ and dimensions vary. One choice of $p$ and tolerance
+works for an interval of tensor orders starting at
+$2\lfloor\log_2 p\rfloor+1$. The larger minimum can simultaneously
+be forced into any prescribed relative neighborhood below $p$.
+We compute both minima exactly. The larger one equals the CP rank
+minimum. Imposing coprimality changes neither answer.
 
 More generally, for indicators of words distinguished by sufficiently
 many independent cuts, we reduce feasibility at denominator $d$ to a bounded
@@ -108,31 +111,33 @@ coordinates, any two such cuts are independent, since a third
 coordinate records the outside label of both splices.
 
 \begin{theorem}\label{thm:ratio}
-Given nonnegative integers $M,H$, there are a prime $p$ and
-$d\ge5$ with $d>H$ and $p\mid d^2+1$ for which the following holds.
-Use modulus $p$ and set
+Given nonnegative integers $M,H$, there are a prime $p$ and an integer
+$d\ge20$ with $H<d$, $2d\le p$ and $p\mid d^2+1$ such that the
+following holds. Fix the modulus $p$ and tolerance
+$\epsilon=\sqrt{2/3}/d$. For every integer $K$ in the nonempty interval
 \[
- K=\lfloor(d^2-1)/2\rfloor,\quad N=3K,\quad R=N-1,\quad
- \epsilon=\frac{\sqrt{2/3}}{d}.
+ 2\lfloor\log_2 p\rfloor+1\le K\le d,
 \]
-On the diagonal with $K$ coordinates and $N$ labels,
-$H\epsilon<1$ and
+use the diagonal on $K$ coordinates with $N=3K$ labels and rank
+bound $R=N-1$. Then $H\epsilon<1$, $u=d/\sqrt{2K}>H$, and
 \[
  D_{\rm mode}=d,\qquad
- D_{\rm all}=D_{\rm CP}=\left\lceil\frac{pu}{u+1}\right\rceil>Md .
+ D_{\rm all}=D_{\rm CP}=a_K=\left\lceil\frac{pu}{u+1}\right\rceil,
+ \qquad a_K>Md,\quad \frac{H}{H+1}<\frac{a_K}{p}<1 .
 \]
 The same parameters work under both denominator conventions.
 \end{theorem}
 \claim{CoordinateGap.coordinateTensor}
 \claim{CoordinateGap.coordinateConstraints}
-\claim{CoordinateRatio.unbounded_coordinate_ratio}
+\claim{HighPrecision.high_precision_ratio}
 
-For example, take $p=13$, $d=5$, $K=12$. On 36 labels with rank
-bound 35 these minima are $5,7,7$. The proof in Section~\ref{sec:modes}
+The exact calculation also applies outside this interval.
+For instance, $p=13$, $d=5$, $K=12$ gives the minima $5,7,7$
+on 36 labels with rank bound 35. The proof in Section~\ref{sec:modes}
 places one three-label matrix at each coordinate. Its two off-diagonal
-errors together with the integral correction reduce the rank
-at that coordinate. A lower bound that counts
-both triangular parts of each block rules out smaller denominators.
+errors together with the integral correction reduce the rank at that
+coordinate. Counting errors in both triangular parts of each block
+rules out smaller denominators.
 \claim{RootExample.example_budget}
 \claim{CoordinateGap.coordinate_example}
 
@@ -891,6 +896,7 @@ every coordinate has triples assigned to it.
 \claim{CoordinateGroups.group_sum_rank}
 \claim{SlotPacking.pack_groups_feasible}
 
+\newpage
 \begin{theorem}\label{thm:sharp}
 Take $K+1$ coordinates and impose the rank bound on precisely
 $K$ specified mode cuts. For $N=3Ks$, $R=N-s$, the following
@@ -933,29 +939,28 @@ shows why $K>W(d)$ is strict.
 \subsection{The two exact minima}
 
 Suppose $p$ is prime, $d\ge5$, $2d\le p$ and $p\mid d^2+1$.
-Use the parameters of Theorem~\ref{thm:ratio}, in particular
-$K=\lfloor(d^2-1)/2\rfloor$. We have
-\[
- K\ge3,\qquad (d-1)^2\le 2K<d^2,\qquad
+Use $K$ coordinates, $N=3K$ labels, $R=N-1$ and
+$\epsilon=\sqrt{2/3}/d$. For the calculation it suffices that
+\begin{equation}\label{eq:window}
+ K\ge3,\qquad 2K<d^2,\qquad
  \lfloor p/2\rfloor^2\le 2(2^{K-1}-1).
-\]
-Indeed $p\le d^2+1$ implies $\lfloor p/2\rfloor\le K+1$,
-and $(k+2)^2\le2(2^k-1)$ for $k\ge5$ by induction.
-\claim{RootWindow.root_window_parameters}
-
-There are now exactly $K$ coordinates, each assigned one triple.
+\end{equation}
+Assign one triple to each of the $K$ coordinates.
 At denominator $d$ the error budget is $W(d)=2K$. Use the
 energy-two solution for $p\mid d^2+1$ on every triple.
 As $d<p$ this is allowed under either coprimality convention.
 The mode cuts are independent. For $1\le j<d$, the nearest-multiple
-distance at denominator $j$ is $j$ and $j^2\le2K$. Thus the prime
-bound gives $L\ge j^2$, whereas $W(j)=2Kj^2/d^2<j^2$.
+distance at denominator $j$ is $j$. By Lemma~\ref{lem:residue}
+\[
+ L\ge\min(j^2,2K),\qquad W(j)=\frac{2Kj^2}{d^2}<\min(j^2,2K),
+\]
+where the two strict inequalities use $2K<d^2$ and $j<d$.
 It follows that $D_{\rm mode}=d$.
 \claim{CoordinateGroups.group_family_separates}
 \claim{CoordinateGroups.group_family_independent}
 \claim{RootScale.rootTolerance}
 \claim{RootScale.root_scale}
-\claim{RootMinimum.root_minimum}
+\claim{RootMinimum.root_minimum_general}
 
 For all cuts there are $2^{K-1}-1$ independent blocks, so
 Theorem~\ref{thm:prime} applies. We have $1<u=d/\sqrt{2K}\le p-1$,
@@ -966,7 +971,16 @@ and the middle branch gives
 Thus the same formula that excludes smaller denominators on all
 cuts is attained by a CP construction.
 \claim{RootMinimum.root_all_cuts}
+\claim{CoordinateGap.coordinate_window_gap}
+
+For example, $K=\lfloor(d^2-1)/2\rfloor$ satisfies
+\eqref{eq:window}. Indeed $p\le d^2+1$ gives
+$\lfloor p/2\rfloor\le K+1$, and $(k+2)^2\le2(2^k-1)$ for
+$k\ge5$ by induction. This choice permits an unbounded ratio
+with $u$ close to one.
+\claim{RootWindow.root_window_parameters}
 \claim{CoordinateGap.coordinate_gap}
+\claim{CoordinateRatio.unbounded_coordinate_ratio}
 
 An additive gap alone follows by taking a prime divisor $p$ of
 $(B!)^2+1$ for large $B$ and letting $d$ be the least absolute
@@ -1036,17 +1050,42 @@ a contradiction.
 \end{proof}
 \claim{RootEnvelope.root_envelope}
 
-\begin{proof}[Proof of Theorem~\ref{thm:ratio}]
-Take $C=2M+H+5$ in Lemma~\ref{lem:large}. Since
-$Cd<p\le d^2+1$ and $d\ge1$, we have $d\ge C$, so $H\epsilon<1$.
-The preceding calculation of the minima applies, and $p/2>Md$.
-\end{proof}
+\subsection{A common modulus and tolerance for many tensor orders}
 
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}]
+Use Lemma~\ref{lem:large} with $C=2M+2H^2+H+25$. Since
+$Cd<p\le d^2+1$ and $d\ge1$, we have $d\ge C$. In particular
+$H\epsilon<1$, $p/2>Md$ and $2H^2<d$.
+\claim{CoordinateRatio.ratio_parameters}
+
+Let $\ell=\lfloor\log_2 p\rfloor$. For $d\ge20$ one has
+$(d^2+1)^2\le 2(2^{d-1}-1)$ by induction. Thus
+$2^{2\ell}\le p^2<2^d$ and $2\ell+1\le d$.
+If $2\ell+1\le K\le d$, then $K\ge3$, $2K\le2d<d^2$, and
+$\lfloor p/2\rfloor<2^\ell$ gives
+$\lfloor p/2\rfloor^2<2^{2\ell}\le2^{K-1}$.
+These imply \eqref{eq:window}.
+\claim{LinearWindow.log_window_le}
+\claim{LinearWindow.log_window}
+\claim{LinearWindow.linear_window}
+
+Consequently the two minima have the stated values. Throughout
+the interval $u^2=d^2/(2K)\ge d/2>H^2$. Since $H<u\le p-1$,
+\[
+ \frac{H}{H+1}<\frac{u}{u+1}\le\frac{a_K}{p}
+ \le\frac{p-1}{p}<1 .
+\]
+\end{proof}
+\claim{LinearScale.small_window_scale}
+\claim{LinearScale.linear_scale}
+\claim{HighPrecision.budget_near_modulus}
+
+\newpage
 \section{Verification}
 
 The references above give the file stem under \path{TongWorld/} and
 the Lean declaration. The ratio theorem is in
-\path{CoordinateRatio.lean}. The finite reduction is in
+\path{HighPrecision.lean}. The finite reduction is in
 \path{CapacityReduction.lean} and \path{CapacityMinimum.lean}.
 The integer implementation is specified by
 \path{RationalMinimum.tensor_search}. To check the library with the

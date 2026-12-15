@@ -22,9 +22,11 @@ def coordinateConstraints (K R : ℕ)
     (Z : Entries (fun _ : CoordinateSites K => CoordinateLabels K) → ℝ) : Prop :=
   ∀ j : CoordinateSites K, (tabulate (· = j) Z).rank ≤ R
 
-theorem coordinate_gap {p d K : ℕ}
+/-- The two exact minima hold throughout the interval allowed by
+the mode count and the number of independent bipartitions. -/
+theorem coordinate_window_gap {p d K : ℕ}
     (hp : Nat.Prime p) (hd : 5 ≤ d) (hhalf : 2*d ≤ p) (hroot : (p:ℤ) ∣ (d:ℤ)^2+1)
-    (hk : 3 ≤ K) (hk' : 2*K < d^2) (hprev : (d-1)^2 ≤ 2*K)
+    (hk : 3 ≤ K) (hk' : 2*K < d^2)
     (hall : (p/2)^2 ≤ 2*(2^(K-1)-1)) (restrict : Bool) :
     let T := coordinateTensor K
     let ε := rootTolerance d
@@ -54,11 +56,25 @@ theorem coordinate_gap {p d K : ℕ}
   refine ⟨hscale.1,?_,root_all_cuts L hn hr hp (by omega) hd hhalf hk0 hk'
     (by simpa only [L,Fintype.card_fin] using hall) restrict⟩
   obtain ⟨hpos,B,G,Z,E,hz,ha,h,hE⟩ := hf
-  refine root_minimum (manyDiagonalWords I L) (groupCut f) (group_family_separates I f)
+  refine root_minimum_general (manyDiagonalWords I L) (groupCut f) (group_family_separates I f)
     (group_family_independent I f hl) (by rw [hj,hn]) hr hp hd hhalf
-    (by omega) (by rw [hj]; exact hk') (by rw [hj]; exact hprev)
+    (by omega) (by rw [hj]; exact hk')
     (coordinateConstraints K R) (fun _ h j => rank_bound_inst (h j)) ?_ restrict
   exact ⟨hpos,B,G,Z,E,fun j => rank_bound_inst (hz j),ha,h,hE⟩
+
+/-- The near-threshold choice of the number of modes. -/
+theorem coordinate_gap {p d K : ℕ}
+    (hp : Nat.Prime p) (hd : 5 ≤ d) (hhalf : 2*d ≤ p) (hroot : (p:ℤ) ∣ (d:ℤ)^2+1)
+    (hk : 3 ≤ K) (hk' : 2*K < d^2) (_hprev : (d-1)^2 ≤ 2*K)
+    (hall : (p/2)^2 ≤ 2*(2^(K-1)-1)) (restrict : Bool) :
+    let T := coordinateTensor K
+    let ε := rootTolerance d
+    let a := manyBudget p 1 (3*K) ε
+    let R := 3*K-1
+    0 < ε ∧ tensorMinimum T (coordinateConstraints K R) p ε restrict = d ∧
+      p/2 < a ∧ tensorMinimum T (CPBound R) p ε restrict = a ∧
+      tensorMinimum T (EveryCut R) p ε restrict = a :=
+  coordinate_window_gap hp hd hhalf hroot hk hk' hall restrict
 
 /-- For arbitrarily large denominators, imposing all cuts costs arbitrarily
 many additional denominator units. The same instance works with and without
