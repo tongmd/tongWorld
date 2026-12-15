@@ -1,4 +1,50 @@
-⚠ [6656/7033] Replayed TongWorld.SpectralDynamics
+⚠ [6656/7321] Replayed TongWorld.Quantum
+warning: ././././TongWorld/Quantum.lean:41:52: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6658/7321] Replayed TongWorld.BooleanCircuits
+warning: ././././TongWorld/BooleanCircuits.lean:82:49: unused variable `o`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6659/7321] Replayed TongWorld.DenseIsometryExtension
+warning: ././././TongWorld/DenseIsometryExtension.lean:27:0: automatically included section variable(s) unused in theorem 'TongWorld.denseRangeLift_apply':
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././TongWorld/DenseIsometryExtension.lean:53:4: 'change ‖denseIsometryCLM f e hd hn (e v)‖ = _' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6665/7321] Replayed TongWorld.POVMBounds
+warning: ././././TongWorld/POVMBounds.lean:13:0: automatically included section variable(s) unused in theorem 'TongWorld.effectForm_gram':
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6666/7321] Replayed TongWorld.Causal
+warning: ././././TongWorld/Causal.lean:89:14: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././TongWorld/Causal.lean:89:14: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././TongWorld/Causal.lean:123:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/Causal.lean:131:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6668/7321] Replayed TongWorld.MultiplicationDynamics
+warning: ././././TongWorld/MultiplicationDynamics.lean:19:0: automatically included section variable(s) unused in theorem 'TongWorld.energyPhase_norm':
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././TongWorld/MultiplicationDynamics.lean:22:0: automatically included section variable(s) unused in theorem 'TongWorld.energyPhase_add':
+  [MeasurableSpace X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace X] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6669/7321] Replayed TongWorld.UnboundedSpectralDomains
+warning: ././././TongWorld/UnboundedSpectralDomains.lean:9:0: automatically included section variable(s) unused in theorem 'TongWorld.formal_symmetric_diagonal_real':
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6673/7321] Replayed TongWorld.SpectralDynamics
 warning: ././././TongWorld/SpectralDynamics.lean:29:0: automatically included section variable(s) unused in theorem 'TongWorld.transferGenerator_selfAdjoint':
   [PartialOrder A]
   [StarOrderedRing A]
@@ -29,32 +75,101 @@ warning: ././././TongWorld/SpectralDynamics.lean:94:0: automatically included se
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [PartialOrder A] [StarOrderedRing A] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-ℹ [6662/7033] Replayed TongWorld.LatticeWalkKernel
+ℹ [6679/7321] Replayed TongWorld.LatticeWalkKernel
 info: ././././TongWorld/LatticeWalkKernel.lean:1612:4: Try this: ring_nf
-⚠ [6671/7300] Replayed TongWorld.RecordInformation
+⚠ [6688/7321] Replayed TongWorld.FreeModeReflection
+warning: ././././TongWorld/FreeModeReflection.lean:20:52: unused variable `hω`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6695/7321] Replayed TongWorld.LatticeDispersion
+warning: ././././TongWorld/LatticeDispersion.lean:41:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/LatticeDispersion.lean:64:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6697/7321] Replayed TongWorld.NonrelativisticEnergy
+warning: ././././TongWorld/NonrelativisticEnergy.lean:88:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6698/7321] Replayed TongWorld.Selection
+warning: ././././TongWorld/Selection.lean:35:6: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././TongWorld/Selection.lean:35:6: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././TongWorld/Selection.lean:90:8: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././TongWorld/Selection.lean:75:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/Selection.lean:90:8: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././TongWorld/Selection.lean:108:10: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././TongWorld/Selection.lean:108:10: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././TongWorld/Selection.lean:132:6: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [6699/7321] Replayed TongWorld.RankApproximation
+warning: ././././TongWorld/RankApproximation.lean:36:0: automatically included section variable(s) unused in theorem 'TongWorld.RankApproximation.squaredError_eq_zero_iff':
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././TongWorld/RankApproximation.lean:198:0: automatically included section variable(s) unused in theorem 'TongWorld.RankApproximation.truncate_apply':
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6706/7321] Replayed TongWorld.RecordInformation
 warning: ././././TongWorld/RecordInformation.lean:16:30: unused variable `x`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6672/7300] Replayed TongWorld.Quantum
-warning: ././././TongWorld/Quantum.lean:41:52: unused variable `hq`
+⚠ [6714/7321] Replayed TongWorld.ContinuousRelationalTime
+warning: ././././TongWorld/ContinuousRelationalTime.lean:54:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ContinuousRelationalTime.lean:54:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6721/7321] Replayed TongWorld.HeatSaddleAsymptotics
+warning: ././././TongWorld/HeatSaddleAsymptotics.lean:19:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/HeatSaddleAsymptotics.lean:27:48: unused variable `hb`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6678/7300] Replayed TongWorld.BooleanCircuits
-warning: ././././TongWorld/BooleanCircuits.lean:82:49: unused variable `o`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6679/7300] Replayed TongWorld.DenseIsometryExtension
-warning: ././././TongWorld/DenseIsometryExtension.lean:27:0: automatically included section variable(s) unused in theorem 'TongWorld.denseRangeLift_apply':
+warning: ././././TongWorld/HeatSaddleAsymptotics.lean:77:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6723/7321] Replayed TongWorld.PartialOperatorTransport
+warning: ././././TongWorld/PartialOperatorTransport.lean:25:0: automatically included section variable(s) unused in theorem 'TongWorld.transportPMap_symmetric':
   [CompleteSpace E]
+  [CompleteSpace F]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [CompleteSpace E] in theorem ...
+  omit [CompleteSpace E] [CompleteSpace F] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/DenseIsometryExtension.lean:53:4: 'change ‖denseIsometryCLM f e hd hn (e v)‖ = _' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6688/7300] Replayed TongWorld.POVMBounds
-warning: ././././TongWorld/POVMBounds.lean:13:0: automatically included section variable(s) unused in theorem 'TongWorld.effectForm_gram':
-  [DecidableEq n]
+warning: ././././TongWorld/PartialOperatorTransport.lean:35:0: automatically included section variable(s) unused in theorem 'TongWorld.transportPMap_shift_onto':
+  [CompleteSpace E]
+  [CompleteSpace F]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq n] in theorem ...
+  omit [CompleteSpace E] [CompleteSpace F] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6690/7300] Replayed TongWorld.PureStateEntropy
+⚠ [6724/7321] Replayed TongWorld.RelationalTime
+warning: ././././TongWorld/RelationalTime.lean:18:0: automatically included section variable(s) unused in theorem 'TongWorld.conditionalAmplitude_smul':
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././TongWorld/RelationalTime.lean:23:0: automatically included section variable(s) unused in theorem 'TongWorld.conditionalAmplitude_neg':
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././TongWorld/RelationalTime.lean:30:0: automatically included section variable(s) unused in theorem 'TongWorld.conditionalAmplitude_clock_action':
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././TongWorld/RelationalTime.lean:101:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/RelationalTime.lean:101:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6790/7321] Built TongWorld.PrimeCut
+✔ [6791/7321] Built TongWorld.PrimeSquareCut
+✔ [6792/7321] Built TongWorld.RadialCycle
+⚠ [6802/7321] Replayed TongWorld.PureStateEntropy
 warning: ././././TongWorld/PureStateEntropy.lean:18:0: automatically included section variable(s) unused in theorem 'TongWorld.dyad_mul':
   [DecidableEq n]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -83,7 +198,7 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: ././././TongWorld/PureStateEntropy.lean:169:43: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6691/7300] Replayed TongWorld.TensorEntropy
+⚠ [6803/7321] Replayed TongWorld.TensorEntropy
 warning: ././././TongWorld/TensorEntropy.lean:66:0: automatically included section variable(s) unused in theorem 'TongWorld.star_kronecker_complex':
   [Fintype n]
   [DecidableEq n]
@@ -92,42 +207,13 @@ warning: ././././TongWorld/TensorEntropy.lean:66:0: automatically included secti
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6693/7300] Replayed TongWorld.CHSHRealization
-warning: ././././TongWorld/CHSHRealization.lean:84:100: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6694/7300] Replayed TongWorld.Causal
-warning: ././././TongWorld/Causal.lean:89:14: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: ././././TongWorld/Causal.lean:89:14: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: ././././TongWorld/Causal.lean:123:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/Causal.lean:131:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6697/7300] Replayed TongWorld.MultiplicationDynamics
-warning: ././././TongWorld/MultiplicationDynamics.lean:19:0: automatically included section variable(s) unused in theorem 'TongWorld.energyPhase_norm':
-  [MeasurableSpace X]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [MeasurableSpace X] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/MultiplicationDynamics.lean:22:0: automatically included section variable(s) unused in theorem 'TongWorld.energyPhase_add':
-  [MeasurableSpace X]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [MeasurableSpace X] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6698/7300] Replayed TongWorld.UnboundedSpectralDomains
-warning: ././././TongWorld/UnboundedSpectralDomains.lean:9:0: automatically included section variable(s) unused in theorem 'TongWorld.formal_symmetric_diagonal_real':
-  [CompleteSpace E]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [CompleteSpace E] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6700/7300] Replayed TongWorld.ComplexTimeRigidity
+⚠ [6804/7321] Replayed TongWorld.ComplexTimeRigidity
 warning: ././././TongWorld/ComplexTimeRigidity.lean:18:0: automatically included section variable(s) unused in theorem 'TongWorld.complexEnergyCoefficient_norm':
   [MeasurableSpace X]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [MeasurableSpace X] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6701/7300] Replayed TongWorld.PositiveMultiplication
+⚠ [6805/7321] Replayed TongWorld.PositiveMultiplication
 warning: ././././TongWorld/PositiveMultiplication.lean:14:0: automatically included section variable(s) unused in theorem 'TongWorld.heatCoefficient_bound':
   [MeasurableSpace X]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -135,7 +221,7 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: ././././TongWorld/PositiveMultiplication.lean:89:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [6703/7300] Replayed TongWorld.ComplexSemigroupBoundary
+⚠ [6807/7321] Replayed TongWorld.ComplexSemigroupBoundary
 warning: ././././TongWorld/ComplexSemigroupBoundary.lean:12:0: automatically included section variable(s) unused in theorem 'TongWorld.complexEnergyCoefficient_split':
   [MeasurableSpace X]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -149,12 +235,7 @@ warning: ././././TongWorld/ComplexSemigroupBoundary.lean:70:44: try 'simp' inste
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
 warning: ././././TongWorld/ComplexSemigroupBoundary.lean:72:44: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [6708/7300] Replayed TongWorld.ContinuousRelationalTime
-warning: ././././TongWorld/ContinuousRelationalTime.lean:54:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ContinuousRelationalTime.lean:54:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6711/7300] Replayed TongWorld.ContinuumResolvent
+⚠ [6810/7321] Replayed TongWorld.ContinuumResolvent
 warning: ././././TongWorld/ContinuumResolvent.lean:34:8: automatically included section variable(s) unused in theorem '_private.TongWorld.ContinuumResolvent.0.TongWorld.heatKernel_gaussian':
   [FiniteDimensional ℝ V]
   [MeasurableSpace V]
@@ -187,119 +268,20 @@ warning: ././././TongWorld/ContinuumResolvent.lean:243:8: automatically included
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6735/7300] Replayed TongWorld.EnergyGeneratorDerivative
+⚠ [6822/7321] Replayed TongWorld.EnergyGeneratorDerivative
 warning: ././././TongWorld/EnergyGeneratorDerivative.lean:11:0: automatically included section variable(s) unused in theorem 'TongWorld.energyPhase_hasDerivAt':
   [MeasurableSpace X]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [MeasurableSpace X] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6744/7300] Replayed TongWorld.FreeModeReflection
-warning: ././././TongWorld/FreeModeReflection.lean:20:52: unused variable `hω`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6750/7300] Replayed TongWorld.HeatSaddleAsymptotics
-warning: ././././TongWorld/HeatSaddleAsymptotics.lean:19:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/HeatSaddleAsymptotics.lean:27:48: unused variable `hb`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: ././././TongWorld/HeatSaddleAsymptotics.lean:77:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ℹ [6759/7300] Replayed TongWorld.LatticeAsymptotics
+ℹ [6829/7321] Replayed TongWorld.LatticeAsymptotics
 info: ././././TongWorld/LatticeAsymptotics.lean:60:6: Try this: ring_nf
-⚠ [6760/7300] Replayed TongWorld.LatticeDispersion
-warning: ././././TongWorld/LatticeDispersion.lean:41:76: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/LatticeDispersion.lean:64:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6765/7300] Replayed TongWorld.MixedMemoryEntropy
-warning: ././././TongWorld/MixedMemoryEntropy.lean:63:33: unused variable `hc`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: ././././TongWorld/MixedMemoryEntropy.lean:221:8: automatically included section variable(s) unused in theorem '_private.TongWorld.MixedMemoryEntropy.0.TongWorld.matrix_posSemidef_real_smul':
-  [DecidableEq D]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq D] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/MixedMemoryEntropy.lean:229:8: automatically included section variable(s) unused in theorem '_private.TongWorld.MixedMemoryEntropy.0.TongWorld.matrix_posSemidef_sum':
-  [DecidableEq D]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq D] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/MixedMemoryEntropy.lean:286:0: automatically included section variable(s) unused in theorem 'TongWorld.uniformMixedEncoding_trace':
-  [DecidableEq D]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq D] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6766/7300] Replayed TongWorld.NonrelativisticEnergy
-warning: ././././TongWorld/NonrelativisticEnergy.lean:88:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6767/7300] Replayed TongWorld.Selection
-warning: ././././TongWorld/Selection.lean:35:6: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: ././././TongWorld/Selection.lean:35:6: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: ././././TongWorld/Selection.lean:90:8: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: ././././TongWorld/Selection.lean:75:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/Selection.lean:90:8: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: ././././TongWorld/Selection.lean:108:10: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: ././././TongWorld/Selection.lean:108:10: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: ././././TongWorld/Selection.lean:132:6: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [6769/7300] Replayed TongWorld.PartialOperatorTransport
-warning: ././././TongWorld/PartialOperatorTransport.lean:25:0: automatically included section variable(s) unused in theorem 'TongWorld.transportPMap_symmetric':
-  [CompleteSpace E]
-  [CompleteSpace F]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [CompleteSpace E] [CompleteSpace F] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/PartialOperatorTransport.lean:35:0: automatically included section variable(s) unused in theorem 'TongWorld.transportPMap_shift_onto':
-  [CompleteSpace E]
-  [CompleteSpace F]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [CompleteSpace E] [CompleteSpace F] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6772/7300] Replayed TongWorld.PredictiveEntropy
+⚠ [6835/7321] Replayed TongWorld.PredictiveEntropy
 warning: ././././TongWorld/PredictiveEntropy.lean:18:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././TongWorld/PredictiveEntropy.lean:23:64: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6775/7300] Replayed TongWorld.RankApproximation
-warning: ././././TongWorld/RankApproximation.lean:36:0: automatically included section variable(s) unused in theorem 'TongWorld.RankApproximation.squaredError_eq_zero_iff':
-  [FiniteDimensional ℝ E]
-  [FiniteDimensional ℝ F]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/RankApproximation.lean:198:0: automatically included section variable(s) unused in theorem 'TongWorld.RankApproximation.truncate_apply':
-  [FiniteDimensional ℝ E]
-  [FiniteDimensional ℝ F]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6776/7300] Replayed TongWorld.RelationalTime
-warning: ././././TongWorld/RelationalTime.lean:18:0: automatically included section variable(s) unused in theorem 'TongWorld.conditionalAmplitude_smul':
-  [Fintype S]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype S] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/RelationalTime.lean:23:0: automatically included section variable(s) unused in theorem 'TongWorld.conditionalAmplitude_neg':
-  [Fintype S]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype S] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/RelationalTime.lean:30:0: automatically included section variable(s) unused in theorem 'TongWorld.conditionalAmplitude_clock_action':
-  [Fintype S]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype S] in theorem ...
-note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: ././././TongWorld/RelationalTime.lean:101:18: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/RelationalTime.lean:101:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6780/7300] Replayed TongWorld.TemporalSelectionModel
+⚠ [6838/7321] Replayed TongWorld.TemporalSelectionModel
 warning: ././././TongWorld/TemporalSelectionModel.lean:22:0: automatically included section variable(s) unused in theorem 'TongWorld.TemporalSelection.localTrialMass_pos':
   [DecidableEq V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -340,7 +322,7 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: ././././TongWorld/TemporalSelectionModel.lean:188:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6782/7300] Replayed TongWorld.TemporalSelectionExperiments
+⚠ [6839/7321] Replayed TongWorld.TemporalSelectionExperiments
 warning: ././././TongWorld/TemporalSelectionExperiments.lean:77:0: automatically included section variable(s) unused in theorem 'TongWorld.TemporalSelection.selfFalseTrial_repair_zero':
   [Nonempty V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -357,13 +339,13 @@ warning: ././././TongWorld/TemporalSelectionExperiments.lean:144:0: automaticall
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Nonempty V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6784/7300] Replayed TongWorld.SharedBudgetControl
+⚠ [6841/7321] Replayed TongWorld.SharedBudgetControl
 warning: ././././TongWorld/SharedBudgetControl.lean:93:8: automatically included section variable(s) unused in theorem '_private.TongWorld.SharedBudgetControl.0.TongWorld.TemporalSelection.fullBudget_trial_success':
   [Nonempty V]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Nonempty V] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6786/7300] Replayed TongWorld.SpinorAction
+⚠ [6842/7321] Replayed TongWorld.SpinorAction
 info: ././././TongWorld/SpinorAction.lean:83:59: Try this: ring_nf
 warning: ././././TongWorld/SpinorAction.lean:94:6: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
@@ -371,7 +353,7 @@ warning: ././././TongWorld/SpinorAction.lean:83:55: Used `tac1 <;> tac2` where `
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././TongWorld/SpinorAction.lean:94:6: 'linear_combination -y * hpm' tactic does nothing
 note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6790/7300] Replayed TongWorld.TemporalSelectionMain
+⚠ [6846/7321] Replayed TongWorld.TemporalSelectionMain
 warning: ././././TongWorld/TemporalSelectionMain.lean:60:0: automatically included section variable(s) unused in theorem 'TongWorld.TemporalSelection.cast_budget_sum':
   [NeZero n]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -379,14 +361,14 @@ consider restructuring your `variable` declarations so that the variables are no
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: ././././TongWorld/TemporalSelectionMain.lean:71:37: unused variable `b`
 note: this linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [6793/7300] Replayed TongWorld.ThermalOperator
+⚠ [6849/7321] Replayed TongWorld.ThermalOperator
 warning: ././././TongWorld/ThermalOperator.lean:32:0: automatically included section variable(s) unused in theorem 'TongWorld.trace_of_eigenbasis':
   [FiniteDimensional ℂ E]
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [FiniteDimensional ℂ E] [CompleteSpace E] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6795/7300] Replayed TongWorld.ThermalFlow
+⚠ [6851/7321] Replayed TongWorld.ThermalFlow
 warning: ././././TongWorld/ThermalFlow.lean:9:0: automatically included section variable(s) unused in theorem 'TongWorld.unitaryEvolution_scalar_shift':
   [PartialOrder A]
   [StarOrderedRing A]
@@ -399,12 +381,12 @@ warning: ././././TongWorld/ThermalFlow.lean:28:0: automatically included section
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [PartialOrder A] [StarOrderedRing A] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6798/7300] Replayed TongWorld.UnboundedRelationalTime
+⚠ [6852/7321] Replayed TongWorld.UnboundedRelationalTime
 warning: ././././TongWorld/UnboundedRelationalTime.lean:69:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././TongWorld/UnboundedRelationalTime.lean:69:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6800/7300] Replayed TongWorld.UnboundedTransfer
+⚠ [6854/7321] Replayed TongWorld.UnboundedTransfer
 warning: ././././TongWorld/UnboundedTransfer.lean:21:0: automatically included section variable(s) unused in theorem 'TongWorld.spectral_zero_coordinate_vanishes':
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -420,7 +402,7 @@ warning: ././././TongWorld/UnboundedTransfer.lean:64:0: automatically included s
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [MeasurableSpace X] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6801/7300] Replayed TongWorld.UnboundedDynamics
+⚠ [6855/7321] Replayed TongWorld.UnboundedDynamics
 warning: ././././TongWorld/UnboundedDynamics.lean:35:0: automatically included section variable(s) unused in theorem 'TongWorld.transportedEnergy_nonnegative':
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -461,7 +443,115 @@ warning: ././././TongWorld/UnboundedDynamics.lean:121:0: automatically included 
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace E] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6802/7300] Replayed TongWorld.UnboundedContinuation
+⚠ [6856/7321] Replayed TongWorld.FoundationalIdentifiability
+info: ././././TongWorld/FoundationalIdentifiability.lean:104:4: Try this: ring_nf
+warning: ././././TongWorld/FoundationalIdentifiability.lean:342:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/FoundationalIdentifiability.lean:430:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/FoundationalIdentifiability.lean:437:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/FoundationalIdentifiability.lean:527:10: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: ././././TongWorld/FoundationalIdentifiability.lean:547:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/FoundationalIdentifiability.lean:527:10: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6857/7321] Replayed TongWorld.ConfigurationLawSelection
+info: ././././TongWorld/ConfigurationLawSelection.lean:78:4: Try this: ring_nf
+warning: ././././TongWorld/ConfigurationLawSelection.lean:192:48: unused variable `hj`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././TongWorld/ConfigurationLawSelection.lean:284:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././TongWorld/ConfigurationLawSelection.lean:294:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././TongWorld/ConfigurationLawSelection.lean:351:70: unused variable `hk`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././TongWorld/ConfigurationLawSelection.lean:428:4: try 'simp at h₁' instead of 'simpa using h₁'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: ././././TongWorld/ConfigurationLawSelection.lean:717:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ConfigurationLawSelection.lean:780:32: unused variable `hm₂`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././TongWorld/ConfigurationLawSelection.lean:962:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././TongWorld/ConfigurationLawSelection.lean:1069:4: Try this: ring_nf
+warning: ././././TongWorld/ConfigurationLawSelection.lean:1051:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ConfigurationLawSelection.lean:1063:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6858/7321] Replayed TongWorld.ObserverReflectionPositivity
+warning: ././././TongWorld/ObserverReflectionPositivity.lean:190:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ObserverReflectionPositivity.lean:190:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ObserverReflectionPositivity.lean:193:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ObserverReflectionPositivity.lean:190:49: 'congr 1' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6859/7321] Replayed TongWorld.ContinuousLawSelectionLimits
+warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:112:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:195:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:273:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:302:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: ././././TongWorld/ContinuousLawSelectionLimits.lean:461:4: Try this: ring_nf
+warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:444:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:455:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:653:4: 'congr 2' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6860/7321] Replayed TongWorld.CriticalFluctuations
+info: ././././TongWorld/CriticalFluctuations.lean:72:2: Try this: ring_nf
+warning: ././././TongWorld/CriticalFluctuations.lean:189:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/CriticalFluctuations.lean:341:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/CriticalFluctuations.lean:557:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/CriticalFluctuations.lean:585:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6861/7321] Replayed TongWorld.FourierFlowConservation
+warning: ././././TongWorld/FourierFlowConservation.lean:400:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/FourierFlowConservation.lean:408:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/FourierFlowConservation.lean:416:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6862/7321] Replayed TongWorld.JointCriticalWindows
+warning: ././././TongWorld/JointCriticalWindows.lean:55:13: unused variable `hv`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././TongWorld/JointCriticalWindows.lean:143:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././TongWorld/JointCriticalWindows.lean:155:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6933/7321] Built TongWorld.SevenRoot
+⚠ [6935/7321] Replayed TongWorld.CHSHRealization
+warning: ././././TongWorld/CHSHRealization.lean:84:100: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6948/7321] Replayed TongWorld.MixedMemoryEntropy
+warning: ././././TongWorld/MixedMemoryEntropy.lean:63:33: unused variable `hc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: ././././TongWorld/MixedMemoryEntropy.lean:221:8: automatically included section variable(s) unused in theorem '_private.TongWorld.MixedMemoryEntropy.0.TongWorld.matrix_posSemidef_real_smul':
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././TongWorld/MixedMemoryEntropy.lean:229:8: automatically included section variable(s) unused in theorem '_private.TongWorld.MixedMemoryEntropy.0.TongWorld.matrix_posSemidef_sum':
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: ././././TongWorld/MixedMemoryEntropy.lean:286:0: automatically included section variable(s) unused in theorem 'TongWorld.uniformMixedEncoding_trace':
+  [DecidableEq D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq D] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6953/7321] Replayed TongWorld.UnboundedContinuation
 warning: ././././TongWorld/UnboundedContinuation.lean:27:0: automatically included section variable(s) unused in theorem 'TongWorld.transportedHeatOperator_continuous':
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -489,84 +579,17 @@ warning: ././././TongWorld/UnboundedContinuation.lean:58:0: automatically includ
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace E] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6813/7300] Replayed TongWorld.FoundationalIdentifiability
-info: ././././TongWorld/FoundationalIdentifiability.lean:104:4: Try this: ring_nf
-warning: ././././TongWorld/FoundationalIdentifiability.lean:342:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/FoundationalIdentifiability.lean:430:59: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/FoundationalIdentifiability.lean:437:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/FoundationalIdentifiability.lean:527:10: this tactic is never executed
+⚠ [6962/7321] Replayed TongWorld.ModularHierarchySelection
+warning: ././././TongWorld/ModularHierarchySelection.lean:1326:16: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: ././././TongWorld/ModularHierarchySelection.lean:1326:16: this tactic is never executed
 note: this linter can be disabled with `set_option linter.unreachableTactic false`
-warning: ././././TongWorld/FoundationalIdentifiability.lean:547:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/FoundationalIdentifiability.lean:527:10: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6814/7300] Replayed TongWorld.ConfigurationLawSelection
-info: ././././TongWorld/ConfigurationLawSelection.lean:78:4: Try this: ring_nf
-warning: ././././TongWorld/ConfigurationLawSelection.lean:192:48: unused variable `hj`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: ././././TongWorld/ConfigurationLawSelection.lean:284:4: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: ././././TongWorld/ConfigurationLawSelection.lean:294:4: try 'simp' instead of 'simpa'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: ././././TongWorld/ConfigurationLawSelection.lean:351:70: unused variable `hk`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: ././././TongWorld/ConfigurationLawSelection.lean:428:4: try 'simp at h₁' instead of 'simpa using h₁'
-note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: ././././TongWorld/ConfigurationLawSelection.lean:717:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ConfigurationLawSelection.lean:780:32: unused variable `hm₂`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: ././././TongWorld/ConfigurationLawSelection.lean:962:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-info: ././././TongWorld/ConfigurationLawSelection.lean:1069:4: Try this: ring_nf
-warning: ././././TongWorld/ConfigurationLawSelection.lean:1051:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ConfigurationLawSelection.lean:1063:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6815/7300] Replayed TongWorld.ObserverReflectionPositivity
-warning: ././././TongWorld/ObserverReflectionPositivity.lean:190:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ObserverReflectionPositivity.lean:190:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ObserverReflectionPositivity.lean:193:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ObserverReflectionPositivity.lean:190:49: 'congr 1' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6816/7300] Replayed TongWorld.ContinuousLawSelectionLimits
-warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:112:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:195:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:273:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:302:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-info: ././././TongWorld/ContinuousLawSelectionLimits.lean:461:4: Try this: ring_nf
-warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:444:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:455:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/ContinuousLawSelectionLimits.lean:653:4: 'congr 2' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [6817/7300] Replayed TongWorld.CriticalFluctuations
-info: ././././TongWorld/CriticalFluctuations.lean:72:2: Try this: ring_nf
-warning: ././././TongWorld/CriticalFluctuations.lean:189:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/CriticalFluctuations.lean:341:8: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/CriticalFluctuations.lean:557:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/CriticalFluctuations.lean:585:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6818/7300] Replayed TongWorld.QuenchedGraphSelection
+⚠ [6964/7321] Replayed TongWorld.QuenchedGraphSelection
 warning: ././././TongWorld/QuenchedGraphSelection.lean:178:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././TongWorld/QuenchedGraphSelection.lean:446:2: try 'simp' instead of 'simpa'
 note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [6819/7300] Replayed TongWorld.EndogenousGeometryAndOS
+⚠ [6965/7321] Replayed TongWorld.EndogenousGeometryAndOS
 warning: ././././TongWorld/EndogenousGeometryAndOS.lean:192:0: automatically included section variable(s) unused in theorem 'TongWorld.os_form_cauchy_schwarz':
   [DecidableEq X]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -582,14 +605,7 @@ warning: ././././TongWorld/EndogenousGeometryAndOS.lean:208:8: automatically inc
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq X] in theorem ...
 note: this linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [6820/7300] Replayed TongWorld.FourierFlowConservation
-warning: ././././TongWorld/FourierFlowConservation.lean:400:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/FourierFlowConservation.lean:408:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/FourierFlowConservation.lean:416:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6821/7300] Replayed TongWorld.HeterogeneousLawUnification
+⚠ [6966/7321] Replayed TongWorld.HeterogeneousLawUnification
 warning: ././././TongWorld/HeterogeneousLawUnification.lean:116:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././TongWorld/HeterogeneousLawUnification.lean:135:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -612,18 +628,22 @@ warning: ././././TongWorld/HeterogeneousLawUnification.lean:406:4: Used `tac1 <;
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 warning: ././././TongWorld/HeterogeneousLawUnification.lean:441:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [6822/7300] Replayed TongWorld.JointCriticalWindows
-warning: ././././TongWorld/JointCriticalWindows.lean:55:13: unused variable `hv`
-note: this linter can be disabled with `set_option linter.unusedVariables false`
-warning: ././././TongWorld/JointCriticalWindows.lean:143:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: ././././TongWorld/JointCriticalWindows.lean:155:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [7017/7300] Replayed TongWorld.ModularHierarchySelection
-warning: ././././TongWorld/ModularHierarchySelection.lean:1326:16: 'ring' tactic does nothing
-note: this linter can be disabled with `set_option linter.unusedTactic false`
-warning: ././././TongWorld/ModularHierarchySelection.lean:1326:16: this tactic is never executed
-note: this linter can be disabled with `set_option linter.unreachableTactic false`
-✔ [7298/7300] Built TongWorld.FiveRecords
-✔ [7299/7300] Built TongWorld
+✔ [7102/7321] Built TongWorld.SevenScale
+✔ [7304/7321] Built TongWorld.CycleSequence
+✔ [7305/7321] Built TongWorld.SevenOps
+✔ [7306/7321] Built TongWorld.RadialLift
+✔ [7307/7321] Built TongWorld.SevenGlue
+✔ [7308/7321] Built TongWorld.CycleCRT
+✔ [7309/7321] Built TongWorld.SevenCompanion
+✔ [7310/7321] Built TongWorld.PrimeSlices
+✔ [7311/7321] Built TongWorld.SevenDecompose
+✔ [7312/7321] Built TongWorld.SevenLinear
+✔ [7313/7321] Built TongWorld.SevenFactors
+✔ [7314/7321] Built TongWorld.SevenBounds
+✔ [7315/7321] Built TongWorld.SevenPeriods
+✔ [7316/7321] Built TongWorld.SevenQuintic
+✔ [7317/7321] Built TongWorld.SevenSplit
+✔ [7318/7321] Built TongWorld.SevenExponent
+✔ [7319/7321] Built TongWorld.SevenRecords
+✔ [7320/7321] Built TongWorld
 Build completed successfully.

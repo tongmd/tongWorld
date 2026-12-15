@@ -32,12 +32,14 @@ encodes carries by cyclic matrices with distinct real eigenvalues.
 A second construction uses short recurrences modulo $md$. For every
 proper divisor $s$ of $N$, the exponent is one throughout
 $N-s\le R<N$. We also give bounds in prescribed residue classes.
-For the cyclic group of order five we determine every unrestricted
-exponent. At ranks two and three the exponents are $2$ and $4/3$
-if $25\mid m$ or some prime divisor of $m$ is congruent to $2$ or
-$3$ modulo five. Otherwise they are $3/2$ and $1$. The lower bounds
-use simultaneous relations on four slices. The proofs are formalized
-in Lean.
+For cyclic groups of orders five and seven we determine all
+unrestricted exponents. At order seven the exponents for two through
+five terms are $(5/2,4/3,1,1)$ for $m=7$, $(3,4/3,1,1)$ for $m=14$
+and $(3,2,3/2,6/5)$ for $m=49$. These three lists exhaust the
+possibilities. A general lower bound at prime order uses simultaneous
+relations among $N-1$ slices. We match it for two terms whenever
+the arithmetic condition for the bound holds. The proofs are
+formalized in Lean.
 \end{abstract}
 
 \section{Main results}
@@ -54,7 +56,7 @@ a positive rank budget $R$. For a tolerance $\epsilon\ge0$ we seek the least pos
 \end{equation}
 All factors are real. Only the sum needs to lie on the grid. We impose no
 rationality assumption on individual products. Since $\|T\|_{\F}=N$,
-the tolerance is relative. Write $D_R(\epsilon)$ for the minimum
+the tolerance is relative. For $\epsilon>0$ write $D_R(\epsilon)$ for the minimum
 and $D_{R,L,r}(\epsilon)$ when the additional condition
 $d\equiv r\pmod L$ is imposed, with $L\ge1$ and $r\ge0$.
 Multiples of a clearing denominator are allowed. In particular,
@@ -134,12 +136,68 @@ The distinction comes from integer relations shared by several
 slices. We prove Theorem~\ref{thm:five} in Sections~\ref{sec:fivecut}
 and~\ref{sec:fivelift}.
 
+\begin{theorem}\label{thm:prime}
+Let $N$ be prime and $1\le R<N-1$. Suppose that
+\begin{equation}\label{eq:prime}
+ N^2\mid m\qquad\text{or}\qquad
+ \operatorname{ord}_N(p)>R\quad\text{for some prime }p\mid m,\quad p\ne N.
+\end{equation}
+Here $\operatorname{ord}_N(p)$ is the multiplicative order modulo $N$.
+Every feasible $d$ satisfies
+\[
+ d^R(N\epsilon)^{N-1}\ge1 .
+\]
+For $N=2r+1\ge5$ prime and $R=2$, condition~\eqref{eq:prime}
+therefore gives $D_2(\epsilon)=\Theta(\epsilon^{-r})$.
+The upper bound $D_2(\epsilon)=O(\epsilon^{-r})$ holds on every
+cyclic group of order $2r+1\ge3$, for all $m$.
+\end{theorem}
+\claim{PrimeSlices.primeObstruction}
+\claim{PrimeSlices.prime_slice_bound}
+\claim{PrimeSlices.radial_exponent}
+\claim{RadialLift.radial_upper}
+
+\begin{theorem}\label{thm:seven}
+For $I=\Z/7\Z$ there are three possible lists of exponents.
+Use the following tests on $m$.
+\begin{align*}
+ L_7&:\quad 49\mid m\quad\text{or some prime }p\mid m
+                  \text{ satisfies }p\equiv2,3,4,5\pmod7,\\
+ H_7&:\quad 49\mid m\quad\text{or some prime }p\mid m
+                  \text{ satisfies }p\equiv3,5\pmod7.
+\end{align*}
+For every $R\ge1$, $D_R(\epsilon)=\Theta(\epsilon^{-\alpha_R})$,
+with the same two-sided interpretation as in Theorem~\ref{thm:five}.
+\begin{center}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Test & $R=1$ & $R=2$ & $R=3$ & $R=4$ & $R=5$ & $R=6$ & $R\ge7$\\
+\midrule
+Neither & $6$ & $5/2$ & $4/3$ & $1$ & $1$ & $1$ & $0$\\
+$L_7$ only & $6$ & $3$ & $4/3$ & $1$ & $1$ & $1$ & $0$\\
+$H_7$ & $6$ & $3$ & $2$ & $3/2$ & $6/5$ & $1$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\claim{SevenBounds.sevenLow}
+\claim{SevenBounds.sevenHigh}
+\claim{SevenExponent.seven_two}
+\claim{SevenExponent.seven_ordinary}
+\claim{SevenExponent.seven_exceptional}
+\claim{SevenRecords.seven_exponents}
+
+The moduli $7$, $2$ and $3$ give the three rows in order.
+Replacing $7$ by $49$ raises all four middle exponents.
+Multiplying $7$ by $2$ changes just the rank-two entry.
+Sections~\ref{sec:prime} to~\ref{sec:sevenlift} prove the two theorems.
+
 \subsection{Examples}
 
 At order nine, three terms give exponent two for both the cyclic
 group and the plane over the field of three elements. The cyclic
 case has a carry when the two low digits add to at least three.
-At order fifteen the two theorems give the following values.
+At order fifteen Theorems~\ref{thm:rank} and~\ref{thm:deficit} give the following values.
 \begin{center}
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -191,11 +249,20 @@ of periodic sequences and lifts all its coefficients at one common
 modulus. The resulting lengths add up to the required rank budget.
 
 For exact cyclic convolution over finite fields, Wang~\cite[Table~5]{wang}
-collects rank bounds including the five-point case. In Theorem~\ref{thm:five}
-the factors are real and only their sum has a clearing denominator.
+gives bounds for both five and seven points. In Theorems~\ref{thm:five}
+and~\ref{thm:seven} only the sum of real products needs a clearing denominator.
 Our reductions to finite rings use integral contractions of $T-mG$
 and the integer numerator of the error. They require no reduction
 of individual real factors.
+
+We use classical facts on cyclotomic fields
+\cite[Chapter~4]{deshalit}. Both period identities at order seven
+appear in Stevenhagen~\cite[Example~24.10]{stevenhagen}.
+The second-order difference equation~\eqref{eq:radial} is the
+Green function equation on a cycle, studied for example in
+\cite[Section~3]{carmona}. We choose an integral scaling so that
+the defect is divisible by the product of the correction modulus
+and the clearing denominator.
 
 \section{A slice bound}\label{sec:lower}
 
@@ -892,19 +959,337 @@ so the two middle exponents obey the same classification.
 \claim{FiveRecords.multi_equiv_minimum}
 \claim{FiveRecords.record_five_exponents}
 
+\section{Prime cycles}\label{sec:prime}
+
+\subsection{Two arithmetic tests}
+
+Identify a group of prime order $N$ with $\Z/N\Z$ and take
+$J=K=\{0,\ldots,N-2\}$ in Lemma~\ref{lem:flat}. Suppose that the
+claimed lower bound in Theorem~\ref{thm:prime} fails.
+In the second case of \eqref{eq:prime} reduce the resulting $x$
+modulo $p$. The differences of rows of $C(x)$ span a space $W$
+over $\mathbb F_p$ of dimension $j\le R$. This space is nonzero,
+since $x$ vanishes at the omitted site and is nonzero elsewhere
+at least once. It is invariant under translations and all its
+vectors have sum zero. The fixed vectors are constant, hence zero
+because $p\ne N$. Counting translation orbits gives $N\mid p^j-1$,
+contrary to the order condition. The argument works with any proper
+support and any finite field of characteristic different from $N$,
+using the field size in place of $p$ in the orbit count.
+\claim{PrimeCut.prime_field_cut}
+\claim{PrimeCut.prime_cut}
+
+Now let $N^2\mid m$. Write $x,y$ from the second part of the lemma
+as polynomials of degree at most $N-2$. For a primitive $N$th root
+$\zeta$ their convolution gives
+\[
+ N^2\mid x(\zeta)y(\zeta)\qquad\text{in }\Z[\zeta].
+\]
+Neither factor is divisible by $N$, by primitivity modulo $N$ and
+the integral basis $1,\zeta,\ldots,\zeta^{N-2}$. But $\pi=\zeta-1$
+is prime and $N\mid\pi^N$ by the binomial expansion
+of $(1+\pi)^N=1$. Thus $N$ is associated to a power $\pi^e$.
+The two multiplicities in the product are both less than $e$,
+a contradiction. This proves the lower bound.
+\claim{PrimeSquareCut.prime_square_cut}
+\claim{PrimeSlices.prime_slice_lower}
+
+\subsection{Odd cycles}
+
+For arbitrary cyclic order $N$, put $\delta_k=\ind_{\{N\mid k\}}$.
+As in Section~\ref{sec:fivelift}, a monic relation of degree $R$
+for $F=d\delta-f$ modulo $md$ suffices if
+\[
+ N\max_{0\le k\le3(N-1)} |f_k|\le d\epsilon .
+\]
+In particular, for fixed $m,N$ and $t\ge1$ integral, if
+$d$ has order $t^{q+j}$ and $f_k$ is polynomial in $t$ of degree
+at most $j$ on these indices, we may take $\epsilon=B/t^q$
+for a fixed $B\ge1$. We will also combine monic relations of equal
+degree modulo coprime integers by lifting their coefficients separately.
+\claim{CycleSequence.cycle_sequence}
+\claim{CycleSequence.cycle_growth}
+\claim{CycleCRT.cycle_crt}
+
+Take $N=2r+1$, $r\ge1$, and $u=mt$. Starting with $a_0=b_0=1$ put
+\[
+ a_{j+1}=a_j+u b_j,\qquad b_{j+1}=b_j+a_{j+1},\qquad
+ d=a_r+2b_{r-1}.
+\]
+Let $\rho(k)$ be the distance of $k$ to zero around the cycle and put
+$F_k=a_{r-\rho(k)}$. This sequence satisfies
+\begin{equation}\label{eq:radial}
+ F_{k+2}-(u+2)F_{k+1}+F_k=-ud\,\delta_{k+1}.
+\end{equation}
+Indeed, the recursion gives $a_{j+2}+a_j=(u+2)a_{j+1}$.
+At either farthest site use $a_1=(u+1)a_0$, and at zero use
+$a_r-a_{r-1}=ub_{r-1}$. Thus the right side vanishes modulo $md$.
+\claim{RadialCycle.radialDen}
+\claim{RadialCycle.radialCycle}
+\claim{RadialCycle.radial_recurrence}
+
+The error numerator $d\delta-F$ has magnitude at most $2b_{r-1}$,
+and $2tb_{r-1}\le ub_{r-1}\le d$. Hence $\epsilon=N/t$ works.
+For $d_j=a_j+2b_{j-1}$ with $d_0=1$ we have $a_j,b_j\le d_j$
+and $d_{j+1}=a_j+(u+2)b_j\le(u+3)d_j$. It follows that
+$d\le(m+3)^r t^r$. At prime order under \eqref{eq:prime},
+the lower bound for $R=2$ reads $D_2\cdot(N\epsilon)^r\ge1$,
+where $D_2=D_2(\epsilon)$. This completes Theorem~\ref{thm:prime}.
+\claim{RadialCycle.radial_size}
+\claim{RadialCycle.radial_error}
+\claim{RadialLift.radial_lift}
+
+\section{Seven labels}\label{sec:sevenlift}
+
+We now prove Theorem~\ref{thm:seven}. Theorems~\ref{thm:rank}
+and~\ref{thm:deficit} give the entries outside $2\le R\le5$.
+Lemma~\ref{lem:lower} gives the first row's lower bounds by volume
+at ranks two and three and by grid spacing at ranks four and five.
+Modulo seven, the classes $2,4$ have order three and $3,5$ have
+order six. Hence $L_7$ implies \eqref{eq:prime} at rank two and
+$H_7$ implies it throughout the four middle ranks. This gives
+all the additional lower bounds in the table.
+\claim{SevenBounds.seven_volume_lower}
+\claim{SevenBounds.seven_spacing_lower}
+\claim{SevenBounds.seven_low_obstruction}
+\claim{SevenBounds.seven_high_obstruction}
+\claim{SevenBounds.seven_high_low}
+
+For example, over $\mathbb F_2$ the vector $(1,0,1,1,1,0,0)$
+gives a translate matrix of rank exactly three. The first three
+rows are independent and the fourth is the sum of the first and
+third. Translating this relation gives the upper bound.
+Thus the six-site rank test at $p=2$ reaches rank budget two
+and fails at budget three.
+\claim{PrimeCut.prime_cut_seven_binary}
+
+\subsection{Universal upper bounds}
+
+Theorem~\ref{thm:prime} supplies the two-product upper bound.
+For the other three budgets set $T=7mt$, $s=7\delta-1$ and
+\[
+ d=7D,\qquad f=s-Tw,\qquad F=d\delta-f .
+\]
+Here $T$ is an integer parameter. In each case below $D\equiv1\pmod T$,
+so $7m$ and $D$ are coprime. Modulo $7m$ we have $F\equiv1$, with
+annihilator $X^R-1$. Modulo $D$ we have $F\equiv-f$. It remains to
+give a monic annihilator $H$ of $f$ modulo $D$.
+
+For $R=3$ take
+\[
+ w=(S+S^2+S^4)s,\qquad D=1+T+2T^2,\qquad
+ H=X^3-2TX^2-(1+2T)X-1 .
+\]
+Then $H(S)f=D(S^3-S-1)s$. For $R=4$ take
+\[
+\begin{split}
+ w&=-(S+S^6)s,\qquad D=1-T-2T^2+T^3,\\
+ H&=X^4+(T^2-2T)(X^3+X)+(2-T)X^2+1 .
+\end{split}
+\]
+Now $H(S)f=D(S^4+2S^2+1)s$. Finally for $R=5$ take
+\[
+ w=Ss,\qquad D=\sum_{i=0}^6 T^i,\qquad
+ H=X^5-\sum_{j=0}^4 X^j\sum_{i=1}^{j+1}T^i .
+\]
+This gives $H(S)f=DS^5s$. All three identities follow on expansion
+using $S^7s=s$ and $(1+S+\cdots+S^6)s=0$.
+\claim{SevenPeriods.seven_three_periods}
+\claim{SevenPeriods.seven_four_periods}
+\claim{SevenPeriods.seven_five_periods}
+
+Since $T\ge14$, the three denominators have orders $t^2,t^3,t^6$
+respectively, with errors of order at most $t^{-1},t^{-2},t^{-5}$.
+Combining the two recurrences therefore gives the full $H_7$ row.
+The odd-cycle bound already settles rank two whenever $L_7$ holds.
+
+\subsection{Factoring the period}
+
+Assume first that $L_7$ fails. We can solve
+\[
+ h(x)=x^3+x^2-2x-1\equiv0\pmod m.
+\]
+Indeed, each prime $p\ne7$ dividing $m$ is $\pm1$ modulo seven.
+In $\mathbb F_{p^2}$ choose $\zeta$ of order seven. Then
+$x=\zeta+\zeta^{-1}$ is fixed by Frobenius and $h(x)=0$ by
+the sum of the seven powers of $\zeta$. This root is simple.
+In fact $(3x+1)h'(x)-9h(x)=7(2x+1)$ and
+$8h(x)-(4x^2+2x-9)(2x+1)=1$. Thus it lifts to every power of $p$,
+by correcting a root modulo $p^e$ by a multiple of $p^e$ at each step.
+For a single factor seven take $x=2$. Combine by the Chinese
+remainder theorem.
+\claim{SevenRoot.seven_root}
+
+Write $Q_a=X^2-aX+1$ and $P_c=(X-1)Q_c$. Choose integers
+$3\le a<b<c$ representing $x,x^2-2,1-x-x^2$ respectively.
+Expansion using $h(x)\equiv0$ gives
+\begin{equation}\label{eq:sevenfactor}
+ Q_a Q_b P_c\equiv X^7-1\pmod m .
+\end{equation}
+Distinct integer representatives are possible even when all
+parameters coincide modulo seven. In Lean we apply the product to $\delta$.
+This tests all coefficients, since the difference of the monic polynomials
+has degree at most six and the first seven shifts of $\delta$ are distinct
+coordinate vectors on one period.
+\claim{SevenFactors.seven_factors}
+
+If only $H_7$ is known to fail, we can still obtain a monic cubic
+$C$ and a monic quartic $Q$ with
+\[
+ CQ\equiv X^7-1\pmod m,\qquad Q=X^4+uX^3+vX^2+wX+1 .
+\]
+Work separately at each prime power. In the previous cases take
+$C=P_c$, $Q=Q_a Q_b$. For $p\equiv2,4\pmod7$ take $\zeta$
+of order seven in $\mathbb F_{p^3}$. Frobenius permutes
+$\zeta,\zeta^2,\zeta^4$, so $\eta=\zeta+\zeta^2+\zeta^4$ belongs
+to $\mathbb F_p$ and $\eta^2+\eta+2=0$. Its derivative $2\eta+1$
+is a unit since its square is $-7$, including for $p=2$.
+Lift $\eta$ and take
+\[
+ C=X^3-\eta X^2-(1+\eta)X-1,\quad
+ Q=X^4+\eta X^3-X^2-(1+\eta)X+1 .
+\]
+The difference $CQ-(X^7-1)$ is
+$(\eta^2+\eta+2)(X^2+X^3-X^4-X^5)$.
+Combine coefficients across prime powers and choose $u,v,w\ge0$.
+\claim{SevenOps.sevenC}
+\claim{SevenOps.sevenQ}
+\claim{SevenSplit.seven_split}
+
+\subsection{Cubic and quartic recurrences}
+
+Suppose $H_7$ fails. For the factors just obtained, we may change the constant
+term of $C$ by a multiple of $m$ so as to find a positive integer
+$d_0$ and integer sequences $s,y$ with
+\begin{equation}\label{eq:decomp}
+ C(S)s=0,\qquad Q(S)y=0,\qquad
+ d_0\delta\equiv s+y\pmod{md_0}.
+\end{equation}
+To see this, identify the integer solutions of $Q(S)z=0$ with their
+first four entries. On this free module of rank four, changing
+$C$ by $m\ell$ adds $m\ell I$ to the matrix of $C(S)$. Its
+determinant is a nonzero polynomial in $\ell$, so choose $\ell$
+with nonzero determinant $\Delta$ and take $d_0=\Delta^2$.
+The adjugate gives an integral solution $y$ of the quartic
+such that $C(S)y$ and $d_0 C(S)\delta$ have equal first four
+entries. The difference satisfies the quartic modulo $md_0$
+because $CQ\equiv X^7-1\pmod m$. It therefore vanishes at every
+index modulo $md_0$. Now take the exact cubic solution $s$ starting
+with the first three entries of $d_0\delta-y$. This proves
+\eqref{eq:decomp} without requiring coprimality of $C,Q$ modulo $m$.
+\claim{SevenDecompose.seven_decompose}
+
+Set $K=md_0$, $T=Kt$ and $d=d_0D$. At rank four take $D=1+T$
+and $f=s$. Then $F=d\delta-f$ is $y$ modulo $K$ and $-s$
+modulo $D$. Use $Q$ and $XC$ respectively and combine the
+coefficients modulo $KD=md$. Since $f$ is fixed, this gives
+exponent one, also at rank five by adding a zero term.
+\claim{SevenLinear.seven_linear_grid}
+
+At rank three let $g=-(S^3+uS^2+vS+w)y$, so $Sg=y$
+and $Q(S)g=0$. Take $D=Q(T)$ and $f=(S-T)g$. Then $D\equiv1\pmod K$
+and $F\equiv s\pmod K$. Modulo $D$ the polynomial
+\[
+ (Q(X)-Q(T))/(X-T)
+\]
+annihilates $F\equiv-f$. Combining this monic cubic with $C$
+gives the required recurrence. As $d$ has order $t^4$ and $f$
+is affine in $t$, the resulting exponent is $4/3$.
+\claim{SevenLinear.seven_quartic_grid}
+
+\subsection{Rank two when $L_7$ fails}
+
+Return to \eqref{eq:sevenfactor}. We need a positive integer $d_0$
+and integer sequences $s,v$ with
+\begin{equation}\label{eq:sevenstart}
+ P_c(S)s=0,\quad Q_b(S)v=0,\quad
+ Q_a(S)(d_0\delta-Ss-v)\equiv0\pmod{md_0}.
+\end{equation}
+Here are explicit initial data. Let $U$ solve $P_c$ and $V$ solve
+$Q_b$, starting with
+\[
+ \begin{split}
+ (U_0,U_1,U_2)&=(c^3+c^2-c,c^2+c,c+1),\\
+ (V_0,V_1)&=(b^3-b^2-2b+1,b^2-b-1).
+ \end{split}
+\]
+Use the nonzero integer $\Delta=(a-2)(a-b)(a-c)(b-2)(b-c)$ and put
+\[
+\begin{split}
+ d_0&=\Delta^2,\\
+ s&=\Delta(a-b)\big((a-2)(b-2)U+(a+b-c-2)\ind\big),\\
+ v&=-\Delta(a-2)(a-c)V ,
+\end{split}
+\]
+where $\ind$ denotes the constant sequence one. The first two
+equations in \eqref{eq:sevenstart} follow since $P_c(1)=0$.
+For the third, substitution gives zero over the integers at indices
+zero through four. Applying $Q_b(S)P_c(S)$ to its left side gives
+$d_0 Q_a(S)Q_b(S)P_c(S)\delta$, zero modulo $md_0$.
+This monic recurrence of degree five propagates the congruence.
+\claim{SevenCompanion.seven_companion}
+
+Set $K=md_0$, $T=(2c+4)Kt$ and
+\[
+ d_2=(T+1)^2,\qquad d_3=P_c(T),\qquad d=d_0d_2d_3,\qquad
+ f=d_2(T-S)s+d_3v .
+\]
+The three moduli $K,d_2,d_3$ are pairwise coprime. Indeed
+$d_2\equiv1$ and $d_3\equiv-1$ modulo $K$. A common prime factor
+of $T+1$ and $P_c(T)$ would divide $P_c(-1)=-(2c+4)$
+and hence divide $T$. The following table gives a monic quadratic
+for $F=d\delta-f$ at each modulus.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Modulus & Reduction of $F$ & Annihilator\\
+\midrule
+$K$ & $-(d_0\delta-Ss-v)$ & $Q_a(X)$\\
+$d_2$ & $-d_3v$ & $Q_b(X)$\\
+$d_3$ & $-d_2(T-S)s$ & $(P_c(X)-P_c(T))/(X-T)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses $P_c(S)s=0$. Combining the coefficients gives
+a quadratic modulo $md$. Since $T\ge (2c+4)t$,
+$d_3=(T-1)((T-c)T+1)$ has order $t^3$, so $d$ has order $t^5$.
+The numerator $f$ has degree at most three in $t$. Thus
+$\epsilon=B/t^2$ suffices, giving exponent $5/2$ and completing
+Theorem~\ref{thm:seven}.
+\claim{SevenScale.seven_scale}
+\claim{SevenGlue.seven_glue}
+\claim{SevenQuintic.seven_two_upper}
+
+As at order five, any transitive exact merge on seven records
+gives the same minima by additive relabeling. In particular the
+rank-two limit detects $L_7$ and the rank-three limit detects $H_7$.
+\claim{SevenRecords.SevenLimits}
+\claim{SevenRecords.record_seven_exponents}
+
 \section{Verification and scope}
 
-Theorems~\ref{thm:rank} to~\ref{thm:five} leave other ranks open,
-including $R=2$ for the cyclic group of order seven.
+For example, at order eleven and $m=11$ the lower bound for
+two products has exponent $9/2$ and the odd-cycle upper bound has
+exponent $5$. Our arguments leave this case open.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
 We leave the full residue classification for general $R>1$ open.
 The results do not bound the heights of the factors or the correction.
 
-The Lean library records the main results in
-\path{TongWorld/MultiExponent.lean},
-\path{TongWorld/DeficitExponent.lean} and
-\path{TongWorld/FiveExponent.lean}. The endpoint versions are in
-\path{TongWorld/MultiRecords.lean} and \path{TongWorld/FiveRecords.lean}. In the accompanying repository run
+The Lean modules under \path{TongWorld/} have the following roles.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Modules\\
+\midrule
+Divisor and complementary ranks & \path{MultiExponent}, \path{DeficitExponent}\\
+Prime cycles & \path{PrimeSlices}, \path{RadialLift}\\
+Complete tables & \path{FiveExponent}, \path{SevenExponent}\\
+Endpoint records & \path{MultiRecords}, \path{FiveRecords}, \path{SevenRecords}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the accompanying repository run
 \begin{verbatim}
 lake build TongWorld
 lake env lean scripts/KernelAudit.lean
@@ -914,12 +1299,21 @@ python3 scripts/check-note-references.py
 The last command checks declaration names. AI tools assisted with the
 derivations, formal proofs and exposition.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \small
 \bibitem{assuena}
 Samir Assuena. Good codes from twisted group algebras.
 \href{https://arxiv.org/pdf/2307.13507\#page=4}{arXiv 2307.13507},
 Theorem~2.1.
+\bibitem{carmona}
+A. Carmona, A.~M. Encinas, S. Gago, M.~J. Jim\'enez and M. Mitjana.
+The inverse matrix of some circulant matrices.
+\href{https://arxiv.org/pdf/1505.07598\#page=9}{arXiv 1505.07598},
+Section~3.
+\bibitem{deshalit}
+Ehud de Shalit.
+\href{https://math.huji.ac.il/~deshalit/new_site/files/NTcourse.pdf\#page=41}{Algebraic Number Fields},
+Chapter~4, Sections~1 and 2.
 \bibitem{milne}
 J.~S. Milne and Junecue Suh.
 \href{https://www.jmilne.org/math/articles/2010.pdf\#page=10}{Nonhomeomorphic conjugates of connected Shimura varieties}.
@@ -933,6 +1327,10 @@ OpenAI. Arithmetic tensor geometry.
 \bibitem{qi}
 Liqun Qi. Hankel tensors: associated Hankel matrices and Vandermonde decomposition.
 \href{https://arxiv.org/pdf/1310.5470\#page=7}{arXiv 1310.5470}, Theorem~3.
+\bibitem{stevenhagen}
+Peter Stevenhagen.
+\href{https://pub.math.leidenuniv.nl/~stevenhagenp/GaloisTheory.pdf\#page=52}{Galois Theory},
+Example~24.10.
 \bibitem{wang}
 Chengu Wang. Automated lower bounds for bilinear complexity over finite fields.
 \href{https://arxiv.org/pdf/2603.07280v11\#page=17}{arXiv 2603.07280v11}, Table~5.

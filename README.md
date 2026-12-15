@@ -13,7 +13,7 @@ Eight self-contained notes give mathematical arguments and the Lean declarations
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
-| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
+| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -109,7 +109,21 @@ Even without a residue restriction, increasing the correction modulus from $5$ t
 
 A small denominator would force a [common integer relation](TongWorld/FlatCut.lean) across four slices. At a prime congruent to $\pm2$ modulo five, a [translation orbit](TongWorld/FiveCut.lean) rules it out. Modulo $25$, two relations would give an [impossible convolution](TongWorld/FiveSquare.lean). In the second row, a [quadratic and a cubic recurrence](TongWorld/FiveCompanion.lean) give matching constructions. Only the first thirteen sequence entries affect the tensor error.
 
-The unrestricted problem at other orders, including two terms on seven labels, and the general residue classification for several products remain open here.
+### Prime cycles and seven records
+
+For prime $N$ and $1\le R<N-1$, [Theorem 4](TongWorld/PrimeSlices.lean) gives $d^R(N\epsilon)^{N-1}\ge1$ if either $N^2$ divides $m$ or some prime divisor $p\ne N$ of $m$ has multiplicative order greater than $R$ modulo $N$. In the first case an [integral cyclotomic basis](TongWorld/PrimeSquareCut.lean) rules out two simultaneous relations. In the second case [translation orbits](TongWorld/PrimeCut.lean) rule out even one. For $N=2r+1\ge5$ prime and two terms, the exponent under this condition is exactly $r$. The [two-term upper bound](TongWorld/RadialLift.lean) holds on every odd cycle for every modulus.
+
+On seven labels [Theorem 5](TongWorld/SevenExponent.lean) gives the following complete list. Check the rows from top to bottom, using the first one that applies. Here the exponent $\alpha_R$ means $D_R(\epsilon)=\Theta(\epsilon^{-\alpha_R})$ at fixed $m$ without a residue restriction on $d$.
+
+| Condition on $m$ | Example | $\alpha_2$ | $\alpha_3$ | $\alpha_4$ | $\alpha_5$ |
+|---|---|---|---|---|---|
+| $49$ divides $m$ or a prime divisor is $3$ or $5$ modulo seven | $3,49$ | $3$ | $2$ | $3/2$ | $6/5$ |
+| A prime divisor is $2$ or $4$ modulo seven | $2,14$ | $3$ | $4/3$ | $1$ | $1$ |
+| All remaining moduli | $7,29$ | $5/2$ | $4/3$ | $1$ | $1$ |
+
+For every row the exponents at ranks one and six are six and one respectively. At rank seven and above $D_R=1$. These limits apply to any transitive [exact merge of seven records](TongWorld/SevenRecords.lean). For instance $7,14,49$ agree modulo seven but give three different exponent lists.
+
+The two-term exponent for the cyclic group of order eleven at $m=11$ and the general residue classification for several products remain open here.
 
 ### The leading constant for a cut
 
@@ -221,7 +235,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,045 public theorems in 646 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,631 theorem declarations among 9,238 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,084 public theorems in 667 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 7,934 theorem declarations among 9,593 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
