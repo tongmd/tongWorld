@@ -6,14 +6,14 @@ import TongWorld.RecurrenceTensor
 
 namespace TongWorld.ArithmeticCuts
 
-private theorem residue_pull {I J : Type*} {M R : ℕ} {A : I → I → I → ℤ}
+theorem residue_pull {I J : Type*} {M R : ℕ} {A : I → I → I → ℤ}
     (h : ResidueCP M R A) (f : J → I) :
     ResidueCP M R (fun i j k => A (f i) (f j) (f k)) := by
   obtain ⟨a,b,c,U,hU,hu⟩ := h
   exact ⟨fun l i => a l (f i),fun l j => b l (f j),fun l k => c l (f k),
     fun i j k => U (f i) (f j) (f k),fun i j k => hU _ _ _,fun i j k => hu _ _ _⟩
 
-private theorem residue_pad {I : Type*} {M R S : ℕ} {A : I → I → I → ℤ}
+theorem residue_pad {I : Type*} {M R S : ℕ} {A : I → I → I → ℤ}
     (hle : R ≤ S) (h : ResidueCP M R A) : ResidueCP M S A := by
   have hzero : ResidueCP M (S-R) (fun _ _ _ : I => 0) :=
     ⟨0,0,0,0,fun _ _ _ => by simp,fun _ _ _ => .refl _⟩

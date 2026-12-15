@@ -13,7 +13,7 @@ Eight self-contained notes give mathematical arguments and the Lean declarations
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
-| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [All cyclic ranks](TongWorld/WindowAll.lean) · [Finite test](TongWorld/WindowSearch.lean) · [Prescribed classes](TongWorld/ResidueClass.lean) · [Odd primes](TongWorld/ResiduePower.lean) · [Prime orders](TongWorld/WindowReturns.lean) · [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
+| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [All cyclic ranks](TongWorld/WindowAll.lean) · [Finite test](TongWorld/WindowSearch.lean) · [Prescribed classes](TongWorld/ResidueClass.lean) · [Unit denominators](TongWorld/BlockGap.lean) · [Abelian factors](TongWorld/BlockRank.lean) · [Odd primes](TongWorld/ResiduePower.lean) · [Prime orders](TongWorld/WindowReturns.lean) · [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -124,6 +124,29 @@ Fix $d\equiv r\pmod L$ and put $L_0=L/\gcd(L,r)$. [Theorem D](paper/verified/Ran
 * If $m=p$ is an odd prime and $N=p^a v$ with $a\ge1$ and $p\nmid v$, [every class](TongWorld/ResiduePower.lean) has exponent one for $N-v\le R<N$. On [45 labels at $m=3$](TongWorld/ResidueExamples.lean), this includes ranks $40$ through $44$ with $d\equiv1\pmod9$.
 
 The second case uses an [identity over the integers](TongWorld/ResidueDigit.lean). Two different changes of coordinates on the same tensor give the required lift modulo $p$ and modulo $d$. This works even when the [polynomial splitting](TongWorld/ResidueObstruction.lean) used in the first proof is impossible. A [cyclic labelling](TongWorld/WindowRecords.lean) preserves every class minimum for the corresponding record merge. At $R\ge N$, the [exact minimum](TongWorld/ResidueFull.lean) is the first positive representative of the class for every finite abelian group.
+
+### When a denominator class costs more
+
+On a cyclic group of order $N=p^a$ with $p$ prime and $a\ge1$, take $p\mid m$ and restrict to $d\equiv r\pmod L$ with $p\mid L$ and $p\nmid r$. Write $\mu=\max(R,N-\lfloor R/2\rfloor)$ for $1\le R<N$. [Theorem E](paper/verified/RankBudgets.pdf#page=3) gives
+
+$$N^{-\mu}\le D_{R,L,r}(\epsilon)^R\epsilon^\mu,\qquad D_{R,L,r}(\epsilon)^R\epsilon^N\le B\qquad (0<\epsilon\le1).$$
+
+Whenever the unrestricted degree $\lambda$ is less than $\mu$, [the ratio to the unrestricted minimum tends to infinity](TongWorld/BlockGap.lean). For sufficiently small tolerances every unrestricted minimizer is divisible by $p$. At $m=p$ the test $\lambda<\mu$ reduces to $3R<2N$. The proof uses [two disjoint kernels](TongWorld/BlockNullity.lean) whose vectors have the same [vanishing binomial moments](TongWorld/BlockMoments.lean).
+
+On [eight cyclic labels](TongWorld/BlockExamples.lean) at $m=2$ the transition is between five and six products. With five products the unrestricted exponent is one, but every feasible odd denominator satisfies $d^5(8\epsilon)^6\ge1$. With six or seven products every class has exponent one. The exact exponent for odd denominators at rank five remains open here.
+
+### High ranks on abelian groups
+
+Set $m=p$ prime and keep $1\le R<N$. [Theorem F](paper/verified/RankBudgets.pdf#page=4) gives exponent one in **every** denominator class under any one of the following sufficient conditions.
+
+| Group condition | Sufficient rank | Lean |
+|---|---|---|
+| Direct factor of order $q=p^a\ge3$ that is cyclic | $R\ge (N/q)(q-\lfloor(q+2)/5\rfloor)$ | [Weighted coefficient](TongWorld/BlockPower.lean) and [product](TongWorld/BlockRank.lean) |
+| Odd $p$ dividing $N$ | $7R\ge6N$ | [Uniform bound](TongWorld/BlockBinary.lean) |
+| Odd $p\ne7$ dividing $N$ | $6R\ge5N$, or $5R\ge4N$ at $p=5$ | [Integer rounding](TongWorld/BlockFifths.lean) |
+| $p=2$ and $4\mid N$ | $16R\ge13N$ | [Binary factors](TongWorld/BlockBinary.lean) and [Klein four group](TongWorld/BlockKlein.lean) |
+
+The [uniform exponent results for exact record merges](TongWorld/BlockRecords.lean) apply on a transitive orbit. For general $m$ and $N=sn$, $n\ge2$, the [complementary rank argument](TongWorld/BlockDivisor.lean) gives exponent one at $N-s\le R<N$ whenever $\gcd(n,m^n,L)\mid r$.
 
 ### Five records
 
@@ -271,7 +294,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,220 public theorems in 732 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 8,421 theorem declarations among 10,133 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,287 public theorems in 756 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 8,646 theorem declarations among 10,386 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

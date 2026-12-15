@@ -5,14 +5,17 @@ import TongWorld.ResidueCP
 
 namespace TongWorld.ArithmeticCuts
 
-private theorem residue_spacing_feasible {n m R d : ℕ} [NeZero n] (hd : 0 < d)
-    (F : ZMod n → ZMod n → ZMod n → ℤ)
+/-- Dividing the lift by d gives a feasible grid when the error
+numerator has Frobenius norm at most d times the tolerance. -/
+theorem residue_spacing_feasible {I : Type*} [Fintype I] [DecidableEq I] [AddCommGroup I]
+    {m R d : ℕ} (hd : 0 < d)
+    (F : I → I → I → ℤ)
     (h : ResidueCP (m*d) R (fun i j k => (d:ℤ)*(if i+j=k then 1 else 0) - F i j k))
     {ε : ℝ} (he : (∑ i, ∑ j, ∑ k, (F i j k:ℝ)^2) ≤ (d:ℝ)^2 * ε^2) :
-    MultiFeasible (fun i j : ZMod n => i+j) m R d ε := by
+    MultiFeasible (fun i j : I => i+j) m R d ε := by
   obtain ⟨a,b,c,U,hu,hU⟩ := h
   choose G hG using fun i j k => (hU i j k).dvd
-  have hs (i j k : ZMod n) : ∑ l, a l i*b l j*(c l k/(d:ℝ)) = (U i j k:ℝ)/d := by
+  have hs (i j k : I) : ∑ l, a l i*b l j*(c l k/(d:ℝ)) = (U i j k:ℝ)/d := by
     simp only [← mul_div_assoc,← Finset.sum_div,hu]
   have hd' : (d:ℝ) ≠ 0 := by positivity
   refine ⟨hd,a,b,fun l k => c l k / d,U,G,fun i j k => (F i j k:ℝ)/d,hs,?_,?_⟩
@@ -23,8 +26,8 @@ private theorem residue_spacing_feasible {n m R d : ℕ} [NeZero n] (hd : 0 < d)
     apply mul_right_cancel₀ hd'
     rw [add_mul,add_mul,div_mul_cancel₀ _ hd',div_mul_cancel₀ _ hd']
     split_ifs at hg ⊢ <;> linear_combination -hg
-  · simp only [div_pow,← Finset.sum_div,ZMod.card]
-    have hn : (1:ℝ) ≤ n := by exact_mod_cast (NeZero.pos n)
+  · simp only [div_pow,← Finset.sum_div]
+    have hn : (1:ℝ) ≤ Fintype.card I := by exact_mod_cast Fintype.card_pos
     refine le_trans ?_ (le_mul_of_one_le_right (sq_nonneg ε) (one_le_pow₀ hn))
     rw [div_le_iff₀ (by positivity),mul_comm (ε^2)]
     exact he

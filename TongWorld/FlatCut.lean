@@ -21,22 +21,29 @@ private theorem flat_select {I J K : Type*} [Field K] [Fintype I] [Fintype J]
   let e := (Fintype.equivFinOfCardEq hsize).symm
   exact ⟨⟨j ∘ e, hj.comp e.injective⟩, hli.comp e e.injective⟩
 
-/-- A minor that survives modulo p is nonzero over the reals. -/
-private theorem flat_rank_mod {I : Type*} [Fintype I] [DecidableEq I] {p : ℕ}
-    (hp : p.Prime) (H : Matrix I I ℤ) :
-    ((Int.castRingHom (ZMod p)).mapMatrix H).rank ≤ ((Int.castRingHom ℝ).mapMatrix H).rank := by
-  letI : Fact p.Prime := ⟨hp⟩
-  let B := (Int.castRingHom (ZMod p)).mapMatrix H
-  obtain ⟨r, hr⟩ := flat_select B rfl
+/-- Extract a nonsingular minor of any size up to the rank. -/
+theorem flat_minor_of_le {I J K : Type*} [Field K] [Fintype I] [Fintype J]
+    (B : Matrix I J K) {s : ℕ} (hle : s ≤ B.rank) :
+    ∃ (r : Fin s ↪ I) (c : Fin s ↪ J), (B.submatrix r c).det ≠ 0 := by
+  obtain ⟨u, hu⟩ := flat_select B rfl
+  let r := (Fin.castLEEmb hle).trans u
   let A := B.submatrix r id
-  have hA : LinearIndependent (ZMod p) A.row := hr
-  have hs : Aᵀ.rank = B.rank := by rw [rank_transpose, hA.rank_matrix, Fintype.card_fin]
+  have hA : LinearIndependent K A.row := hu.comp _ (Fin.castLEEmb hle).injective
+  have hs : Aᵀ.rank = s := by rw [rank_transpose, hA.rank_matrix, Fintype.card_fin]
   obtain ⟨c, hc⟩ := flat_select Aᵀ hs
-  have hcols : LinearIndependent (ZMod p) (B.submatrix r c).col := hc
+  have hcols : LinearIndependent K (B.submatrix r c).col := hc
+  exact ⟨r,c,isUnit_iff_ne_zero.mp ((Matrix.isUnit_iff_isUnit_det _).mp
+    (Matrix.linearIndependent_cols_iff_isUnit.mp hcols))⟩
+
+/-- A minor that survives modulo p is nonzero over the reals. -/
+theorem flat_rank_mod {I J : Type*} [Fintype I] [Fintype J] {p : ℕ}
+    (hp : p.Prime) (H : Matrix I J ℤ) :
+    (H.map (Int.castRingHom (ZMod p))).rank ≤ (H.map (Int.castRingHom ℝ)).rank := by
+  letI : Fact p.Prime := ⟨hp⟩
+  let B := H.map (Int.castRingHom (ZMod p))
+  obtain ⟨r,c,hdet⟩ := flat_minor_of_le B le_rfl
   let T := H.submatrix r c
-  have hd : ((Int.castRingHom (ZMod p)).mapMatrix T).det ≠ 0 :=
-    isUnit_iff_ne_zero.mp ((Matrix.isUnit_iff_isUnit_det _).mp
-      (Matrix.linearIndependent_cols_iff_isUnit.mp hcols))
+  have hd : ((Int.castRingHom (ZMod p)).mapMatrix T).det ≠ 0 := hdet
   have ht : T.det ≠ 0 := by
     intro h
     exact hd (by rw [← RingHom.map_det, h, map_zero])
@@ -44,7 +51,7 @@ private theorem flat_rank_mod {I : Type*} [Fintype I] [DecidableEq I] {p : ℕ}
     rw [Matrix.rank_of_isUnit, Fintype.card_fin]
     rw [Matrix.isUnit_iff_isUnit_det, ← RingHom.map_det]
     exact isUnit_iff_ne_zero.mpr (by change (T.det:ℝ) ≠ 0; exact_mod_cast ht)
-  exact hx.ge.trans (rank_selection_le ((Int.castRingHom ℝ).mapMatrix H) r c)
+  exact hx.ge.trans (rank_selection_le (H.map (Int.castRingHom ℝ)) r c)
 
 /-- All square column selections are singular, so one primitive relation
 annihilates the whole rectangular matrix. -/
@@ -64,7 +71,7 @@ private theorem flat_kernel {J K : Type*} [Fintype J] [DecidableEq J] [Fintype K
   apply dotProduct_self_eq_zero.mp
   rw [← dotProduct_mulVec, Matrix.mulVec_vecMul, hz, dotProduct_zero]
 
-private theorem flat_singular {J : Type*} [Fintype J] [DecidableEq J] {d R : ℕ} {u : ℝ}
+theorem flat_singular {J : Type*} [Fintype J] [DecidableEq J] {d R : ℕ} {u : ℝ}
     (hd : 0 < d) (hu : 0 ≤ u) (F T A : Matrix J J ℤ) (hF : F = (d:ℤ) • T - A)
     (hr : ((Int.castRingHom ℝ).mapMatrix A).rank ≤ R)
     (hsum : (∑ i, ∑ j, (F i j:ℝ)^2) ≤ (Fintype.card J:ℝ)*((d:ℝ)*u)^2)
@@ -105,6 +112,42 @@ private theorem flat_column_energy {I J : Type*} [Fintype I] [DecidableEq I] [Fi
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _)
     (fun _ _ _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)
 
+/-- The denominator-cleared CP numerator has rank at most the number
+of products, also before selecting rows or columns. -/
+theorem flat_cp_rank {I : Type*} [Fintype I] {d R : ℕ}
+    (hd : 0 < d) (a b c : Fin R → I → ℝ) (A : I → I → I → ℤ)
+    (ha : ∀ i j k, ∑ l, a l i * b l j * c l k = (A i j k : ℝ)/d) :
+    ((Matrix.of fun i (x : I × I) => A i x.1 x.2).map (Int.castRingHom ℝ)).rank ≤ R := by
+  let S := Matrix.of fun i l => (d:ℝ) * a l i
+  let T := Matrix.of fun l (x : I × I) => b l x.1 * c l x.2
+  have hU : (Matrix.of fun i (x : I × I) => A i x.1 x.2).map (Int.castRingHom ℝ) = S*T := by
+    ext i x
+    change (A i x.1 x.2 : ℝ) = _
+    rw [Matrix.mul_apply]
+    have h := congrArg (fun t : ℝ => (d:ℝ)*t) (ha i x.1 x.2)
+    dsimp only at h
+    rw [mul_div_cancel₀ _ (by positivity), Finset.mul_sum] at h
+    exact h.symm.trans (Finset.sum_congr rfl fun _ _ =>
+      by simp only [S,T,Matrix.of_apply,mul_assoc])
+  rw [hU]
+  simpa only [Fintype.card_fin] using
+    (Matrix.rank_mul_le_left S T).trans (Matrix.rank_le_card_width S)
+
+/-- The Frobenius estimate for a square selection of the scaled residual. -/
+theorem flat_column_bound {I J : Type*} [Fintype I] [DecidableEq I] [Fintype J]
+    {d : ℕ} {ε : ℝ} (σ : J ↪ I) (f : J → I × I) (F : Matrix J J ℤ)
+    (E : I → I → I → ℝ) (hF : ∀ i j, (F i j:ℝ) = (d:ℝ)*E (σ i) (f j).1 (f j).2)
+    (hE : (∑ i, ∑ j, ∑ k, E i j k ^ 2) ≤ ε^2 * (Fintype.card I:ℝ)^2) :
+    (∑ i, ∑ j, (F i j:ℝ)^2) ≤ (Fintype.card J:ℝ)*((d:ℝ)*((Fintype.card I:ℝ)*|ε|))^2 := by
+  rw [Finset.sum_comm]
+  calc
+    _ ≤ ∑ _ : J, ((d:ℝ)*((Fintype.card I:ℝ)*|ε|))^2 := by
+      refine Finset.sum_le_sum fun j _ => ?_
+      simp only [hF,mul_pow,← Finset.mul_sum,sq_abs]
+      exact mul_le_mul_of_nonneg_left ((flat_column_energy σ E (f j).1 (f j).2).trans
+        (hE.trans_eq (mul_comm _ _))) (sq_nonneg _)
+    _ = _ := by simp
+
 /-- A small denominator would give an integer lift of one primitive
 combination of the selected slices with real rank at most R. -/
 private theorem flat_contraction {I J : Type*} [Fintype I] [DecidableEq I] [AddCommGroup I]
@@ -130,30 +173,11 @@ private theorem flat_contraction {I J : Type*} [Fintype I] [DecidableEq I] [AddC
   have hs (f : J → I×I) : (F.submatrix id f).det = 0 := by
     let T := Matrix.of fun i j : J => H i (f j).1 (f j).2
     let B := Matrix.of fun i j : J => A (σ i) (f j).1 (f j).2
-    let L := Matrix.of fun i l => (d:ℝ)*a l (σ i)
-    let Q := Matrix.of fun l j => b l (f j).1*c l (f j).2
-    have hB : (Int.castRingHom ℝ).mapMatrix B = L*Q := by
-      ext i j
-      change (A (σ i) (f j).1 (f j).2:ℝ) = _
-      rw [Matrix.mul_apply]
-      have haux := congrArg (fun r : ℝ => (d:ℝ)*r) (ha (σ i) (f j).1 (f j).2)
-      dsimp only at haux
-      rw [mul_div_cancel₀ _ (by positivity),Finset.mul_sum] at haux
-      exact haux.symm.trans (Finset.sum_congr rfl fun _ _ =>
-        by simp only [L,Q,Matrix.of_apply,mul_assoc])
-    have hr : ((Int.castRingHom ℝ).mapMatrix B).rank ≤ R := by
-      rw [hB]
-      simpa only [Fintype.card_fin] using
-        (Matrix.rank_mul_le_left L Q).trans (Matrix.rank_le_card_width L)
-    refine flat_singular hd (by positivity) (F.submatrix id f) T B rfl hr ?_ hlt
-    rw [Finset.sum_comm]
-    calc
-      _ ≤ ∑ _ : J, ((d:ℝ)*((Fintype.card I:ℝ)*|ε|))^2 := by
-        refine Finset.sum_le_sum fun j _ => ?_
-        simp only [Matrix.submatrix_apply,id_eq,hF,mul_pow,← Finset.mul_sum,sq_abs]
-        apply mul_le_mul_of_nonneg_left _ (sq_nonneg _)
-        exact (flat_column_energy σ E (f j).1 (f j).2).trans (hE.trans_eq (mul_comm _ _))
-      _ = _ := by simp
+    let W := Matrix.of fun i (x : I × I) => A i x.1 x.2
+    have hr : ((Int.castRingHom ℝ).mapMatrix B).rank ≤ R :=
+      (rank_selection_le (W.map (Int.castRingHom ℝ)) σ f).trans (flat_cp_rank hd a b c A ha)
+    exact flat_singular hd (by positivity) (F.submatrix id f) T B rfl hr
+      (flat_column_bound σ f (F.submatrix id f) E (fun i j => hF i (f j)) hE) hlt
   obtain ⟨v,hv,hz⟩ := flat_kernel hp.one_lt F hs
   have herr (i k : I) : ∑ j, (v j:ℝ)*E (σ j) i k = 0 := by
     have hh : ∑ j, v j * F j (i,k) = 0 := congrFun hz (i,k)

@@ -24,7 +24,7 @@ private theorem mode_sum_congr {m : ℤ} {f g : I → ℤ}
   rw [Int.modEq_iff_dvd,← Finset.sum_sub_distrib]
   exact Finset.dvd_sum fun i _ => (h i).dvd
 
-private theorem mode_change_congr {m : ℤ} {U : I → I → I → ℤ}
+theorem mode_change_congr {m : ℤ} {U : I → I → I → ℤ}
     {A B C D E F : J → I → ℤ} (h : ∀ i j k, T i j k ≡ U i j k [ZMOD m])
     (hA : ∀ x i, A x i ≡ D x i [ZMOD m]) (hB : ∀ y j, B y j ≡ E y j [ZMOD m])
     (hC : ∀ z k, C z k ≡ F z k [ZMOD m]) (x y z : J) :

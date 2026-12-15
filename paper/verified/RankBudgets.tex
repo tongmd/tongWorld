@@ -13,6 +13,10 @@ pdftitle={Arithmetic Approximation of Addition Tensors at Prescribed CP Rank},pd
 \renewcommand{\theclassification}{C}
 \newtheorem{classes}{Theorem}
 \renewcommand{\theclasses}{D}
+\newtheorem{unitcost}{Theorem}
+\renewcommand{\theunitcost}{E}
+\newtheorem{allclasses}{Theorem}
+\renewcommand{\theallclasses}{F}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}{Corollary}
 \newcommand{\R}{\mathbb R}
@@ -40,11 +44,12 @@ a recurrence of length $R$. For prime $N$ the test reduces to
 modular powers. At order thirteen and rank five the moduli
 $2,3,5$ give exponents $12/5,9/5,8/5$.
 A prescribed denominator class modulo $L$ preserves the exponent
-if $\gcd(N,m,L)=1$. For $m=p$ an odd prime and $N=p^a v$ with
-$a\ge1$ and $p\nmid v$, every class has exponent one throughout
-$N-v\le R<N$. Both parts of the construction come from the same tensor.
-For general finite abelian groups we also treat divisor ranks,
-a range of high ranks and prescribed denominator residues.
+if $\gcd(N,m,L)=1$. On a cyclic group of order $N=p^a$ with $m=p$ prime, a class forcing
+$p\nmid d$ raises the minimum by an unbounded factor when $3R<2N$.
+The proof puts two disjoint kernels in the same space of vanishing
+binomial moments. At $4N\le5R+2$ and $R<N$ all classes have exponent one.
+A weighted coefficient construction extends the upper bound
+to finite abelian groups with a suitable direct factor.
 The results are formalized in Lean.
 \end{abstract}
 
@@ -178,6 +183,67 @@ even for $d\equiv1\pmod9$. Sections~\ref{sec:classes} and
 \ref{sec:digits} prove Theorem~\ref{thm:classes}.
 \claim{ResidueExamples.residue_thirteen}
 \claim{ResidueExamples.residue_forty_five}
+
+The next theorem shows that a prescribed class can change the
+order of the minimum even when several products are available.
+Put $\mu=\max(R,N-\lfloor R/2\rfloor)$.
+
+\begin{unitcost}\label{thm:unitcost}
+Let $I=\Z/N\Z$ with $N=p^a$ for a prime $p$ and $a\ge1$.
+Suppose $1\le R<N$, $p\mid m$ and $p\mid L$ but $p\nmid r$.
+With $D=D_{R,L,r}(\epsilon)$, some $B>0$ satisfies
+\[
+ N^{-\mu}\le D^R\epsilon^\mu,\qquad
+ D^R\epsilon^N\le B \qquad (0<\epsilon\le1).
+\]
+If $\lambda<\mu$, then
+\[
+ \lim_{\epsilon\downarrow0}
+ \frac{D_{R,L,r}(\epsilon)}{D_R(\epsilon)}=+\infty,\qquad
+ p\mid D_R(\epsilon)\quad\text{for all sufficiently small }\epsilon>0.
+\]
+For $m=p$ we have $\lambda=\max(R,N-R)$, so $\lambda<\mu$
+holds exactly when $3R<2N$.
+\end{unitcost}
+\claim{BlockLower.unitLevel}
+\claim{BlockUpper.block_class_interval}
+\claim{BlockGap.block_gap}
+\claim{BlockGap.block_forced}
+\claim{BlockBaseline.block_baseline_level}
+\claim{BlockGap.block_level_gap}
+
+At larger ranks a different construction works in every class.
+For $q\ge2$ put $\kappa(q)=q-\lfloor(q+2)/5\rfloor$.
+
+\begin{allclasses}\label{thm:allclasses}
+Let $I$ be any finite abelian group of order $N$,
+$m=p$ prime, $p\mid N$ and $1\le R<N$.
+Then $D_{R,L,r}(\epsilon)=\Theta(1/\epsilon)$ for every $L,r$
+under any of the following conditions.
+\begin{enumerate}
+\item $I\simeq\Z/q\Z\times K$ with $q=p^a\ge3$ and $|K|\kappa(q)\le R$.
+\item $p$ is odd and $6N\le7R$. For $p\ne7$ odd it suffices
+that $5N\le6R$, and for $p=5$ it suffices that $4N\le5R$.
+\item $p=2$, $4\mid N$ and $13N\le16R$.
+\end{enumerate}
+In each case the logarithmic exponent is one.
+\end{allclasses}
+\claim{BlockGrowth.SpacingGrowth}
+\claim{BlockRank.blockRank}
+\claim{BlockRank.block_factor_growth}
+\claim{BlockBinary.block_prime_growth}
+\claim{BlockFifths.block_nonseven_growth}
+\claim{BlockFifths.block_five_growth}
+\claim{BlockBinary.block_binary_growth}
+
+On eight cyclic labels with $m=2$, rank five gives exponent one
+without restrictions. For feasible odd $d$ the lower bound is
+$d^5(8\epsilon)^6\ge1$. Rank six gives exponent one in every class.
+On $25$ labels with $m=5$, ranks $20$ through $24$ work in every
+class for either abelian group. Sections~\ref{sec:unitcost}
+and~\ref{sec:allclasses} give the proofs.
+\claim{BlockExamples.block_eight}
+\claim{BlockExamples.block_twenty_five}
 
 \begin{theorem}\label{thm:rank}
 Suppose $N=Rn$. Then
@@ -1455,6 +1521,293 @@ and a unit constant.
 \claim{ResidueSharp.residue_prime_spacing}
 \claim{ResidueSharp.residue_separation}
 
+\section{Unit denominators}\label{sec:unitcost}
+
+First, every cyclic table admits $D_{R,L,r}(\epsilon)^R\epsilon^N
+\le B$ for $0<\epsilon\le1$ and $1\le R<N$. In
+Section~\ref{sec:classes} take $g=m$, $h=b=1$, $J=L$ and
+\[
+ P=X^N-1,\qquad Q=X^R,\qquad W=1.
+\]
+This gives \eqref{eq:splitconstant} with $\ell=N$ and denominators
+coprime to $L$. Rounding the scale and taking a multiple up to $L$
+times as large gives the bound.
+\claim{BlockUpper.block_full_cover}
+\claim{ResidueGrowth.class_growth_upper}
+\claim{BlockUpper.block_class_upper}
+
+\subsection{Two disjoint kernels}
+
+Assume $N=p^a$, $p\mid m$ and $p\nmid d$. Suppose a feasible
+denominator satisfies
+\begin{equation}\label{eq:twoflat}
+ d^R(N\epsilon)^{\ell+1}<1,\qquad R\le\ell<N.
+\end{equation}
+Reduce $dZ$ and $dE=d(T-mG)-dZ$ modulo $p$, obtaining
+$A$ and $B$ over $\mathbb F_p$ with $A+B=dT$.
+On flattening either input against the two remaining indices,
+$A$ has rank at most $R$. A nonzero minor over the field lifts
+to a nonzero real minor. On the same two flattenings $B$ has
+rank at most $\ell$. Indeed, on any $\ell+1$ rows the determinant
+argument in Lemma~\ref{lem:flat} kills every minor of order
+$\ell+1$ before reduction. Both rank bounds hold for the same
+pair of tensors.
+\claim{FlatCut.flat_minor_of_le}
+\claim{FlatCut.flat_rank_mod}
+\claim{FlatCut.flat_cp_rank}
+\claim{FlatCut.flat_column_bound}
+\claim{FlatCut.flat_singular}
+\claim{BlockFlatten.block_flatten}
+
+Let $U,V$ be the first-input kernels of $A,B$ respectively.
+They have trivial intersection. A vector killing both kills
+$dT$, and contracting against the second input zero recovers
+$d$ times the vector. For $x\in U$ choose a nonzero vector $y$
+in the second-input kernel of $B$ supported on $0,\ldots,\ell$.
+Such a vector exists by dependence of those $\ell+1$ rows.
+Contract $A+B$ against $x,y$. The two terms vanish separately,
+giving $x*y=0$ for cyclic convolution. The same argument works
+for $x\in V$ using the second-input kernel of $A$.
+\claim{BlockCross.block_disjoint}
+\claim{BlockCross.block_short}
+\claim{BlockCross.block_cross}
+
+For a vector $x$ set $P_x(X)=\sum_{i=0}^{N-1}x_i(1+X)^i$.
+Since $(1+X)^N=1+X^N$ over the field, convolution gives
+$X^N\mid P_xP_y$. The polynomial $P_y$ has degree at most $\ell$
+and is nonzero by its highest occupied index. The first $N-\ell$
+coefficients of $P_x$ must vanish. Thus both $U$ and $V$ lie in
+the kernel of the same map
+\[
+ x\longmapsto\left(\sum_{i=0}^{N-1} x_i\binom{i}{j}\right)_{0\le j<N-\ell}.
+\]
+The first $N-\ell$ columns form a triangular matrix with diagonal
+one. The kernel therefore has dimension $\ell$. We obtain
+\[
+ (N-R)+(N-\ell)\le\dim U+\dim V\le\ell,
+ \qquad 2N\le R+2\ell.
+\]
+\claim{BlockMoments.block_moments}
+\claim{BlockNullity.block_nullity}
+\claim{BlockLower.block_unit_obstruction}
+
+\subsection{Comparing the minima}
+
+If $\mu>R$, taking $\ell=\mu-1$ contradicts the dimension bound.
+If $\mu=R$, use $Nd\epsilon\ge1$ from Lemma~\ref{lem:lower}.
+Thus every feasible $d$ coprime to $p$ satisfies
+$d^R(N\epsilon)^\mu\ge1$. When $p\mid L$ and $p\nmid r$, this
+applies to the minimum in the prescribed class.
+\claim{BlockLower.block_unit_bound}
+\claim{BlockLower.block_class_bound}
+
+Divide by the unrestricted upper bound in \eqref{eq:sharp}.
+If $\mu>\lambda$, the ratio raised to the power $R$ is bounded
+below by a positive constant times $\epsilon^{\lambda-\mu}$.
+Apply this to each of the finitely many nonzero classes modulo $p$.
+Eventually none can contain an unrestricted minimizer.
+For $m=p$ use $X^N-1=(X-1)^N$, splitting off $R$ factors
+and padding the complementary factor if its degree is below $R$.
+This proves Theorem~\ref{thm:unitcost}.
+\claim{BlockRatio.block_ratio}
+\claim{BlockBaseline.block_baseline}
+\claim{BlockGap.block_prime_gap}
+\claim{BlockGap.block_prime_forced}
+
+\section{Uniform lifts}\label{sec:allclasses}
+
+\subsection{Weighting the top coefficient}
+
+We use \eqref{eq:fixederror} for a general abelian group.
+A convenient choice for $0<\epsilon\le1$ is
+\[
+ d=1+pL\left\lceil\frac{\|F\|_{\F}}{pL\epsilon}\right\rceil .
+\]
+Then $d\epsilon\ge\|F\|_{\F}$ and $d$ is coprime to $L$.
+After lifting to the desired class we have
+\[
+ \frac1N\le D_{R,L,r}(\epsilon)\epsilon
+ \le L(\|F\|_{\F}+1+pL).
+\]
+If the construction holds on one factor of a direct product with
+$K$, tensor with an integral lift of the addition table $T_K$ modulo
+$pd$ at rank $|K|$. This replaces $F$ by $F\otimes T_K$.
+The second factor can have $p$-torsion.
+\claim{BlockAbelian.FixedLift}
+\claim{BlockGrowth.fixed_lift_growth}
+\claim{BlockAbelian.fixed_lift_promote}
+\claim{BlockAbelian.fixed_lift_factor}
+
+Fix $q=p^a\ge3$, $1\le R<q$ and $4q\le5R+2$.
+Write $b=\lfloor R/2\rfloor$ and put
+\[
+ (b_1,b_2,b_3)=(R-b,b,b),\qquad h_i=R-b_i,\qquad w_i=q-b_i.
+\]
+On input $i$ mark indices at least $h_i$. The sum of any two
+thresholds is at least $R$. On the support of $H_{R-1}$ at most
+one index is marked. Define $U_d$ on this support to have entry
+$d$ when no index is marked and entry one otherwise. Set all
+other entries to zero. Index $R$ can be used as a zero row.
+Diagonal degenerations of top coefficients occur in the work of
+Gharahi and Lysikov~\cite[Theorem~6]{gharahi}. Here the weights
+must also preserve the integrality of a lift.
+\claim{BlockShift.blockTop}
+
+In fact $\mathcal C_{pd}(U_d)\le R$. Lift $H_{R-1}$ at rank $R$
+modulo $(pd)d^2$ by the recurrence with polynomial $X^R$.
+Multiply each unmarked row on each input by $d$ and divide the
+result by $d^2$. On the original tensor this gives $U_d$ exactly.
+The discrepancy of the lift is still integral and divisible by
+$pd$ after division. All operations preserve the rank budget.
+\claim{BlockShift.block_lift}
+
+\subsection{Two restrictions}
+
+Write $B$ for $H_{q-1}$ restricted to $x_i<w_i$ for all three
+inputs, extended by zero, and put $A=H_{q-1}-B$.
+We claim that independent changes of inputs to $U_d$ give $B$
+modulo $p$ and $A$ modulo $d$ whenever $d\equiv1\pmod p$.
+\claim{BlockIndices.blockLow}
+
+Modulo $p$, $U_d$ reduces to $H_{R-1}$. For $x_i<w_i$ reverse
+the index to $w_i-1-x_i$. Add $2R+b+1-2q$ to the first reversed
+index. This offset is nonnegative precisely when $4q\le5R+2$.
+The sum of the three new indices is
+$R-1+(q-1-\sum_i x_i)$. Send any index at least $R$ to the zero
+row and any original $x_i\ge w_i$ there as well.
+This gives $B$.
+\claim{BlockIndices.block_reverse}
+
+Modulo $d$, $U_d$ is congruent to the indicator of triples of
+sum $R-1$ with exactly one mark. For each input use the map
+\[
+ x_i\longmapsto
+ \begin{cases}
+ x_i&x_i<h_i,\\
+ R&h_i\le x_i<w_i,\\
+ x_i-(q-R)&w_i\le x_i<q .
+ \end{cases}
+\]
+On a triple of sum $q-1$ with $x_i\ge w_i$, the other two
+coordinates sum to at most $b_i-1$, below both of their marking
+thresholds. The transformed sum is $R-1$ with one mark.
+Conversely, a triple counted by the indicator has one shifted coordinate,
+and undoing the shift restores sum $q-1$. This gives $A$.
+\claim{BlockIndices.block_forward}
+
+Use the binomial matrices of Section~\ref{sec:digits}, valid also
+at $p=2$, and set $F=A[X,X,Z]$. Modulo $p$ the target $dT-F$
+is $B[X,X,Z]$. Modulo $d$ it is $-A[X,X,Z]$.
+Compose the two restrictions with these matrices, including a
+minus sign on the first input modulo $d$. Combine the three
+matrices entrywise by the Chinese remainder theorem. This proves
+\eqref{eq:fixederror} for the cyclic factor.
+\claim{BlockTransfer.block_transfer}
+\claim{BlockPower.block_power_lift}
+\claim{BlockRegimes.block_power_growth}
+
+\subsection{The Klein four group}
+
+For the group $(\Z/2\Z)^2$ we need a separate lift.
+Represent the coordinates of a label $i$ by bits $x_i,y_i$.
+For the output $k$ put $u=1-x_k$ and $v=1-y_k$.
+Modulo two the entry of $T$ equals
+$(x_i+x_j+u)(y_i+y_j+v)$. Set
+\[
+ F_{ijk}=y_i y_j+(y_i+y_j)u+(x_i+y_i)(x_j+y_j).
+\]
+On indices $0,1,2$ in each input let $V_z$ have entries
+$c_{a+b+c}$, where
+\[
+ c_0=z,\qquad c_1=2z,\qquad c_{s+2}=z^s\quad(s\ge0).
+\]
+Thus $c_2=1$ even at $z=0$. The relation $c_{s+3}=zc_{s+2}$ gives a lift of rank at most three.
+For odd $d$, take $z=d+1$ so the tensor reduces to $V_0$ modulo
+two and $V_1$ modulo $d$.
+
+On the first two inputs use the rows $P_i=(1,x_i,x_i y_i)$
+and $Q_i=(y_i,1,x_i-1)$, respectively for the two moduli.
+On the third use $P'_k=(1,v,uv)$ and $Q'_k=(u,1,-u)$.
+Direct expansion gives
+\[
+\begin{aligned}
+ V_0[P_i,P_j,P'_k]+F_{ijk}
+ &= (x_i+x_j+u)(y_i+y_j+v)+2(x_i x_j+y_i y_j),\\
+ V_1[-Q_i,Q_j,Q'_k]&=-F_{ijk}.
+\end{aligned}
+\]
+The same entrywise combination gives \eqref{eq:fixederror}
+at rank three.
+\claim{BlockKlein.block_klein_lift}
+\claim{BlockBinary.block_klein_factor}
+
+\subsection{Passing to the group}
+
+The inequality $4q\le5R+2$ is equivalent to $\kappa(q)\le R$.
+For $q\ge3$,
+\[
+ 0<\kappa(q)<q,\qquad 7\kappa(q)\le6q,
+\]
+with equality in the last comparison exactly at $q=7$.
+For $q\ne7$ we have $6\kappa(q)\le5q$, and for $5\mid q$ we have
+$5\kappa(q)=4q$. These estimates follow by integer division by five.
+For powers of two starting at four, $16\kappa(q)\le13q$.
+Check $4,8,16$ directly and apply the formula for $q\ge32$.
+\claim{BlockRank.block_rank_iff}
+\claim{BlockRank.block_rank_bounds}
+\claim{BlockBinary.block_rank_two}
+
+The elementary divisor decomposition supplies a cyclic factor
+$q=p^a$ of positive exponent. At odd $p$ use this factor and
+tensor with the other factors. The resulting rank is at most
+$N\kappa(q)/q$. At $p=2$ with $4\mid N$, either we can use
+a factor of size at least four or two factors of order two.
+In the latter case the preceding construction costs $3N/4$.
+This proves Theorem~\ref{thm:allclasses}.
+\claim{BlockFactor.block_prime_factor_dvd}
+\claim{BlockRank.block_factor_lift}
+\claim{BlockRank.block_scaled_lift}
+\claim{BlockRank.block_odd_lift}
+\claim{BlockBinary.block_two_factor}
+\claim{BlockBinary.block_binary_lift}
+
+Return to $I=\Z/N\Z$ with $N=p^a$, $m=p$ and $1\le R<N$.
+The ratio to the unrestricted minimum is
+bounded for $R\ge\kappa(N)$ by the spacing lower bound and the
+fixed numerator upper bound. Consequently, for
+$N\in\{2,3,4,5,8\}$, $p\mid L$, $p\nmid r$ and $1\le R<N$,
+the ratio tends to infinity exactly when $3R<2N$.
+Indeed these orders leave no integer rank between the two ranges.
+\claim{BlockRegimes.block_power_ratio}
+\claim{BlockRegimes.block_gap_iff}
+\claim{BlockRegimes.block_small_gap}
+
+\subsection{Divisors and record laws}
+
+For general $m$ we can also relax the class condition of
+Theorem~\ref{thm:deficit} if only the order of growth is wanted.
+For $N=sn$, $n\ge2$, $N-s\le R<N$, put $w=\gcd(n,m^n)$.
+Then $\gcd(w,L)\mid r$ suffices for exponent one.
+Indeed the construction in Section~\ref{sec:deficit} uses
+$d=n(1+mnLt)$. Write $n=uw$, so $u$ is prime to $m$.
+Choose a fixed positive multiple $c$ of $u$ congruent to one
+modulo $m$. Construct at tolerance $\epsilon/c$, then multiply
+the approximating tensor and the error by $c$. The additional
+multiple of $T$ is absorbed into $mG$. This clears the new sum
+with denominator $d/u\equiv w\pmod L$. A multiple at most $L$
+times as large reaches the class. The spacing lower bound still applies.
+\claim{BlockDivisor.block_divisor_growth}
+
+For an exact merge on a transitive orbit, the induced group law
+gives the same logarithmic limits in the divisor and uniform prime
+ranges. At prime cardinality the law is cyclic. When $N=m=p$,
+$p\mid L$, $p\nmid r$ and $1\le R<2p/3$, the prescribed minimum
+divided by the unrestricted minimum tends to infinity.
+\claim{BlockRecords.record_block_divisor}
+\claim{BlockRecords.record_block_prime}
+\claim{BlockRecords.record_block_binary}
+\claim{BlockRecords.record_block_gap}
+
 \section{Four simultaneous slices}\label{sec:fivecut}
 
 For Theorem~\ref{thm:five} only $R=2,3$ remain after
@@ -2125,8 +2478,10 @@ rank-two limit detects $L_7$ and the rank-three limit detects $H_7$.
 Theorem~\ref{thm:all} concerns unrestricted denominators. The
 general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
-Theorem~\ref{thm:classes} gives sufficient conditions for prescribed
-classes. The general residue classification for $1<R<N$ remains open.
+Theorems~\ref{thm:classes} to~\ref{thm:allclasses} describe several
+ranges of prescribed denominators. Theorem~\ref{thm:unitcost} gives
+a lower bound. Even on eight cyclic labels at rank five with $m=2$,
+the exact growth rate for odd denominators remains open here.
 The results do not bound the heights of the factors or the correction.
 
 The Lean modules under \path{TongWorld/} have the following roles.
@@ -2138,6 +2493,8 @@ Result & Modules\\
 \midrule
 All cyclic orders & \path{WindowAll}, \path{WindowSearch}\\
 Prescribed classes & \path{ResidueClass}, \path{ResidueFull}, \path{ResiduePower}\\
+Unit denominators & \path{BlockLower}, \path{BlockGap}, \path{BlockRegimes}\\
+Uniform upper bounds & \path{BlockRank}, \path{BlockKlein}, \path{BlockBinary}\\
 Prime-order arithmetic & \path{WindowReturns}, \path{WindowExamples}\\
 Divisor and complementary ranks & \path{MultiExponent}, \path{DeficitExponent}\\
 Prime cycles & \path{PrimeSlices}, \path{RadialLift}, \path{OddExponent}\\
@@ -2183,6 +2540,10 @@ Section~3.
 Ehud de Shalit.
 \href{https://math.huji.ac.il/~deshalit/new_site/files/NTcourse.pdf\#page=41}{Algebraic Number Fields},
 Chapter~4, Sections~1 and 2.
+\bibitem{gharahi}
+Masoud Gharahi and Vladimir Lysikov. Persistent tensors and multiqudit
+entanglement transformation.
+\href{https://arxiv.org/pdf/2211.00652\#page=12}{arXiv 2211.00652}, Theorem~6.
 \bibitem{miller}
 John C. Miller. Real cyclotomic fields of prime conductor and their class numbers.
 \href{https://arxiv.org/pdf/1407.2373\#page=4}{arXiv 1407.2373}, Section~4.

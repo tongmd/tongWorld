@@ -813,3 +813,31 @@ import TongWorld.ResidueSharp
 import TongWorld.ResidueProduct
 import TongWorld.ResiduePower
 import TongWorld.ResidueExamples
+
+-- A unit denominator forces two kernels with common vanishing moments.
+import TongWorld.BlockBaseline
+import TongWorld.BlockFlatten
+import TongWorld.BlockCross
+import TongWorld.BlockMoments
+import TongWorld.BlockNullity
+import TongWorld.BlockLower
+import TongWorld.BlockUpper
+import TongWorld.BlockRatio
+import TongWorld.BlockGap
+
+-- A weighted top coefficient gives fixed error numerators on abelian groups.
+import TongWorld.BlockAbelian
+import TongWorld.BlockGrowth
+import TongWorld.BlockDivisor
+import TongWorld.BlockShift
+import TongWorld.BlockIndices
+import TongWorld.BlockTransfer
+import TongWorld.BlockPower
+import TongWorld.BlockFactor
+import TongWorld.BlockRank
+import TongWorld.BlockKlein
+import TongWorld.BlockBinary
+import TongWorld.BlockFifths
+import TongWorld.BlockRegimes
+import TongWorld.BlockRecords
+import TongWorld.BlockExamples
