@@ -208,14 +208,14 @@ theorem flat_cut_lower {I J : Type*} [Fintype I] [DecidableEq I] [AddCommGroup I
   exact (flat_rank_mod hp U).trans hr
 
 /-- A second primitive kernel vector on a larger row set forces a
-vanishing convolution modulo the square of the prime. -/
-theorem flat_pair_lower {I J K : Type*} [Fintype I] [DecidableEq I] [AddCommGroup I]
-    [Fintype J] [DecidableEq J] [Fintype K] [DecidableEq K] {p m R d : ℕ} {ε : ℝ}
-    (σ : J ↪ I) (τ : K ↪ I) (hp : p.Prime) (hpm : p^2 ∣ m)
+vanishing convolution modulo any prescribed power of the prime. -/
+theorem flat_pair_power_lower {I J K : Type*} [Fintype I] [DecidableEq I] [AddCommGroup I]
+    [Fintype J] [DecidableEq J] [Fintype K] [DecidableEq K] {p m R d a : ℕ} {ε : ℝ}
+    (σ : J ↪ I) (τ : K ↪ I) (hp : p.Prime) (hpm : p^a ∣ m)
     (hR : R < Fintype.card K)
     (hcut : ∀ x : J → ℤ, (∃ j, (x j : ZMod p) ≠ 0) →
       ∀ y : K → ℤ, (∃ k, (y k : ZMod p) ≠ 0) →
-      ¬ ∀ z : I, (p:ℤ)^2 ∣ ∑ j, ∑ k, if σ j + τ k = z then x j * y k else 0)
+      ¬ ∀ z : I, (p:ℤ)^a ∣ ∑ j, ∑ k, if σ j + τ k = z then x j * y k else 0)
     (hf : MultiFeasible (fun i j : I => i+j) m R d ε) :
     1 ≤ (d:ℝ)^R * ((Fintype.card I:ℝ) * |ε|) ^ Fintype.card J := by
   by_contra! hlt
@@ -236,9 +236,22 @@ theorem flat_pair_lower {I J K : Type*} [Fintype I] [DecidableEq I] [AddCommGrou
   have hsub (A : ℤ) : A = A - ∑ k, y k * U (τ k) z := by rw [hz,sub_zero]
   rw [Finset.sum_comm,hsub (∑ k, ∑ j, if σ j+τ k=z then x j*y k else 0),
     ← Finset.sum_sub_distrib]
-  refine dvd_trans (show (p:ℤ)^2 ∣ (m:ℤ) by exact_mod_cast hpm) (Finset.dvd_sum fun k _ => ?_)
+  refine dvd_trans (show (p:ℤ)^a ∣ (m:ℤ) by exact_mod_cast hpm) (Finset.dvd_sum fun k _ => ?_)
   have h := dvd_mul_of_dvd_right (hdiv (τ k) z) (y k)
   rw [mul_sub,Finset.mul_sum] at h
   simpa only [mul_ite,ite_mul,mul_zero,zero_mul,mul_comm (y k)] using h
+
+/-- A second primitive kernel vector on a larger row set forces a
+vanishing convolution modulo the square of the prime. -/
+theorem flat_pair_lower {I J K : Type*} [Fintype I] [DecidableEq I] [AddCommGroup I]
+    [Fintype J] [DecidableEq J] [Fintype K] [DecidableEq K] {p m R d : ℕ} {ε : ℝ}
+    (σ : J ↪ I) (τ : K ↪ I) (hp : p.Prime) (hpm : p^2 ∣ m)
+    (hR : R < Fintype.card K)
+    (hcut : ∀ x : J → ℤ, (∃ j, (x j : ZMod p) ≠ 0) →
+      ∀ y : K → ℤ, (∃ k, (y k : ZMod p) ≠ 0) →
+      ¬ ∀ z : I, (p:ℤ)^2 ∣ ∑ j, ∑ k, if σ j + τ k = z then x j * y k else 0)
+    (hf : MultiFeasible (fun i j : I => i+j) m R d ε) :
+    1 ≤ (d:ℝ)^R * ((Fintype.card I:ℝ) * |ε|) ^ Fintype.card J := by
+  exact flat_pair_power_lower σ τ hp hpm hR hcut hf
 
 end TongWorld.ArithmeticCuts

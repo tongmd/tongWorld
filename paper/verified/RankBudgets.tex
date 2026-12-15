@@ -9,13 +9,15 @@
 pdftitle={Arithmetic Approximation of Addition Tensors at Prescribed CP Rank},pdfauthor={Tong Zhang}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
+\newtheorem{classification}{Theorem}
+\renewcommand{\theclassification}{C}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{corollary}{Corollary}
 \newcommand{\R}{\mathbb R}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathrm F}
 \newcommand{\ind}{\mathbf 1}
-\newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
+\newcommand{\claim}[1]{\par\addvspace{1.5pt}\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
 \title{Arithmetic Approximation of Addition Tensors\\at Prescribed CP Rank}
 \author{Tong Zhang\\[2pt]\small Fudan University}
 \date{}
@@ -23,22 +25,21 @@ pdftitle={Arithmetic Approximation of Addition Tensors at Prescribed CP Rank},pd
 \maketitle
 \begin{abstract}
 Let $T$ be the addition tensor of a finite abelian group of order $N$.
-We approximate $T$ by a sum of $R$ real products with common denominator
-$d$ on the sum. We allow an arbitrary integral correction divisible
-by a fixed $m\ge2$ and a relative Frobenius error of at most $\epsilon$.
-For each positive divisor $R$ of $N$ the least denominator has order
-$\epsilon^{-(N/R-1)}$ as $\epsilon$ decreases to zero. The construction
-encodes carries by cyclic matrices with distinct real eigenvalues.
-A second construction uses short recurrences modulo $md$. For every
-proper divisor $s$ of $N$, the exponent is one throughout
-$N-s\le R<N$. We also give bounds in prescribed residue classes.
-For every prime $N\ge5$ we determine the two-product exponent.
-It is $(N-2)/2$ if $X^N-1$ factors modulo $m$ as $X-1$ times
-monic quadratics with constant term one. Otherwise it is $(N-1)/2$.
-This follows from an obstruction on $N-1$ simultaneous slices and
-an integral decomposition of the period recurrence. At orders five
-and seven we determine the exponent for every positive rank budget.
-All these results are formalized in Lean.
+We approximate $T$ by $R$ real products with a common denominator
+$d$ on their sum, allowing an arbitrary integral correction divisible
+by a fixed $m\ge2$ and relative Frobenius error at most $\epsilon$.
+For a cyclic group and $1\le R<N$ we determine the order of the least
+denominator for every $m$. It is $\Theta(\epsilon^{-\lambda/R})$,
+where $\lambda$ is the least $\ell\ge R$ for which $X^N-1$ divides
+a product of monic polynomials of degrees $\ell$ and $R$ modulo $m$.
+Two primitive integer relations give the lower bound. The upper
+bound uses a short polynomial and a rounded inverse to construct
+a recurrence of length $R$. For prime $N$ the test reduces to
+modular powers. At order thirteen and rank five the moduli
+$2,3,5$ give exponents $12/5,9/5,8/5$.
+For general finite abelian groups we also treat divisor ranks,
+a range of high ranks and prescribed denominator residues.
+The results are formalized in Lean.
 \end{abstract}
 
 \section{Main results}
@@ -63,6 +64,78 @@ $D_R=D_{R,1,0}$.
 \claim{MultiMerge.MultiFeasible}
 \claim{MultiMerge.multiMinimum}
 \claim{MultiTransport.multi_multiple}
+
+For a cyclic table, the following finite test determines the cost at
+every rank. Fix $1\le R<N$ and let $\lambda$ be the least integer
+$\ell\ge R$ for which there are monic $P,Q$ over $\Z/m\Z$ with
+\begin{equation}\label{eq:cover}
+ \deg P=\ell,\qquad \deg Q=R,\qquad X^N-1\mid P Q .
+\end{equation}
+We call such a pair a cover. One can always take $\ell=N-1$ by
+using the geometric sum and $X^{R-1}(X-1)$. Multiplication by a
+power of $X$ allows either degree to increase independently.
+\claim{WindowGlue.WindowCover}
+\claim{WindowGlue.window_pad_dvd}
+\claim{WindowMinimum.cycleLevel}
+\claim{WindowMinimum.cycle_level_spec}
+\claim{WindowMinimum.cycle_level_iff}
+
+\begin{classification}\label{thm:all}
+For $I=\Z/N\Z$, $m\ge2$ and $1\le R<N$ there is a constant $B$
+depending only on $N,m,R$ such that
+\begin{equation}\label{eq:sharp}
+ N^{-\lambda}\le D_R(\epsilon)^R\epsilon^\lambda\le B
+ \quad(0<\epsilon\le1),\qquad
+ \lim_{\epsilon\downarrow0}\frac{\log D_R(\epsilon)}{\log(1/\epsilon)}
+ =\frac{\lambda}{R}.
+\end{equation}
+For $R\ge N$, $D_R(\epsilon)=1$.
+\end{classification}
+\claim{WindowAll.cycle_level_bound}
+\claim{WindowAll.cycle_rank_growth}
+\claim{WindowSearch.cycle_growth_iff}
+\claim{TableLiftProduct.multi_exact_upper}
+\claim{MultiSpacing.multi_promote}
+
+The test is independent of $d$ and $\epsilon$. For each candidate degree, enumerate the two lower coefficient
+vectors and test the product by cyclic convolution.
+A finite search from $R$ to $N-1$ suffices even when a prime divides
+both $N$ and $m$ to high powers.
+\claim{WindowFinite.CoverTest}
+\claim{WindowFinite.window_cover_test}
+\claim{WindowSearch.cycleScan}
+\claim{WindowSearch.cycle_scan_eq}
+
+\begin{corollary}\label{cor:return}
+Let $N$ be prime and $1\le R<N$. If $N^2\mid m$, then $\lambda=N-1$.
+Otherwise $\lambda$ is the least $\ell$ in $[\max(R,N-R),N-1]$ satisfying
+the following test for each prime $p\mid m$ with $p\ne N$.
+There must be an integer $s$ in $[N-\ell,R]$ such that
+\begin{equation}\label{eq:return}
+ p^s\equiv1\pmod N\qquad\text{or}\qquad p^{s-1}\equiv1\pmod N .
+\end{equation}
+The choice of $s$ may depend on $p$.
+\end{corollary}
+\claim{WindowLevel.prime_rank_growth}
+\claim{WindowSearch.cycle_level_prime}
+\claim{WindowReturns.ReturnTest}
+\claim{WindowReturns.prime_level_le}
+\claim{WindowExamples.prime_return_growth}
+
+For $N=13$ and $R=5$, the moduli $2,3,5$ give exponents
+$12/5,9/5,8/5$, respectively. At $R=6$ and $m=15$, the optimal
+interval is $[5,6]$. Only $s=6$ works at $p=3$, while only $s=5$
+works at $p=5$. The two local choices give the exponent $8/6$.
+\claim{WindowExamples.thirteen_five}
+\claim{WindowExamples.thirteen_mixed}
+
+Sections~\ref{sec:pair} to~\ref{sec:return} prove
+Theorem~\ref{thm:all} and Corollary~\ref{cor:return}.
+The lower bound converts two short integer relations into a cover.
+For the upper bound, a single short polynomial controls an inverse
+after rounding. This gives a recurrence of precisely the required
+length. We also give direct constructions at small orders and for
+two products, where the dependence on $m$ has a simple form.
 
 \begin{theorem}\label{thm:rank}
 Suppose $N=Rn$. Then
@@ -249,6 +322,13 @@ Thus the records themselves form the abelian group in \eqref{eq:model}.
 \claim{MultiRecords.record_multi_exact}
 \claim{MultiRecords.record_multi_limit}
 \claim{MultiRecords.record_deficit_limit}
+
+When the records admit a bijective cyclic labelling carrying $D$ to
+addition, the bounds and limit in Theorem~\ref{thm:all} transfer by
+reindexing the three factors. Prime cardinality alone ensures such
+a labelling for a transitive exact merge.
+\claim{WindowRecords.record_cycle_rank}
+\claim{WindowRecords.record_prime_rank}
 
 \subsection{Related work}
 
@@ -746,18 +826,7 @@ ranks, and the spacing inequality in Lemma~\ref{lem:lower} supplies
 the lower bound at each $R<N$.
 \claim{MultiExponent.multi_half_bounds}
 
-\section{Four simultaneous slices}\label{sec:fivecut}
-
-For Theorem~\ref{thm:five} only $R=2,3$ remain after
-Theorems~\ref{thm:rank} and~\ref{thm:deficit} and the exact lift.
-Lemma~\ref{lem:lower} gives
-\[
- D_2^2\epsilon^3\ge e^{-1},\qquad D_3\epsilon\ge 1/5
- \qquad (0<\epsilon\le1).
-\]
-We prove a stronger bound in the presence of \eqref{eq:obstruct}.
-\claim{FiveLower.five_volume_lower}
-\claim{FiveLower.five_spacing_lower}
+\section{Two primitive relations}\label{sec:pair}
 
 \subsection{A common relation}
 
@@ -773,9 +842,9 @@ modulo $p$, and an integer matrix $U$ of real rank at most $R$ with
 $U\equiv C(x)\pmod m$. In particular,
 \begin{enumerate}
 \item if $p\mid m$, the rank of $C(x)$ over $\mathbb F_p$ is at most $R$,
-\item if $p^2\mid m$ and $K\subset I$ has more than $R$ elements,
+\item if $a\ge1$, $p^a\mid m$ and $K\subset I$ has more than $R$ elements,
 there is an integer vector $y$ supported on $K$, nonzero modulo $p$,
-with $x*y\equiv0\pmod{p^2}$ for group convolution.
+with $x*y\equiv0\pmod{p^a}$ for group convolution.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -795,11 +864,321 @@ congruence and the latter gives the rank bound. A minor nonzero
 modulo $p$ is nonzero over $\R$, proving the first assertion.
 For the second, take an integer left null vector on the rows of
 $U$ indexed by $K$, again removing common powers of $p$.
-Then $y^{\mathsf T}C(x)\equiv y^{\mathsf T}U=0\pmod {p^2}$.
+Then $y^{\mathsf T}C(x)\equiv y^{\mathsf T}U=0\pmod {p^a}$.
 \end{proof}
 \claim{PrimitiveKernel.primitive_kernel}
 \claim{FlatCut.flat_cut_lower}
 \claim{FlatCut.flat_pair_lower}
+\claim{FlatCut.flat_pair_power_lower}
+
+\subsection{Removing polynomial units}
+
+We need a consequence of primitivity over a ring where the leading
+coefficient can fail to be a unit. Put $S=\Z/p^a\Z$ with $a\ge1$,
+and denote reduction modulo $p$ by a bar. The following is the
+prime-power case of the classical unit and monic factorization
+over finite local rings~\cite[Theorem~2.1(iii)--(iv)]{salagean}.
+We include the finite argument used in the formalization.
+
+\begin{lemma}\label{lem:prepare}
+If $F\in S[X]$ and $\bar F\ne0$, then $F=A U$ with $A$ monic of
+degree at most $\deg F$ and $U$ a unit of $S[X]$.
+\end{lemma}
+\begin{proof}
+Write $\bar F=cA_0$ with $c\ne0$ constant and $A_0$ monic of
+degree $b$. Fix a monic lift $A_*$ of the same degree.
+Let $V$ be the finite set of polynomials of degree below $b$
+with coefficients in $pS$, including zero. For $v\in V$ divide
+$F$ by $A_*+v$. The remainder lies in $V$, and the quotient
+reduces to $c$. It is therefore a unit. Indeed after scaling by a
+lift of $c^{-1}$ we obtain one plus a nilpotent polynomial.
+
+Equal remainders imply equal products of divisor and quotient.
+The divisors then divide one another. Monic divisors of the same
+degree with this property coincide, by monic division.
+The remainder map $V\to V$ is injective, hence onto. Take the
+preimage of zero. This also works for $b=0$.
+\end{proof}
+\claim{WindowPrepare.window_prepare}
+
+\subsection{The obstruction}
+
+Let $\lambda$ be as in \eqref{eq:cover}. Suppose first that
+$\lambda>R$. The test fails for degrees $\lambda-1,R$.
+It must fail modulo some prime power $p^a\mid m$. Otherwise take
+covers for the maximal prime powers and combine both coefficient
+vectors and the quotient of their product by $X^N-1$ via the
+Chinese remainder theorem. This preserves the two leading ones.
+\claim{WindowGlue.window_glue}
+\claim{WindowMinimum.cycle_level_witness}
+
+If $d^R(N\epsilon)^\lambda<1$, use Lemma~\ref{lem:flat} on
+$J=\{0,\ldots,\lambda-1\}$ and $K=\{0,\ldots,R\}$.
+Over $S$, the two primitive vectors become polynomials $x,y$
+of degrees at most $\lambda-1,R$, both nonzero modulo $p$.
+Their product is zero modulo $X^N-1$, since collecting the terms
+by exponent modulo $N$ gives exactly the cyclic convolution.
+Apply Lemma~\ref{lem:prepare} to both. Removing the two units
+preserves divisibility by $X^N-1$. After padding the monic parts
+by powers of $X$ we obtain the excluded cover. For $\lambda=R$
+we already have $Nd\epsilon\ge1$ by Lemma~\ref{lem:lower}.
+This proves the lower bound in \eqref{eq:sharp}.
+\claim{WindowConvolution.window_primitive}
+\claim{WindowConvolution.window_convolution}
+\claim{WindowAll.window_pair_bound}
+\claim{MultiSpacing.multi_spacing}
+\claim{WindowAll.cycle_level_bound}
+
+\section{The upper bound}\label{sec:cover}
+
+Fix a cover of degrees $\ell,R$ with $\ell\ge R$. We show that each
+integer $t\ge1$ admits $d\le C t^\ell$ at tolerance $B_0/t^R$
+with $C,B_0$ independent of $t$. Write $S$ for forward shift on
+one-sided integer sequences and $\delta_k=\ind_{\{N\mid k\}}$.
+For $F=d\delta-f$ it suffices to find a monic annihilator of degree
+$R$ modulo $md$ and to bound $N|f_k|$ by $d B_0/t^R$ for
+$0\le k\le3(N-1)$. Indeed use Lemma~\ref{lem:recurrence} with the
+least nonnegative representatives of $i,j,-k$. The residue lift
+of $F$ gives $dZ$, the discrepancy modulo $md$ gives $mG$ after
+division by $d$, and the remaining error has norm at most
+$N^{3/2} B_0/(Nt^R)\le N B_0/t^R$.
+\claim{WindowAction.window_recur}
+\claim{CycleSequence.cycle_sequence}
+
+\subsection{A fixed sequence}
+
+Choose a prime $q>\max(m,\ell)$. Lift the two polynomials to
+monic integer polynomials $P,Q$ so that modulo $q$, $P$ has
+$\ell$ distinct nonzero roots and $Q=X^R$. At a further prime
+$r>mq$ impose $P\equiv X^\ell+r\pmod{r^2}$. The coefficient
+conditions are compatible by the Chinese remainder theorem.
+Eisenstein's criterion makes $P$ irreducible over $\mathbb Q$.
+\claim{WindowLift.window_lift}
+
+There are integer polynomials $U_0,V_0$ and a positive integer
+$d_0$ prime to $q$ such that
+\[
+ Q U_0=d_0+P V_0 .
+\]
+In the free $\Z$-module of rank $\ell$, $A=\Z[X]/(P)$, coprimality modulo $q$
+gives $A=QA+qA$. The determinant form of Nakayama's lemma applied
+to $A/QA$ gives a scalar congruent to one modulo $q$ annihilating
+this quotient. Its square works as $d_0$.
+\claim{WindowBezout.window_bezout}
+
+Put $K=md_0$. By the cover condition, $P(S)Q(S)\delta=0$
+modulo $m$. Extend the first $\ell$ values of $Q(S)\delta$ to
+an integer sequence $y$ satisfying $P(S)y=0$ exactly.
+Monicity implies $y\equiv Q(S)\delta\pmod m$ at every index.
+For $z=U_0(S)y$ this gives
+\begin{equation}\label{eq:fixed}
+ P(S)z=0,\qquad Q(S)(d_0\delta-z)\equiv0\pmod K .
+\end{equation}
+Indeed the latter sequence is $d_0(Q(S)\delta-y)$.
+All quantities so far are independent of $t$.
+\claim{WindowAction.window_exact}
+\claim{WindowMod.window_multiple}
+\claim{WindowMod.window_start}
+
+\subsection{A short polynomial}
+
+Choose a positive power $u$ of $q$ with $t\le u\le qt$
+and put $D=u^\ell$, $c=\ell-R$. Over $\Z/D\Z$ write $P=HG$
+with both factors monic of degrees $R,c$. Here is the lifting
+argument. Vary one lift of each root by multiples of $q$.
+The resulting products of the linear factors have pairwise
+distinct coefficient vectors. In fact if two products coincide,
+evaluate the second product at each root of the first. The
+differences from the other lifted roots are units, so the two
+roots lifting the same residue agree. The number of tuples equals
+the number of monic lifts of the polynomial modulo $q$. This proves
+surjectivity, after which we can select any $R$ roots.
+\claim{WindowHensel.window_hensel}
+\claim{WindowHensel.window_factor}
+
+Consider the integer polynomials of degree below $\ell$ with all
+coefficients in $\{0,\ldots,u^c\}$. There are
+$(u^c+1)^\ell>D^c$ of them and at most $D^c$ remainders on
+division by $G$ modulo $D$. Subtraction gives
+\[
+ 0\ne Y\in\Z[X],\qquad \deg Y<\ell,\qquad |Y_i|\le u^c,\qquad
+ G\mid Y\bmod D .
+\]
+For $c=0$ there is just one remainder. Irreducibility of $P$
+and the degree bound now give
+\[
+ YU=b+PV,\qquad b\in\Z_{>0},\qquad U,V\in\Z[X],\qquad \deg U<\ell .
+\]
+Use B\'ezout over $\mathbb Q$, clear denominators and reduce
+$U$ modulo $P$. We need no uniform bound on $b$.
+\claim{WindowShort.window_short}
+\claim{WindowBezout.window_clear}
+
+\subsection{Rounding the inverse}
+
+Divide each coefficient of $DU$ by $Kb$ with nonnegative
+remainder. Thus
+\[
+ DU=KbW+E_0,\qquad \deg E_0<\ell,\qquad |(E_0)_i|\le Kb .
+\]
+Set $v=W(S)Y(S)z$, $f=Dz-Kv$ and $d=d_0D$.
+Acting on $z$ in the two polynomial identities gives
+\[
+ bf=E_0(S)Y(S)z .
+\]
+Expanding the shifts and cancelling $b$ yields
+\begin{equation}\label{eq:mass}
+ |f_k|\le K u^{\ell-R}\sum_{i,j=0}^{\ell-1}|z_{k+i+j}|.
+\end{equation}
+\claim{WindowRound.window_round}
+\claim{WindowRound.window_identity}
+\claim{WindowAction.window_coeff}
+\claim{WindowError.window_error}
+
+The numerator $F=D(d_0\delta-z)+Kv$ satisfies $Q(S)F=0$
+modulo $K$ by \eqref{eq:fixed}. Since $P\mid HWY$ modulo $D$,
+any monic integer lift of $H$ of degree $R$ kills $v$ modulo $D$,
+hence kills $F$ modulo $D$. Combine the coefficients of these
+two monic recurrences by the Chinese remainder theorem.
+The moduli are coprime and their product is $md$.
+\claim{CycleCRT.cycle_crt}
+\claim{WindowFeasible.window_feasible}
+
+The sum in \eqref{eq:mass} involves only fixed entries of $z$
+over the required range of $k$. Since $u^{\ell-R}t^R\le D$ and
+$d\le d_0 q^\ell t^\ell$, this proves the claimed construction.
+For $\ell=\lambda$ take
+\[
+ B_0=1+NK\sum_{k=0}^{3(N-1)}\sum_{i,j=0}^{\ell-1}|z_{k+i+j}|,
+ \qquad
+ t=\lceil(B_0/\epsilon)^{1/R}\rceil .
+\]
+The upper bound follows from $t\le2(B_0/\epsilon)^{1/R}$
+when $0<\epsilon\le1$. Taking logarithms in the two bounds
+gives the limit. For $R\ge N$, pad the exact lift at $d=1$
+with zero products. Positivity of $d$ proves optimality, even at
+$\epsilon=0$. This finishes the proof of Theorem~\ref{thm:all}.
+\claim{WindowSearch.multi_full_minimum}
+\claim{WindowSearch.cycle_all_ranks}
+\claim{WindowFeasible.windowCost}
+\claim{WindowUpper.window_upper}
+\claim{PrimeSlices.cycle_growth_bounds}
+
+\section{Computing the degree}\label{sec:return}
+
+\subsection{Reduction to fields}
+
+Assume that each prime dividing $N$ occurs to exponent at most one
+in $m$. We can test $\ell\ge R$ by asking, for each prime $p\mid m$,
+whether
+\[
+ X^N-1=A B\quad\text{in }\mathbb F_p[X],\qquad
+ A,B\text{ monic},\qquad \deg A\le\ell,\quad \deg B\le R .
+\]
+Indeed if \eqref{eq:cover} holds, take $B$ to be the monic gcd of
+the reduction of $Q$ with $X^N-1$. The complementary factor divides
+the reduction of $P$. The same gcd argument applies to a relation $C$ among
+the first $R+1$ translates of a nonzero $x$ of degree below $\ell$.
+If $X^N-1\mid Cx$, $C\ne0$ and $\deg C\le R$, then
+$(X^N-1)/\gcd(C,X^N-1)\mid x$.
+This gives an independent lower bound by the first part of
+Lemma~\ref{lem:flat}.
+\claim{WindowTest.WindowTest}
+\claim{WindowCut.window_cut}
+\claim{WindowLocal.window_cut_lower}
+\claim{WindowLevel.window_level_lower}
+
+Conversely if $p\nmid N$, the factors are coprime by separability.
+Their monic lifts over $\Z/p^a\Z$ of the given degrees have
+distinct products. In fact two lifts of opposite factors are
+coprime, since a lifted B\'ezout relation gives one plus a
+nilpotent. Equality of products then forces divisibility between
+the monic lifts of the same factor, hence equality. Counting the
+free lower coefficients proves surjectivity onto the monic lifts
+of $X^N-1$. At $p\mid N$ there is no lifting step by hypothesis.
+Pad the factors at each prime power and apply the Chinese
+remainder theorem. This proves the test.
+\claim{WindowPower.window_power}
+\claim{WindowTest.window_test_cover}
+\claim{WindowLevel.window_level_growth}
+\claim{WindowSearch.cycle_level_field}
+
+\subsection{Prime order}
+
+Suppose $N$ is prime and $N^2\nmid m$. At $p=N$ every degree is
+available because $X^N-1=(X-1)^N$. For $p\ne N$ take an
+irreducible factor of $\Phi_N$ of degree $b$. A root generates
+the field of $p^b$ elements and has order $N$.
+The $s$th power of Frobenius fixes this root exactly when
+$p^s\equiv1\pmod N$. It fixes the whole field exactly when
+$b\mid s$. Thus all the irreducible factors of $\Phi_N$ have
+degree $\operatorname{ord}_N(p)$. Selecting some of them and
+optionally the factor $X-1$ gives exactly \eqref{eq:return}
+for $1\le s<N$. This proves the second case of
+Corollary~\ref{cor:return}.
+\claim{WindowOrder.window_order}
+\claim{WindowReturns.window_returns}
+
+If $N^2\mid m$, Theorem~\ref{thm:prime}, proved in
+Section~\ref{sec:prime}, forces $\lambda\ge N-1$ when $R<N-1$.
+For $R=N-1$ this follows from spacing. The geometric sum gives
+the reverse inequality in both cases.
+\claim{WindowGrowth.window_obstruction_growth}
+\claim{WindowGrowth.window_endpoint_growth}
+
+\subsection{Eleven labels}
+
+For $N=11$ and $1\le R<11$ we obtain
+\[
+ \lambda=
+ \begin{cases}
+ 10 &\text{under \eqref{eq:prime}},\\
+ \max(11-R,R) &\text{otherwise}.
+ \end{cases}
+\]
+In particular the three-product exponent is $10/3$ if $121\mid m$
+or a prime $p\ne11$ dividing $m$ has order five or ten modulo
+eleven. It is $8/3$ otherwise. To see the full list, the possible
+orders away from eleven are $1,2,5,10$. Orders one and two allow
+every degree. At order five the degrees are $0,1,5,6,10,11$.
+Degree five suffices for $R=5$ and degree six suffices throughout
+$6\le R\le9$. At order ten the first positive degree after one
+is ten. The endpoint budgets follow from the linear factor.
+\claim{WindowPairs.eleven_small_obstruction}
+\claim{ElevenSplit.eleven_large_obstruction}
+\claim{ElevenGrowth.eleven_growth}
+
+There is also a direct construction of the quintic and sextic
+when the test at rank five is unobstructed. For a primitive root
+$\zeta$ of order eleven, the sum
+$\eta=\zeta+\zeta^3+\zeta^4+\zeta^5+\zeta^9$ satisfies
+$\eta^2+\eta+3=0$. At primes of order five the sum is fixed
+by Frobenius, and the discriminant $-11$ is nonzero. A Hensel lift
+$x$ solving $x^2+x+3=0$ modulo $p^a$ gives the two quintics $Q_x,Q_{-1-x}$, where
+\[
+ Q_x=X^5-xX^4-X^3+X^2-(x+1)X-1 .
+\]
+Multiplication using $x^2+x+3=0$ gives
+$(X-1)Q_x Q_{-1-x}=X^{11}-1$. At orders one and two use the reciprocal
+pairs of \eqref{eq:split}, grouping two with the linear factor.
+At eleven itself one can use powers of $X-1$.
+\claim{ElevenGauss.eleven_gauss}
+\claim{WindowPairs.window_pairs}
+\claim{ElevenSplit.eleven_split}
+\claim{WindowGrowth.odd_split_all_growth}
+
+\section{Four simultaneous slices}\label{sec:fivecut}
+
+For Theorem~\ref{thm:five} only $R=2,3$ remain after
+Theorems~\ref{thm:rank} and~\ref{thm:deficit} and the exact lift.
+Lemma~\ref{lem:lower} gives
+\[
+ D_2^2\epsilon^3\ge e^{-1},\qquad D_3\epsilon\ge 1/5
+ \qquad (0<\epsilon\le1).
+\]
+We prove a stronger bound in the presence of \eqref{eq:obstruct}.
+\claim{FiveLower.five_volume_lower}
+\claim{FiveLower.five_spacing_lower}
 
 \subsection{Arithmetic obstructions}
 
@@ -1455,7 +1834,8 @@ rank-two limit detects $L_7$ and the rank-three limit detects $H_7$.
 
 \section{Verification and scope}
 
-At order eleven the case $R=3$ remains open here.
+Theorem~\ref{thm:all} concerns unrestricted denominators. The
+general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
 We leave the full residue classification for general $R>1$ open.
 The results do not bound the heights of the factors or the correction.
@@ -1467,11 +1847,13 @@ The Lean modules under \path{TongWorld/} have the following roles.
 \toprule
 Result & Modules\\
 \midrule
+All cyclic orders & \path{WindowAll}, \path{WindowSearch}\\
+Prime-order arithmetic & \path{WindowReturns}, \path{WindowExamples}\\
 Divisor and complementary ranks & \path{MultiExponent}, \path{DeficitExponent}\\
 Prime cycles & \path{PrimeSlices}, \path{RadialLift}, \path{OddExponent}\\
-Complete tables & \path{FiveExponent}, \path{SevenExponent}\\
+Complete tables & \path{FiveExponent}, \path{SevenExponent}, \path{ElevenGrowth}\\
 Endpoint records & \path{MultiRecords}, \path{FiveRecords}, \path{SevenRecords}\\
-Prime-order criterion & \path{OddRecords}\\
+Cyclic merges & \path{WindowRecords}, \path{OddRecords}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1522,6 +1904,10 @@ OpenAI. Arithmetic tensor geometry.
 \bibitem{qi}
 Liqun Qi. Hankel tensors: associated Hankel matrices and Vandermonde decomposition.
 \href{https://arxiv.org/pdf/1310.5470\#page=7}{arXiv 1310.5470}, Theorem~3.
+\bibitem{salagean}
+Ana S\u{a}l\u{a}gean. Factoring polynomials over $\Z_4$ and over certain Galois rings.
+\href{https://doi.org/10.1016/j.ffa.2004.05.001}{Finite Fields and Their Applications 11}
+(2005), 56--70, Theorem~2.1.
 \bibitem{stevenhagen}
 Peter Stevenhagen.
 \href{https://pub.math.leidenuniv.nl/~stevenhagenp/GaloisTheory.pdf\#page=52}{Galois Theory},

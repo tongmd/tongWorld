@@ -13,7 +13,7 @@ Eight self-contained notes give mathematical arguments and the Lean declarations
 | Question | Proof note | Lean entry point |
 |---|---|---|
 | Can denominator tests recover a finite abelian group? | [Denominator Exponents for Finite Abelian Addition under Divisible Errors](paper/verified/RecordDenominators.pdf) · [TeX](paper/verified/RecordDenominators.tex) | [Addition](TongWorld/AdditionRecords.lean) · [Endpoint rules](TongWorld/RecordDenominators.lean) · [Gcd](TongWorld/RecordGCD.lean) · [All residues](TongWorld/TorsionExponent.lean) · [Reconstruction](TongWorld/GridDecision.lean) · [Two labels](TongWorld/BinaryEvenLeading.lean) |
-| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
+| How much does a sum of real products save on an addition table? | [Arithmetic Approximation of Addition Tensors at Prescribed CP Rank](paper/verified/RankBudgets.pdf) · [TeX](paper/verified/RankBudgets.tex) | [All cyclic ranks](TongWorld/WindowAll.lean) · [Finite test](TongWorld/WindowSearch.lean) · [Prime orders](TongWorld/WindowReturns.lean) · [Divisor ranks](TongWorld/MultiExponent.lean) · [High ranks](TongWorld/DeficitExponent.lean) · [Five labels](TongWorld/FiveExponent.lean) · [Prime cycles](TongWorld/PrimeSlices.lean) · [Two products](TongWorld/OddExponent.lean) · [Seven labels](TongWorld/SevenExponent.lean) · [Endpoint rules](TongWorld/MultiRecords.lean) |
 | How much can the denominator grow when every bipartition is constrained? | [Exact Denominators for Simultaneous Tensor Cuts under Divisible Errors](paper/verified/ExactDenominators.pdf) · [TeX](paper/verified/ExactDenominators.tex) | [Unbounded ratio](TongWorld/HighPrecision.lean) · [Example](TongWorld/CoordinateGap.lean) · [Prime powers](TongWorld/PowerProfile.lean) · [Integer algorithm](TongWorld/RationalMinimum.lean) |
 | How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/DoubleEnergy.lean) · [Optimal threshold](TongWorld/SharpRounding.lean) · [Examples](TongWorld/RoundingExamples.lean) |
 | When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
@@ -98,6 +98,24 @@ For instance, on the cyclic group of order nine, three terms give exponent two. 
 
 On fifteen labels with $m=2$ and ten terms, the [integral energy bound](TongWorld/MultiSpacing.lean) excludes all $d\le5$ at $\epsilon=1/10$. The [progression](TongWorld/DeficitGrid.lean) admits $d=21$. The residue conditions in [Theorem 1](TongWorld/MultiExponent.lean) and [Theorem 2](TongWorld/DeficitExponent.lean) are sufficient.
 
+### Every rank on a cyclic table
+
+For cyclic addition of order $N$, [Theorem C](TongWorld/WindowAll.lean) determines the exponent for **every** $m\ge2$ and $1\le R<N$, with no residue restriction on $d$. It also applies to [record merges](TongWorld/WindowRecords.lean) with a cyclic labelling. Every transitive exact merge of prime cardinality admits such a labelling.
+
+Let $\lambda$ be the [least integer](TongWorld/WindowMinimum.lean) $\ell\ge R$ such that $X^N-1$ divides $PQ$ over $\mathbb Z/m\mathbb Z$ for some monic $P,Q$ of degrees $\ell,R$. Then
+
+$$N^{-\lambda}\le D_R(\epsilon)^R\epsilon^\lambda\le B_{N,m,R}\qquad(0<\epsilon\le1).$$
+
+The log exponent is $\lambda/R$. The [finite search](TongWorld/WindowSearch.lean) scans $\ell=R,\ldots,N-1$ using a [cyclic convolution test](TongWorld/WindowFinite.lean). Its exhaustive coefficient enumeration can be expensive. For example, after importing `TongWorld.WindowSearch`, `#eval TongWorld.ArithmeticCuts.cycleScan 5 2 2 2 2` returns $4$, so the exponent is $4/2$.
+
+At **prime order**, [modular powers](TongWorld/WindowReturns.lean) suffice. When $N^2$ divides $m$, take $\lambda=N-1$. Otherwise take the first $\ell\ge\max(R,N-R)$ for which each prime divisor $p\ne N$ of $m$ admits an integer $N-\ell\le s\le R$ with $p^s\equiv1$ or $p^{s-1}\equiv1\pmod N$. The primes can use different values of $s$.
+
+| $N$ | $R$ | $m$ | Exponent | Lean |
+|---|---|---|---|---|
+| 11 | 3 | $11$ or $121$ | $8/3$ or $10/3$, respectively | [Eleven labels](TongWorld/ElevenGrowth.lean) |
+| 13 | 5 | $2,3,5$ | $12/5,9/5,8/5$, respectively | [Three values](TongWorld/WindowExamples.lean) |
+| 13 | 6 | $15$ | $8/6$. The optimal interval allows only $6$ at $p=3$ and only $5$ at $p=5$. | [Mixed modulus](TongWorld/WindowExamples.lean) |
+
 ### Five records
 
 Even without a residue restriction, increasing the correction modulus from $5$ to $25$ changes the exponent for both two and three products. For a transitive [exact merge on five records](TongWorld/FiveRecords.lean), let $D_R$ be the least denominator at budget $R$. [Theorem 3](TongWorld/FiveExponent.lean) gives $D_R(\epsilon)=\Theta(\epsilon^{-\alpha_R})$ for every fixed $m\ge2$.
@@ -132,7 +150,7 @@ On seven labels [Theorem 5](TongWorld/SevenExponent.lean) gives the following co
 
 For every row the exponents at ranks one and six are six and one respectively. At rank seven and above $D_R=1$. These limits apply to any transitive [exact merge of seven records](TongWorld/SevenRecords.lean). For instance $7,14,49$ agree modulo seven but give three different exponent lists.
 
-The three-term exponent for the cyclic group of order eleven and the general residue classification for several products remain open here.
+The full classification for noncyclic groups and the general residue classification for several products remain open here.
 
 ### The leading constant for a cut
 
@@ -244,7 +262,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,108 public theorems in 681 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 8,039 theorem declarations among 9,719 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,178 public theorems in 712 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 8,269 theorem declarations among 9,971 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
