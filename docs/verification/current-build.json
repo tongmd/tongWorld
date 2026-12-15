@@ -114,9 +114,9 @@
         "stem": "ConfigurationStatisticalMechanics",
         "code": 0,
         "pages": 39,
-        "pdf_sha256": "e8df432517d6714b14812d503a7c54e4e92b268c0733c776e70acff34fe977fc",
+        "pdf_sha256": "8090d53661cb1872a8a261c80f213743099c1e6ad2d4d7b76ad7f10cc415839a",
         "source_inputs": {
-          "ConfigurationStatisticalMechanics.tex": "d53475368029417269ff9d22fec64c40dc06709212c23326b59aa1b18ea396b4",
+          "ConfigurationStatisticalMechanics.tex": "4cc3a671b7ddd541cbd4838405655c988e859fce272e4d9ab1ae64771c230717",
           "figures/csm_fig_heterogeneous_law_unification.pdf": "c5261b7b8be83205052b5f99ccb04c964c14b086c5acbca27a31d56a4298c25b",
           "figures/fig_gap_bridge_locality.pdf": "79302560b8ff8ac2267bf6a164c1eb1032525d450198b9b0bdbffaeddbf02e51",
           "figures/ls_fig1_fourier_law_selection.pdf": "067fc09a58796472157f039b40d54f650f9da0f68f9a30751ee03477fc7d942f",
@@ -124,9 +124,7 @@
           "figures/ls_fig3_critical_fluctuations.pdf": "7c01b87ac4ac5d6194c4bf148aca11030cffa70ff9712ea5295c4585134c02cc",
           "figures/ls_fig4_annealed_quenched_robustness.pdf": "3e927a6b859b0f6ac6a8432d2611287385f4c66021520f197044d33920296f77"
         },
-        "warnings": [
-          "Underfull \\hbox (badness 3138) in paragraph at lines 1297--1297"
-        ],
+        "warnings": [],
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
         "all_fonts_embedded": true
@@ -149,11 +147,11 @@
       {
         "stem": "ArithmeticMerge",
         "source_inputs": {
-          "verified/ArithmeticMerge.tex": "658d22d4e2e73dbd1f724e52e367d9ca5d36288d40c84ddc1bf2981e6b095d57"
+          "verified/ArithmeticMerge.tex": "15a82bf405843ec7efc2b520ebad7ae2b469c06a473ed0435ccedde70847e026"
         },
         "code": 0,
-        "pages": 13,
-        "pdf_sha256": "2f0acae6a47e3e93ee267f39a80122dcca408482b1774c372e8915309b673610",
+        "pages": 16,
+        "pdf_sha256": "a252158c6da226b1a13530326c26f04a4ab03ec8b38f0706b8c9bd7f81374a4d",
         "all_fonts_embedded": true,
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
@@ -184,16 +182,29 @@
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
         "warnings": []
+      },
+      {
+        "stem": "SparsePressure",
+        "source_inputs": {
+          "verified/SparsePressure.tex": "a6a9330bcc7b877c6b630bb59169accb8b53d222deeddfc2cc5025b20c3621be"
+        },
+        "code": 0,
+        "pages": 10,
+        "pdf_sha256": "a8ed87ef385987e53dbdb797d6102051483d342d8a80e2ae0a40dbdc9902e199",
+        "all_fonts_embedded": true,
+        "blank_pages": [],
+        "pages_with_text_outside_crop": [],
+        "warnings": []
       }
     ]
   },
-  "updated_utc": "2026-12-15T13:49:02Z",
+  "updated_utc": "2026-12-15T14:51:32Z",
   "lean": {
     "status": "passed",
-    "public_theorems": 2214,
-    "modules": 308,
-    "kernel_theorems": 5618,
-    "safe_declarations": 7030,
+    "public_theorems": 2371,
+    "modules": 355,
+    "kernel_theorems": 5866,
+    "safe_declarations": 7314,
     "dependencies": 9,
     "toolchain": "leanprover/lean4:v4.19.0",
     "compiler": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
@@ -208,12 +219,12 @@
       "propext"
     ],
     "source_policy": "No authored axiom, unsafe declaration or proof placeholder detected by the project check.",
-    "source_manifest_sha256": "091483dab67f93fcf272a16d68fbf6a2e23de2bf0efb6b251e5e2f1f463a51fa",
+    "source_manifest_sha256": "15b9d01cb8811caa80d9e58193ac90f96ea14142979de95bbede9276c7832b34",
     "evidence_sha256": {
-      "current-lean-build.log": "727e6174ad45357ae4b77250ebeb0563872879cf3c907a01d13dc51c326737a1",
-      "current-proof-source-hashes.json": "091483dab67f93fcf272a16d68fbf6a2e23de2bf0efb6b251e5e2f1f463a51fa",
-      "current-axioms.log": "5e4c01602acc7a12f78f7537011981008e48efc23b9c9cac12e7d7eb0d0d08a3",
-      "current-kernel-audit.log": "2e3b37e893b9b2aadfe5638ed1f1347b2618c2daa4a06d81da424406f9537f3d",
+      "current-lean-build.log": "a35b9a12fd264cbd61634c1d82a3caa1245da6322b1d841c14172f736d1cfe7a",
+      "current-proof-source-hashes.json": "15b9d01cb8811caa80d9e58193ac90f96ea14142979de95bbede9276c7832b34",
+      "current-axioms.log": "b6326b4748a3f85f07ba47d7c362035e89d46c25f4f14c093c77041352859786",
+      "current-kernel-audit.log": "717db90b4c5713efd6034db1e7a84c97f5d771290a025efa679451b6f9b4b66c",
       "current-dependency-integrity.json": "255ac509ba822f1f3497aeb85c88e82a2ef9b020e226ad5b7677c10cb8a4e0b2"
     },
     "commands": [

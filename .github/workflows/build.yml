@@ -57,6 +57,7 @@ jobs:
             verified/TournamentWindow.tex
             verified/RecordGeometry.tex
             verified/ObserverSelection.tex
+            verified/SparsePressure.tex
       - uses: actions/upload-artifact@v4
         with:
           name: TongWorld-papers
@@ -70,6 +71,7 @@ jobs:
             build/latex-intermediates/TournamentWindow.pdf
             build/latex-intermediates/RecordGeometry.pdf
             build/latex-intermediates/ObserverSelection.pdf
+            build/latex-intermediates/SparsePressure.pdf
   hierarchical-experiments:
     runs-on: ubuntu-latest
     steps:

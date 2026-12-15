@@ -8,11 +8,12 @@ When does a pattern in one record help predict the next? TongWorld studies how f
 
 ## Start with the proofs
 
-Four self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
+Five self-contained notes give mathematical arguments and the Lean declarations behind each step. The longer manuscripts below also discuss open problems, numerical evidence and arguments outside the formal library.
 
 | Question | Proof note | Lean entry point |
 |---|---|---|
-| How much precision does cyclic addition need? How does a rank budget change the answer on one cut? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) |
+| How much precision does cyclic addition need? When can one approximation meet every cut budget? | [Denominator Costs for Cyclic Addition and Low-Rank Cuts under Divisible Errors](paper/verified/ArithmeticMerge.pdf) · [TeX](paper/verified/ArithmeticMerge.tex) | [Minimum denominator](TongWorld/CyclicTolerance.lean) · [Worst case](TongWorld/UniversalPrecision.lean) · [Exact leading term](TongWorld/CutAsymptotics.lean) · [Growing cuts](TongWorld/CutSublinear.lean) · [All cuts](TongWorld/TensorShared.lean) · [Exact rounding](TongWorld/TensorParity.lean) |
+| When do sparse graph pressures agree? How many competing harmonics can the first mode withstand? | [Sparse Graph Pressure and Harmonic Selection on the Circle](paper/verified/SparsePressure.pdf) · [TeX](paper/verified/SparsePressure.tex) | [Annealed comparison](TongWorld/SparseMatched.lean) · [Quenched limits](TongWorld/SparsePressure.lean) · [Harmonic cutoff](TongWorld/SharpCutoff.lean) |
 | How many three-vertex cycles survive as components, and where do they occur? | [A Poisson Window for Three-Vertex Components in Labelled Tournaments](paper/verified/TournamentWindow.pdf) · [TeX](paper/verified/TournamentWindow.tex) | [Actual trimer count](TongWorld/TournamentTV.lean) · [Locations](TongWorld/IntervalProbabilities.lean) · [Calibration drift](TongWorld/BurnsideDrift.lean) |
 | When do repeated endpoint tests select a common local lattice at every state? | [Local Lattice Geometry from Repeated Endpoint Tests](paper/verified/RecordGeometry.pdf) · [TeX](paper/verified/RecordGeometry.tex) | [Walk protocol](TongWorld/WalkProtocol.lean) · [Short relations](TongWorld/ShortRelations.lean) · [Posterior geometry](TongWorld/SelectedGeometry.lean) |
 | What does a good fit on one of many overlapping arrays imply for a fresh array? | [Selection by Optimal Prediction on Overlapping Arrays](paper/verified/ObserverSelection.pdf) · [TeX](paper/verified/ObserverSelection.tex) | [Population limit and selection](TongWorld/ObserverPopulationSelection.lean) · [Noise floor](TongWorld/ObserverNoiseFloor.lean) |
@@ -28,6 +29,10 @@ d_*\sim\left(\frac{\sqrt{1-R/N}}{\epsilon}\right)^{\max\{1,(N-R)/R\}}.
 $$
 
 [The proof](TongWorld/CutAsymptotics.lean) also applies with $\gcd(d_*,m)=1$ imposed on the search. It combines a lower bound from the error matrix with a Chinese remainder construction on two rectangular factors. The [arithmetic proof map](docs/RESEARCH_NOTES.md#arithmetic-tensor-geometry) covers growing dimensions, the distinct cyclic tensor problem, and earlier work.
+
+If one cut crosses every shared index, [the same leading term holds for one tensor serving all cuts](TongWorld/TensorShared.lean). It holds both under a CP rank budget and under a common rank budget on all flattenings. The [construction](TongWorld/TensorUpper.lean) works for any indicator tensor. The matching lower bound uses a cut that can identify the occupied entries from either side.
+
+The integer minima can differ even when the leading terms agree. For $N=2$, rank budget $R=1$, modulus $m=2$ and $\epsilon=\sqrt{1/2}/6$, the unrestricted minimum for the identity matrix is **6**. For the three-way diagonal, which accepts exactly the two constant words, the minimum is **7** under either tensor budget. [The general parity theorem](TongWorld/TensorParity.lean) explains how a second cut rules out even denominators at the integral error bound.
 
 ## Try the observer test
 
@@ -98,7 +103,7 @@ The posterior tends to one at fixed n. On sparse graphs the selected class is th
 
 ## Verification status
 
-**2,214 public theorems in 308 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 5,618 theorem declarations among 7,030 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**2,371 public theorems in 355 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 5,866 theorem declarations among 7,314 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of
@@ -136,7 +141,7 @@ lake exe cache get
 make check
 ```
 
-Run `make verified` to check the note references and build all four proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
+Run `make verified` to check the note references and build all five proof notes. The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
 
 Run `make lean` or `make paper` independently. The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all four active manuscripts in `build/latex-intermediates/`. It copies the four active PDFs to `paper/`. The original releases are indexed in the archive. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies; keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 

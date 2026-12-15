@@ -36,7 +36,7 @@ pdftitle={Statistical Mechanics of Configuration Space},pdfauthor={Tong Zhang}}
 
 
 \begin{abstract}
-Suppose a timeless continuous configuration space begins in complete rotational symmetry, with no spatial metric, no external clock, and no shared physical law---only independent local candidate laws attached to pairs of variables. Can repeated compatibility checks both crystallize macroscopic order and force those initially independent local laws to agree across the whole system? We analyze this question on the $n$-torus $(S^1)^n$ by separating configuration statistics from the integrated evidence for a candidate law. Repeated pairwise compatibility triggers a continuous crystallization transition at $\gamma_c=1$ with quartic critical fluctuations and selects pure Fourier kernels in the joint variational problem. At zero noise, Haar symmetry leaves every pure harmonic strictly degenerate at finite size; adding phase jitter breaks the degeneracy and shifts the critical radial law across three distinct size--noise regimes. On fixed graphs, exact conservation of signed integer Fourier flow explains both cycle-level law agreement and arithmetic resonance among unequal edge labels. Marginalizing independent angular pair checks induces an overlap reward on initially independent law labels. Under complete-pair mean-field scaling the dominant label fraction jumps at an explicit threshold for $Q\ge3$; the two-label transition is continuous. The competition between a growing harmonic cutoff and the evidence of the first mode determines its limiting posterior mass. Sharp counterexamples delimit every claim, showing when non-product priors break identifiability and when separately normalized conditionals quietly erase all marginal evidence for any law. Lean~4 checks the Fourier-flow identity and Potts coexistence inequalities. The critical density inversion and sharp harmonic-cutoff argument are analytic. On uniform fixed-edge random graphs, the quenched pressure equals the forest baseline through the tree threshold.
+Suppose a timeless continuous configuration space begins in complete rotational symmetry, with no spatial metric, no external clock, and no shared physical law---only independent local candidate laws attached to pairs of variables. Can repeated compatibility checks both crystallize macroscopic order and force those initially independent local laws to agree across the whole system? We analyze this question on the $n$-torus $(S^1)^n$ by separating configuration statistics from the integrated evidence for a candidate law. Repeated pairwise compatibility triggers a continuous crystallization transition at $\gamma_c=1$ with quartic critical fluctuations and selects pure Fourier kernels in the joint variational problem. At zero noise, Haar symmetry leaves every pure harmonic strictly degenerate at finite size; adding phase jitter breaks the degeneracy and shifts the critical radial law across three distinct size--noise regimes. On fixed graphs, exact conservation of signed integer Fourier flow explains both cycle-level law agreement and arithmetic resonance among unequal edge labels. Marginalizing independent angular pair checks induces an overlap reward on initially independent law labels. Under complete-pair mean-field scaling the dominant label fraction jumps at an explicit threshold for $Q\ge3$; the two-label transition is continuous. The competition between a growing harmonic cutoff and the evidence of the first mode determines its limiting posterior mass. Sharp counterexamples delimit every claim, showing when non-product priors break identifiability and when separately normalized conditionals quietly erase all marginal evidence for any law. Lean~4 checks the Fourier-flow identity, Potts coexistence inequalities, pure-mode pressure and sharp cutoff at fixed ordered density. The critical density inversion is analytic. On uniform fixed-edge random graphs, the quenched pressure equals the forest baseline through the tree threshold.
 \end{abstract}
 
 \noindent\textbf{Keywords:} statistical mechanics, configuration space, phase transitions, law selection, Fourier flow, Potts model, large deviations, formal verification (Lean~4).
@@ -497,7 +497,7 @@ b_1(\sigma_n)-b_j(\sigma_n)=(j^2-1)\sigma_n^2+O_j(\sigma_n^4).
 This also covers exact zero noise by the identity $L_{n,j}=0$ there.
 \end{proof}
 
-Lean checks the continuous normalized density comparison, uniform convergence of $Q_n$ and all three odds limits on $(S^1)^n$. The formal limit takes exponential concentration at $b=1$ as its input. The product-Haar Laplace argument above establishes that input analytically at the ordered maximizer. Prior odds add a log prior ratio to $L_{n,j}$. For fixed finite support and positive fixed law weights, pairwise collapse, finite discrimination and first-mode concentration follow in the three respective regimes.
+Lean checks the continuous normalized density comparison, uniform convergence of $Q_n$ and all three odds limits on $(S^1)^n$. The module \texttt{OrderedConcentration} now proves exponential concentration under the product-Haar tilt. The theorem \path{ordered_noise_regimes} combines this estimate with the three odds limits at the ordered maximizer. Prior odds add a log prior ratio to $L_{n,j}$. For fixed finite support and positive fixed law weights, pairwise collapse, finite discrimination and first-mode concentration follow in the three respective regimes.
 
 \subsection{A growing harmonic cutoff}\label{sec:uv}
 With a uniform pure-law prior on $1\leq j\leq J_n$, the posterior mass at the lowest mode is
@@ -548,10 +548,12 @@ away from zero has a further subsequence with a positive or infinite ratio
 limit. The formula yields the stated necessity.
 \end{proof}
 
-Lean checks the vanishing first-mode mass at $a_n\to0$, a sufficient
-overwhelm bound at $J_n/2^{N_n}\to\infty$, and the theta-series limit
-under concentration and a subexponential cutoff. Proposition~\ref{prop:cutoff}
-extends the analytic range to the actual finite-volume evidence scale $H_n$.
+Lean checks Proposition~\ref{prop:cutoff} in \path{sharp_harmonic_cutoff}.
+The proof splits the sum at $j=n$. For $a_n\ge\delta>0$ and $j>n$,
+$b_j\le e^{-\delta j}$. Summing the excess over the unit contribution
+of each such mode gives a geometric bound independent of $J_n$.
+In fact \texttt{CenteredCutoff} proves that the odds against mode one
+minus $J_n/H_n$ tend to $\Theta_a$ even when $J_n/H_n$ has no limit.
 \begin{proposition}[A growing spectrum in the joint critical window]\label{prop:joint-spectrum}
 Fix $u\in\mathbb R$ and $v>0$. Let $N_n=n+u\sqrt n+O(1)$,
 $b_{n,j}=\exp(-v j^2/\sqrt n)$, and give the positive harmonics
@@ -713,6 +715,12 @@ Finally $0\le\E_G\log Y_G\le\log\E_G Y_G$, and
 $\Pr_G(\log Y_G>n\eta)\le Cne^{-n\eta}$ for each $\eta>0$.
 Summability and Borel--Cantelli give the almost sure limit.
 \end{proof}
+
+The Lean proof of Proposition~\ref{prop:er-pressure} uses
+\texttt{SparsePressure} and \texttt{SparseGibbs}. It integrates the
+Bessel transform of $m^2$ directly, bypassing the radial density inversion.
+The module \texttt{SparseMatched} bounds the log annealed partition loss
+by $4\gamma(1+2\gamma)$ for $n\ge4(1+2\gamma)$ at every fixed density.
 
 \paragraph{A certificate above the forest pressure.}
 For any finite subgraph $H\subseteq G$, every divergence-free flow on $H$ extends by zero to $G$. The nonnegative flow expansion therefore gives $Y_G\ge Y_H$ for the shifted partition function $Y_G=2^{|E(G)|}Z_G$. Moreover, every flow is zero on a leaf edge; deleting leaves repeatedly shows $Y_G=Y_{G^{(2)}}$, where $G^{(2)}$ is the $2$-core. For any trial angle law $q$ absolutely continuous with respect to Haar measure $h$, a finite-graph lower bound is
@@ -1051,9 +1059,9 @@ Result & Kernel-checked in Lean~4 & Analytic proof / open boundary \\
 Prior non-identifiability (Model A vs.\ B) and rate invariance & \texttt{Foundational\allowbreak Identifiability} (complete) & None \\
 Circle crystallization ($\gamma_c=1$), Fourier simplex, pure-law degeneracy & \texttt{ConfigurationSpace\allowbreak Crystallization}, \texttt{Configuration\allowbreak LawSelection} (complete) & None \\
 Discrete $\mathbb{Z}_q \to S^1$ bridge \& $S_n$-locality no-go & \texttt{Discrete\allowbreak ContinuousBridge} (12), \texttt{Exchangeable\allowbreak LocalityNoGo} (6) & Super-exponential tail $2\sum_{r\ge 1}I_{rq}(h)$ verified analytically \& numerically \\
-Continuous noise window ($n\sigma_n^2$) and UV cutoffs & \texttt{ContinuousLaw\allowbreak SelectionLimits}: derivative, density ratio, uniform convergence, 3 UV theorems & Product-circle Laplace principle and sharp cutoff at $J_n/ H_n$ \\
+Continuous noise window and UV cutoffs & \texttt{OrderedPressure}, \texttt{OrderedSelection}, \texttt{SharpCutoff} give pure-mode pressure, concentration, odds and the $J_n/H_n$ scale & Joint critical spectrum with density tending to one \\
 Critical radial law ($r e^{ur^2-3r^4/4}$, Binder $\pi/2$) & \texttt{CriticalFluctuations}: Bessel/Cram\'er gaps, tail bound, exact radial moments, $3\times$ XY comparison & Analytic Kluyver \& tilted local Fourier inversion for weak/moment convergence \\
-Sparse quenched graphs \& Bethe thresholds & \texttt{QuenchedGraph\allowbreak Selection}: tree neutrality, cycle traces, path correlators, $G(n,3)$ Jensen, Bethe thresholds & ER pressure through the tree threshold (Proposition~\ref{prop:er-pressure}) and positive amplitude at large density. Exact onset open \\
+Sparse quenched graphs \& Bethe thresholds & Tree and cycle laws, Bethe thresholds, annealed comparison, quenched pressure through $\gamma b=1$ and Gibbs bounds & Large-density amplitude certificate. Exact onset open \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1294,7 +1302,7 @@ Section~\ref{sec:joint-critical}.\\
 \toprule Declaration & Section \\ \midrule \endhead
 \bottomrule\endfoot
 \texttt{sum\_\allowbreak cos\_\allowbreak mul\_\allowbreak cyclicAngle\_\allowbreak eq\_\allowbreak zero} & \ref{sec:zq-bridge} \\
-\texttt{cyclicCosMoment\_\allowbreak one}, \texttt{cyclicCosMoment\_\allowbreak two\_\allowbreak of\_\allowbreak q2}, \texttt{cyclicCosMoment\_\allowbreak two} & \ref{sec:zq-bridge} \\
+\texttt{cyclicCosMoment\_\allowbreak one},\newline \texttt{cyclicCosMoment\_\allowbreak two\_\allowbreak of\_\allowbreak q2}, \texttt{cyclicCosMoment\_\allowbreak two} & \ref{sec:zq-bridge} \\
 \texttt{cyclicCosMoment\_\allowbreak three\_\allowbreak of\_\allowbreak q3}, \texttt{cyclicCosMoment\_\allowbreak three} & \ref{sec:zq-bridge} \\
 \texttt{cyclicCosMoment\_\allowbreak four\_\allowbreak of\_\allowbreak q2}, \texttt{cyclicCosMoment\_\allowbreak four\_\allowbreak of\_\allowbreak q4}, \texttt{cyclicCosMoment\_\allowbreak four} & \ref{sec:zq-bridge} \\
 \texttt{discrete\_\allowbreak quartic\_\allowbreak stiffness\_\allowbreak q2}, \texttt{discrete\_\allowbreak quartic\_\allowbreak stiffness\_\allowbreak q4}, \texttt{discrete\_\allowbreak quartic\_\allowbreak stiffness\_\allowbreak ge\_\allowbreak five} & \ref{sec:zq-bridge} \\

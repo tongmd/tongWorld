@@ -1,0 +1,637 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath,microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor,hyperref}
+\definecolor{link}{HTML}{20547B}
+\hypersetup{colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Sparse Graph Pressure and Harmonic Selection on the Circle},pdfauthor={Tong Zhang}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathrm F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\claim}[1]{\par\smallskip\noindent{\small\color{link}Lean\enspace\path{#1}}\par}
+\title{Sparse Graph Pressure and Harmonic Selection on the Circle}
+\author{Tong Zhang\\[2pt]\small Fudan University}
+\date{}
+\begin{document}
+\maketitle
+\enlargethispage{\baselineskip}
+\begin{abstract}
+We compare two ways to place $\lfloor\gamma n\rfloor$ harmonic
+interactions on $n$ independent uniform angles. Drawing distinct simple
+edges in place of independent ordered pairs reduces the log annealed
+partition function by at most $4\gamma(1+2\gamma)$ for all sufficiently
+large $n$. For edge weight $(1+b\cos(j(\theta_i-\theta_k)))/2$ with
+$0\le b\le1$, the quenched and annealed pressures both converge to
+$-\gamma\log2$ through $\gamma b=1$. We give explicit bounds on the
+Gibbs amplitude and susceptibility. For independent pairs in the ordered
+phase, a uniform prior on a growing list of harmonics leads to a second
+comparison. Subtracting the number of candidates divided by the
+first-mode evidence from the odds against the first mode gives a finite
+limit when the noise $\sigma_n\to0$ and $n\sigma_n^2\to c\in(0,\infty]$,
+even for oscillating ratios.
+\end{abstract}
+
+\section*{Two questions about the same interaction}
+
+A phase difference is tested with a probability that depends on one
+Fourier harmonic. How much does the evidence change if no pair of
+vertices can be tested twice? And when several harmonics can explain
+the same tests, how sensitive is the preferred harmonic to the length
+of the candidate list?
+
+The mean-field vector model provides a familiar setting for the first
+question. Kirkpatrick and Nawaz~\cite{kn} study the total spin in
+mean-field $O(N)$ models. Here each independent test contributes a
+factor linear in the squared amplitude. On a sparse graph the interaction
+instead factors over its edges. Dembo, Montanari and Sun~\cite{dms}
+give an interpolation method for factor models on locally tree-like
+graphs. We use a comparison at finite size. One bound comes from
+sampling without replacement and the other from the constant term of
+a Fourier expansion.
+
+For the second question, sampling again uses independent ordered pairs.
+Theorem~\ref{thm:cutoff} separates nearby harmonics from the unit
+contribution of every distant candidate. The analysis uses the same
+one-dimensional integral as the graph comparison. All logarithms are
+natural.
+
+\section{Pressure on the circle}\label{sec:circle-pressure}
+
+Sampling distinct edges changes the logarithm of the annealed partition
+function by a bounded amount at every fixed edge density. We first
+evaluate the simpler model in which a comparison samples two vertices
+independently, with replacement.
+
+Let $\mu_n$ be the product of $n\ge1$ uniform probability measures on the
+circle. For an integer $j\ge1$ define the amplitude
+\[
+ m_j(\theta)=\left|\frac1n\sum_{i=1}^n e^{\mathrm i j\theta_i}\right|,
+ \qquad m(\theta)=m_1(\theta).
+\]
+A comparison of vertices $i,k$ has weight
+$(1+b\cos(j(\theta_i-\theta_k)))/2$, where $0\le b\le1$.
+Its average over ordered pairs is $(1+b m_j^2)/2$, by expanding the
+squared modulus. We multiply every weight by two and call the resulting
+partition function shifted. For $M$ independent comparisons it is
+\[
+ Z_{n,M}(b)=\int (1+b m_j^2)^M\,d\mu_n.
+\]
+Multiplication by $j$ preserves uniform measure on the circle, so the
+integral is independent of $j$. The original partition function is
+$2^{-M}Z_{n,M}(b)$.
+\claim{ContinuousLawSelectionLimits.circlePartition}
+\claim{SparseCircle.harmonicPower}
+\claim{HarmonicPartition.harmonicWeight_eq_partition}
+
+Write $\mu_1$ for uniform angular measure and put
+\[
+ I_0(h)=\int e^{h\cos\theta}\,d\mu_1(\theta),\qquad
+ A(h)=\frac{I_0'(h)}{I_0(h)},\qquad
+ I(m)=\sup_{h\ge0}\{hm-\log I_0(h)\}.
+\]
+For a comparison density $\gamma\ge0$ define
+\[
+ \Phi_{\gamma,b}(m)=\gamma\log(1+b m^2)-I(m),\qquad
+ P(\gamma,b)=\sup_{0\le m<1}\Phi_{\gamma,b}(m).
+\]
+\claim{ConfigurationSpaceCrystallization.cramerRate}
+\claim{ConfigurationLawSelection.circlePhiAtt}
+\claim{OrderedSaddle.circlePressure}
+
+\begin{theorem}\label{thm:circle-pressure}
+For $M=\lfloor\gamma n\rfloor$ and $P=P(\gamma,b)$,
+\[
+ \frac{e^{nP}}{1+b}\ \le\ Z_{n,M}(b)\
+ \le\ n e^{1+\gamma b}e^{nP}.
+\]
+Thus $n^{-1}\log Z_{n,M}(b)\to P$. The pressure is zero for
+$\gamma b\le1$ and strictly positive for $\gamma b>1$.
+\end{theorem}
+\claim{OrderedPressure.circlePartition_pressure_bounds}
+\claim{OrderedPressure.circlePartition_pressure}
+
+The proof uses two tangent inequalities for the same log reward.
+It is convex in the amplitude and concave in the squared amplitude.
+The former gives the lower bound. The latter reduces the upper bound to
+a one-dimensional integral.
+
+\begin{lemma}\label{lem:haar-transform}
+For every real $h$ and every $a\ge0$,
+\begin{align*}
+ \int I_0(h n m_j)\,d\mu_n &= I_0(h)^n,\\
+ \int e^{a n m_j^2}\,d\mu_n
+ &=\int_0^\infty e^{-t} I_0(2\sqrt{at/n})^n\,dt .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Average $\exp(h\sum_i\cos(j\theta_i-\varphi))$ over the phases and
+an independent uniform angle $\varphi$. For fixed phases, rotating the
+reference angle to the direction of the sum gives $I_0(h n m_j)$.
+When the sum vanishes, the integrand is one. For fixed $\varphi$,
+independence gives $I_0(h)^n$.
+\claim{HaarBessel.haar_bessel}
+\claim{HaarBessel.haar_bessel_integrable}
+
+For $y\ge0$ the Bessel series gives
+\[
+ \int_0^\infty e^{-t}I_0(2\sqrt{yt})\,dt
+ =\sum_{k\ge0}\frac{y^k}{(k!)^2}\int_0^\infty e^{-t}t^k\,dt
+ =e^y.
+\]
+Use $y=a n m_j^2$, interchange the nonnegative integrals and apply
+the first identity with $h=2\sqrt{at/n}$.
+\end{proof}
+\claim{ConfigurationSpaceCrystallization.besselI0_hasSum}
+\claim{BesselLaplace.bessel_laplace}
+\claim{HaarLaplace.haar_laplace}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circle-pressure}]
+We first identify the maximizing amplitude $m_*$. The function $A$ is
+strictly increasing from zero to the limiting value one. Its derivative
+is the variance of $\cos\theta$ under the density proportional to
+$e^{h\cos\theta}$, and the mass outside any neighborhood of the maximum
+of the cosine tends to zero as $h\to\infty$. Hence for $h\ge0$
+\[
+ I(A(h))=hA(h)-\log I_0(h).
+\]
+For $h>0$ the ratio $h/A(h)$ increases strictly from $2$ to infinity.
+Indeed, $2A(h)/h$ is the weighted mean of $1/(k+1)$ with weights
+$(h^2/4)^k/(k!)^2$. Increasing $h$ multiplies these weights by a strictly
+increasing function of $k$, so the mean decreases. The first term of the
+series gives the limit at zero.
+\claim{ConfigurationSpaceCrystallization.besselI0_eq_circle_integral}
+\claim{ConfigurationSpaceCrystallization.besselI0_hasDerivAt}
+\claim{ConfigurationSpaceCrystallization.besselRatio_positive_derivative}
+\claim{ConfigurationSpaceCrystallization.besselRatio_strictMono_range}
+\claim{ConfigurationSpaceCrystallization.besselRatio_tendsto_one}
+\claim{ConfigurationSpaceCrystallization.bessel_inverse_ratio_strictMono}
+\claim{ConfigurationSpaceCrystallization.bessel_inverse_ratio_tendsto_two}
+
+For $h>0$ the derivative of $\Phi_{\gamma,b}(A(h))$ has the sign of
+\[
+ \frac{2\gamma b}{1+b A(h)^2}-\frac{h}{A(h)} .
+\]
+If $\gamma b\le1$, take $h=0$ and $m_*=0$. Otherwise the expression
+changes sign once, from positive to negative. Take its unique positive
+zero $h$ and put $m_*=A(h)$. This proves the claims about the sign of
+$P$. In both cases
+\[
+ a=\frac{\gamma b}{1+b m_*^2},\qquad
+ h=2a m_*,\qquad P=\gamma\log(1+b m_*^2)-h m_*+\log I_0(h).
+\]
+\claim{ConfigurationLawSelection.attenuated_circle_global_phase_transition}
+\claim{OrderedSaddle.circlePressure_subcritical}
+\claim{OrderedEvidence.circlePressure_pos_att}
+\claim{OrderedSaddle.circlePressure_saddle}
+
+On $[0,1]$ the second derivative of $m\mapsto\gamma\log(1+b m^2)$
+is $2\gamma b(1-bm^2)/(1+bm^2)^2\ge0$. The tangent at $m_*$ has
+slope $h$. Rounding $\gamma n$ down loses at most one factor $1+b$.
+Consequently
+\[
+ (1+b)Z_{n,M}(b)
+ \ge e^{n(\gamma\log(1+b m_*^2)-h m_*)}
+       \int e^{h n m_j}\,d\mu_n
+ \ge e^{nP}.
+\]
+The last inequality follows from $I_0(v)\le e^v$ for $v\ge0$ and
+Lemma~\ref{lem:haar-transform}.
+\claim{OrderedLower.besselI0_le_exp_linear}
+\claim{OrderedLower.circlePartition_ordered_lower}
+
+The tangent to $x\mapsto\gamma\log(1+bx)$ at $m_*^2$ gives
+\[
+ Z_{n,M}(b)\le e^{n(\gamma\log(1+b m_*^2)-a m_*^2)}
+                 \int e^{a n m_j^2}\,d\mu_n .
+\]
+Set $F(u)=e^{-u}I_0(2\sqrt{au})$ and
+$L=\log I_0(h)-a m_*^2$. Then $\log F(u)\le L$ for $u\ge0$.
+For $h>0$ we maximize $\log I_0(v)-v^2/(4a)$
+over $v\ge0$. Its derivative changes sign at $h$ by the strict
+increase of $v/A(v)$. For $h=0$ we have $a\le1$ and use
+$I_0(v)\le e^{v^2/4}$, obtained by comparing power series.
+\claim{CriticalFluctuations.besselI0_le_exp_sq_div_four}
+\claim{OrderedSaddle.ordered_saddle_max}
+
+Because $F(0)=1$, we have $L\ge0$. Substitute $t=nu$ in
+Lemma~\ref{lem:haar-transform} and integrate one of the $n$ factors exactly.
+This yields
+\[
+ \int e^{a n m_j^2}\,d\mu_n
+ =n\int_0^\infty F(u)^n\,du
+ \le n e^{(n-1)L}\int_0^\infty F(u)\,du
+ = n e^{(n-1)L+a}.
+\]
+Now $\gamma\log(1+b m_*^2)-a m_*^2+L=P$ and $a\le\gamma b$,
+which gives the stated upper bound. Taking logarithms and dividing by $n$
+completes the proof.
+\end{proof}
+\claim{OrderedUpper.ordered_haar_mgf}
+\claim{OrderedUpper.circlePartition_ordered_upper}
+
+\section{Sampling distinct edges}\label{sec:sparse-comparison}
+
+Let $G$ be uniform among the simple graphs with $n$ labeled vertices and
+exactly $M$ edges. Write $\E_G$ for this uniform average. For each
+unordered pair $e=\{i,k\}$ of distinct vertices put
+\[
+ w_e=1+b\cos(j(\theta_i-\theta_k)),\qquad
+ W_G=\prod_{e\in G}w_e,\qquad Y_G=\int W_G\,d\mu_n,\qquad Z_G=2^{-M}Y_G .
+\]
+We use $Z_G$ for the original partition function. All statements about
+this graph law assume $M\le D=\binom n2$. For $M=\lfloor\gamma n\rfloor$
+this holds for all sufficiently large $n$.
+\claim{QuenchedGraphSelection.CircleGraphEnsemble}
+\claim{QuenchedGraphSelection.circleGraphPartition}
+\claim{SparseCircle.shiftedPartition_eq}
+\claim{SparsePressure.sparse_card_eventually}
+
+\begin{theorem}\label{thm:annealed}
+For $n\ge4(1+2\gamma)$ and $M\le\gamma n$,
+\[
+ 0\le \log Z_{n,M}(b)-M\log2-\log\E_G Z_G
+ \le 4\gamma(1+2\gamma).
+\]
+In particular, for $M=\lfloor\gamma n\rfloor$ the annealed pressure satisfies
+\[
+ \lim_{n\to\infty}\frac1n\log\E_G Z_G=P(\gamma,b)-\gamma\log2 .
+\]
+\end{theorem}
+\claim{SparseMatched.graphAnnealed_gap}
+\claim{SparseMatched.graphAnnealed_pressure}
+
+\begin{proof}
+We compare the graph weights at fixed angles. Put $X=1+b m_j^2$ and
+$S=\sum_e w_e$, summing over all $D$ pairs. Removing the $n$ diagonal
+terms from the ordered pair sum gives
+\[
+ 2S=n^2X-n(1+b),\qquad \frac{n^2}{2}X-n\le S\le DX .
+\]
+The upper bound uses $X\le1+b$.
+\claim{SparseEdgeSum.shiftedEdge_sum}
+
+Write $e_k$ for the elementary symmetric sum of degree $k$ in the weights,
+with $e_0=1$. The graph average of $W_G$ is $e_M/\binom DM$.
+Counting a set of $k+1$ edges with a distinguished edge gives
+\[
+ (k+1)e_{k+1}
+ =\sum_{|T|=k}\left(S-\sum_{i\in T}w_i\right)\prod_{i\in T}w_i .
+\]
+Here $i$ indexes edges. Let $p_i$ be the sum of the products over the
+$k$-sets containing $i$. If $w_i\le w_\ell$, interchanging $i$ and
+$\ell$ gives $p_i\le p_\ell$. Thus
+\[
+ D\sum_i w_i p_i\ge S\sum_i p_i=k S e_k ,
+\]
+by summing $(w_i-w_\ell)(p_i-p_\ell)\ge0$ over all pairs.
+It follows that $(k+1)e_{k+1}\le(D-k)X e_k$ for $k<D$.
+Induction gives $\E_G W_G\le X^M$ for every admissible $M$ and $n\ge1$,
+including the empty graph.
+\claim{SparseSampling.subset_prod_step}
+\claim{SparseMaclaurin.subset_maclaurin}
+\claim{SparseMaclaurin.sparse_maclaurin}
+
+For the reverse bound use $0\le w_i\le2$. After choosing fewer than
+$M$ edges the remaining weight is at least $B=S-2M$. Under the size
+assumptions of the theorem,
+\[
+ B\ge\frac{n^2}{2}X-(1+2\gamma)n\ge\frac{n^2}{4},\qquad
+ \frac{n^2}{2}X\le B\,e^{4(1+2\gamma)/n}.
+\]
+The same counting identity now gives $M!e_M\ge B^M$.
+Because $M!\binom DM\le(n^2/2)^M$, we obtain
+\[
+ e^{-4\gamma(1+2\gamma)}X^M\le\E_G W_G\le X^M .
+\]
+\claim{SparseSamplingBound.subset_prod_lower}
+\claim{SparseSamplingBound.sparse_sampling_lower}
+\claim{SparseAverages.mean_shiftedWeight_lower}
+
+Integrating over the angles yields
+\[
+ e^{-4\gamma(1+2\gamma)}Z_{n,M}(b)
+ \le 2^M\E_G Z_G\le Z_{n,M}(b).
+\]
+Taking logarithms proves the finite comparison. The pressure limit
+follows from Theorem~\ref{thm:circle-pressure} and $M/n\to\gamma$.
+\end{proof}
+\claim{SparseAverages.mean_shiftedPartition_lower}
+\claim{SparseAverages.mean_shiftedPartition_upper}
+\claim{SparseMatched.graphAnnealed_compare}
+\claim{SparsePressure.sparse_floor_limit}
+
+\section{Quenched pressure and Gibbs observables}\label{sec:sparse-pressure}
+
+The graph average in Theorem~\ref{thm:annealed} places the expectation
+inside the logarithm. To control individual graphs we also need a lower
+bound valid for every graph.
+
+\begin{lemma}\label{lem:graph-floor}
+For every simple graph, $Y_G\ge1$. Define
+\[
+ \langle f\rangle_G=\frac{\int f W_G\,d\mu_n}{Y_G}.
+\]
+For any nonnegative $\mu_n$-integrable $f$ and any admissible $M$,
+\[
+ \E_G\langle f\rangle_G\le\int f(1+b m_j^2)^M\,d\mu_n .
+\]
+\end{lemma}
+\begin{proof}
+Orient each edge and expand its weight as
+$1+(b/2)e^{\mathrm i j(\theta_i-\theta_k)}
+ +(b/2)e^{-\mathrm i j(\theta_i-\theta_k)}$.
+Each term assigns a signed frequency $0,j$ or $-j$ to each edge.
+Integration kills the term unless the incoming and outgoing sums agree
+at every vertex. All surviving coefficients are nonnegative. Choosing
+frequency zero on every edge contributes one, even for $b=1$.
+\claim{FourierFlowConservation.fourier_flow_conservation_theorem}
+\claim{SparseCircle.shiftedPartition_ge_one}
+
+Dropping the denominator $Y_G$ can therefore only increase the
+nonnegative integral. Average over $G$ and use the pointwise upper
+bound $\E_G W_G\le(1+b m_j^2)^M$.
+\end{proof}
+\claim{SparseAverages.graphGibbs_eq}
+\claim{SparseAverages.average_gibbs_upper}
+
+\begin{theorem}\label{thm:quenched}
+Fix $\gamma\ge0$, $0\le b\le1$ and $j\ge1$. Suppose $\gamma b\le1$.
+For $M=\lfloor\gamma n\rfloor$,
+\[
+ \frac{\log\E_G Z_G}{n},\qquad
+ \frac{\E_G\log Z_G}{n},\qquad
+ \frac{\log Z_G}{n}
+ \quad\longrightarrow\quad -\gamma\log2 .
+\]
+The last convergence holds almost surely for every coupling of graphs
+with these uniform marginal laws at all sufficiently large sizes.
+
+For every $\delta>0$ there is $c>0$ such that for all sufficiently
+large $n$ and all $M\le\gamma n$,
+\[
+ \E_G\langle\mathbf 1_{\{m_j\ge\delta\}}\rangle_G\le e^{-cn}.
+\]
+If $\gamma b<1$, then for every $n\ge1$ and admissible $M\le\gamma n$,
+\[
+ n\,\E_G\langle m_j^2\rangle_G\le\frac{4}{(1-\gamma b)^2}.
+\]
+\end{theorem}
+\claim{SparsePressure.sparse_graph_pressures}
+\claim{SparsePressure.sparse_graph_pressure_ae}
+\claim{SparseGibbs.sparse_graph_tail}
+\claim{SparseGibbs.sparse_graph_susceptibility}
+
+\begin{proof}
+For $0\le a<1$, Lemma~\ref{lem:haar-transform} and
+$I_0(v)\le e^{v^2/4}$ give
+\[
+ \int e^{a n m_j^2}\,d\mu_n\le\int_0^\infty e^{-(1-a)t}\,dt=\frac1{1-a}.
+\]
+Taking $a=1-1/n$ and using $m_j^2\le1$ gives
+$\int e^{n m_j^2}\,d\mu_n\le e\,n$. For $M\le\gamma n$ we have
+$(1+b m_j^2)^M\le e^{\gamma b n m_j^2}\le e^{n m_j^2}$.
+Together with the graph comparison and Lemma~\ref{lem:graph-floor},
+this yields $1\le Y_G$ and $\E_G Y_G\le e\,n$.
+\claim{HaarLaplace.haar_mgf_bound}
+\claim{HaarLaplace.haar_mgf_critical}
+\claim{SparseHaarBounds.harmonicWeight_upper}
+\claim{SparsePressure.sparse_first_moment}
+
+Jensen's inequality gives
+$0\le\E_G\log Y_G\le\log\E_G Y_G\le 1+\log n$.
+For any $\eta>0$ Markov's inequality gives
+$\Pr(\log Y_G\ge n\eta)\le e\,n\,e^{-n\eta}$.
+This bound is summable over $n$. Apply the first lemma of Borel and Cantelli
+at $\eta=1/k$ for all positive integers $k$. Thus $n^{-1}\log Y_G\to0$
+almost surely, without any independence assumption across sizes.
+Subtracting $(M/n)\log2$ gives the three asserted limits.
+\claim{SparsePressureTransfer.finiteMean_log_le}
+\claim{SparseConcentration.sparse_markov}
+\claim{SparseConcentration.sparse_log_linear_ae}
+
+For the tail, put $g(x)=x-\gamma\log(1+bx)$.
+On $x\ge0$ the derivative $1-\gamma b/(1+bx)$ is nonnegative.
+For $x>0$, $g(x)>0$ by the strict log inequality when $\gamma b>0$,
+and $g(x)=x$ when $\gamma b=0$. Hence, on $m_j\ge\delta$,
+\[
+ (1+b m_j^2)^M\le e^{n m_j^2}e^{-n g(\delta^2)}.
+\]
+Lemma~\ref{lem:graph-floor} bounds the averaged Gibbs probability by
+$e\,n\,e^{-n g(\delta^2)}$. This gives the claim with $c=g(\delta^2)/2$
+for all sufficiently large $n$.
+\claim{SparseHaarBounds.harmonicWeight_tail}
+
+Finally let $\gamma b<1$, $a=(1+\gamma b)/2$ and $y=n m_j^2$.
+The inequality $(a-\gamma b)y\le e^{(a-\gamma b)y}$ gives
+\[
+ y(1+b m_j^2)^M\le y e^{\gamma b y}
+ \le \frac{e^{ay}}{a-\gamma b}.
+\]
+Apply Lemma~\ref{lem:graph-floor} with $f=y$ and the first integral
+estimate of this proof. The resulting bound is
+$1/((a-\gamma b)(1-a))=4/(1-\gamma b)^2$.
+\end{proof}
+\claim{SparseHaarBounds.harmonicWeight_susceptibility}
+
+The annealed formula holds at every fixed density.
+The quenched limit proved here stops at $\gamma b=1$.
+
+\section{Selecting a harmonic under a growing cutoff}\label{sec:ordered}
+
+We return to independent ordered pairs. Here $\gamma>1$ is fixed,
+$M=\lfloor\gamma n\rfloor$, and $m_*>0$ is the maximizer at $b=1$.
+Use attenuation $b_j=\exp(-j^2\sigma_n^2)$ with $\sigma_n\to0$.
+Write $Z(b)=Z_{n,M}(b)$ and
+\[
+ H_n=Z(b_1),\qquad a_n=n\sigma_n^2,\qquad
+ \alpha=\frac{\gamma m_*^2}{1+m_*^2}.
+\]
+Under a uniform prior on $1,\ldots,J_n$ the odds against the first
+mode and its posterior mass are
+\[
+ W_n(J_n)=\sum_{j=2}^{J_n}\frac{Z(b_j)}{H_n},
+ \qquad p_n=(1+W_n(J_n))^{-1}.
+\]
+The factor $2^{-M}$ cancels from the odds.
+\claim{ConfigurationLawSelection.attenuation}
+\claim{ContinuousLawSelectionLimits.circlePosteriorOdds}
+\claim{ContinuousLawSelectionLimits.circleFirstPosterior}
+\claim{CutoffTail.firstEvidence}
+\claim{OrderedSelection.ordered_phase_spec}
+
+\begin{theorem}\label{thm:cutoff}
+Suppose $J_n\to\infty$. If $a_n\to0$ then $p_n\to0$.
+If $a_n\to c\in(0,\infty]$, put
+\[
+ \Theta_c=\sum_{j\ge2}\exp[-c\alpha(j^2-1)]
+ \quad(0<c<\infty),\qquad \Theta_\infty=0 .
+\]
+For every such cutoff sequence,
+\[
+ W_n(J_n)-J_n/H_n\longrightarrow\Theta_c .
+\]
+In particular, if $J_n/H_n\to\rho\in[0,\infty)$ then
+$p_n\to(1+\Theta_c+\rho)^{-1}$. If $J_n/H_n\to\infty$ then $p_n\to0$.
+For $c=\infty$, $p_n\to1$ if and only if $J_n/H_n\to0$.
+\end{theorem}
+\claim{OrderedSelection.thetaOdds_summable}
+\claim{CenteredCutoff.centered_cutoff_finite}
+\claim{CenteredCutoff.centered_cutoff_infinite}
+\claim{SharpCutoff.sharp_harmonic_cutoff}
+
+\subsection{Concentration and the evidence scale}
+
+Let $\nu_b$ be the probability measure with density
+$(1+bm^2)^M/Z(b)$ relative to $\mu_n$. Denote the maximizing amplitude
+at attenuation $b$ by $m_b$. For $0<b\le1$ and $\delta>0$,
+\[
+ \nu_b\{|m^2-m_b^2|\ge\delta\}
+ \le (1+b)e^{\gamma b} n\,e^{-n\gamma(b\delta)^2/16}.
+\]
+Indeed, for $x,y\in[1,2]$, apply $\log t\le t-1$ to $x/z$ and $z/y$
+with $z=(x+y)/2$. Adding gives
+\[
+ \log x-\log y\le \frac{x-y}{y}
+      -\frac{(x-y)^2}{2(x+y)y}
+ \le \frac{x-y}{y}-\frac{(x-y)^2}{16}.
+\]
+Apply this with $x=1+b m^2$ and $y=1+b m_b^2$ in the upper tangent
+argument of Theorem~\ref{thm:circle-pressure}. On the event of interest
+the integrand gains the factor $e^{-n\gamma(b\delta)^2/16}$. The integral
+bound before rounding its prefactor up is $n e^{\gamma b}e^{nP}$.
+Divide by the lower bound of that theorem.
+\claim{OrderedGap.ordered_tail_mass}
+\claim{OrderedConcentration.circleTiltedProb_stationary}
+\claim{OrderedConcentration.circle_exponential_concentration_att}
+\claim{OrderedConcentration.circle_exponential_concentration}
+
+For $0\le b\le1$ each log weight differs from its value at one by at
+most $1-b$. Consequently
+\[
+ 0\le \frac{\log Z(1)-\log H_n}{n}\le\gamma\sigma_n^2,
+ \qquad \frac{\log H_n}{n}\to P(\gamma,1)>0 .
+\]
+In particular $n/H_n\to0$.
+\claim{ContinuousLawSelectionLimits.continuous_log_attenuation_ratio_bound}
+\claim{OrderedEvidence.circleEvidence_pressure}
+\claim{OrderedEvidence.circlePressure_pos}
+\claim{OrderedEvidence.circleEvidence_dominates}
+
+\subsection{The low modes}
+
+For $b>0$, differentiation under the finite integral gives
+\[
+ \frac{d}{db}\log Z(b)=M Q_n(b),\qquad
+ Q_n(b)=\int\frac{m^2}{1+b m^2}\,d\nu_b.
+\]
+On $[b_j,1]$ for fixed $j$ the density ratio relative to $\nu_1$ is
+at most $e^{2M(1-b_j)}=e^{o(n)}$. The exponential bound at $b=1$
+therefore controls every fixed neighborhood of $m_*^2$ uniformly over
+this interval. Boundedness and continuity give
+$Q_n(b)\to m_*^2/(1+m_*^2)$ uniformly. Since
+$b_1-b_j=(j^2-1)\sigma_n^2+o(\sigma_n^2)$, for each fixed $j\ge2$,
+\[
+ \log\frac{H_n}{Z(b_j)}
+ \ \longrightarrow\
+ \begin{cases}
+ c\alpha(j^2-1),&a_n\to c<\infty,\\
+ +\infty,&a_n\to\infty .
+ \end{cases}
+\]
+For $a_n\to0$ each fixed number of competing modes thus contributes
+asymptotically one per candidate, which forces $p_n\to0$.
+\claim{ContinuousLawSelectionLimits.continuous_log_partition_attenuation_derivative}
+\claim{ContinuousLawSelectionLimits.continuous_tilted_density_ratio_bound}
+\claim{ContinuousLawSelectionLimits.continuous_uniform_tilted_convergence}
+\claim{OrderedSelection.ordered_noise_regimes}
+\claim{ContinuousLawSelectionLimits.uv_cutoff_subcritical_noise_vanishes}
+
+Assume now $a_n\ge\delta>0$ eventually and set $K_n=\min(J_n,n)$.
+On $m^2\ge m_*^2/2$,
+\[
+ \left(\frac{1+b_jm^2}{1+b_1m^2}\right)^M
+ \le\exp[-M(m_*^2/4)(b_1-b_j)] .
+\]
+The complementary event has $\nu_{b_1}$ probability at most $e^{-rn}$
+for some $r>0$ by the density comparison. For large $n$,
+\[
+ b_1-b_j\ge \tfrac14\min\{(j^2-1)\sigma_n^2,1\},
+\]
+since $b_1\ge1/2$ and $1-e^{-x}\ge\min(x,1)/2$ for $x\ge0$.
+Integrating gives an upper bound on $Z(b_j)/H_n$ of the form
+\[
+ e^{-A\min\{(j^2-1)a_n,n\}}+e^{-rn},
+ \qquad A=\gamma m_*^2/32>0 .
+\]
+The first term is at most $e^{-A\delta(j^2-1)}+e^{-An}$.
+The Gaussian series is summable, and multiplying either exponential
+remainder by $K_n\le n$ still gives a vanishing error. Truncating at any
+fixed mode and then letting that truncation grow proves
+$W_n(K_n)\to\Theta_c$ for $c\in(0,\infty]$.
+\claim{CutoffTail.cutoff_truncation_log}
+\claim{ContinuousLawSelectionLimits.uv_cutoff_critical_window_theta_bound}
+\claim{OrderedTheta.uv_cutoff_large_noise_subexponential}
+\claim{OrderedSelection.ordered_low_modes}
+\claim{OrderedSelection.ordered_low_modes_infinite}
+
+\subsection{The remaining candidates}
+
+For $j>n$ the inequality $a_n\ge\delta$ implies
+$b_j\le e^{-\delta j}\le e^{-\delta n}$. Put
+$B_n=\exp(\gamma n e^{-\delta n})\to1$. For $j=n+1+k$ with $k\ge0$,
+\[
+ 0\le Z(b_j)-1\le e^{M b_j}-1
+ \le M b_j e^{M b_j}\le\gamma n B_n e^{-\delta k}.
+\]
+Sum the geometric bound, subtract $J_n/H_n$ and use $K_n\le n$ to get
+\[
+ -\frac{n}{H_n}\le
+ W_n(J_n)-W_n(K_n)-\frac{J_n}{H_n}
+ \le\frac{\gamma n B_n}{H_n(1-e^{-\delta})}.
+\]
+Both bounds vanish regardless of the growth of $J_n$. This proves the
+centered limit of Theorem~\ref{thm:cutoff}. Taking reciprocals gives
+the posterior limits. At $c=\infty$, the identity
+$p_n^{-1}-1=J_n/H_n+o(1)$ gives both directions of the equivalence.
+\claim{CutoffTail.farModeBound_limit}
+\claim{CutoffTail.cutoff_odds_difference}
+\claim{CutoffExcess.far_mode_excess}
+\claim{CutoffExcess.cutoff_excess_upper}
+\claim{CenteredCutoff.centered_cutoff_transfer}
+\claim{CutoffPosterior.cutoff_posterior_finite}
+\claim{CutoffPosterior.cutoff_posterior_infinite}
+\claim{CutoffPosterior.cutoff_posterior_one_iff}
+
+\section*{Verification}
+
+Each identifier gives a file in \path{TongWorld/} and a declaration in
+the namespace \path{TongWorld}. The entry points are
+\path{graphAnnealed_pressure}, \path{sparse_graph_pressures},
+\path{sparse_graph_pressure_ae} and \path{sharp_harmonic_cutoff}.
+With the pinned toolchain, build the library and run the kernel audit.
+\begin{verbatim}
+lake build TongWorld
+lake env lean scripts/KernelAudit.lean
+\end{verbatim}
+The file \path{Audit.lean} lists individual axiom queries. AI tools assisted with
+the derivations, formal proofs and exposition.
+
+\begin{thebibliography}{2}
+\bibitem{kn}
+Kay Kirkpatrick and Tayyab Nawaz.
+Asymptotics of mean-field $O(N)$ models.
+\href{https://arxiv.org/abs/1602.03257}{arXiv 1602.03257}.
+\bibitem{dms}
+Amir Dembo, Andrea Montanari and Nike Sun.
+Factor models on locally tree-like graphs.
+\href{https://arxiv.org/abs/1110.4821}{arXiv 1110.4821}.
+\end{thebibliography}
+\end{document}

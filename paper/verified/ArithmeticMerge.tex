@@ -28,7 +28,7 @@ We study approximation by low-rank rational outputs with a free integral correct
 \[
  \left(\frac{\sqrt{1-R/N}}{\epsilon}\right)^{\max\{1,(N-R)/R\}} .
 \]
-An error minor gives the lower bound when $2R<N$. For the upper bound we distribute coprime factors over cyclic intervals and lift the two matrix factors separately by the Chinese remainder theorem. The result includes ranks that do not divide $N$. For the addition tensor of the cyclic group of order $N$, one outer product must serve every shift. The logarithm of the least denominator is asymptotic to $N\log\max\{m,1/\epsilon\}$ as $N\to\infty$ and $\epsilon\to0^+$, with arbitrary $m\ge2$. Both conclusions hold with or without a coprimality constraint.
+An error minor gives the lower bound when $2R<N$. For the upper bound we distribute coprime factors over cyclic intervals and lift the two matrix factors separately by the Chinese remainder theorem. If one cut crosses every shared index, the same formula holds for a single tensor of CP rank at most $R$ and for a single tensor whose every flattening has rank at most $R$. For the addition tensor of the cyclic group of order $N$, one outer product must serve every shift. The logarithm of the least denominator is asymptotic to $N\log\max\{m,1/\epsilon\}$ as $N\to\infty$ and $\epsilon\to0^+$, with arbitrary $m\ge2$. The asymptotics hold with or without coprimality. When $2R\ge N$, a third copy of a label can change the exact minimum. For $m=2$, at every sufficiently large even value of $u=\sqrt{1-R/N}/\epsilon$, the unrestricted minimum is $u$ on the identity matrix and $u+1$ on the three-way diagonal.
 \end{abstract}
 
 \section{The precision problem}
@@ -61,7 +61,7 @@ The modulus may vary arbitrarily or stay fixed. More precisely, for $N\ge2$ and 
 
 At fixed modulus the leading term is $N\log(1/\epsilon)$. When $m$ grows faster than the reciprocal tolerance, it is $N\log m$. The bounds also apply when the larger of the two parameters changes infinitely often.
 
-Sections~\ref{sec:budget} and~\ref{sec:sharp} give the corresponding problem for a single cut with an arbitrary rank budget. Theorem~\ref{thm:sharp} determines the leading constant for fixed dimensions.
+Sections~\ref{sec:budget} and~\ref{sec:sharp} give the corresponding problem for a single cut with an arbitrary rank budget. Theorem~\ref{thm:sharp} determines the leading constant for fixed dimensions. Theorem~\ref{thm:common} gives a common output for all cuts when one cut separates the support. Theorem~\ref{thm:round} shows how a second cut can remove an entire residue class of candidate denominators.
 
 The cyclic lower bound comes from a matrix slice. The rank estimate of OpenAI~\cite[Section~2]{atg} controls a real error and a divisible error at the same time. Nilsson~\cite[Theorem~2 and Section~5]{nilsson} treats arbitrary denominators and rectangular blocks, and gives coprime matrix examples. Both works discuss geometric powers for the identity matrix. The target here is an abelian code tensor in the sense of OpenAI~\cite[Appendix~A]{atg}. To approximate the $N$ permutation slices, the corresponding slices of $Z$ must all be scalar multiples of the same outer product. The construction adapts cyclic Kronecker substitution~\cite[Section~2.6]{hhl} to this constraint. Section~\ref{sec:cycle} proves Theorem~\ref{thm:main} by making the powers wrap around the cycle with a single denominator.
 
@@ -369,7 +369,7 @@ coprime examples credited there to Fable coincide with the construction
 above for $K=1$ and $B=4,3$ after reversing both orders and transposing.
 The argument here uses a common coprime denominator for every length
 and combines the modulus bound with the small-tolerance bound. Theorem~\ref{thm:cut}
-concerns one cut at a time. Simultaneous realization on one network is a separate question.
+concerns one cut at a time. Section~\ref{sec:joint} gives a condition for simultaneous realization.
 
 \section{The leading constant for every fixed rank}\label{sec:sharp}
 
@@ -485,6 +485,229 @@ sets of lifts as the arithmetic parameters grow. Here we minimize over
 denominators at a prescribed tolerance. The diagonal construction above
 works at fixed modulus and gives the explicit interval in
 Theorem~\ref{thm:sharp}. Its factorial spacing constant can be large.
+
+\section{One tensor for all cuts}\label{sec:joint}
+
+Let a finite set $V$ index finite alphabets $A_v$ and let $e$ list $N$ distinct words
+in $\prod_{v\in V} A_v$. Write $T$ for their indicator tensor. A cut
+$U\subseteq V$ separates the list if the restrictions of the $N$
+words to $U$ are all distinct and the same holds on $V\setminus U$.
+In particular each side by itself identifies the word.
+\claim{TensorBudget.supportTensor}
+\claim{TensorBudget.Separates}
+
+Use the same tolerance and integrality conditions as in
+Section~\ref{sec:budget}, now imposed on the entire tensor.
+Write $D_P(T)$ for the minimum denominator subject to a constraint
+$P$ on the output $Z$. Two examples are the CP rank bound
+\[
+ Z(z)=\sum_{r=1}^R a_r\prod_{v\in V} u_{rv}(z_v)
+ \qquad(a_r,u_{rv}(z_v)\in\R)
+\]
+and the requirement that every matrix flattening of $Z$ have rank
+at most $R$. All cuts use the same $Z,G,E,d$.
+\claim{TensorBudget.CPBound}
+\claim{TensorBudget.EveryCut}
+\claim{TensorBudget.TensorFeasible}
+\claim{TensorBudget.tensorMinimum}
+
+\begin{theorem}\label{thm:common}
+Suppose $U$ separates the list. Assume $P$ admits all outputs of CP rank
+at most $R$ and forces flattening rank at most $R$ across $U$.
+For $m,N,R,\epsilon,x,s,C$ as in Theorem~\ref{thm:sharp}, with either
+denominator convention,
+\[
+ x^s\le D_P(T)\le (x+C)^s .
+\]
+At fixed $m,N,R$, the same asymptotic equivalent as in
+Theorem~\ref{thm:sharp} holds for both examples. The construction for
+the upper bound works for any list of distinct words, even without a
+separating cut.
+\end{theorem}
+\claim{TensorAsymptotics.tensor_sharp_sandwich}
+\claim{TensorAsymptotics.tensor_denominator_limit}
+\claim{TensorAsymptotics.cp_and_joint_limit}
+
+\begin{proof}
+Each product in the CP representation splits into a row factor and a
+column factor across any cut. In particular both examples satisfy the
+hypotheses. Flattening preserves the squared norm, and the target on
+$U$ is a permutation of $I_N$ padded with zeros. Restrict an admissible
+approximation to its occupied rows and columns. The error can only
+decrease, and the target still has squared norm $N$. Apply the lower
+bound of Theorem~\ref{thm:sharp}.
+\claim{TensorBudget.cp_every_cut}
+\claim{TensorBudget.tensor_on_cut}
+\claim{TensorBudget.separating_cut_identity}
+\claim{TensorBudget.support_energy}
+\claim{TensorAsymptotics.tensor_identity_lower}
+
+Use $b_j,d,w_i,c_i$ and the injections $e_\ell$ from the preceding
+construction. For each modulus $\ell$ and term $r$, let $i=e_\ell(r)$
+and prescribe integer factors by
+\[
+ a_r\equiv c_i,\qquad u_{rv}(t)\equiv
+ \mathbf1_{\{t=e(i)_v\}}\pmod\ell .
+\]
+Lift each scalar and each entry of every factor separately. For any
+word $z$, the product of the indicators equals one precisely at the
+selected word. The sum $B$ of the lifted products therefore agrees
+modulo $md$ with the tensor that takes value $c_i$ at $e(i)$ and zero
+elsewhere. Take $Z=B/d$ and put $E(e(i))=w_i/d$, with $E=0$ elsewhere.
+Now $T-Z-E$ is an integral multiple of $m$ entrywise. The error is the
+same as in the matrix construction. This proves the upper bound,
+including the coprimality assertion.
+\end{proof}
+\claim{TensorCRT.tensor_crt}
+\claim{TensorUpper.tensor_of_support_lift}
+\claim{TensorUpper.tensor_factor_witness}
+\claim{TensorUpper.support_cp_upper}
+
+\begin{corollary}
+Let site $v$ hold a copy of each index $j$ with $v\in S_j$, of
+dimension $d_j$. The target tests agreement of all copies of every
+index. If some cut meets each $S_j$ on both sides, Theorem~\ref{thm:common}
+applies with $N=\prod_j d_j$.
+\end{corollary}
+\begin{proof}
+Replicate a global label at all its incident sites. The resulting
+words are precisely the accepting assignments. Each side reads at
+least one copy of every label, giving both injections.
+\end{proof}
+\claim{TensorShared.shared_tensor_eq_support}
+\claim{TensorShared.shared_tensor_separates}
+\claim{TensorShared.tabulate_shared_tensor}
+\claim{TensorShared.shared_labels_card}
+\claim{TensorShared.shared_tensor_sharp_sandwich}
+\claim{TensorShared.shared_tensor_cp_and_joint_limit}
+
+For supports with a rectangle decomposition, Nilsson~\cite[Theorem~2]{simultaneous}
+gives finite bounds on simultaneous approximation for tree cuts and
+a converse for arbitrary finite cut families. Theorem~3 there treats
+independent copies at fixed error. Here we optimize a common denominator
+with a divisible correction at fixed modulus and vanishing tolerance.
+The proof of optimality uses a single separating cut. For supports
+without such a cut the construction alone gives no matching lower bound.
+
+\section{Exact rounding and the effect of a third copy}\label{sec:round}
+
+The leading term can hide a difference between one matrix and a common
+tensor. For $s=N-R\le R$, keep $u=\sqrt{s/N}/\epsilon$ and put
+\[
+ \begin{aligned}
+ d_{\pm}&=\min\{d\in\Z:d\ge u,\ d\equiv 1\text{ or }-1\pmod m\},\\
+ d_{0,\pm}&=\min\{d\in\Z:d\ge u,\ d\equiv 0,1\text{ or }-1\pmod m\}.
+ \end{aligned}
+\]
+The word obtained by taking the $U$ coordinates of $e(i)$ and the
+remaining coordinates of $e(j)$ will be denoted by $e_U(i,j)$.
+On a separating cut $U$ the set of all such words is the $N$ by $N$
+block used for the lower bound. Denote this set by $B_U$.
+\claim{RoundBudget.roundedBudget}
+\claim{TensorSplice.splice}
+\claim{TensorSplice.splice_injective}
+\claim{TensorSplice.splice_support}
+
+\begin{theorem}\label{thm:round}
+Suppose $1\le s\le R$, $m\ge2$, $\epsilon>0$ and $u\ge(2s+1)m$.
+For $I_N$ the minimum denominator is $d_{0,\pm}$, or $d_\pm$ if
+coprimality is imposed.
+
+Let $T$ and $P$ satisfy Theorem~\ref{thm:common} with separating cut $U$.
+With coprimality imposed, $D_P(T)=d_\pm$. The same equality holds
+without coprimality if $P$ also forces rank at most $R$ on a second
+separating cut $V'$ and
+\[
+ B_U\cap B_{V'}=\{e(i):1\le i\le N\}.
+\]
+\end{theorem}
+\claim{MatrixRounding.identity_exact_rounding}
+\claim{TensorRounding.IndependentBlock}
+\claim{TensorRounding.tensor_exact_rounding}
+
+\begin{proof}
+The equality classes for the matrix are due to
+Nilsson~\cite[Theorem~9]{nilsson}. We give a minor argument to keep
+track of where the error occurs.
+
+First, $d_{0,\pm}\le d_\pm<u+m$, since the class $1\bmod m$ alone
+has spacing $m$. Any smaller candidate $d<d_\pm$ must satisfy
+\[
+ \|dE\|_{\F}^2\le s(d/u)^2<s(1+m/u)^2\le s+1 .
+\]
+The last inequality uses $(2s+1)m\le u$. The entries of $dE$ are
+integers. On the $I_N$ block the squared norm is at least $s$ by
+Theorem~\ref{thm:sharp} and its integral lower bound. Hence the block
+uses exactly $s$ units of squared norm and every entry outside it
+vanishes. This holds separately for every constrained separating cut.
+\claim{RoundBudget.roundedBudget_spec}
+\claim{RoundBudget.roundedBudget_lt}
+\claim{RoundBudget.below_rounded_energy}
+\claim{TensorSplice.splice_rank}
+\claim{TensorSplice.splice_energy}
+\claim{TensorSplice.splice_localization}
+
+In the block, $E$ has rank at least $s$. Its $s$ nonzero grid entries
+are therefore signed units in distinct rows, leaving $R$ zero rows.
+Choose a nonzero row $i$ and take the principal submatrix of $Z$ on
+$i$ and those $R$ zero rows. Its determinant vanishes. Multiply row
+$i$ by $d$. The new matrix is integral since all the other rows equal
+the corresponding rows of $I_N-mG$ on these columns. Modulo $m$,
+those rows are identity rows, so expansion gives
+\[
+ 0\equiv d-(dE)_{ii}\pmod m .
+\]
+Thus $d$ lies in one of the three indicated classes. The zero class
+forces an off-diagonal error. Coprimality excludes this class. So does
+the intersection condition, since the common residual then vanishes
+off the original support. The integral lower bound gives $d\ge u$,
+which proves the required lower bounds.
+\claim{SaturatedRows.saturated_rows}
+\claim{SaturatedMinor.saturated_minor}
+\claim{SaturatedResidue.saturated_residue}
+\claim{TensorRounding.splice_residue}
+
+For a signed class pick $\eta\in\{1,-1\}$ with $d\equiv\eta\bmod m$.
+Prescribe numerator $d-\eta$ on $s$ words and $d$ on the remaining
+$R$. The support modulo $m$ has size at most $R$ and the support
+modulo $d$ has size at most $s$. The lift of
+Section~\ref{sec:joint} applies because $d$ and $m$ are coprime.
+The resulting squared error is $s/d^2$.
+\claim{SaturatedResidue.signed_coprime}
+\claim{TensorSignedUpper.support_signed_upper}
+\claim{TensorDiagonal.identity_signed_upper}
+
+For the matrix and $m\mid d$, choose $s$ disjoint pairs of coordinates.
+On each pair use the rank-one block
+\[
+ Z_{\rm pair}=\begin{pmatrix}1&d\\ 1/d&1\end{pmatrix}.
+\]
+Cancel the upper right entry by $mG$ and the lower left entry by $E$.
+On each remaining coordinate use a unit diagonal entry. The total rank
+is at most $R$ and the squared error is again $s/d^2$. Choosing the first
+admissible denominator in each case proves the theorem.
+\end{proof}
+\claim{MatrixZeroUpper.identity_zero_factors}
+\claim{MatrixZeroUpper.identity_zero_upper}
+
+\begin{corollary}\label{cor:parity}
+Under the hypotheses of Theorem~\ref{thm:round}, for the three-way diagonal $T(i,j,k)=\mathbf1_{\{i=j=k\}}$ the answer
+is $d_\pm$ under either a CP rank budget or simultaneous flattening
+budgets, with either denominator convention. In particular, let $m=2$,
+let $u\ge 4s+2$ be an even integer and take $\epsilon=\sqrt{s/N}/u$.
+With unrestricted positive denominators the matrix minimum is $u$ and
+both tensor minima are $u+1$.
+\end{corollary}
+\begin{proof}
+The first two singleton cuts give words $(i,j,j)$ and $(l,k,l)$.
+Equality forces $i=j=k=l$. Apply Theorem~\ref{thm:round}. For $m=2$,
+the signed classes are exactly the odd integers.
+\end{proof}
+\claim{TensorDiagonal.diagonal_separates}
+\claim{TensorDiagonal.diagonal_splice}
+\claim{TensorParity.diagonal_exact_rounding}
+\claim{RoundParity.round_even_pair}
+\claim{TensorParity.even_denominator_gap}
 
 \section{How many tables admit a short description?}\label{sec:all}
 
@@ -612,17 +835,26 @@ Thus Theorem~\ref{thm:merge} depends on the precision assumption. The constructi
 
 \section{Verification}
 
-Each proof lists a file stem in \path{TongWorld/} and a declaration name. The endpoint and Latin lemmas belong to \path{TongWorld.RecordMerge} and \path{TongWorld.ArithmeticCuts}, respectively. The last theorem belongs to \path{TongWorld.ArithmeticCuts.Packing}.
+\small
+The proof references give the file stem in \path{TongWorld/} and the
+declaration name. With the pinned toolchain run
+\begin{verbatim}
+lake build TongWorld
+lake env lean scripts/KernelAudit.lean
+\end{verbatim}
+The file \path{Audit.lean} lists individual axiom queries. AI tools assisted with the derivations, formal proofs and exposition.
 
-With the pinned Lean and Mathlib versions, run \path{lake build TongWorld}. Check the declarations with \path{lake env lean scripts/KernelAudit.lean}. The file \path{Audit.lean} lists individual axiom queries. AI tools assisted with the derivations, formal proofs and exposition.
-
-\begin{thebibliography}{1}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}
 \bibitem{atg}
 OpenAI. Arithmetic tensor geometry. December 2026.
 \href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex}{Preprint source}, Sections~2, 6 and Appendix~A.
 \bibitem{nilsson}
 Willy Nilsson. Rank with unrestricted divisible errors.
 \href{https://certxiv.org/abs/certxiv:2612.00081/rank-with-unrestricted-divisible-errors}{certXiv 2612.00081}, December 2026.
+\bibitem{simultaneous}
+Willy Nilsson. Simultaneous tensor cuts through logarithmic order.
+\href{https://certxiv.org/abs/certxiv:2612.00078/simultaneous-tensor-cuts-through-logarithmic-order}{certXiv 2612.00078}, December 2026.
 \bibitem{hhl}
 David Harvey, Joris van der Hoeven and Gr\'egoire Lecerf.
 Even faster integer multiplication. \href{https://arxiv.org/abs/1407.3360}{arXiv 1407.3360}.
