@@ -176,18 +176,28 @@ For $N=p^a$, $m=p$ and $1\le R<N$, write
 
 $$s(N,R)=\max(R,\min(N,\lfloor(4N-2R)/3\rfloor)).$$
 
-In any fixed progression [the upper bound](TongWorld/SplitLevel.lean) is $D_{R,L,r}^R\epsilon^{s(N,R)}\le B$ for $0<\epsilon\le1$. [Corollary 2](paper/verified/RankBudgets.pdf#page=6) determines the exact exponent if **any one** of the following holds.
+In any fixed progression [the upper bound](TongWorld/SplitLevel.lean) is $D_{R,L,r}^R\epsilon^{s(N,R)}\le B$ for $0<\epsilon\le1$. [Corollary 2](paper/verified/RankBudgets.pdf#page=7) determines the exact exponent if **any one** of the following holds.
 
-* $N\le13$
-* $R\le7$
+* $N\le16$
+* $R\le9$
 * $3R\le N+5$
 * $4N\le5R+2$
 
-In these ranges the [exact exponent](TongWorld/ThirteenSplit.lean) is $s(N,R)/R$ if the class excludes multiples of $p$, and $\max(R,N-R)/R$ otherwise. The second formula also holds outside these ranges by [the valuation argument](TongWorld/SeedPrime.lean).
+In these ranges the [exact exponent](TongWorld/SixteenSplit.lean) is $s(N,R)/R$ if the class excludes multiples of $p$, and $\max(R,N-R)/R$ otherwise. The second formula also holds outside these ranges by [the valuation argument](TongWorld/SeedPrime.lean).
 
-In the same ranges the [ratio to the unrestricted minimum diverges](TongWorld/ThirteenSplit.lean#L45) exactly when $p\mid L$, $p\nmid r$ and $5R+3\le4N$. This includes rank eight at order eleven. At $N=m=11$, the exponents for denominators prime to eleven are $11/R$ through rank five, [then $5/3,10/7,9/8$](TongWorld/TriEleven.lean) at ranks six through eight, then one.
+In the same ranges the [ratio to the unrestricted minimum diverges](TongWorld/SixteenSplit.lean#L56) exactly when $p\mid L$, $p\nmid r$ and $5R+3\le4N$. This includes rank eight at order eleven. At $N=m=11$, the exponents for denominators prime to eleven are $11/R$ through rank five, [then $5/3,10/7,9/8$](TongWorld/TriEleven.lean) at ranks six through eight, then one.
 
-At $N=m=13$ the corresponding list is $13/R$ through rank six, [$12/7,3/2,11/9$](TongWorld/TriThirteen.lean) at ranks seven through nine, then one. The [odd-order argument](TongWorld/OddProfile.lean) reduces the three middle cases to [four finite tables](TongWorld/ThirteenTables.lean) with [verified coverage](TongWorld/ThirteenMarks.lean). At $N=16$, $m=2$ and $R=8$ the lower and upper numerators are still separated, at 14 and 16.
+At $N=m=13$ the corresponding list is $13/R$ through rank six, [$12/7,3/2,11/9$](TongWorld/TriThirteen.lean) at ranks seven through nine, then one. The [odd-order argument](TongWorld/OddProfile.lean) reduces the three middle cases to [four finite tables](TongWorld/ThirteenTables.lean) with [verified coverage](TongWorld/ThirteenMarks.lean).
+
+At $N=16$, $m=2$ and $R=8$, requiring an odd denominator changes the exponent from one to two. The [full classification](TongWorld/SixteenSplit.lean) gives the following exponents for any progression of odd denominators.
+
+| Rank budget | 1–8 | 9 | 10 | 11 | 12 | 13–15 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Exponent | $16/R$ | $5/3$ | $7/5$ | $14/11$ | $13/12$ | $1$ |
+
+The [two-parameter argument](paper/verified/RankBudgets.pdf#page=42) combines two shifts for each kernel, then interpolates between the two targets. For $N=p^a$, $p\mid m$, $p\nmid d$ and $k=N-R$, the [lower numerator](TongWorld/DuoGrowth.lean) reaches $\min(N,k+8)$ for $k\ge8$ and $\min(N,k+9)$ for $k\ge10$. The [order-sixteen proof](paper/verified/RankBudgets.pdf#page=56) also uses [five checked tables](TongWorld/SixteenSizes.lean) for the four intermediate ranks.
+
+The order of the first contraction matters. For $N=2k+b$, $R=k+b$, $k\ge11$ and $b\ge0$, an [integral tensor example](TongWorld/ShiftExample.lean) defeats every multiplier at the least order $b+2$. Raising the order by three succeeds on that same tensor. The [proof](paper/verified/RankBudgets.pdf#page=43) isolates a limitation of the method. The general formula for classes excluding multiples of $p$ remains open here, including $N=m=17$, $R=10$.
 
 For [seven cyclic labels](TongWorld/TriSeven.lean), classes excluding multiples of seven have exponents $3/2$ at rank four and $6/5$ at rank five. The proof [tests both summands](TongWorld/SevenDetect.lean) using the same [triangular minors](TongWorld/TriPattern.lean) as on eight labels.
 
@@ -352,7 +362,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,598 public theorems in 891 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 10,422 theorem declarations among 12,396 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,763 public theorems in 965 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 14,646 theorem declarations among 19,527 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

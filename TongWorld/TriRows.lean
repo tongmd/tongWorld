@@ -9,10 +9,10 @@ checked independently, keeping shifts below the square of the list length.
 namespace TongWorld.ArithmeticCuts.TriCut
 namespace Rows
 
-private def stripe (labels : List ℕ) (d a z : ℕ) :=
+def stripe (labels : List ℕ) (d a z : ℕ) :=
   labels.foldr (fun b v => (if b &&& a = a then z % 2^d else 0) ||| (v <<< d)) 0
 
-private def box (labels : List ℕ) (x a b c : ℕ) :=
+def box (labels : List ℕ) (x a b c : ℕ) :=
   if x &&& a = a then stripe labels labels.length b (stripe labels 1 c 1) else 0
 
 end Rows

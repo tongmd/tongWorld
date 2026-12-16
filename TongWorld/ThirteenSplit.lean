@@ -9,7 +9,7 @@ open Filter Topology
 variable {p n e R M r : ℕ} [NeZero n]
 
 omit [NeZero n] in
-private theorem no_fifteen (hp : p.Prime) (hn : n = p^e) (h : n = 15) : False := by
+theorem no_fifteen (hp : p.Prime) (hn : n = p^e) (h : n = 15) : False := by
   have aux (q : ℕ) (hq : q.Prime) (hd : q ∣ 15) : q = p :=
     (Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow (by rw [← hn,h]; exact hd))
   have := aux 3 Nat.prime_three (by decide)

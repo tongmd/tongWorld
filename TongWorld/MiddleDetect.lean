@@ -9,7 +9,7 @@ open Matrix TriCut
 
 variable {n R d : ℕ} [NeZero n] {K : Type*} [Field K]
 
-private theorem extend_test (B : Table n K) (f g : V n K) (i j : Slot n) :
+theorem extend_test (B : Table n K) (f g : V n K) (i j : Slot n) :
     RatFunc.C (testBlock B f g i j) =
     block (slice (paramTable B) (paramVec f)) (slice (paramTable B) (paramVec g))
       (slice (paramTable B) (Pi.single 0 1)) i j := by

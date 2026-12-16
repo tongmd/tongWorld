@@ -4,6 +4,7 @@
 This checks names and source modules. It does not compare mathematical prose
 with theorem statements or substitute for the Lean kernel.
 """
+from collections import Counter
 from pathlib import Path
 import json
 import re
@@ -11,7 +12,10 @@ import re
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / 'paper' / 'verified'
 INDEX = json.loads((ROOT / 'docs/theorem-inventory.json').read_text(encoding='utf-8'))
-THEOREMS = {(Path(row['source']).stem, row['name'].rsplit('.', 1)[-1]) for row in INDEX}
+THEOREM_COUNTS = Counter(
+    (Path(row['source']).stem, row['name'].rsplit('.', 1)[-1]) for row in INDEX
+)
+THEOREMS = set(THEOREM_COUNTS)
 
 
 def references(path):
@@ -34,11 +38,17 @@ def check(path):
     found = set(references(path))
     if not found:
         raise ValueError(f'No Lean references in {path}')
+    for key in sorted(found & THEOREMS):
+        if THEOREM_COUNTS[key] != 1:
+            raise ValueError(f'{path}: ambiguous theorem reference {".".join(key)}')
     definitions = found - THEOREMS
     for module, name in sorted(definitions):
         source = (ROOT / 'TongWorld' / f'{module}.lean').read_text(encoding='utf-8')
-        if not re.search(rf'^(?:noncomputable )?(?:def|abbrev|structure) {re.escape(name)}\b',
-                         source, re.MULTILINE):
+        matches = re.findall(rf'^(?:noncomputable )?(?:def|abbrev|structure) {re.escape(name)}\b',
+                             source, re.MULTILINE)
+        if len(matches) > 1:
+            raise ValueError(f'{path}: ambiguous definition reference {module}.{name}')
+        if not matches:
             raise ValueError(f'{path}: unknown public declaration {module}.{name}')
     print(f'{path.name}: {len(found & THEOREMS)} theorem references, {len(definitions)} definitions')
 

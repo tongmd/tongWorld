@@ -61,9 +61,11 @@ multiples of $p$. For $2\le R\le N/2$ and $3R\le N+5$ the exponent
 is $N/R$. Two independent kernel multipliers yield a Koszul minor
 over a rational function field. Bounded interpolation lifts it to
 an integer determinant. At $m=p$ we determine every progression
-through rank seven and at all ranks for $N\le13$. On eleven labels
-the exponents for denominators prime to eleven are $5/3,10/7,9/8$
-at ranks six, seven and eight. The proofs are formalized in Lean.
+through rank nine and at all ranks for $N\le16$. On sixteen labels
+at rank eight, odd denominators give exponent two and even
+denominators give exponent one. A family of integral tensors
+shows why the least available order can fail in the multiplier
+construction. The proofs are formalized in Lean.
 \end{abstract}
 
 \section{Main results}
@@ -430,7 +432,7 @@ Let $I=\Z/N\Z$, $N=p^a$, $m=p$ prime and $1\le R<N$. Put
 Then $D_{R,L,r}(\epsilon)^R\epsilon^{s(N,R)}$ is bounded above
 as $\epsilon\to0^+$ in every fixed class. If
 \[
- N\le13,\quad\text{or}\quad R\le7,\quad\text{or}\quad
+ N\le16,\quad\text{or}\quad R\le9,\quad\text{or}\quad
  3R\le N+5,\quad\text{or}\quad 4N\le5R+2,
 \]
 the exact exponent is
@@ -451,6 +453,9 @@ minimum is eventually divisible by $p$.
 \claim{ThirteenSplit.thirteen_split}
 \claim{ThirteenSplit.thirteen_gap_iff}
 \claim{ThirteenSplit.thirteen_forced}
+\claim{SixteenSplit.sixteen_split}
+\claim{SixteenSplit.sixteen_gap_iff}
+\claim{SixteenSplit.sixteen_forced}
 \claim{SplitLevel.split_level_upper}
 \claim{SplitLevel.split_classes}
 \claim{PencilSplit.pencil_split}
@@ -2112,7 +2117,9 @@ the second flattening proves \eqref{eq:axes}.
 \subsection{A square Koszul minor}
 
 We use the three-slice Koszul flattening, a form of Strassen's
-equations~\cite[Section~2.1]{landsberg}. Put $s=N-2$.
+equations~\cite[Section~2.1]{landsberg}. For the block matrix
+and the rank bound see also Krishna and Makam~\cite[Proposition~2.2]{krishnamakam}.
+Put $s=N-2$.
 For a tensor $B$ use slices $0,1,2$, retaining indices $0,\ldots,s$
 on the other two inputs and reversing the column order. Call the
 resulting matrices $W,P,Q$ respectively. Let $J$ be the matrix
@@ -2767,6 +2774,226 @@ comparison of minima finish Theorem~\ref{thm:fixedrank}.
 \claim{MiddleGrowth.middle_growth}
 \claim{MiddleGrowth.middle_gap}
 \claim{MiddleGrowth.middle_forced}
+
+\subsection{A second parameter for pairs of shifts}\label{sec:pairs}
+
+We retain the notation of Section~\ref{sec:separate}. Suppose
+$N=p^a$ and $p\mid m$. For $k=N-R$ the following two bounds
+hold for every feasible $d$ prime to $p$:
+\[
+ 1\le d^R(C\epsilon)^\ell,\qquad
+ \begin{array}{c|c}
+ \text{hypothesis}&\ell\\ \hline
+ k\ge8&\min(N,k+8)\\
+ k\ge10&\min(N,k+9).
+ \end{array}
+\]
+In particular the exponent for classes excluding multiples of $p$
+is $N/R$ when $R\le8$ and $k\ge8$, or $R=9$ and $k\ge10$.
+At $N=16,R=8$ this gives exponent two for every even $m$.
+\claim{DuoGrowth.pair_window_lower}
+\claim{DuoGrowth.pair_window_growth}
+
+Write $b=N-\ell$ and $u=\max(t-b,0)$. Let $h$ denote the
+gain, eight or nine, in the indicated row. We have $2R\le N+b$.
+For $u=0$ equation~\eqref{eq:target} is automatic, and for $u=1$
+the one-hole argument applies. Otherwise put $q_0=R-t$.
+Now $q_0+u=R-b\le h$. We allow $g_S$ in \eqref{eq:target}
+to depend linearly on an indeterminate $z$. Extend the kernels
+to $K(z)$, leaving $f$ defined over $K$.
+\claim{DuoOption.DuoCriterion}
+\claim{DuoDetect.duo_test}
+
+\paragraph{A graph on a suffix.}
+Take $0<r<s$ with $t+r,t+s$ leading in $X$, and choose
+$g_r,g_s\in X$ of those orders. Set $g_S=g_r+zg_s$.
+Choose a cut $c\le N-u$. Among positions $j\ge c$, mark every
+leading position of $S$ and every $j\ge N$. For each leading
+position $i$ of $S$ with $c\le i+r<N$, join $i+r$ to $i+s$.
+Propagate the marks in both directions along these edges.
+We claim that marking all of $[c,N)$ suffices for
+\eqref{eq:target}.
+\claim{DuoRule.SafePair}
+\claim{DuoReach.pair_reaches}
+
+Indeed, failure would give a functional $\psi$ over $K(z)$
+annihilating $S+g_SD$ and nonzero on $I_{N-u}$. Among
+$j\in[c,N)$ with $\psi_j\ne0$, let $P$ be the nonempty set
+maximizing
+\[
+ (s-r)\deg_\infty(\psi_j)+j,
+\]
+where $\deg_\infty$ is numerator degree minus denominator degree.
+No leading position of $S$ belongs to $P$. Otherwise, evaluation
+on a ground-field vector leading there gives a unique term of
+largest degree. For an edge starting at $i+r$, write a vector
+of $S$ leading at $i$ as $fv$. Then $g_rv$ leads at $i+r$
+and $g_sv$ leads at $i+s$ or vanishes when $i+s\ge N$.
+In
+\[
+ \psi(g_rv)+z\psi(g_sv)=0
+\]
+membership of just one endpoint in $P$ would again give a
+unique term of largest degree. Indeed the difference of the
+indices is $s-r$, exactly compensating the factor $z$, and all
+later terms of either vector have strictly smaller degree than
+that endpoint's contribution. Thus $P$ misses the initial marks
+and must miss every propagated mark. This proves the claim.
+
+\paragraph{Matching the shifts.}
+Use a window of width $w\le N-t$. Positions $0,\ldots,w-1$
+refer to the final $w$ target positions. A source shift $j$,
+with $1\le j<w$, refers to position $t+j$ in $X$. Each list
+has at most $q_0$ missing positions. A single shift succeeds
+when it carries target pivots to all holes in the suffix of
+length $u$. A pair succeeds by the graph test with the cut
+inside the window. If $w=N-t$, the tie rule can also certify
+one unavailable shift. When the target has its first pivot
+at $t$ and lacks the last pivot, the source must lack the
+last pivot as well. In this case reserve $w-1$ as a singleton.
+\claim{DuoGraph.single_ok}
+\claim{DuoGraph.pair_ok}
+
+For each possible target list we certify $q_0+1$ disjoint
+singletons or pairs. If no successful choice were available,
+each would cost a different missing position in the source,
+exceeding $q_0$. The table gives the widths used at suffix
+length $h-q_0$, which suffices for $u\le h-q_0$.
+\[
+\begin{array}{c|rrrrrrrr}
+ q_0&0&1&2&3&4&5&6&7\\ \hline
+ h=8&8&9&10&11&12&13&14/15&-\\
+ h=9&9&10&11&12&13&14&16&17/18
+\end{array}
+\]
+At a double entry use the smaller width if $N-t$ equals that
+width and the larger one otherwise. Only the smaller width of
+a double entry uses the tie rule. The conditional choice fits
+because $N-t=k+q_0$.
+\claim{DuoMatch.window_options}
+\claim{DuoCriteria.eight_criterion}
+\claim{DuoCriteria.nine_criterion}
+
+The Lean check scans possible target positions from high to low,
+branching on presence or absence and charging one unit of the
+budget for each absence. When the budget is exhausted all
+remaining positions are present. A branch may stop earlier
+when the recorded positions already suffice. In that case the
+test uses only known pivots, and the top position has already
+been inspected. At a leaf it checks the singleton and pair
+conditions, including disjointness, by operations on binary
+words. For a pair the word also gives a cut and a number of
+propagation steps. The words in \path{DuoWindows} and
+\path{DuoNinth} are checked by kernel reduction.
+\claim{DuoBits.scan}
+\claim{DuoScan.scan_sound}
+\claim{DuoWindows.window_14_2_6}
+\claim{DuoNinth.window_17_2_7}
+
+\paragraph{Two specializations.}
+Use the same parameter $z$ for the two targets. They may have
+different pairs of shifts. Interpolate their multipliers with
+a second indeterminate $x$ as in Section~\ref{sec:separate}.
+The rank argument there applies over $K(z)$ and gives a
+$2\ell$-minor nonzero over $K(z)(x)$. Each entry is affine
+separately in $x$ and $z$. Lift the four corner contractions
+at $\{0,1\}^2$ to integer contractions as before and interpolate
+them over $\Z[z,x]$. The determinant is nonzero and its
+degree in each variable is at most $2\ell$. First choose
+$x\in\{0,\ldots,2\ell\}$ so that it remains nonzero over
+$\Z[z]$, then choose $z$ in the same set. The integer minor
+has bounded contraction coefficients, so the volume argument
+gives the asserted inequality. At $N=16,R=8$ the minor has
+size $32$ and the specialization uses the grid
+$\{0,\ldots,32\}^2$.
+\claim{DuoRule.DuoParam}
+\claim{DuoSample.duo_sample}
+\claim{DuoBridge.duo_bridge}
+\claim{DuoLower.duo_lower}
+
+\subsection{When the least order fails}\label{sec:least}
+
+The choice of the first vector $f$ matters even when the three
+kernels come from the same sum of products. Fix
+\[
+ k\ge11,\quad b\ge0,\quad N=2k+b,\quad R=k+b,\qquad
+ t=b+2,\quad l=k-4 .
+\]
+Over any field there is a tensor obtained from an integral sum
+of $R$ products with all three mode ranks $R$ for which the
+following happens. The unique kernel of least order has order
+$t$. No $f$ of that order in this kernel and no second vector
+$g$ in it solve \eqref{eq:target} for either of the other
+kernels, even though $u=t-b=2$. With first order $t+3$ the
+same two targets can both be reached for $u=5$. This separates
+two choices of contractions for the same desired numerator
+$N-b$. It leaves the denominator bound itself untouched.
+\claim{ShiftExample.Stalled}
+\claim{ShiftExample.stalled_tensor}
+
+Use the same target $S$ twice. Take coordinate subspaces $X,S$
+spanned by the monomials with the following exponents:
+\[
+\begin{aligned}
+ X&:\quad [t,t+3]\ \cup\ [t+l+6,N-1],\\
+ S&:\quad \{t+1,t+3\}\ \cup\ [t+l,N-5].
+\end{aligned}
+\]
+Each has dimension $l+4=k$. To realize the three kernels
+$X,S,S$, enumerate their three complementary index sets by
+$1,\ldots,R$. For each index in this enumeration, take the
+product of the corresponding three coordinate vectors and sum
+the $R$ products. Each flattening has $R$ different nonzero
+coordinate rows, so the null spaces are exactly as specified.
+\claim{ShiftLimitBase.source_rank}
+\claim{ShiftLimitBase.target_rank}
+\claim{ShiftRealize.realize_coords_cp}
+
+Suppose $f,g\in X$ with $f=T^tF$ and $F$ a unit. Write
+$g=f(q+c)$ with $c$ constant and $q\in I_1$. Both $F$ and
+$G=Fq$ vanish in degrees $4,\ldots,l+5$. Reaching both highest
+positions would give $x,y\in S$ with
+\[
+ qx-T^{N-1}\in S,\qquad qy-T^{N-2}\in S.
+\]
+For any $v$ put $P_v=v_{t+1}+v_{t+3}T^2$. If $q\in I_{l+6}$,
+then $qv=P_vqT^{t+1}$ for $v\in S$ because $N=t+2l+6$.
+Consequently $P_x qy=P_y qx$. Comparing degrees $N-2$ and
+$N-1$ gives $x_{t+1}=y_{t+1}=0$. Then $qx,qy$ would be
+proportional, contrary to the displayed conditions. Otherwise
+$q$ has order between one and three by the gap in $G$.
+\claim{ShiftLimitRatio.ratio}
+\claim{ShiftLimitRatio.high_fails}
+
+In this second case, if $v\in S$, $qv\in S+I_{N-2}$ and
+$v_{t+1}=0$, then $v\in I_{t+l}$. Indeed an initial term at
+$t+3$ would place the initial term of $qv$ in the gap
+$[t+4,t+6]$. We must have $x_{t+1}\ne0$. Otherwise both $x$
+and $qx-T^{N-1}$ belong to $S\cap I_{t+l}$. The product of
+either vector with $F$ or $G$ vanishes at $N-1$ by the gap
+in its multiplier. This contradicts $Fqx=Gx$ since $F$ is
+a unit.
+\claim{ShiftLimitLow.first_nonzero}
+
+Set $z=x_{t+1}y-y_{t+1}x$, so $z\in I_{t+l}$. Comparing
+the low coefficients of $Fqx=Gx$ gives
+$FP_{qx}-GP_x\in I_{l-1}$. The coefficient gap extends this
+to $I_{l+6}$, since $l-1\ge6$ and the two low polynomials
+have degree at most two. Multiply by $z$ and cancel $F$ to
+get $P_{qx}z=P_xqz$. At degree $N-2$ the left side vanishes
+and the right side equals $x_{t+1}^2$, a contradiction.
+\claim{ShiftLimitRows.syzygy}
+\claim{ShiftLimitLow.low_cancels}
+\claim{ShiftLimitLow.not_reaches}
+\claim{ShiftLimit.not_duo}
+
+Finally take $f=T^{t+3}$ and $g=T^{t+l+6}+T^{N-4}$.
+Position $N-5$ already belongs to $S$. The multiplier $1$
+in $D$ supplies position $N-4$ modulo $S$, and
+$T^{l-3},T^{l-2},T^{l-1}\in D$ supply the last three
+positions. This proves the stated recovery.
+\claim{ShiftRecovery.higher_reaches}
+\claim{ShiftRecovery.recovery_tail}
 
 \section{Two different coefficient lengths}\label{sec:signedsplit}
 
@@ -3540,6 +3767,141 @@ This second verification is the one carried out in Lean.
 \claim{ThirteenMarks.quints_coverage}
 \claim{ThirteenMarks.quints_low_detect}
 
+\section{Even order and the sixteen-cycle}\label{sec:sixteen}
+
+At $N=16$ and $m=2$, every fixed class excluding even
+integers has the exponents in the following table.
+\[
+\begin{array}{c|cccccc}
+ R&1\text{--}8&9&10&11&12&13\text{--}15\\ \hline
+ \alpha_{R,L,r}&16/R&15/9&14/10&14/11&13/12&1 .
+\end{array}
+\]
+Section~\ref{sec:pairs} gives the first eight entries.
+The signed split supplies the upper bounds in the next four
+cases. Spacing and the same construction agree from rank
+thirteen. We prove the intermediate lower bounds for all even
+$m$ and all feasible odd $d$.
+\claim{SixteenSplit.sixteen_middle_classes}
+\claim{SixteenSplit.sixteen_all_classes}
+
+\paragraph{The midpoint.}
+Suppose $N=2c$ and $A+B=H_{N-1}$. As in
+Section~\ref{sec:thirteen}, to establish a lower numerator $s$
+for rank at most $a$, we can restrict attention to mode ranks
+at most $a$ on $A$ and at most $s-1$ on $B$. If
+$a+s-1<N+c$, the two kernels at any mode have dimensions
+summing to at least $c+1$. Since their intersection is zero,
+at least one has a pivot in $[0,c)$. Pivots of opposite sides
+in distinct modes have sum at least $N$. Thus one side has a
+pivot below $c$ in all three modes.
+\claim{EvenProfile.split_low}
+\claim{EvenProfile.even_strict_profile}
+\claim{EvenGrowth.even_strict_lower}
+
+When $a+s-1=N+c$, we can still find a pivot at most $c$
+on some side of each mode. If any pivot is below $c$, its side
+has a pivot at most $c$ in every mode by the same cross-mode
+inequality. Otherwise all pivots lie in $[c,N)$. At each mode
+at least one side has pivot $c$, and at least one side lacks
+pivot $N-1$ by trivial intersection. Choose a side with pivot
+$c$ in at least two modes. If it has this pivot in all three,
+the ordinary test through $c$ applies. If some mode lacks the
+last pivot, use the first extra test below. In the remaining
+case the opposite side has pivot $c$ somewhere and misses the
+last pivot everywhere, so the second extra test applies.
+\claim{EvenProfile.HighShape}
+\claim{EvenProfile.even_profile}
+\claim{EvenGrowth.even_lower}
+
+\paragraph{Checking the minors.}
+Use $(a,s)=(9,15),(11,14),(12,13)$. In each pair, $16-a$
+pivots on $A$ in each mode give a minor of size $2s$ on $B$,
+or $17-s$ pivots on $B$ give a minor of size $2(a+1)$
+on $A$. The latter contradicts the rank budget, and the former
+gives the volume inequality. At rank ten the test allowing eleven
+terms already gives the required power $14$.
+\claim{KeySixteen.sixteen_nine_lower}
+\claim{KeySixteen.sixteen_eleven_lower}
+\claim{KeySixteen.sixteen_twelve_lower}
+
+The five tables use the following parameters. The cutoff bounds
+the least pivot in each mode for the ordinary test. The
+last two columns count the labels in this test and the
+triangular minors in the entire table.
+\[
+\begin{array}{c|rrrrr}
+ \text{table}&\text{pivots}&\text{minor size}&\text{cutoff}
+ &\text{labels}&\text{records}\\ \hline
+ 210&2&20&7&15&15\\
+ 312&3&24&8&75&1363\\
+ 413&4&26&8&106&2469\\
+ 514&5&28&8&223&3476\\
+ 715&7&30&7&221&1981
+\end{array}
+\]
+Table $413$ serves both directions. Each record gives three
+masks, three slice indices and the paired row and column
+indices of a triangular minor as in Section~\ref{sec:thirteen}.
+For order sixteen each index fits in one hexadecimal digit.
+Reading from the end of the diagonal, the checker keeps one
+mask of later columns per block. At the current row it verifies
+the diagonal condition and all three off-diagonal block
+conditions against these masks. This proves the triangular
+conditions for every pair of positions.
+\claim{SixteenSizes.sixteen_bank_sizes}
+\claim{FastHex.valid}
+
+For the ordinary test the checker numbers subsets by their
+binary codes and stores one bit for each subset. It marks
+every superset of each label. Comparing this array with the
+one for sets of the required cardinality or larger meeting the
+cutoff proves that some label is available. Each required
+triple of masks then covers a product of three lists of labels.
+For each fixed first label, the checker verifies coverage
+of the full array of remaining pairs, allowing cyclic rotations.
+\claim{LowMasks.select}
+\claim{SixteenMarks.two_marks}
+\claim{SixteenMarks.three_marks}
+\claim{SixteenMarks.four_marks}
+\claim{SixteenMarks.five_marks}
+\claim{SixteenMarks.seven_marks}
+\claim{QuickRows.fast_eq}
+\claim{SixteenBank210.bank_coverage}
+\claim{SixteenBank312.bank_coverage}
+\claim{SixteenBank413.bank_coverage}
+\claim{SixteenBank514.bank_coverage}
+\claim{SixteenBank715.bank_coverage}
+\claim{KeySixteen.two_low}
+\claim{KeySixteen.three_low}
+\claim{KeySixteen.four_low}
+\claim{KeySixteen.five_low}
+\claim{KeySixteen.seven_low}
+
+For the two extra tests take the first required number of
+pivots in each mode. This retains position eight whenever present
+and preserves absence of position fifteen. Write $U$ for all
+subsets of the specified size in $[8,16)$, $E$ for those
+containing eight and $F$ for those omitting fifteen.
+The four arrays checked up to cyclic rotation are
+\[
+ (E\cap F)\times E\times U,\quad E\times(E\cap F)\times U,
+ \quad E\times E\times F,\quad (E\cap F)\times F\times F .
+\]
+The first three place the missing top pivot in each possible
+mode relative to two consecutive middle pivots. The last treats
+one middle pivot and three missing top pivots. Together with the
+ordinary tests these cover the alternatives above.
+\claim{EvenDetect.high_marks}
+\claim{EvenDetect.high_detect_of_bank}
+\claim{SixteenHigh312.high₁}
+\claim{SixteenHigh413.high₂}
+\claim{SixteenHigh514.high₃}
+\claim{SixteenHigh514.high₄}
+\claim{KeySixteen.three_high}
+\claim{KeySixteen.four_high}
+\claim{KeySixteen.five_high}
+
 \section{A common formula and the seven-cycle}\label{sec:unitseven}
 
 For $I=\Z/N\Z$, $N=p^a$ and $m=p$, put
@@ -3643,13 +4005,20 @@ where $s(N,R)=N$. For $4N\le5R+2$ the spacing bound matches
 $s(N,R)=R$. The first three ranks follow from
 Theorem~\ref{thm:signedsplit}. A prime power $N>13$
 satisfies $N\ge16$, so every rank from four to seven satisfies
-the hypotheses of Theorem~\ref{thm:fixedrank}. For $N\le13$ the remaining
+the hypotheses of Theorem~\ref{thm:fixedrank}. At rank eight
+Section~\ref{sec:pairs} applies for $N\ge16$. At rank nine,
+$N=16$ is covered in Section~\ref{sec:sixteen}. For $N=17$,
+the first row of Section~\ref{sec:pairs} gives numerator $16$,
+equal to $s(17,9)$. For $N\ge19$ its second row gives $N$.
+The intervening integer $18$ is not a prime power.
+For $N\le13$ the remaining
 cases follow from the seven-cycle argument above,
 Theorem~\ref{thm:eight} and Sections~\ref{sec:ninemiddle},
 \ref{sec:elevenmiddle} and~\ref{sec:thirteen}.
 \claim{SplitLevel.split_classes}
 \claim{PencilSplit.pencil_split}
 \claim{ExtendedSplit.extended_split}
+\claim{DuoGrowth.pair_window_split}
 
 For a class with numerator $s$, the two-sided estimates show that
 the $R$-th power of its ratio to the unrestricted minimum is
@@ -4334,14 +4703,12 @@ general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
 Theorems~\ref{thm:classes} to~\ref{thm:eight} concern
 prescribed denominators. On cyclic groups of order $N=p^a$ with $m=p$ we have a complete
-classification through rank seven and at all ranks for $N\le13$.
-For example at $N=16,m=2,R=8$ in a class of odd denominators,
-Section~\ref{sec:separate} and Corollary~\ref{cor:rounded} give
-\[
- c\epsilon^{-14}\le D_{8,L,r}(\epsilon)^8\le C\epsilon^{-16}
- \qquad(0<\epsilon\le1)
-\]
-with $c,C>0$. The exact exponent in this case remains open here.
+classification through rank nine and at all ranks for $N\le16$.
+At $N=16,m=2,R=8$ a fixed class of odd denominators has
+exponent two, compared with one for the unrestricted minimum.
+For $N=17,m=17,R=10$ in a class excluding multiples of $17$,
+the general lower and upper numerators here are $13$ and $16$.
+We do not determine the exponent in this case.
 The conditions for attaining the free exponent
 in Theorem~\ref{thm:seeds} are sufficient. We do not know a
 general test for progressions at higher prime powers.
@@ -4363,6 +4730,9 @@ Prescribing valuations & \path{SeedPerturb}, \path{SeedClass}, \path{SeedPrime}\
 Fixed rank & \path{AxesField}, \path{AxesVolume}, \path{AxesClasses}\\
 Linear period bound & \path{PencilPair}, \path{PencilDetect}, \path{PencilClasses}\\
 Separate multipliers & \path{MiddleChoice}, \path{MiddleMatrix}, \path{ParamLower}\\
+Pairs of shifts & \path{DuoReach}, \path{DuoCriteria}, \path{DuoGrowth}\\
+Least order & \path{ShiftLimitLow}, \path{ShiftRecovery}, \path{ShiftExample}\\
+Sixteen labels & \path{EvenGrowth}, \path{KeySixteen}, \path{SixteenSplit}\\
 Eleven labels & \path{TriEleven}, \path{ElevenFive}, \path{ExtendedSplit}\\
 Two reversed inputs & \path{AxisBudget}, \path{AxisMaps}, \path{AxisIff}\\
 Nine labels & \path{FourLarge}, \path{TriNine}, \path{PencilSplit}\\
@@ -4419,6 +4789,10 @@ Chapter~4, Sections~1 and 2.
 Masoud Gharahi and Vladimir Lysikov. Persistent tensors and multiqudit
 entanglement transformation.
 \href{https://arxiv.org/pdf/2211.00652\#page=12}{arXiv 2211.00652}, Theorem~6.
+\bibitem{krishnamakam}
+Siddharth Krishna and Visu Makam.
+\href{https://arxiv.org/pdf/1801.00496\#page=3}{On the tensor rank of $3\times3$ permanent and determinant}.
+arXiv:1801.00496 (2018).
 \bibitem{landsberg}
 Joseph M. Landsberg and Giorgio Ottaviani.
 \href{https://theoryofcomputing.org/articles/v011a011/v011a011.pdf\#page=4}{New lower bounds for the border rank of matrix multiplication}.

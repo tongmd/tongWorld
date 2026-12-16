@@ -3785,6 +3785,176 @@
     "line": 69
   },
   {
+    "name": "TongWorld.ArithmeticCuts.Pencil.duo_bridge",
+    "source": "TongWorld/DuoBridge.lean",
+    "line": 112
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.eight_criterion",
+    "source": "TongWorld/DuoCriteria.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.nine_criterion",
+    "source": "TongWorld/DuoCriteria.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.duo_test",
+    "source": "TongWorld/DuoDetect.lean",
+    "line": 152
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.single_ok",
+    "source": "TongWorld/DuoGraph.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.pair_ok",
+    "source": "TongWorld/DuoGraph.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.pair_window_lower",
+    "source": "TongWorld/DuoGrowth.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.pair_window_growth",
+    "source": "TongWorld/DuoGrowth.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.pair_window_split",
+    "source": "TongWorld/DuoGrowth.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.pair_window_gap_iff",
+    "source": "TongWorld/DuoGrowth.lean",
+    "line": 61
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.pair_window_forced",
+    "source": "TongWorld/DuoGrowth.lean",
+    "line": 73
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.duo_lower",
+    "source": "TongWorld/DuoLower.lean",
+    "line": 79
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_options",
+    "source": "TongWorld/DuoMatch.lean",
+    "line": 61
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_9_9_0",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 29
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_10_8_1",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_11_7_2",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_12_6_3",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_13_5_4",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 61
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_14_4_5",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 75
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_16_3_6",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 101
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_17_2_7",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 163
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_18_2_7",
+    "source": "TongWorld/DuoNinth.lean",
+    "line": 243
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.lift_prod",
+    "source": "TongWorld/DuoReach.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.pair_reaches",
+    "source": "TongWorld/DuoReach.lean",
+    "line": 161
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.duo_sample",
+    "source": "TongWorld/DuoSample.lean",
+    "line": 59
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.scan_sound",
+    "source": "TongWorld/DuoScan.lean",
+    "line": 73
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_8_8_0",
+    "source": "TongWorld/DuoWindows.lean",
+    "line": 17
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_9_7_1",
+    "source": "TongWorld/DuoWindows.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_10_6_2",
+    "source": "TongWorld/DuoWindows.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_11_5_3",
+    "source": "TongWorld/DuoWindows.lean",
+    "line": 26
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_12_4_4",
+    "source": "TongWorld/DuoWindows.lean",
+    "line": 29
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_13_3_5",
+    "source": "TongWorld/DuoWindows.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_14_2_6",
+    "source": "TongWorld/DuoWindows.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.Duo.window_15_2_6",
+    "source": "TongWorld/DuoWindows.lean",
+    "line": 38
+  },
+  {
     "name": "TongWorld.eikonal_hessian_characteristic",
     "source": "TongWorld/EikonalRays.lean",
     "line": 60
@@ -4210,6 +4380,61 @@
     "line": 40
   },
   {
+    "name": "TongWorld.ArithmeticCuts.TriCut.high_marks",
+    "source": "TongWorld/EvenDetect.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.high_detect_of_bank",
+    "source": "TongWorld/EvenDetect.lean",
+    "line": 74
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.even_strict_lower",
+    "source": "TongWorld/EvenGrowth.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.even_lower",
+    "source": "TongWorld/EvenGrowth.lean",
+    "line": 46
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q312.pick",
+    "source": "TongWorld/EvenLabels.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q413.pick",
+    "source": "TongWorld/EvenLabels.lean",
+    "line": 50
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q514.pick",
+    "source": "TongWorld/EvenLabels.lean",
+    "line": 81
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.split_low",
+    "source": "TongWorld/EvenProfile.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.even_strict_profile",
+    "source": "TongWorld/EvenProfile.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.even_profile",
+    "source": "TongWorld/EvenProfile.lean",
+    "line": 166
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.rect_row_dispatch",
+    "source": "TongWorld/EvenRows.lean",
+    "line": 103
+  },
+  {
     "name": "TongWorld.TemporalSelection.tournament_triangle_count_score_formula",
     "source": "TongWorld/ExactCriticalWindow.lean",
     "line": 147
@@ -4438,6 +4663,61 @@
     "name": "TongWorld.ArithmeticCuts.splice_family_energy",
     "source": "TongWorld/FamilyEnergy.lean",
     "line": 11
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Packed.valid",
+    "source": "TongWorld/FastHex.lean",
+    "line": 124
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank210.checked",
+    "source": "TongWorld/FastHexBank210.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank312.checked",
+    "source": "TongWorld/FastHexBank312.lean",
+    "line": 1610
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank413.checked",
+    "source": "TongWorld/FastHexBank413.lean",
+    "line": 9
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank413A.checked",
+    "source": "TongWorld/FastHexBank413A.lean",
+    "line": 1470
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank413B.checked",
+    "source": "TongWorld/FastHexBank413B.lean",
+    "line": 1443
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank514.checked",
+    "source": "TongWorld/FastHexBank514.lean",
+    "line": 10
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank514A.checked",
+    "source": "TongWorld/FastHexBank514A.lean",
+    "line": 1470
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank514B.checked",
+    "source": "TongWorld/FastHexBank514B.lean",
+    "line": 1470
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank514C.checked",
+    "source": "TongWorld/FastHexBank514C.lean",
+    "line": 1161
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.HexCert.Bank715.checked",
+    "source": "TongWorld/FastHexBank715.lean",
+    "line": 2333
   },
   {
     "name": "TongWorld.ArithmeticCuts.feasible_slices",
@@ -6410,6 +6690,61 @@
     "line": 60
   },
   {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.two_low",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.three_low",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.four_low",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.five_low",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.seven_low",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.three_high",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 39
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.four_high",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 43
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.five_high",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.sixteen_nine_lower",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 57
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.sixteen_eleven_lower",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 64
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.sixteen_twelve_lower",
+    "source": "TongWorld/KeySixteen.lean",
+    "line": 72
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.klein_card",
     "source": "TongWorld/KleinCharacters.lean",
     "line": 8
@@ -7120,6 +7455,11 @@
     "line": 171
   },
   {
+    "name": "TongWorld.ArithmeticCuts.TriCut.MaskArray.select",
+    "source": "TongWorld/LowMasks.lean",
+    "line": 91
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.no_mixed_order",
     "source": "TongWorld/LowUnit.lean",
     "line": 12
@@ -7650,6 +7990,11 @@
     "line": 40
   },
   {
+    "name": "TongWorld.ArithmeticCuts.Pencil.extend_test",
+    "source": "TongWorld/MiddleDetect.lean",
+    "line": 12
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.Pencil.choice_param",
     "source": "TongWorld/MiddleDetect.lean",
     "line": 24
@@ -7725,6 +8070,11 @@
     "line": 47
   },
   {
+    "name": "TongWorld.ArithmeticCuts.Pencil.single_missing",
+    "source": "TongWorld/MiddleShift.lean",
+    "line": 10
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.Pencil.shift_reaches_extended",
     "source": "TongWorld/MiddleShift.lean",
     "line": 120
@@ -7778,6 +8128,16 @@
     "name": "TongWorld.ArithmeticCuts.Pencil.tail_of_pivots",
     "source": "TongWorld/MiddleStep.lean",
     "line": 12
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.reach_pivots",
+    "source": "TongWorld/MiddleStep.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.shifted_pivot",
+    "source": "TongWorld/MiddleStep.lean",
+    "line": 41
   },
   {
     "name": "TongWorld.ArithmeticCuts.Pencil.reaches_of_shift",
@@ -11965,6 +12325,61 @@
     "line": 449
   },
   {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.gather_eq",
+    "source": "TongWorld/QuickChunk.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.join",
+    "source": "TongWorld/QuickChunk.lean",
+    "line": 29
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.finish",
+    "source": "TongWorld/QuickChunk.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.QuickRect.join",
+    "source": "TongWorld/QuickRect.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.QuickRect.finish",
+    "source": "TongWorld/QuickRect.lean",
+    "line": 73
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.stripe_factor",
+    "source": "TongWorld/QuickRows.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.fast_eq",
+    "source": "TongWorld/QuickRows.lean",
+    "line": 52
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.cert",
+    "source": "TongWorld/QuickRows.lean",
+    "line": 60
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.enlarge",
+    "source": "TongWorld/QuickSubset.lean",
+    "line": 56
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.low_prefix",
+    "source": "TongWorld/QuickSubset.lean",
+    "line": 72
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Quick.high_filter",
+    "source": "TongWorld/QuickSubset.lean",
+    "line": 79
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.radial_size",
     "source": "TongWorld/RadialCycle.lean",
     "line": 48
@@ -14105,6 +14520,221 @@
     "line": 110
   },
   {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.stalled_tensor",
+    "source": "TongWorld/ShiftExample.lean",
+    "line": 69
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.source_mono",
+    "source": "TongWorld/ShiftLimit.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.target_tail",
+    "source": "TongWorld/ShiftLimit.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.target_strict",
+    "source": "TongWorld/ShiftLimit.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.prefer",
+    "source": "TongWorld/ShiftLimit.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.no_options",
+    "source": "TongWorld/ShiftLimit.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.not_duo",
+    "source": "TongWorld/ShiftLimit.lean",
+    "line": 66
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.mono_order",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.coeff_mono",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.mono_zero",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.prod_assoc",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 50
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.inj_unit",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.kill",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 59
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.tails",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 62
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.coord_rank",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 72
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.source_rank",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 99
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.target_rank",
+    "source": "TongWorld/ShiftLimitBase.lean",
+    "line": 116
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.row_order",
+    "source": "TongWorld/ShiftLimitLow.lean",
+    "line": 11
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.no_first",
+    "source": "TongWorld/ShiftLimitLow.lean",
+    "line": 17
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.first_nonzero",
+    "source": "TongWorld/ShiftLimitLow.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.low_cancels",
+    "source": "TongWorld/ShiftLimitLow.lean",
+    "line": 49
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.low_fails",
+    "source": "TongWorld/ShiftLimitLow.lean",
+    "line": 62
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.not_reaches",
+    "source": "TongWorld/ShiftLimitLow.lean",
+    "line": 91
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.Hits.top",
+    "source": "TongWorld/ShiftLimitRatio.lean",
+    "line": 14
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.Hits.out",
+    "source": "TongWorld/ShiftLimitRatio.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.sparse_of_strip",
+    "source": "TongWorld/ShiftLimitRatio.lean",
+    "line": 29
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.source_tail",
+    "source": "TongWorld/ShiftLimitRatio.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.ratio",
+    "source": "TongWorld/ShiftLimitRatio.lean",
+    "line": 44
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.high_fails",
+    "source": "TongWorld/ShiftLimitRatio.lean",
+    "line": 82
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.atN_fin",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 13
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.atN_add",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 15
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.atN_sub",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.atN_smul",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 25
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.atN_zero",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 30
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.atN_mono",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 34
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.atN_shift",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 37
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.target_row",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 47
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.top_target",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 51
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.low_apply",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.low_tail",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.sparse_shift",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 91
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.syzygy",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 100
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.sparse_top",
+    "source": "TongWorld/ShiftLimitRows.lean",
+    "line": 117
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.shift_pencil",
     "source": "TongWorld/ShiftPencil.lean",
     "line": 25
@@ -14113,6 +14743,31 @@
     "name": "TongWorld.ArithmeticCuts.slice_recurrence",
     "source": "TongWorld/ShiftPencil.lean",
     "line": 55
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.realize_coords_cp",
+    "source": "TongWorld/ShiftRealize.lean",
+    "line": 93
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.realize_coords",
+    "source": "TongWorld/ShiftRealize.lean",
+    "line": 112
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.higher_reaches",
+    "source": "TongWorld/ShiftRecovery.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.recovery_tail",
+    "source": "TongWorld/ShiftRecovery.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.Pencil.ShiftLimit.recovery",
+    "source": "TongWorld/ShiftRecovery.lean",
+    "line": 74
   },
   {
     "name": "TongWorld.ArithmeticCuts.shift_roots",
@@ -14288,6 +14943,171 @@
     "name": "TongWorld.ArithmeticCuts.singular_pencil",
     "source": "TongWorld/SingularPencil.lean",
     "line": 30
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q210.bank_coverage",
+    "source": "TongWorld/SixteenBank210.lean",
+    "line": 8
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q312.bank_coverage",
+    "source": "TongWorld/SixteenBank312.lean",
+    "line": 9
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q413.bank_coverage",
+    "source": "TongWorld/SixteenBank413.lean",
+    "line": 9
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q514.bank_coverage",
+    "source": "TongWorld/SixteenBank514.lean",
+    "line": 9
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q715.bank_coverage",
+    "source": "TongWorld/SixteenBank715.lean",
+    "line": 8
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q210.coverage",
+    "source": "TongWorld/SixteenCover210.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q312.coverage",
+    "source": "TongWorld/SixteenCover312.lean",
+    "line": 122
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q413.coverage",
+    "source": "TongWorld/SixteenCover413.lean",
+    "line": 167
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q514.coverage",
+    "source": "TongWorld/SixteenCover514.lean",
+    "line": 344
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q715.coverage",
+    "source": "TongWorld/SixteenCover715.lean",
+    "line": 341
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q312.high₁",
+    "source": "TongWorld/SixteenHigh312.lean",
+    "line": 874
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q312.high₂",
+    "source": "TongWorld/SixteenHigh312.lean",
+    "line": 1741
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q312.high₃",
+    "source": "TongWorld/SixteenHigh312.lean",
+    "line": 2608
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q312.high₄",
+    "source": "TongWorld/SixteenHigh312.lean",
+    "line": 3472
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q413.high₁",
+    "source": "TongWorld/SixteenHigh413.lean",
+    "line": 981
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q413.high₂",
+    "source": "TongWorld/SixteenHigh413.lean",
+    "line": 1958
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q413.high₃",
+    "source": "TongWorld/SixteenHigh413.lean",
+    "line": 2935
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q413.high₄",
+    "source": "TongWorld/SixteenHigh413.lean",
+    "line": 3906
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q514.high₁",
+    "source": "TongWorld/SixteenHigh514.lean",
+    "line": 546
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q514.high₂",
+    "source": "TongWorld/SixteenHigh514.lean",
+    "line": 1091
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q514.high₃",
+    "source": "TongWorld/SixteenHigh514.lean",
+    "line": 1636
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Q514.high₄",
+    "source": "TongWorld/SixteenHigh514.lean",
+    "line": 2172
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.two_marks",
+    "source": "TongWorld/SixteenMarks.lean",
+    "line": 16
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.three_marks",
+    "source": "TongWorld/SixteenMarks.lean",
+    "line": 19
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.four_marks",
+    "source": "TongWorld/SixteenMarks.lean",
+    "line": 22
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.five_marks",
+    "source": "TongWorld/SixteenMarks.lean",
+    "line": 25
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.Sixteen.seven_marks",
+    "source": "TongWorld/SixteenMarks.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.TriCut.sixteen_bank_sizes",
+    "source": "TongWorld/SixteenSizes.lean",
+    "line": 15
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.sixteen_middle_classes",
+    "source": "TongWorld/SixteenSplit.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.sixteen_split",
+    "source": "TongWorld/SixteenSplit.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.sixteen_all_classes",
+    "source": "TongWorld/SixteenSplit.lean",
+    "line": 52
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.sixteen_gap_iff",
+    "source": "TongWorld/SixteenSplit.lean",
+    "line": 56
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.sixteen_forced",
+    "source": "TongWorld/SixteenSplit.lean",
+    "line": 68
   },
   {
     "name": "TongWorld.ArithmeticCuts.SliceGrid.compressed_commute",
@@ -16063,6 +16883,11 @@
     "name": "TongWorld.ArithmeticCuts.TriCut.ThirteenQuints.quints_low_detect",
     "source": "TongWorld/ThirteenMarks.lean",
     "line": 177
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.no_fifteen",
+    "source": "TongWorld/ThirteenSplit.lean",
+    "line": 12
   },
   {
     "name": "TongWorld.ArithmeticCuts.thirteen_split",

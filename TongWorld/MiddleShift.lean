@@ -7,7 +7,7 @@ open TriCut Module Finset
 
 variable {n R t u : ℕ} {K : Type*} [Field K] {S X : Submodule K (V n K)} {f : V n K}
 
-private theorem single_missing (hn : R+(R-t)+u ≤ n) (ht : t ≤ R)
+theorem single_missing (hn : R+(R-t)+u ≤ n) (ht : t ≤ R)
     (hf : AtOrder f t) (hs : S ≤ tail n K t)
     (ha : (topMissing X (n-t)).card ≤ R-t) (hb : (topMissing S (n-t)).card ≤ R-t)
     (hone : (topMissing S u).card ≤ 1) :

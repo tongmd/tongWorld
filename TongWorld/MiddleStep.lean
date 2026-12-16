@@ -31,14 +31,14 @@ theorem tail_of_pivots {j : ℕ} (hj : j ≤ n) :
     have hsub := ih (fun k hk => h k (by omega)) ht
     simpa only [sub_add_cancel] using S.add_mem hsub (S.smul_mem (x i / y i) hy)
 
-private theorem reach_pivots (h : ∀ i : Fin n, n-u ≤ i.val →
+theorem reach_pivots (h : ∀ i : Fin n, n-u ≤ i.val →
     Pivot (S ⊔ (S.comap (prod f)).map (prod g)) i) : Reaches S f g u := by
   intro z hz
   obtain ⟨x,hx,y,hy,he⟩ := Submodule.mem_sup.mp (tail_of_pivots (Nat.sub_le n u) h hz)
   obtain ⟨v,hv,rfl⟩ := Submodule.mem_map.mp hy
   exact ⟨v,hv,by rwa [← he,add_sub_cancel_right]⟩
 
-private theorem shifted_pivot {a b j : Fin n} (hf : AtOrder f t) (hg : AtOrder g b.val)
+theorem shifted_pivot {a b j : Fin n} (hf : AtOrder f t) (hg : AtOrder g b.val)
     (hs : S ≤ tail n K t) (ha : Pivot S a) (he : a.val + b.val = j.val + t) :
     Pivot (S ⊔ (S.comap (prod f)).map (prod g)) j := by
   obtain ⟨y,hy,ho⟩ := pivot_order.mp ha
