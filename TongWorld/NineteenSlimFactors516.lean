@@ -1,0 +1,90 @@
+import TongWorld.QuickStride
+import TongWorld.PackedRect
+import TongWorld.NineteenLabels
+
+/-! # Masks for the slim cases with 5 pivots -/
+
+set_option Elab.async false
+set_option maxRecDepth 160000
+set_option maxHeartbeats 190000000
+
+namespace TongWorld.ArithmeticCuts.TriCut.Nineteen.Q516.Slim
+open Quick Quick.Grouped
+
+private theorem nonempty : 0 < slim.length := by decide +kernel
+
+def a0 : Factor slim := strided nonempty 0 0x3ffffffffffffffff (by decide +kernel)
+def a512 : Factor slim := strided nonempty 512 0xb7796ef2dde5bbdf (by decide +kernel)
+def a1024 : Factor slim := strided nonempty 1024 0x15bbab7756eeaddef (by decide +kernel)
+def a1536 : Factor slim := strided nonempty 1536 0x133826704ce099cf (by decide +kernel)
+def a2048 : Factor slim := strided nonempty 2048 0x26ddcdbb9b7736ef7 (by decide +kernel)
+def a2560 : Factor slim := strided nonempty 2560 0x25584ab095612ad7 (by decide +kernel)
+def a3584 : Factor slim := strided nonempty 3584 0x1180230046008c7 (by decide +kernel)
+def a4096 : Factor slim := strided nonempty 4096 0x38eef1dde3bbc777b (by decide +kernel)
+def a4608 : Factor slim := strided nonempty 4608 0x86690cd219a4335b (by decide +kernel)
+def a5632 : Factor slim := strided nonempty 5632 0x228045008a0114b (by decide +kernel)
+def a6144 : Factor slim := strided nonempty 6144 0x20ccc199833306673 (by decide +kernel)
+def a6656 : Factor slim := strided nonempty 6656 0x448089011202253 (by decide +kernel)
+def a7168 : Factor slim := strided nonempty 7168 0x888111022204463 (by decide +kernel)
+def a8704 : Factor slim := strided nonempty 8704 0xb07160e2c1c5839d (by decide +kernel)
+def a9728 : Factor slim := strided nonempty 9728 0x1030206040c0818d (by decide +kernel)
+def a10752 : Factor slim := strided nonempty 10752 0x205040a081410295 (by decide +kernel)
+def a11264 : Factor slim := strided nonempty 11264 0x40908121024204a5 (by decide +kernel)
+def a12288 : Factor slim := strided nonempty 12288 0x380e701ce039c0739 (by decide +kernel)
+def a12800 : Factor slim := strided nonempty 12800 0x806100c201840319 (by decide +kernel)
+def a13312 : Factor slim := strided nonempty 13312 0x100a2014402880529 (by decide +kernel)
+def a14336 : Factor slim := strided nonempty 14336 0x200c4018803100631 (by decide +kernel)
+def a15360 : Factor slim := strided nonempty 15360 0x80010002000421 (by decide +kernel)
+def a16896 : Factor slim := strided nonempty 16896 0xb7016e02dc05b81e (by decide +kernel)
+def a17920 : Factor slim := strided nonempty 17920 0x130026004c00980e (by decide +kernel)
+def a18944 : Factor slim := strided nonempty 18944 0x25004a0094012816 (by decide +kernel)
+def a19456 : Factor slim := strided nonempty 19456 0x4900920124024826 (by decide +kernel)
+def a20480 : Factor slim := strided nonempty 20480 0x38e071c0e381c703a (by decide +kernel)
+def a20992 : Factor slim := strided nonempty 20992 0x86010c021804301a (by decide +kernel)
+def a21504 : Factor slim := strided nonempty 21504 0x10a0214042808502a (by decide +kernel)
+def a22528 : Factor slim := strided nonempty 22528 0x20c04180830106032 (by decide +kernel)
+def a23040 : Factor slim := strided nonempty 23040 0x400080010002012 (by decide +kernel)
+def a23552 : Factor slim := strided nonempty 23552 0x800100020004022 (by decide +kernel)
+def a25088 : Factor slim := strided nonempty 25088 0xb0016002c005801c (by decide +kernel)
+def a25600 : Factor slim := strided nonempty 25600 0x15002a005400a802c (by decide +kernel)
+def a26624 : Factor slim := strided nonempty 26624 0x26004c00980130034 (by decide +kernel)
+def a27648 : Factor slim := strided nonempty 27648 0x4000800100020024 (by decide +kernel)
+def a28672 : Factor slim := strided nonempty 28672 0x38007000e001c0038 (by decide +kernel)
+def a29696 : Factor slim := strided nonempty 29696 0x10002000400080028 (by decide +kernel)
+def a30720 : Factor slim := strided nonempty 30720 0x20004000800100030 (by decide +kernel)
+def a33280 : Factor slim := strided nonempty 33280 0x5bbc0 (by decide +kernel)
+def a35328 : Factor slim := strided nonempty 35328 0x12ac0 (by decide +kernel)
+def a38912 : Factor slim := strided nonempty 38912 0x106640 (by decide +kernel)
+def a41984 : Factor slim := strided nonempty 41984 0xa8580 (by decide +kernel)
+def a43008 : Factor slim := strided nonempty 43008 0x130680 (by decide +kernel)
+def a43520 : Factor slim := strided nonempty 43520 0x10280 (by decide +kernel)
+def a45056 : Factor slim := strided nonempty 45056 0x1c0700 (by decide +kernel)
+def a49152 : Factor slim := strided nonempty 49152 0x1ff800 (by decide +kernel)
+def a49664 : Factor slim := strided nonempty 49664 0x5b800 (by decide +kernel)
+def a51200 : Factor slim := strided nonempty 51200 0x136800 (by decide +kernel)
+def a53248 : Factor slim := strided nonempty 53248 0x1c7000 (by decide +kernel)
+def a57856 : Factor slim := strided nonempty 57856 0x58000 (by decide +kernel)
+def a61440 : Factor slim := strided nonempty 61440 0x1c0000 (by decide +kernel)
+def a67584 : Factor slim := strided nonempty 67584 0x9b7600000 (by decide +kernel)
+def a68608 : Factor slim := strided nonempty 68608 0x126600000 (by decide +kernel)
+def a70656 : Factor slim := strided nonempty 70656 0x42aa00000 (by decide +kernel)
+def a71680 : Factor slim := strided nonempty 71680 0x833200000 (by decide +kernel)
+def a75776 : Factor slim := strided nonempty 75776 0x983400000 (by decide +kernel)
+def a77824 : Factor slim := strided nonempty 77824 0xe03800000 (by decide +kernel)
+def a78336 : Factor slim := strided nonempty 78336 0x201800000 (by decide +kernel)
+def a83968 : Factor slim := strided nonempty 83968 0x9b4000000 (by decide +kernel)
+def a84480 : Factor slim := strided nonempty 84480 0x94000000 (by decide +kernel)
+def a133120 : Factor slim := strided nonempty 133120 0x4dbb000000000 (by decide +kernel)
+def a134144 : Factor slim := strided nonempty 134144 0x933000000000 (by decide +kernel)
+def a140288 : Factor slim := strided nonempty 140288 0x2a16000000000 (by decide +kernel)
+def a141824 : Factor slim := strided nonempty 141824 0x40a000000000 (by decide +kernel)
+def a143360 : Factor slim := strided nonempty 143360 0x701c000000000 (by decide +kernel)
+def a149504 : Factor slim := strided nonempty 149504 0x4da0000000000 (by decide +kernel)
+def a155648 : Factor slim := strided nonempty 155648 0x7e00000000000 (by decide +kernel)
+def a156160 : Factor slim := strided nonempty 156160 0x1600000000000 (by decide +kernel)
+def a157696 : Factor slim := strided nonempty 157696 0x4c00000000000 (by decide +kernel)
+def a262656 : Factor slim := strided nonempty 262656 0xb778000000000000 (by decide +kernel)
+def a272384 : Factor slim := strided nonempty 272384 0x260d0000000000000 (by decide +kernel)
+def a272896 : Factor slim := strided nonempty 272896 0x2050000000000000 (by decide +kernel)
+
+end TongWorld.ArithmeticCuts.TriCut.Nineteen.Q516.Slim

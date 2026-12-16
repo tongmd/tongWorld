@@ -61,9 +61,10 @@ multiples of $p$. For $2\le R\le N/2$ and $3R\le N+5$ the exponent
 is $N/R$. Two independent kernel multipliers yield a Koszul minor
 over a rational function field. Bounded interpolation lifts it to
 an integer determinant. At $m=p$ we determine every progression
-through rank nine and at all ranks for $N\le16$. On sixteen labels
-at rank eight, odd denominators give exponent two and even
-denominators give exponent one. A family of integral tensors
+through rank ten and at all ranks for $N\le19$. At orders seventeen
+and nineteen we use a mixed skew matrix and five weighted
+degenerations. At order nineteen and rank fourteen the exponent
+increases from one to $8/7$ in every nonzero class modulo $19$. A family of integral tensors
 shows why the least available order can fail in the multiplier
 construction. The proofs are formalized in Lean.
 \end{abstract}
@@ -432,7 +433,7 @@ Let $I=\Z/N\Z$, $N=p^a$, $m=p$ prime and $1\le R<N$. Put
 Then $D_{R,L,r}(\epsilon)^R\epsilon^{s(N,R)}$ is bounded above
 as $\epsilon\to0^+$ in every fixed class. If
 \[
- N\le16,\quad\text{or}\quad R\le9,\quad\text{or}\quad
+ N\le19,\quad\text{or}\quad R\le10,\quad\text{or}\quad
  3R\le N+5,\quad\text{or}\quad 4N\le5R+2,
 \]
 the exact exponent is
@@ -456,6 +457,12 @@ minimum is eventually divisible by $p$.
 \claim{SixteenSplit.sixteen_split}
 \claim{SixteenSplit.sixteen_gap_iff}
 \claim{SixteenSplit.sixteen_forced}
+\claim{SeventeenSplit.seventeen_split}
+\claim{SeventeenSplit.seventeen_gap_iff}
+\claim{SeventeenSplit.seventeen_forced}
+\claim{NineteenSplit.nineteen_split}
+\claim{NineteenSplit.nineteen_gap_iff}
+\claim{NineteenSplit.nineteen_forced}
 \claim{SplitLevel.split_level_upper}
 \claim{SplitLevel.split_classes}
 \claim{PencilSplit.pencil_split}
@@ -2778,24 +2785,28 @@ comparison of minima finish Theorem~\ref{thm:fixedrank}.
 \subsection{A second parameter for pairs of shifts}\label{sec:pairs}
 
 We retain the notation of Section~\ref{sec:separate}. Suppose
-$N=p^a$ and $p\mid m$. For $k=N-R$ the following two bounds
+$N=p^a$ and $p\mid m$. For $k=N-R$ the following three bounds
 hold for every feasible $d$ prime to $p$:
 \[
  1\le d^R(C\epsilon)^\ell,\qquad
  \begin{array}{c|c}
  \text{hypothesis}&\ell\\ \hline
  k\ge8&\min(N,k+8)\\
- k\ge10&\min(N,k+9).
+ k\ge10&\min(N,k+9)\\
+ k\ge12&\min(N,k+10).
  \end{array}
 \]
 In particular the exponent for classes excluding multiples of $p$
-is $N/R$ when $R\le8$ and $k\ge8$, or $R=9$ and $k\ge10$.
+is $N/R$ when $R\le8$ and $k\ge8$, when $R=9$ and $k\ge10$, or
+when $R=10$ and $k\ge12$.
 At $N=16,R=8$ this gives exponent two for every even $m$.
 \claim{DuoGrowth.pair_window_lower}
 \claim{DuoGrowth.pair_window_growth}
+\claim{DuoTenGrowth.ten_window_lower}
+\claim{DuoTenGrowth.ten_window_growth}
 
 Write $b=N-\ell$ and $u=\max(t-b,0)$. Let $h$ denote the
-gain, eight or nine, in the indicated row. We have $2R\le N+b$.
+gain, eight, nine or ten, in the indicated row. We have $2R\le N+b$.
 For $u=0$ equation~\eqref{eq:target} is automatic, and for $u=1$
 the one-hole argument applies. Otherwise put $q_0=R-t$.
 Now $q_0+u=R-b\le h$. We allow $g_S$ in \eqref{eq:target}
@@ -2860,10 +2871,11 @@ each would cost a different missing position in the source,
 exceeding $q_0$. The table gives the widths used at suffix
 length $h-q_0$, which suffices for $u\le h-q_0$.
 \[
-\begin{array}{c|rrrrrrrr}
- q_0&0&1&2&3&4&5&6&7\\ \hline
- h=8&8&9&10&11&12&13&14/15&-\\
- h=9&9&10&11&12&13&14&16&17/18
+\begin{array}{c|rrrrrrrrr}
+ q_0&0&1&2&3&4&5&6&7&8\\ \hline
+ h=8&8&9&10&11&12&13&14/15&-&-\\
+ h=9&9&10&11&12&13&14&16&17/18&-\\
+ h=10&10&11&12&13&14&15&17&19&20
 \end{array}
 \]
 At a double entry use the smaller width if $N-t$ equals that
@@ -2873,6 +2885,7 @@ because $N-t=k+q_0$.
 \claim{DuoMatch.window_options}
 \claim{DuoCriteria.eight_criterion}
 \claim{DuoCriteria.nine_criterion}
+\claim{DuoTenCriterion.ten_criterion}
 
 The Lean check scans possible target positions from high to low,
 branching on presence or absence and charging one unit of the
@@ -2883,12 +2896,13 @@ test uses only known pivots, and the top position has already
 been inspected. At a leaf it checks the singleton and pair
 conditions, including disjointness, by operations on binary
 words. For a pair the word also gives a cut and a number of
-propagation steps. The words in \path{DuoWindows} and
-\path{DuoNinth} are checked by kernel reduction.
+propagation steps. The words in \path{DuoWindows},
+\path{DuoNinth} and \path{DuoTenth} are checked by kernel reduction.
 \claim{DuoBits.scan}
 \claim{DuoScan.scan_sound}
 \claim{DuoWindows.window_14_2_6}
 \claim{DuoNinth.window_17_2_7}
+\claim{DuoTenth.window_20_2_8}
 
 \paragraph{Two specializations.}
 Use the same parameter $z$ for the two targets. They may have
@@ -3902,6 +3916,406 @@ ordinary tests these cover the alternatives above.
 \claim{KeySixteen.four_high}
 \claim{KeySixteen.five_high}
 
+\section{One contraction in each mode at order seventeen}\label{sec:seventeen}
+
+At $N=m=17$, a progression excluding multiples of $17$ gives
+\[
+\begin{array}{c|ccccc}
+ R&1\text{--}8&9,10&11&12,13&14\text{--}16\\ \hline
+ \alpha_{R,L,r}&17/R&16/R&15/11&14/R&1 .
+\end{array}
+\]
+The new cases here are the four ranks from ten to thirteen.
+For instance, at rank ten the exponent increases from one to
+$8/5$. We prove three inequalities
+\[
+  1\le d^R(C\epsilon)^s,\qquad
+  R\le a,\qquad (a,s)\in\{(10,16),(11,15),(13,14)\}
+\]
+for feasible $d$ with $17\nmid d$ and $17\mid m$. At $m=17$ the
+upper bounds follow from the signed split. The last inequality
+gives both the twelfth and the thirteenth ranks.
+\claim{SeventeenSplit.seventeen_middle_classes}
+\claim{SeventeenSplit.seventeen_all_classes}
+\claim{KeySeventeen.seventeen_ten_lower}
+\claim{KeySeventeen.seventeen_eleven_lower}
+\claim{SeventeenFinalBank.seventeen_thirteen_lower}
+
+\subsection{Two ways to obtain a minor}
+
+As in Section~\ref{sec:thirteen}, reduce the transformed numerator
+and residual modulo $17$ and divide both by the residue of $d$.
+Write the resulting split as $A+B=H_{16}$. Under failure of the
+inequality, the three flattening ranks of $A$ are at most $a$ and
+those of $B$ are at most $s-1$. We seek a nonsingular minor of
+size $2(a+1)$ on $A$ or $2s$ on $B$, in any cyclic order.
+The first contradicts the rank bound after lifting, and the second
+contradicts the volume bound. We allow two choices for the matrix.
+
+\paragraph{One contraction on each axis.}
+For each mode $a=0,1,2$ choose a coordinate $u_a$.
+Index a skew matrix by pairs $(a,i)$, with zero diagonal blocks.
+For $a<b$, its entry in row $(a,i)$ and column $(b,j)$ is
+the tensor entry at $i$ on axis $a$, $j$ on axis $b$, and
+$u_c$ on the remaining axis $c$. Use the negative transpose
+in the opposite block. For a product $x\otimes y\otimes z$ this
+matrix factors as
+\[
+ D\begin{pmatrix}
+ 0& z_{u_2}&y_{u_1}\\
+ -z_{u_2}&0&x_{u_0}\\
+ -y_{u_1}&-x_{u_0}&0
+ \end{pmatrix}D^{\mathsf T},
+ \qquad D=\operatorname{diag}(x,y,z),
+\]
+where $D$ has three columns on disjoint blocks. The middle
+matrix has determinant zero, so $R$ products give rank at
+most $2R$. A minor of size $2q$ is therefore subject to
+the same volume bound as for the ordinary three slices.
+\claim{MixedRank.mixed_test_rank}
+\claim{MixedVolume.no_cp_mixed}
+\claim{MixedVolume.no_error_mixed}
+
+This is the contraction of $x\wedge y\wedge z$ in the direct
+sum by $(e^*_{u_0},-e^*_{u_1},e^*_{u_2})$, extended linearly.
+For the embedding see \cite[Eq.~(45)]{sarosi}. For the contraction
+matrix and the rank estimate see \cite[Section~1.3]{suciu}
+and \cite[proof of Theorem~5.2]{blomenhofer}, respectively.
+The factorization above needs no restriction on the characteristic.
+\claim{MixedRule.mixedCut}
+
+The triangular test now uses the three indices of each entry
+just described. On the diagonal of the selected minor require
+distinct blocks, a mark and index sum $16$. Above its diagonal
+require either equal blocks or a mark and index sum at least $17$.
+Choose vectors in the kernel on the marked coordinates, with
+the prescribed leading indices, as in the ordinary test.
+Then the diagonal entries are nonzero and those above vanish.
+The selected rows and columns can differ. Exchanging $A$ and
+$B$ tests the other side.
+\claim{MixedRule.MixedChain}
+\claim{MixedChain.mixed_detect}
+
+\paragraph{Weights on the coordinates.}
+Work over $K=\Z/17\Z$. Take $A+B=H_{16}$ and mark leading
+positions in the three flattening kernels of $A$. Choose the
+vectors at these positions with leading coefficient one.
+In the resulting coordinates of $B$, each marked triple of
+index sum at least $16$ has value one at equality and zero
+above equality.
+
+Give the coordinates nonnegative integer weights $a_i,b_j,c_k$
+and set $w=a_i+b_j+c_k$. Choose an integer $h\ge0$.
+Require that for $w\le h$ every triple have a mark,
+that $i+j+k\ge 16$ and that equality imply $w=h$.
+Multiply the three coordinate vectors by $x^{a_i},x^{b_j},x^{c_k}$
+respectively. All entries of the transformed tensor are divisible
+by $x^h$. After division the constant term is exactly
+\[
+ W_{ijk}=\ind_{\{i+j+k=16,\ a_i+b_j+c_k=h\}}.
+\]
+Any nonzero ordinary minor of $W$ thus gives a nonzero polynomial
+minor before division, by composing the changes of coordinates.
+For a sum of slices of $W$, the only possible contribution to
+entry $(j,k)$ comes from slice $16-j-k$ if this index is
+nonnegative. The triangular test can therefore use any three
+sums of slices, with overlaps allowed.
+\claim{WeightRule.DropOK}
+\claim{PolyMix.poly_of_initial}
+\claim{WeightAdapt.weight_adapt}
+\claim{WeightDetect.weight_detect}
+\claim{WeightChain.detected_initial_chain}
+
+To apply the volume estimate fix one polynomial witness for
+each residue tensor admitting such a witness. There are only
+finitely many residue tensors. Lift the three polynomial changes
+to integer coefficients. For every integer lift of the tensor,
+the resulting determinant is nonzero since its reduction is
+the chosen nonzero polynomial. If each product of three change entries
+has degree at most $D$, the determinant of size $2q$ has degree
+at most $2qD$. An integer from zero through $2qD$ gives a
+nonzero specialization. All changes used this way lie in one
+finite set, which gives a uniform entry bound independent of
+the denominator.
+\claim{PolySample.poly_lift}
+\claim{PolySample.poly_sample}
+\claim{PolyVolume.poly_bound}
+\claim{PolyVolume.no_cp_poly}
+\claim{PolyVolume.no_error_poly}
+\claim{MixedLower.mixed_lower}
+
+\subsection{From pivots to minors}
+
+Each of the following tables takes a pivot set in each mode and
+tests the opposite summand. In the first four rows the cutoff is
+eight. In the last row it is nine. For a set with at least $k$
+pivots, one of them at most the cutoff, we first select a label
+contained in the set. Each triple of selected labels contains
+the required marks of a record up to cyclic rotation. The last
+row also allows the nineteen exceptions below.
+\[
+\begin{array}{c|rrrrr}
+ \text{table}&k&\text{minor size}&\text{labels}&\text{ordinary}&\text{mixed}\\ \hline
+ 211&2&22&24&13&11\\
+ 312&3&24&35&26&45\\
+ 615&6&30&79&174&410\\
+ 716&7&32&119&95&495\\
+ 414&4&28&152&637&1299
+\end{array}
+\]
+\claim{SeventeenSizes.seventeen_bank_sizes}
+\claim{SeventeenMarks.select_two}
+\claim{SeventeenMarks.select_three}
+\claim{SeventeenMarks.select_six}
+\claim{SeventeenMarks.select_seven}
+\claim{SeventeenFinalBank.choose_four}
+
+The last two columns count stored records before exchange of
+the last two modes. A record gives three masks, three slice
+indices and a list of pairs of row and column indices.
+Use five bits per index. In each diagonal position read the
+row block, row coordinate, column block and column coordinate,
+most significant field first. Check the diagonal and the
+masks of later columns as in Section~\ref{sec:sixteen}.
+For ordinary slices, transposing and reversing the two lists
+interchanges the last two modes. For mixed slices interchange
+blocks one and two and the corresponding slice indices, keeping
+the order of the lists. Possible changes of entry signs leave
+the two triangular tests unchanged.
+\claim{FastFiveBoth.certified32_both}
+\claim{MixedSwap.swap}
+\claim{MixedCertify.certified32_both}
+
+The subset check uses one bit per subset of the seventeen
+positions. For the triples, group the rotated records by their
+first required mask. For each pair of remaining masks the
+checker verifies a reference to the original record and the
+rotation, then marks all pairs of labels containing the two
+masks. For each first label, the union over groups whose first
+mask it contains must cover the whole array.
+\claim{PackedGroups.covers}
+\claim{SeventeenBank211.bank_coverage}
+\claim{SeventeenBank312.bank_coverage}
+\claim{SeventeenBank615.bank_coverage}
+\claim{SeventeenBank716.bank_coverage}
+\claim{SeventeenFinalBank.bank_coverage}
+
+For $(a,s)=(10,16),(11,15)$ we have $a+s-1=25$. In each mode
+the kernel dimensions sum to at least nine. Since the kernels
+intersect trivially, one side has a pivot at most eight.
+Opposite pivots in different modes have sum at least seventeen,
+so one side has such a pivot in every mode. If this side is
+$A$, use table $716$ or $615$, respectively. If the side is
+$B$, use $211$ or $312$. This proves the first two inequalities.
+\claim{OddProfile.odd_profile}
+\claim{OddMixed.combined_low}
+\claim{OddMixed.odd_mixed_lower}
+\claim{KeySeventeen.low_two_pivots}
+\claim{KeySeventeen.low_three_pivots}
+\claim{KeySeventeen.low_six_pivots}
+\claim{KeySeventeen.low_seven_pivots}
+
+\subsection{Four pivots in each kernel}
+
+At $(a,s)=(13,14)$ the two sides have the same bound.
+Fix a mode and let $d_T(t)$ be the dimension of the flattening
+kernel of $T$ restricted to coordinates $[t,17)$. A pivot at $i$
+forces a drop from $d_T(i)$ to $d_T(i+1)$. In addition,
+\[
+ d_A(t)+d_B(t)\le 17-t
+\]
+by trivial intersection. Each kernel has dimension at least
+four, so one side has a pivot at most nine in this mode.
+After switching sides and rotating, suppose $A$ has such a pivot
+in each of the first two modes. Every pivot of $B$ is at least
+eight by the cross-mode inequality.
+\claim{TailOrders.tailDim_pivot}
+\claim{TailOrders.split_tail_dim}
+\claim{TailOrders.split_pair}
+\claim{AxesCross.axes_cross}
+\claim{SeventeenOrders.upper_across}
+
+If $A$ also has a pivot at most nine in the third mode, apply
+the $152^3$ check in table $414$. Otherwise $B$ has such a
+pivot in the third mode. All pivots of $A$ are then at least
+eight. Take the first four in each mode. There are $126$ four-element
+subsets of $[8,16]$, of which $91$ meet $\{8,9\}$.
+Check the first two sets against these $91$ choices and the last
+against all $126$. This rectangular check uses the same records.
+\claim{SeventeenOrders.upper_same}
+\claim{SeventeenOrders.upper_pick}
+\claim{SeventeenWide414.high_coverage}
+
+\paragraph{Three weighted tests.}
+Write $P=\{8,13,14,15\}$, $Q=\{7,9,14,16\}$ and
+$U=\{7,9,15,16\}$. For the following triples the weighted test
+above gives a minor of size $28$ with $h=1456$. The last column
+specifies the three sums of slices of $W$, using bit $i$ for
+slice $i$.
+\[
+\begin{array}{c|ccc}
+ \text{marked sets}&\multicolumn{3}{c}{\text{slice masks}}\\ \hline
+ (P,P,P)&266&17&33536\\
+ (Q,U,U)&1029&16898&640\\
+ (U,U,U)&16392&49&769
+\end{array}
+\]
+For each row, \path{SeventeenWeights} gives the three weight
+vectors in index order and the $28$ pairs in the same five-bit
+format. The checker tests the weight condition on all $17^3$
+triples and the triangular conditions on the retained entries.
+\claim{SeventeenWeights.weighted_1}
+\claim{SeventeenWeights.weighted_2}
+\claim{SeventeenWeights.weighted_3}
+
+\paragraph{Sixteen changes of side.}
+The remaining exceptions require three marks in $[13,16]$ in
+each of the first two modes and all of $[14,16]$ in the third,
+up to rotation. There are $4\cdot4$ such requirements. They
+imply $d_A(13)\ge3$ in every mode and $d_A(14)\ge3$ in the
+third. Consequently $d_B(13)\le1$ in every mode and $d_B(14)=0$
+in the third. Choose four pivots of $B$ in each mode. Among the
+$126$ four-element sets above, $45$ have at most one element
+in $[13,16]$ and $15$ of these avoid $[14,16]$. The same table
+covers this $45\cdot45\cdot15$ rectangle. A second change of
+side would require $d_B(13)\ge3$, a contradiction. This exhausts
+the cases and proves the last inequality.
+\claim{SeventeenTail.handle_exceptional}
+\claim{SeventeenExtra414.slim_coverage}
+\claim{SeventeenFinalBank.checked_fourteen}
+\claim{SeventeenDispatch.detect_fourteen}
+
+\section{Unequal kernel dimensions at order nineteen}\label{sec:nineteen}
+
+With $N=m=19$, classes excluding multiples of nineteen have
+the following exponents.
+\[
+\begin{array}{c|ccccc}
+ R&1\text{--}9&10,11&12&13,14&15\text{--}18\\ \hline
+ \alpha_{R,L,r}&19/R&18/R&17/12&16/R&1 .
+\end{array}
+\]
+For the five intermediate ranks we prove
+$d^R(C\epsilon)^s\ge1$ for $19\mid m$ and $19\nmid d$, with
+$R\le a$ and $(a,s)=(11,18),(12,17),(14,16)$. The signed
+split gives equality of the exponents at $m=19$.
+\claim{KeyNineteen.nineteen_eleven_lower}
+\claim{KeyNineteen.nineteen_twelve_lower}
+\claim{NineteenFinalBank.nineteen_fourteen_lower}
+\claim{NineteenSplit.nineteen_middle_classes}
+\claim{NineteenSplit.nineteen_all_classes}
+
+Use the ordinary and mixed matrices of Section~\ref{sec:seventeen}
+on the split $A+B=H_{18}$. A mark now gives a unit at sum $18$
+and zero at larger sums. Each row below lists the number of
+pivots $k$ needed per mode on one side, the size of the minor
+on the other, the cutoff for the first pivot, the number of
+labels and the counts of stored ordinary and mixed records.
+The last two rows also have exceptional triples.
+\[
+\begin{array}{c|rrrrrr}
+ \text{table}&k&\text{size}&\text{cutoff}&\text{labels}&
+ \text{ordinary}&\text{mixed}\\ \hline
+ 212&2&24&9&27&15&12\\
+ 313&3&26&9&39&36&42\\
+ 717&7&34&9&121&274&837\\
+ 818&8&36&9&188&169&948\\
+ 415&4&30&10&162&1309&1640\\
+ 516&5&32&10&221&970&2487
+\end{array}
+\]
+\claim{NineteenSizes.nineteen_bank_sizes}
+\claim{NineteenFinalBank.nineteen_critical_sizes}
+
+\paragraph{The first two pairs.}
+Here $a+s-1=28$, so at least one side has a pivot at most
+nine in each mode. Since $9+9<19$, the same side works in
+all three modes. Use $818$ on the pivots of $A$ or $212$ on
+those of $B$ for the first pair. Use $717$ or $313$ for the
+second. The selection and coverage checks are the same as at
+order seventeen.
+\claim{NineteenMarks.select_two}
+\claim{NineteenMarks.select_three}
+\claim{NineteenMarks.select_seven}
+\claim{NineteenMarks.select_eight}
+\claim{NineteenBank212.bank_coverage}
+\claim{NineteenBank313.bank_coverage}
+\claim{NineteenBank717.bank_coverage}
+\claim{NineteenBank818.bank_coverage}
+\claim{KeyNineteen.low_two_pivots}
+\claim{KeyNineteen.low_three_pivots}
+\claim{KeyNineteen.low_seven_pivots}
+\claim{KeyNineteen.low_eight_pivots}
+
+\paragraph{The last pair.}
+The rank bounds are now $14$ on $A$ and $15$ on $B$. Each
+mode has kernel dimensions summing to at least nine. The
+last eight coordinates cannot contain both kernels. Choose a
+side $T$ with a pivot at most ten in each of two modes and
+rotate these modes to the front. Write $U$ for the opposite
+side. If $T=A$, use $k=5$ and table $516$. If $T=B$, use
+$k=4$ and table $415$. Every pivot of $U$ is at least nine.
+\claim{NineteenDispatch.upper_across}
+\claim{NineteenDispatch.detect_sixteen}
+
+When $T$ has a pivot at most ten also in the third mode, use
+the labels of the displayed table. Otherwise $U$ has such a
+pivot in the third mode, so every pivot of $T$ is at least
+nine. In each mode choose $k$ pivots in $[9,18]$, retaining
+the least. The first two sets meet $\{9,10\}$ and the last
+is contained in $[11,18]$. The numbers of possibilities are
+$140,140,70$ for $k=4$ and $196,196,56$ for $k=5$. The checker
+places the last mode first, then verifies the remaining pairs
+as before.
+\claim{NineteenBank415.select_four_critical}
+\claim{NineteenBank516.select_five_critical}
+\claim{NineteenDispatch.upper_same}
+\claim{NineteenOrders.upper_pick_four}
+\claim{NineteenOrders.upper_pick_five}
+\claim{NineteenLate.late_pick_four}
+\claim{NineteenLate.late_pick_five}
+\claim{PackedRect.covers_rect}
+
+\paragraph{Two weighted cases.}
+For $k=4$ set $P=\{8,10,17,18\}$ and $Q=\{8,10,16,18\}$.
+For $(P,P,Q)$ and $(P,P,P)$ use the weighted test with
+$h=1454$ on index sum $18$. The three masks for sums of
+slices are respectively
+\[
+ (4101,262,263232),\qquad (33920,289,49154).
+\]
+The vectors and the thirty diagonal positions are given in
+\path{NineteenWeights}. As before, every triple of weight at most
+$h$ must be marked and have index sum at least $18$, and every
+such triple on the critical diagonal must have weight $h$.
+The two resulting minors on $A$ have size $30$.
+\claim{NineteenWeights.weighted_1}
+\claim{NineteenWeights.weighted_2}
+
+\paragraph{Switching sides.}
+The remaining $k^3$ exceptional triples require $k-1$ pivots
+among the last $k$ positions in each mode. Write $d_T(t)$ for
+the kernel dimension on $[t,19)$ in the mode in question.
+The exceptions imply
+\[
+ d_T(19-k)\ge k-1,\qquad d_U(19-k)\le1
+\]
+in all three modes. Choose $9-k$ pivots of $U$ in each mode
+in $[9,18]$. At most one lies in $[19-k,18]$. This leaves
+$66$ choices per mode when $k=4$ and $55$ when $k=5$.
+Check the cube of these choices with the opposite table.
+\claim{NineteenCorners.handle_four}
+\claim{NineteenCorners.handle_five}
+\claim{NineteenBank415.checked_four}
+\claim{NineteenBank516.checked_five}
+
+A second switch would force both $d_A(14)\ge4$ and
+$d_B(15)\ge3$. Since $d_B(14)\ge d_B(15)$, this contradicts
+$d_A(14)+d_B(14)\le5$. Thus a minor on at least one side
+always exists. At $R=14$ the resulting exponent $8/7$ is
+still strictly greater than one.
+\claim{NineteenTail.covered_side}
+
 \section{A common formula and the seven-cycle}\label{sec:unitseven}
 
 For $I=\Z/N\Z$, $N=p^a$ and $m=p$, put
@@ -4011,6 +4425,13 @@ $N=16$ is covered in Section~\ref{sec:sixteen}. For $N=17$,
 the first row of Section~\ref{sec:pairs} gives numerator $16$,
 equal to $s(17,9)$. For $N\ge19$ its second row gives $N$.
 The intervening integer $18$ is not a prime power.
+Section~\ref{sec:seventeen} treats ranks ten through thirteen at
+order seventeen. Section~\ref{sec:nineteen} treats ranks ten
+through fourteen at order nineteen. For rank ten and $N\ge22$,
+the last row of Section~\ref{sec:pairs} gives numerator $N$.
+Neither $20$ nor $21$ is a prime power.
+\claim{DuoTenGrowth.ten_window_split}
+
 For $N\le13$ the remaining
 cases follow from the seven-cycle argument above,
 Theorem~\ref{thm:eight} and Sections~\ref{sec:ninemiddle},
@@ -4030,6 +4451,54 @@ Applying divergence to the finitely many nonzero residues modulo
 $p$ forces eventual divisibility of the unrestricted minimum.
 This proves Corollary~\ref{cor:rounded}.
 \claim{ExtendedSplit.class_diverges_iff}
+
+\subsection{Changing the correction modulus}\label{sec:fulltransfer}
+
+Suppose $1\le R<N$ and write $D^{(m)}_{R,L,r}$ to display the
+correction modulus. For $q\ge2$ with $q\mid m$, reduction of the
+correction gives $D^{(q)}_{R,L,r}\le D^{(m)}_{R,L,r}$. Since
+the full-period construction gives
+$(D^{(m)}_{R,L,r})^R\epsilon^N=O(1)$, any two-sided estimate
+with numerator $N$ for $q$ also holds for every multiple $m$.
+\claim{FullTransfer.multi_minimum_mono}
+\claim{FullTransfer.full_class_transfer}
+
+In fact one class suffices. Take $N=p^a$ and suppose
+$D^{(p)}_{R,p,1}=\Theta(\epsilon^{-N/R})$. By
+Corollary~\ref{cor:rounded} this holds when $2R\le N$ and
+either $R\le10$ or $3R\le N+5$. If $p\mid m$, $p\mid L$
+and $p\nmid r$, every feasible $d\equiv r\pmod L$ has a
+positive multiple at most $pd$ congruent to one modulo $p$.
+The same tensor is feasible on the finer grid after reduction.
+Thus
+\[
+ D^{(p)}_{R,p,1}\le pD^{(m)}_{R,L,r},\qquad
+ D^{(m)}_{R,L,r}=\Theta(\epsilon^{-N/R}).
+\]
+Since $\lambda\le N-1$, the ratio to the unrestricted minimum
+diverges. Applying this to the finitely many nonzero residues
+modulo $p$ shows that $p\mid D_R(\epsilon)$ eventually whenever
+$p\mid m$.
+\claim{FullPeriod.full_period_source}
+\claim{FullTransfer.full_unit_transfer}
+\claim{FullPeriod.full_period_units}
+\claim{FullTransfer.full_unit_gap}
+\claim{FullTransfer.full_unit_forced}
+\claim{FullPeriod.full_period_forced}
+
+If $N=p$, $p^2\nmid m$ or $p^2\nmid L$, every remaining class
+has exponent $\lambda/R$. For the first two alternatives use
+Theorem~\ref{thm:seeds}. For the last, if $p\mid m$ and the
+class allows a multiple of $p$, then $p\nmid L/\gcd(L,r)$.
+If $p\nmid m$ we have $\gcd(N,m)=1$. In both cases
+Theorem~\ref{thm:classes} applies. At prime order these
+conclusions hold for every transitive exact merge by additive
+relabelling.
+\claim{FullTransfer.full_unit_classes}
+\claim{FullPeriod.full_period_classes}
+\claim{FullTransfer.record_full_unit_classes}
+\claim{FullTransfer.record_full_unit_forced}
+\claim{FullPeriod.record_full_period}
 
 \section{Four simultaneous slices}\label{sec:fivecut}
 
@@ -4703,12 +5172,15 @@ general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
 Theorems~\ref{thm:classes} to~\ref{thm:eight} concern
 prescribed denominators. On cyclic groups of order $N=p^a$ with $m=p$ we have a complete
-classification through rank nine and at all ranks for $N\le16$.
+classification through rank ten and at all ranks for $N\le19$.
 At $N=16,m=2,R=8$ a fixed class of odd denominators has
 exponent two, compared with one for the unrestricted minimum.
-For $N=17,m=17,R=10$ in a class excluding multiples of $17$,
-the general lower and upper numerators here are $13$ and $16$.
-We do not determine the exponent in this case.
+At $N=m=17$, the exponent at rank ten increases from one
+to $8/5$ for classes excluding multiples of $17$.
+Here the ratio diverges in such classes exactly through rank thirteen.
+At $N=m=19$ the last rank with divergence is fourteen.
+For $N=m=23$, $R=11$ the bounds in this paper leave open
+whether classes excluding multiples of $23$ attain $23/11$.
 The conditions for attaining the free exponent
 in Theorem~\ref{thm:seeds} are sufficient. We do not know a
 general test for progressions at higher prime powers.
@@ -4733,6 +5205,9 @@ Separate multipliers & \path{MiddleChoice}, \path{MiddleMatrix}, \path{ParamLowe
 Pairs of shifts & \path{DuoReach}, \path{DuoCriteria}, \path{DuoGrowth}\\
 Least order & \path{ShiftLimitLow}, \path{ShiftRecovery}, \path{ShiftExample}\\
 Sixteen labels & \path{EvenGrowth}, \path{KeySixteen}, \path{SixteenSplit}\\
+Seventeen labels & \path{MixedLower}, \path{SeventeenWeights}, \path{SeventeenSplit}\\
+Nineteen labels & \path{NineteenTail}, \path{NineteenFinalBank}, \path{NineteenSplit}\\
+Changing the modulus & \path{FullTransfer}, \path{FullPeriod}\\
 Eleven labels & \path{TriEleven}, \path{ElevenFive}, \path{ExtendedSplit}\\
 Two reversed inputs & \path{AxisBudget}, \path{AxisMaps}, \path{AxisIff}\\
 Nine labels & \path{FourLarge}, \path{TriNine}, \path{PencilSplit}\\
@@ -4817,6 +5292,18 @@ Liqun Qi. Hankel tensors: associated Hankel matrices and Vandermonde decompositi
 Ana S\u{a}l\u{a}gean. Factoring polynomials over $\Z_4$ and over certain Galois rings.
 \href{https://doi.org/10.1016/j.ffa.2004.05.001}{Finite Fields and Their Applications 11}
 (2005), 56--70, Theorem~2.1.
+\bibitem{blomenhofer}
+Alexander Taveira Blomenhofer and Benjamin Lovitz.
+Border rank$=$rank for Kruskal tensors and a Kruskal's theorem for skew decompositions.
+\href{https://arxiv.org/pdf/2608.21562\#page=15}{arXiv 2608.21562}, proof of Theorem~5.2.
+\bibitem{sarosi}
+G\'abor S\'arosi and P\'eter L\'evay.
+Entanglement classification of three fermions with up to nine single-particle states.
+\href{https://arxiv.org/pdf/1312.2786\#page=13}{Physical Review A 89} (2014), 042310.
+\bibitem{suciu}
+Alexander I. Suciu. Poincar\'e duality and resonance varieties.
+\href{https://arxiv.org/pdf/1809.01801\#page=3}{Proceedings of the Royal Society of Edinburgh A 150}
+(2020), 3001--3027.
 \bibitem{stevenhagen}
 Peter Stevenhagen.
 \href{https://pub.math.leidenuniv.nl/~stevenhagenp/GaloisTheory.pdf\#page=52}{Galois Theory},

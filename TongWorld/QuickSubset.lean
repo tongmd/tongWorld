@@ -31,11 +31,11 @@ private theorem box_lt (ly lz : List ℕ) (x a b c : ℕ) :
   · apply stripe_lt
   · apply Nat.two_pow_pos
 
-private def area (ly lz : List ℕ) (x : ℕ) (s : Masks) :=
+def area (ly lz : List ℕ) (x : ℕ) (s : Masks) :=
   RectRows.box ly lz x s.1 s.2.1 s.2.2 |||
     RectRows.box ly lz x s.2.2 s.1 s.2.1 ||| RectRows.box ly lz x s.2.1 s.2.2 s.1
 
-private theorem bound (ly lz : List ℕ) (x : ℕ) (bank : List Masks) :
+theorem bound (ly lz : List ℕ) (x : ℕ) (bank : List Masks) :
     rectCoverRow ly lz bank x < 2^(ly.length*lz.length) := by
   induction bank with
   | nil => exact Nat.two_pow_pos _
@@ -43,7 +43,7 @@ private theorem bound (ly lz : List ℕ) (x : ℕ) (bank : List Masks) :
     exact Nat.or_lt_two_pow (Nat.or_lt_two_pow
       (Nat.or_lt_two_pow (box_lt ..) (box_lt ..)) (box_lt ..)) ih
 
-private theorem bit_iff (ly lz : List ℕ) (x k : ℕ) (bank : List Masks) :
+theorem bit_iff (ly lz : List ℕ) (x k : ℕ) (bank : List Masks) :
     (rectCoverRow ly lz bank x).testBit k = true ↔
     ∃ s ∈ bank, (area ly lz x s).testBit k = true := by
   induction bank with

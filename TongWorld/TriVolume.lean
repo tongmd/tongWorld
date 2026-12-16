@@ -39,13 +39,13 @@ private theorem test_cast (K : Type*) [CommRing K] (s : Fin 3 → Fin n) (u v : 
   change (test s T u v i j:K) = _
   simp [test,cut,apply_ite Int.cast]
 
-private theorem test_cost (ha : CP R A) (s : Fin 3 → Fin n) (u v : Arm n m) :
+theorem test_cost (ha : CP R A) (s : Fin 3 → Fin n) (u v : Arm n m) :
     ((Int.castRingHom ℝ).mapMatrix (test s A u v)).rank ≤ 2*R := by
   obtain ⟨a,b,c,h⟩ := ha
   rw [test_cast]
   exact test_rank _ _ _ _ a b c h
 
-private theorem test_zero (hd : 0 < d) (hδ : 0 ≤ δ) (hm : 0 < m)
+theorem test_zero (hd : 0 < d) (hδ : 0 ≤ δ) (hm : 0 < m)
     (ha : CP R A) (hf : Grid d δ A H F)
     (s : Fin 3 → Fin n) (u v : Arm n m)
     (hlt : (d:ℝ)^R * (((2*m:ℕ):ℝ)*δ)^m < 1) : (test s F u v).det = 0 := by

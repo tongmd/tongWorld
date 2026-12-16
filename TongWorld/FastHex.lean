@@ -28,7 +28,7 @@ private def diag (m : ℕ × ℕ × ℕ) (s : Fin 3 → Fin n) (x y : Slot n) : 
   x.1.val != y.1.val && weight s x y + 1 == n &&
     (m.1.testBit (pick s x.1 y.1).val || m.2.1.testBit x.2.val || m.2.2.testBit y.2.val)
 
-private def scan (m : ℕ × ℕ × ℕ) (s : Fin 3 → Fin n) (d : Arm n l) :
+def scan (m : ℕ × ℕ × ℕ) (s : Fin 3 → Fin n) (d : Arm n l) :
     (i : ℕ) → i ≤ l → ℕ → Bool
   | 0, _, _ => true
   | i+1, h, v =>
@@ -99,6 +99,12 @@ private theorem scan_sound {m : ℕ × ℕ × ℕ} {s : Fin 3 → Fin n} {d : Ar
         exact .inr Nat.testBit_two_pow_self
       exact .inl (hv k (by omega))
 
+/-- Soundness of the bit scan is independent of the encoding of indices. -/
+theorem scan_chain {m : ℕ × ℕ × ℕ} {s : Fin 3 → Fin n} {d : Arm n l}
+    (hc : scan m s d l le_rfl 0 = true) : Chain m s d := by
+  have hs := scan_sound _ _ _ (by intro j hj; omega) hc
+  exact ⟨fun j => (hs j j.isLt).1,fun j => (hs j j.isLt).2⟩
+
 private def sliceList (n : ℕ) [NeZero n] (u : ℕ) (i : Fin 3) : Fin n :=
   Fin.ofNat' _ (nibble u (2-i.val))
 
@@ -127,8 +133,7 @@ theorem valid {n r : ℕ} [NeZero n] {records : List Record}
   have hc := List.all_eq_true.mp h v hv
   unfold check at hc
   rw [← walk_eq n (r+r) v.1 v.2.1 v.2.2 _ le_rfl] at hc
-  have hs := scan_sound _ _ _ (by intro j hj; omega) hc
-  exact ⟨fun j => (hs j j.isLt).1,fun j => (hs j j.isLt).2⟩
+  exact scan_chain hc
 
 end Packed
 

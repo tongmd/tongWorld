@@ -31,7 +31,9 @@ partition function by at most $4\gamma(1+2\gamma)$ for all sufficiently
 large $n$. For edge weight $(1+b\cos(j(\theta_i-\theta_k)))/2$ with
 $0\le b\le1$, the quenched and annealed pressures both converge to
 $-\gamma\log2$ through $\gamma b=1$. We give explicit bounds on the
-Gibbs amplitude and susceptibility. For independent pairs in the ordered
+Gibbs amplitude and susceptibility. At high density a subgraph bound
+shows that small amplitudes have exponentially little Gibbs mass.
+For independent pairs in the ordered
 phase, a uniform prior on a growing list of harmonics leads to a second
 comparison. Subtracting the number of candidates divided by the
 first-mode evidence from the odds against the first mode gives a finite
@@ -443,6 +445,89 @@ $1/((a-\gamma b)(1-a))=4/(1-\gamma b)^2$.
 
 The annealed formula holds at every fixed density.
 The quenched limit proved here stops at $\gamma b=1$.
+
+\subsection{A lower bound from a common arc}\label{sec:sparse-arc}
+
+The bound $Y_G\ge1$ follows from the constant term in the flow expansion.
+At high density a common arc for the angles gives an exponentially
+larger lower bound. This lets us exclude small amplitudes even without
+an exact formula for the quenched pressure.
+
+\begin{theorem}\label{thm:sparse-arc}
+Fix $j\ge1$ and $0\le b\le1$. For any subgraph $H\subseteq G$ and
+$0<a<\pi/4$,
+\[
+ \log Y_G\ge |E(H)|\log(1+b\cos(2a))-|V(H)|\log(\pi/a).
+\]
+In particular, every sequence of graphs with $M/n\to\gamma$ satisfies
+\[
+ \liminf_{n\to\infty}\frac{\log Y_G}{n}\ge d,
+ \qquad d=\gamma\log(1+b/2)-\log6 .
+\]
+
+For the uniform graph with $M$ edges write
+$p_G(r)=\langle\mathbf 1_{\{m_j\le r\}}\rangle_G$. At every $n\ge1$,
+\[
+ \E_G p_G(r)\le 6^n
+ \left(\frac{1+b r^2}{1+b/2}\right)^M .
+\]
+If $M/n\to\gamma$ and $r>0$ satisfies $\gamma\log(1+b r^2)<d$, then
+\[
+ \limsup_{n\to\infty}\frac1n\log\E_G p_G(r)
+ \le \gamma\log(1+b r^2)-d<0 .
+\]
+For each fixed $0<c<d-\gamma\log(1+b r^2)$, almost surely
+$p_G(r)<e^{-cn}$ for all sufficiently large $n$ under any coupling
+with these uniform marginals.
+\end{theorem}
+\claim{SparseArc.log_shiftedPartition_arc}
+\claim{SparseArc.arc_pressure_liminf}
+\claim{SparseArc.arc_gibbs_bound}
+\claim{SparseArc.arc_gibbs_limsup}
+\claim{SparseArc.arc_gibbs_ae}
+
+\begin{proof}
+In the expansion of Lemma~\ref{lem:graph-floor}, setting the frequency
+to zero on every edge outside $H$ gives exactly $Y_H$. Nonnegativity
+therefore gives $Y_G\ge Y_H$. Dividing all frequencies by $j$ preserves
+the conservation equations and the coefficients, so we can compute
+$Y_H$ at $j=1$. Restrict the angles at vertices of $H$ to $(0,2a]$.
+This event has measure $(a/\pi)^{|V(H)|}$, and every edge of $H$
+has weight at least $1+b\cos(2a)$ there. Integrating gives the first
+bound. With $H=G$ and $a=\pi/6$ it yields
+$Y_G\ge6^{-n}(1+b/2)^M$, proving the bound on the limit inferior.
+\claim{SparseArc.shiftedPartition_subgraph}
+\claim{SparseArc.shiftedPartition_harmonic}
+\claim{SparseArc.shiftedPartition_arc}
+\claim{SparseArc.shiftedPartition_sixth}
+
+Use this common lower bound for the denominator of $p_G(r)$.
+By the pointwise comparison in Theorem~\ref{thm:annealed},
+\[
+ \E_G\int_{\{m_j\le r\}}W_G\,d\mu_n
+ \le\int_{\{m_j\le r\}}(1+b m_j^2)^M\,d\mu_n
+ \le(1+b r^2)^M .
+\]
+This proves the finite bound. To justify taking logarithms even at
+$b=1$, recall that $n\int m_j^2\,d\mu_n\le4$ by the susceptibility
+estimate with no edges. Thus $\mu_n(m_j\le r)\ge1/2$ when $nr^2\ge8$.
+Fix $g=\gamma+1$. For large $n$ we have $M\le gn$ and $n\ge4(1+2g)$,
+so the reverse pointwise comparison and $Y_G\le2^M$ give
+\[
+ \E_G p_G(r)\ge 2^{-M-1}e^{-4g(1+2g)}>0 .
+\]
+Taking logarithms in the upper bound and dividing by $n$ now proves
+the asserted limit superior.
+\claim{SparseArc.lowAmplitude_mass}
+\claim{SparseArc.shiftedPartition_ceiling}
+\claim{SparseArc.arc_gibbs_positive_bound}
+
+Choose $s$ strictly between $c$ and $d-\gamma\log(1+b r^2)$.
+Eventually $\E_G p_G(r)\le e^{-sn}$, so Markov's inequality gives
+$\Pr(p_G(r)\ge e^{-cn})\le e^{-(s-c)n}$. Summability and the first
+Borel--Cantelli lemma give the almost sure assertion.
+\end{proof}
+\claim{SparseArc.arc_gibbs_exponential}
 
 \section{Selecting a harmonic under a growing cutoff}\label{sec:ordered}
 
