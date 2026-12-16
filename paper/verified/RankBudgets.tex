@@ -2805,8 +2805,8 @@ to $K(z)$, leaving $f$ defined over $K$.
 \claim{DuoDetect.duo_test}
 
 \paragraph{A graph on a suffix.}
-Take $0<r<s$ with $t+r,t+s$ leading in $X$, and choose
-$g_r,g_s\in X$ of those orders. Set $g_S=g_r+zg_s$.
+For $0<r<s$ choose $g_r,g_s\in X$ over $K$ of orders
+$t+r,t+s$ respectively. Set $g_S=g_r+zg_s$ over $K(z)$.
 Choose a cut $c\le N-u$. Among positions $j\ge c$, mark every
 leading position of $S$ and every $j\ge N$. For each leading
 position $i$ of $S$ with $c\le i+r<N$, join $i+r$ to $i+s$.
@@ -2826,10 +2826,10 @@ maximizing
 where $\deg_\infty$ is numerator degree minus denominator degree.
 No leading position of $S$ belongs to $P$. Otherwise, evaluation
 on a ground-field vector leading there gives a unique term of
-largest degree. For an edge starting at $i+r$, write a vector
-of $S$ leading at $i$ as $fv$. Then $g_rv$ leads at $i+r$
-and $g_sv$ leads at $i+s$ or vanishes when $i+s\ge N$.
-In
+largest degree. For an edge starting at $i+r$, take a vector
+of $S$ leading at $i$. Write it as $fv$ over $K$, possible
+since $S\subseteq I_t=f\mathcal A$. Then $g_rv$ leads at $i+r$
+and $g_sv$ leads at $i+s$ or vanishes when $i+s\ge N$. In
 \[
  \psi(g_rv)+z\psi(g_sv)=0
 \]

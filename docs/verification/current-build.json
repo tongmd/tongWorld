@@ -147,11 +147,11 @@
       {
         "stem": "RankBudgets",
         "source_inputs": {
-          "verified/RankBudgets.tex": "633141d9a094a27ce4a9ab09943598a25429751671ce2229a11c18a7e0406239"
+          "verified/RankBudgets.tex": "a19d137a3cbb06c3e3ffafe0ccc4ad814304bcee92db18f83130a45845b836f0"
         },
         "code": 0,
         "pages": 72,
-        "pdf_sha256": "704e61e7eed6bef6df316e54996932d9dd6a0629b1c74feea4c44bacfd38f493",
+        "pdf_sha256": "33e87a7099a6943aefae8e8a24c433429176457728ab41d5c7395a3d7c694b7f",
         "all_fonts_embedded": true,
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
@@ -237,7 +237,7 @@
       }
     ]
   },
-  "updated_utc": "2026-12-16T01:19:58Z",
+  "updated_utc": "2026-12-16T01:24:15Z",
   "lean": {
     "status": "passed",
     "public_theorems": 3763,
