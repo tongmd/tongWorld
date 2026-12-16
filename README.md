@@ -114,6 +114,10 @@ $$N^{-\lambda}\le D_R(\epsilon)^R\epsilon^\lambda\le B_{N,m,R}\qquad(0<\epsilon\
 
 The log exponent is $\lambda/R$. The [finite search](TongWorld/WindowSearch.lean) scans $\ell=R,\ldots,N-1$ using a [cyclic convolution test](TongWorld/WindowFinite.lean). Its exhaustive coefficient enumeration can be expensive. For example, after importing `TongWorld.WindowSearch`, `#eval TongWorld.ArithmeticCuts.cycleScan 5 2 2 2 2` returns $4$, so the exponent is $4/2$.
 
+For $N=p^a$ and $m=p^b$ with $p$ prime and $a,b\ge1$, let $c$ be the [largest degree](TongWorld/PowerFactor.lean#L12) at most $R$ of a monic divisor of $X^N-1$ modulo $m$. Even when $PQ$ has an [arbitrary extra factor](TongWorld/PowerFactor.lean#L32), the [exact numerator](TongWorld/PowerLevel.lean#L53) is $\lambda=\max(R,N-c)$.
+
+The [degree algorithm](TongWorld/PowerDigits.lean) starts with budget $R$. Visit the largest $\min(a,b-1)$ indices $j$ in $a,a-1,\ldots,1$ in descending order. Take $p^j-p^{j-1}$ whenever it fits and deduct it from the budget. Finally take as much of $p^{a-\min(a,b-1)}$ as still fits. The total is $c$. For a [coprime part of the modulus](TongWorld/PowerLevel.lean#L70), combine this bound with the factor tests over the other residue fields. Run `python3 scripts/check_power.py` for independent finite checks.
+
 At **prime order**, [modular powers](TongWorld/WindowReturns.lean) suffice. When $N^2$ divides $m$, take $\lambda=N-1$. Otherwise take the first $\ell\ge\max(R,N-R)$ for which each prime divisor $p\ne N$ of $m$ admits an integer $N-\ell\le s\le R$ with $p^s\equiv1$ or $p^{s-1}\equiv1\pmod N$. The primes can use different values of $s$.
 
 | $N$ | $R$ | $m$ | Exponent | Lean |

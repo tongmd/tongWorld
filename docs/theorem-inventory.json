@@ -12480,6 +12480,41 @@
     "line": 11
   },
   {
+    "name": "TongWorld.ArithmeticCuts.power_attach_map",
+    "source": "TongWorld/PowerAttach.lean",
+    "line": 10
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_attach",
+    "source": "TongWorld/PowerAttach.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_coeff_dvd_iff",
+    "source": "TongWorld/PowerBinomial.lean",
+    "line": 8
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_coeff_low_general",
+    "source": "TongWorld/PowerBinomial.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_coeff_edge_general",
+    "source": "TongWorld/PowerBinomial.lean",
+    "line": 24
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_coeff_low",
+    "source": "TongWorld/PowerBinomial.lean",
+    "line": 31
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_coeff_edge",
+    "source": "TongWorld/PowerBinomial.lean",
+    "line": 35
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.power_budget_upper",
     "source": "TongWorld/PowerBudget.lean",
     "line": 53
@@ -12490,6 +12525,21 @@
     "line": 101
   },
   {
+    "name": "TongWorld.ArithmeticCuts.ramCap_le",
+    "source": "TongWorld/PowerDigits.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_full",
+    "source": "TongWorld/PowerDigits.lean",
+    "line": 36
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_step",
+    "source": "TongWorld/PowerDigits.lean",
+    "line": 54
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.neighbor_distance",
     "source": "TongWorld/PowerDivisor.lean",
     "line": 9
@@ -12498,6 +12548,26 @@
     "name": "TongWorld.ArithmeticCuts.power_divisor",
     "source": "TongWorld/PowerDivisor.lean",
     "line": 16
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_exact",
+    "source": "TongWorld/PowerExact.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_degree_iff",
+    "source": "TongWorld/PowerFactor.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_pad_iff",
+    "source": "TongWorld/PowerFactor.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_linear_iff",
+    "source": "TongWorld/PowerFactor.lean",
+    "line": 49
   },
   {
     "name": "TongWorld.ArithmeticCuts.power_loss_bound",
@@ -12525,6 +12595,136 @@
     "line": 111
   },
   {
+    "name": "TongWorld.ArithmeticCuts.window_cover_coprime",
+    "source": "TongWorld/PowerJoin.lean",
+    "line": 14
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cycle_level_coprime",
+    "source": "TongWorld/PowerJoin.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.window_level_le_iff",
+    "source": "TongWorld/PowerJoin.lean",
+    "line": 39
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cycle_level_power_join",
+    "source": "TongWorld/PowerJoin.lean",
+    "line": 50
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.window_cover_power_join",
+    "source": "TongWorld/PowerJoin.lean",
+    "line": 68
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.cycle_level_prime_join",
+    "source": "TongWorld/PowerJoin.lean",
+    "line": 76
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramPeriod_monic",
+    "source": "TongWorld/PowerLayer.lean",
+    "line": 24
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramPeriod_natDegree",
+    "source": "TongWorld/PowerLayer.lean",
+    "line": 28
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramPeriod_step",
+    "source": "TongWorld/PowerLayer.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramLayer_monic",
+    "source": "TongWorld/PowerLayer.lean",
+    "line": 38
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramLayer_natDegree",
+    "source": "TongWorld/PowerLayer.lean",
+    "line": 43
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramLayer_coeff_zero",
+    "source": "TongWorld/PowerLayer.lean",
+    "line": 50
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramPeriod_map",
+    "source": "TongWorld/PowerLayer.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramLayer_map",
+    "source": "TongWorld/PowerLayer.lean",
+    "line": 59
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_cover_iff",
+    "source": "TongWorld/PowerLevel.lean",
+    "line": 16
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_factor_iff",
+    "source": "TongWorld/PowerLevel.lean",
+    "line": 32
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_level",
+    "source": "TongWorld/PowerLevel.lean",
+    "line": 53
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_growth",
+    "source": "TongWorld/PowerLevel.lean",
+    "line": 63
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_join",
+    "source": "TongWorld/PowerLevel.lean",
+    "line": 70
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_loss",
+    "source": "TongWorld/PowerLoss.lean",
+    "line": 12
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_floor",
+    "source": "TongWorld/PowerLoss.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_decrease",
+    "source": "TongWorld/PowerLoss.lean",
+    "line": 40
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_necessary",
+    "source": "TongWorld/PowerNecessary.lean",
+    "line": 27
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.layer_obstruction",
+    "source": "TongWorld/PowerObstruction.lean",
+    "line": 35
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.layer_descent",
+    "source": "TongWorld/PowerPeel.lean",
+    "line": 25
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.layer_peel",
+    "source": "TongWorld/PowerPeel.lean",
+    "line": 63
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.power_profile",
     "source": "TongWorld/PowerProfile.lean",
     "line": 21
@@ -12533,6 +12733,16 @@
     "name": "TongWorld.ArithmeticCuts.diagonal_power_profile",
     "source": "TongWorld/PowerProfile.lean",
     "line": 82
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_pure",
+    "source": "TongWorld/PowerPure.lean",
+    "line": 11
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ram_linear",
+    "source": "TongWorld/PowerPure.lean",
+    "line": 36
   },
   {
     "name": "TongWorld.ArithmeticCuts.active_power_spec",
@@ -12553,6 +12763,71 @@
     "name": "TongWorld.ArithmeticCuts.distance_upper",
     "source": "TongWorld/PowerResidue.lean",
     "line": 64
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_split_factors",
+    "source": "TongWorld/PowerSplit.lean",
+    "line": 21
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_stable",
+    "source": "TongWorld/PowerSteps.lean",
+    "line": 9
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_two",
+    "source": "TongWorld/PowerSteps.lean",
+    "line": 20
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_three_stable",
+    "source": "TongWorld/PowerSteps.lean",
+    "line": 30
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_small",
+    "source": "TongWorld/PowerSteps.lean",
+    "line": 61
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_change",
+    "source": "TongWorld/PowerSteps.lean",
+    "line": 72
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_jump",
+    "source": "TongWorld/PowerSteps.lean",
+    "line": 79
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.ramCap_three_jump",
+    "source": "TongWorld/PowerSteps.lean",
+    "line": 88
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_cover_int",
+    "source": "TongWorld/PowerTransfer.lean",
+    "line": 18
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.power_cover_of_int",
+    "source": "TongWorld/PowerTransfer.lean",
+    "line": 45
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.translated_cycle_coeff",
+    "source": "TongWorld/PowerUpper.lean",
+    "line": 11
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.low_coeff_dvd_iff",
+    "source": "TongWorld/PowerUpper.lean",
+    "line": 17
+  },
+  {
+    "name": "TongWorld.ArithmeticCuts.low_coeff_cover",
+    "source": "TongWorld/PowerUpper.lean",
+    "line": 38
   },
   {
     "name": "TongWorld.ArithmeticCuts.rank_one_precision_lower",
