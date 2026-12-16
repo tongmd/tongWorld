@@ -237,13 +237,13 @@
       }
     ]
   },
-  "updated_utc": "2026-12-16T03:45:26Z",
+  "updated_utc": "2026-12-16T04:19:53Z",
   "lean": {
     "status": "passed",
-    "public_theorems": 4054,
-    "modules": 1163,
-    "kernel_theorems": 22662,
-    "safe_declarations": 43184,
+    "public_theorems": 4109,
+    "modules": 1180,
+    "kernel_theorems": 22814,
+    "safe_declarations": 43352,
     "dependencies": 9,
     "toolchain": "leanprover/lean4:v4.19.0",
     "compiler": "Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)",
@@ -258,12 +258,12 @@
       "propext"
     ],
     "source_policy": "No authored axiom, unsafe declaration or proof placeholder detected by the project check.",
-    "source_manifest_sha256": "7df041ff8aabd9dc1117715109d58e3cd8d7731b0f288f3bfd633d787f5586d8",
+    "source_manifest_sha256": "100efc074aad7c9194780f4b5d46866962e3eb67fc4072c1a5ef2df5b205be9e",
     "evidence_sha256": {
-      "current-lean-build.log": "b032505ddf4d1f31f82be19a4d9ca94b00468bffe81222f8016fb2dae4380166",
-      "current-proof-source-hashes.json": "7df041ff8aabd9dc1117715109d58e3cd8d7731b0f288f3bfd633d787f5586d8",
-      "current-axioms.log": "6fb646ec407c81533346dff853afa8cd3bec188b4a8a053a8f631a14c2d2d85e",
-      "current-kernel-audit.log": "6d5c7846411b1f05ad953b99b0246c3b81a532764699d31ba888900a8cc06511",
+      "current-lean-build.log": "a1344ecc4524ae2c0fb6d7b241b984261b0c0654c848eda5ca0a4e19c2e94ba0",
+      "current-proof-source-hashes.json": "100efc074aad7c9194780f4b5d46866962e3eb67fc4072c1a5ef2df5b205be9e",
+      "current-axioms.log": "ec1ab8a733b940d36571920b801ccbf11a5296f81efe016da00e5e49553140bc",
+      "current-kernel-audit.log": "51964e178ffee74078d217bf7da8eb7d16b0afee0f91dde646d3e3a5e068e0ed",
       "current-dependency-integrity.json": "255ac509ba822f1f3497aeb85c88e82a2ef9b020e226ad5b7677c10cb8a4e0b2"
     },
     "commands": [
