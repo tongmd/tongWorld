@@ -385,7 +385,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**4,047 public theorems in 1160 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 22,650 theorem declarations among 43,172 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**4,054 public theorems in 1163 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 22,662 theorem declarations among 43,184 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

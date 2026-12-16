@@ -272,14 +272,14 @@ A directed action interface must be specified independently of the observer's in
 The integrality or survival requirement specifies which observer structures qualify; it is not an externally defined reinforcement-learning reward. If a representation reveals a more informative record, it can satisfy more such constraints. For $N$ independent repetitions of this compatibility task, $P(\Ocal_N\mid\theta)=p_\theta^N$. The use of independence is deliberately restrictive; the appropriate generalization is the compatibility rate $\ell_\theta=\lim N^{-1}\log P(\Ocal_N\mid\theta)$, when it exists.
 
 \begin{proposition}[Selection of useful representations]\label{prop:select}
-Assume finitely many types, positive prior weights $w_\theta$, and size-dependent cost $C_\theta(N)=Nc_\theta+o(N)$. Under a resource penalty $e^{-\beta C_\theta(N)}$ and independent compatibility constraints, the posterior concentrates on the unique maximizer of
+Assume finitely many types, positive prior weights $w_\theta$, and size-dependent cost $C_\theta(N)=Nc_\theta+o(N)$. Under a resource penalty $e^{-\beta C_\theta(N)}$ and independent compatibility constraints, the posterior concentrates on the unique maximizer among types with $p_\theta>0$ of
 \begin{equation}
  s_\theta=\log p_\theta-\beta c_\theta,
  \label{eq:score}
 \end{equation}
-if such a maximizer exists and has $p_\theta>0$.
+if such a maximizer exists.
 \end{proposition}
-\begin{proof} Bayes' rule gives $P_N(\theta\mid\Ocal_N)\propto w_\theta e^{-\beta C_\theta(N)}p_\theta^N$. Its logarithm divided by $N$ converges to $s_\theta$ up to the common normalization. Apply Proposition~\ref{prop:crystal}. \end{proof}
+\begin{proof} Bayes' rule gives $P_N(\theta\mid\Ocal_N)\propto w_\theta e^{-\beta C_\theta(N)}p_\theta^N$. Types with $p_\theta=0$ have zero weight for every $N\ge1$. For each remaining type the logarithm of its unnormalized weight divided by $N$ converges to $s_\theta$. Apply Proposition~\ref{prop:crystal} on this restricted set. See \path{UsefulSelection.lean}. \end{proof}
 
 For example, a predictive representation with $p_1=0.9$ competes with one having $p_2=0.5$. If priors and costs are equal, the first type has posterior odds $1.8^N$. If it requires an additional per-constraint cost $\Delta c$, its advantage survives precisely when $\log(1.8)>\beta\Delta c$. More generally the relative posterior of an inferior type is bounded by a factor proportional to $e^{-N\Delta s+o(N)}$. This is a quantitative bridge from competitive advantage to static anthropic abundance, rather than an invocation of Darwinian evolution before time has been defined.
 
@@ -397,7 +397,7 @@ Let $i=1,\ldots,k$ index finitely many world types. Suppose their observer-compa
  \log\frac{P_N(i)}{P_N(i_*)}=-N(s_*-s_i)+o(N).
 \end{equation}
 \end{proposition}
-\begin{proof} Divide numerator and denominator by $Z_{i_*}$. Each other ratio tends to zero exponentially, up to subexponential factors. Finiteness makes the sum vanish. \end{proof}
+\begin{proof} Divide numerator and denominator by $Z_{i_*}$. Each other ratio tends to zero exponentially, up to subexponential factors. Finiteness makes their sum vanish. The normalizing factor cancels in each posterior ratio, so subtracting the two log weights gives the stated rate. See \path{TypeLogRatio.lean}. \end{proof}
 The proposition allows a static meaning of computational crystallization: a class of structures can dominate by its extension entropy even when there is no process of reproduction in external time. If there are multiple equal maxima, exponentially many competing types, or no finite-size limiting measure, this simple statement is insufficient. A continuous type space needs a large-deviation or Laplace argument and regularity assumptions.
 
 \subsection{Universality}
@@ -852,7 +852,7 @@ The score is invariant under separate permutations of the row and column indices
 \subsection{Order and logical depth}
 We distinguish four objects: the logical order of dependencies, the orientation of records, the metric duration assigned to a path, and the phenomenology of temporal experience. A representation useful for prediction may explain the statistical prevalence of the first three, conditional on structure, but does not itself derive the last one.
 
-Suppose an admissible dependency network is a directed acyclic graph $G=(V,E)$. For unit-cost operations with unlimited parallelism define
+Suppose an admissible dependency network is a finite directed acyclic graph $G=(V,E)$. For unit-cost operations with unlimited parallelism define
 \begin{equation}
  \min_t\max_{v\in V}t(v),\quad t(v)\in\mathbb Z_{\geq0},\quad
  t(v)\geq t(u)+1\quad(u\to v).
@@ -860,7 +860,7 @@ Suppose an admissible dependency network is a directed acyclic graph $G=(V,E)$. 
 \begin{proposition}[Minimal logical depth]
 The pointwise minimal feasible labeling is $t(v)=0$ at sources and $t(v)=1+\max_{u\to v}t(u)$ otherwise. It also minimizes the maximum depth.
 \end{proposition}
-\begin{proof} Each directed path of length $k$ forces its endpoint to have depth at least $k$. The longest-path labeling satisfies every edge constraint and attains these lower bounds. \end{proof}
+\begin{proof} Each directed path of length $k$ forces its endpoint to have depth at least $k$. The longest-path labeling satisfies every edge constraint and attains these lower bounds. A longest path to a nonsource ends with an edge from a predecessor that attains the maximum. \end{proof} On an arbitrary graph a natural-valued feasible labeling exists exactly when the lengths of paths ending at each vertex are bounded there. Take the maximum incoming path length at each vertex. A common deadline $B$ is feasible exactly when all path lengths are at most $B$. Acyclicity alone fails on the infinite chain $n+1\to n$ on the natural numbers, where paths to zero have unbounded length. See \path{ClockStructure.lean} and \path{IncomingPaths.lean}.
 This resembles logical clocks in distributed computation \cite{lamport1978}. For this scheduling calculation, the dependency graph is supplied. Section~\ref{sec:temporal-selection} gives a separate selection mechanism for a common order in a directed ensemble. The minimum total number of operations is different from the minimum parallel depth. There is no warrant to identify either with proper time without further geometry.
 
 Predictive memory can also be asymmetric. Consider the static joint table

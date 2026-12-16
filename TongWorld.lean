@@ -1265,3 +1265,6 @@ import TongWorld.SwitchWalk
 import TongWorld.ProgressionCompare
 import TongWorld.ProgressionDivisor
 import TongWorld.ProgressionTest
+import TongWorld.IncomingPaths
+import TongWorld.TypeLogRatio
+import TongWorld.UsefulSelection

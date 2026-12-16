@@ -6335,6 +6335,31 @@
     "line": 75
   },
   {
+    "name": "TongWorld.incoming_path_schedule",
+    "source": "TongWorld/IncomingPaths.lean",
+    "line": 11
+  },
+  {
+    "name": "TongWorld.logical_depth_iff",
+    "source": "TongWorld/IncomingPaths.lean",
+    "line": 23
+  },
+  {
+    "name": "TongWorld.deadline_iff",
+    "source": "TongWorld/IncomingPaths.lean",
+    "line": 33
+  },
+  {
+    "name": "TongWorld.depth_predecessor",
+    "source": "TongWorld/IncomingPaths.lean",
+    "line": 46
+  },
+  {
+    "name": "TongWorld.reverse_chain_obstruction",
+    "source": "TongWorld/IncomingPaths.lean",
+    "line": 70
+  },
+  {
     "name": "TongWorld.ArithmeticCuts.inert_mass",
     "source": "TongWorld/InertMass.lean",
     "line": 10
@@ -19325,6 +19350,11 @@
     "line": 133
   },
   {
+    "name": "TongWorld.effective_type_concentration",
+    "source": "TongWorld/TypeLogRatio.lean",
+    "line": 11
+  },
+  {
     "name": "TongWorld.spectralClock_hasDerivAt",
     "source": "TongWorld/UnboundedClockDynamics.lean",
     "line": 14
@@ -19708,6 +19738,11 @@
     "name": "TongWorld.ArithmeticCuts.hard_residue_table",
     "source": "TongWorld/UniversalPrecision.lean",
     "line": 77
+  },
+  {
+    "name": "TongWorld.useful_representation_selection",
+    "source": "TongWorld/UsefulSelection.lean",
+    "line": 11
   },
   {
     "name": "TongWorld.kl_term_lower_bound",
