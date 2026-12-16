@@ -15,6 +15,7 @@ abstract: >-
   results on observer constraints, selection and statistical mechanics.
   The repository records the verified declaration counts, proof source hashes
   and manuscript builds in docs/verification/current-build.json.
+# The titles of the three Zenodo releases follow their archived records.
 preferred-citation:
   type: article
   title: Order, Memory and Complexity in Constrained Systems
@@ -46,7 +47,7 @@ references:
     url: https://doi.org/10.5281/zenodo.25026294
 
   - type: article
-    title: Physical Regularities from Observer Constraints
+    title: Posterior Prediction under Empirical Distortion Constraints
     authors:
       - family-names: Zhang
         given-names: Tong

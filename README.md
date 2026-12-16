@@ -336,13 +336,13 @@ For categorical readings, vary the number of outcomes independently of the numbe
 
 ![Circle phases, their resultant, and the free-energy minimum across the continuous transition](assets/animations/crystallization_phase_transition.gif)
 
-The von Mises sample follows the equilibrium tilt while the free-energy minimum leaves zero at $\gamma=1$, where the critical radial exponent has quartic stiffness $3/4$. [Paper II](paper/ConfigurationStatisticalMechanics.pdf#page=12) · [Circle crystallization](TongWorld/ConfigurationSpaceCrystallization.lean) · [Critical fluctuations](TongWorld/CriticalFluctuations.lean)
+The von Mises sample follows the equilibrium tilt while the free-energy minimum leaves zero at $\gamma=1$, where the critical radial exponent has quartic stiffness $3/4$. [Paper II](paper/ConfigurationStatisticalMechanics.pdf#page=9) · [Circle crystallization](TongWorld/ConfigurationSpaceCrystallization.lean) · [Critical fluctuations](TongWorld/CriticalFluctuations.lean)
 
 ### Collective Law Agreement
 
 ![Four-law interface network beside the equilibrium dominant-law fraction](assets/animations/heterogeneous_law_unification.gif)
 
-Independent bubbles induce the dense Potts coupling, with a dominant-fraction jump from $1/4$ to $3/4$ at $\gamma_c=3\log 3/\log(1+0.9^2/2)\approx9.69$. [Paper II §9](paper/ConfigurationStatisticalMechanics.pdf#page=26) · [Law unification](TongWorld/HeterogeneousLawUnification.lean)
+Independent bubbles induce the dense Potts coupling, with a dominant-fraction jump from $1/4$ to $3/4$ at $\gamma_c=3\log 3/\log(1+0.9^2/2)\approx9.69$. [Paper II §9](paper/ConfigurationStatisticalMechanics.pdf#page=24) · [Law unification](TongWorld/HeterogeneousLawUnification.lean)
 
 ### Confinement and Phase
 
@@ -352,10 +352,10 @@ The von Mises density gives the Witten ground state $\sqrt{\rho_h}$, and the two
 
 ## Papers and formalization
 
-- **Observer constraints.** [Physical Regularities from Observer Constraints](paper/ObserverConstraints.pdf) proves a finite bound and limiting posterior for general observations under bounded loss. It develops sharper bounds for binary responses. [LaTeX](paper/ObserverConstraints.tex) · [General measurement theorem](paper/derivations/observer-general.tex)
-- **Paper I.** [Order, Memory and Complexity in Constrained Systems](paper/OrderSelection.pdf) develops finite operational order selection, autonomous memory, modular architecture, and the full tournament Poisson window. [Zenodo DOI](https://doi.org/10.5281/zenodo.25026111) · [LaTeX](paper/OrderSelection.tex)
-- **Paper II.** [Statistical Mechanics of Configuration Space](paper/ConfigurationStatisticalMechanics.pdf) develops continuous crystallization, law identifiability and competition, critical fluctuations, sparse thresholds, and heterogeneous Fourier-flow selection. [Zenodo DOI](https://doi.org/10.5281/zenodo.25026113) · [LaTeX](paper/ConfigurationStatisticalMechanics.tex)
-- **Monograph.** [The Structure of Possible Worlds](paper/TongWorld.pdf) connects the foundations and statistical results to multiscale reductions, relational homology, observers, and conditional geometric, quantum and gravitational reconstructions. [Zenodo DOI](https://doi.org/10.5281/zenodo.25026294) · [LaTeX](paper/TongWorld.tex)
+- **Observer constraints.** [Posterior Prediction under Empirical Distortion Constraints](paper/ObserverConstraints.pdf) proves a finite bound and limiting posterior for general observations under bounded loss. It develops sharper bounds for binary responses. [LaTeX](paper/ObserverConstraints.tex) · [General measurement theorem](paper/derivations/observer-general.tex)
+- **Paper I.** [Poisson Limits for Cyclic Components in Conditioned Tournaments](paper/OrderSelection.pdf) develops finite operational order selection, autonomous memory, modular architecture, and the full tournament Poisson window. [Earlier version on Zenodo](https://doi.org/10.5281/zenodo.25026111) · [LaTeX](paper/OrderSelection.tex)
+- **Paper II.** [Phase Transitions and Fourier Mode Selection on the Torus](paper/ConfigurationStatisticalMechanics.pdf) develops continuous crystallization, law identifiability and competition, critical fluctuations, sparse thresholds, and heterogeneous Fourier-flow selection. [Earlier version on Zenodo](https://doi.org/10.5281/zenodo.25026113) · [LaTeX](paper/ConfigurationStatisticalMechanics.tex)
+- **Monograph.** [Selection and Reconstruction in Random Constraint Systems](paper/TongWorld.pdf) connects the foundations and statistical results to multiscale reductions, relational homology, observers, and conditional geometric, quantum and gravitational reconstructions. [Earlier version on Zenodo](https://doi.org/10.5281/zenodo.25026294) · [LaTeX](paper/TongWorld.tex)
 - **Lean 4 library.** The [Lean sources](TongWorld/) verify statements under the hypotheses in their declarations. [Formalization guide](docs/RESEARCH_NOTES.md#reading-the-verification-results) · [Axiom audit](Audit.lean)
 
 The [release archive](paper/archive/) preserves earlier manuscripts. The [research notes](docs/RESEARCH_NOTES.md) collect the assumptions, worked examples, open problems and third-party proof credits. The [previous documentation](https://github.com/tongmd/tongWorld/tree/35f699f89d3e15f0c5116a6e098aeb932b28dd57/docs) records the earlier release.

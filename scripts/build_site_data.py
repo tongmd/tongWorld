@@ -19,6 +19,7 @@ FAMILIES = {
 }
 FALLBACK = "Observers & Dynamics"
 PAPERS = ("ObserverConstraints", "OrderSelection", "ConfigurationStatisticalMechanics", "TongWorld")
+PROOF_NOTES = ("RecordDenominators", "RankBudgets")
 ANIMATIONS = ("crystallization_phase_transition", "heterogeneous_law_unification",
               "witten_and_topological_phase")
 
@@ -38,9 +39,10 @@ def build_bundle():
         for folder, source, names, extension in (
             ("animations", "assets/animations", ANIMATIONS, ".gif"),
             ("papers", "paper", PAPERS, ".pdf"),
+            ("papers", "paper/verified", PROOF_NOTES, ".pdf"),
         ):
             destination = bundle / folder
-            destination.mkdir()
+            destination.mkdir(exist_ok=True)
             for name in names:
                 copy2(ROOT / source / (name + extension), destination)
         if target.exists():

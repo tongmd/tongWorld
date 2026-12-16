@@ -8,7 +8,7 @@
   <link rel="icon" href="./favicon-96x96.png" type="image/png" sizes="96x96">
   <link rel="shortcut icon" href="./favicon.ico">
   <meta name="theme-color" content="#F3EBDC">
-  <title>TongWorld — The Structure of Possible Worlds</title>
+  <title>TongWorld — Random Constraints and Arithmetic Tensor Geometry</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
@@ -41,7 +41,7 @@
         <circle cx="60" cy="60" r="1.5" fill="currentColor"/>
       </svg>
       <h1 id="title">TongWorld</h1>
-      <p class="subtitle"><em>The Structure of Possible Worlds</em></p>
+      <p class="subtitle"><em>Random Constraints and Arithmetic Tensor Geometry</em></p>
       <p class="question">When does a pattern in one observation tell us what to expect in the next?</p>
       <div class="hero-equation">
         <math display="block">
@@ -53,10 +53,11 @@
         </math>
       </div>
       <nav class="links title-links" aria-label="Works">
-        <a href="./papers/ObserverConstraints.pdf" data-local="../paper/ObserverConstraints.pdf">Observer constraints</a>
-        <a href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">Order</a>
-        <a href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">Statistical mechanics</a>
+        <a href="./papers/ObserverConstraints.pdf" data-local="../paper/ObserverConstraints.pdf">Posterior prediction</a>
+        <a href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">Random tournaments</a>
+        <a href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">Fourier modes</a>
         <a href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">Monograph</a>
+        <a href="#arithmetic">Arithmetic tensor geometry</a>
         <a href="#tab-observer">Try the observer test</a>
 
       </nav>
@@ -143,29 +144,34 @@
       <ol class="volumes">
         <li>
           <span class="numeral" aria-hidden="true">I</span>
-          <h3>Order, Memory and Complexity in Constrained Systems</h3>
+          <h3>Poisson Limits for Cyclic Components in Conditioned Tournaments</h3>
           <p class="links"><a href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/OrderSelection.tex">TeX</a></p>
-          <p>Finite memory and tournament structure emerge under operational selection.</p>
+          <p>Repeated feasibility tests select tournaments with a Poisson limit for the number of cyclic three-vertex components.</p>
         </li>
         <li>
           <span class="numeral" aria-hidden="true">II</span>
-          <h3>Statistical Mechanics of Configuration Space</h3>
+          <h3>Phase Transitions and Fourier Mode Selection on the Torus</h3>
           <p class="links"><a href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/ConfigurationStatisticalMechanics.tex">TeX</a></p>
-          <p>Configuration ensembles exhibit circle crystallization and competition among local laws.</p>
+          <p>Pairwise tests on the circle induce interactions among Fourier modes. The transition depends on the number of available labels.</p>
         </li>
         <li>
           <span class="numeral" aria-hidden="true">III</span>
-          <h3>TongWorld: The Structure of Possible Worlds</h3>
+          <h3>Selection and Reconstruction in Random Constraint Systems</h3>
           <p class="links"><a href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.tex">TeX</a></p>
-          <p>From configuration ensembles to geometry, observer records, and conditional physical reconstruction.</p>
+          <p>Which properties of a random constraint system can be recovered from local records? The monograph gives identifiability results and counterexamples.</p>
         </li>
         <li>
           <span class="numeral" aria-hidden="true">IV</span>
-          <h3>Physical Regularities from Observer Constraints</h3>
+          <h3>Posterior Prediction under Empirical Distortion Constraints</h3>
           <p class="links"><a href="./papers/ObserverConstraints.pdf" data-local="../paper/ObserverConstraints.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/ObserverConstraints.tex">TeX</a></p>
-          <p>How much can a finite observer infer from a local record? Categorical and continuous readings give two exact tests.</p>
+          <p>When does a low prediction error on one block carry over to the next? Shared and independent latent laws give different answers.</p>
         </li>
       </ol>
+      <nav id="arithmetic" aria-label="Arithmetic tensor geometry" class="links companion">
+        <a href="./papers/RecordDenominators.pdf" data-local="../paper/verified/RecordDenominators.pdf">Finite abelian addition</a>
+        <a href="./papers/RankBudgets.pdf" data-local="../paper/verified/RankBudgets.pdf">Addition tensors at prescribed CP rank</a>
+        <a href="?q=ram_growth#theorems">Prime-power exponents in Lean</a>
+      </nav>
       <nav aria-label="Companion documents" class="links companion">
         <a href="https://github.com/tongmd/tongWorld/tree/main/paper/archive">Archive</a>
         <a href="https://github.com/tongmd/tongWorld/blob/main/docs/RESEARCH_NOTES.md">Research notes</a>

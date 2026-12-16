@@ -725,17 +725,22 @@ openLinkedStudy();
 
 const statuses = ["Proved", "Conditional", "Evidence", "Obstruction", "Open"];
 const questions = [
+  ["Arithmetic tensor geometry", [
+    [0, "For cyclic addition modulo 25 with at most ten rank-one terms, changing the correction modulus from 5 to 25 raises the denominator growth exponent from 3/2 to 2.", "TongWorld/PowerLevel.lean#L63", "General theorem in Lean"],
+    [0, "When the period and correction modulus are powers of the same prime, allowing an extra polynomial factor does not reduce the degree budgets needed for a cover.", "TongWorld/PowerFactor.lean#L32", "Exact factorization criterion"],
+    [2, "Small cases can also be checked by enumerating polynomial pairs and their lifts.", "scripts/check_power.py", "Independent checks"],
+  ]],
   ["Observer constraints", [
     [0, "With a shared rule, passing the first test raises the next pass probability by (1 − p)² / (2 + 2p) in the two-rule experiment.", "paper/ObserverConstraints.pdf#page=2", "Two experiments"],
     [1, "Under bounded loss and the stated sampling assumptions, local acceptance selects laws below the distortion threshold.", "paper/derivations/observer-general.tex", "General theorem"],
     [2, "Three possible readings and two profiles admit 4,941 of the 531,441 records.", "experiments/observer_small_arrays_exact.json", "Exact counts"],
   ]],
-  ["Configuration Typicality", [
-    [0, "The circle ensemble has a quartic critical window at γ = 1.", "paper/ConfigurationStatisticalMechanics.pdf#page=12", "Paper II"],
+  ["Critical fluctuations on the circle", [
+    [0, "The circle ensemble has a quartic critical window at γ = 1.", "paper/ConfigurationStatisticalMechanics.pdf#page=9", "Paper II"],
     [3, "Exchangeable phases with uniform marginals can retain order.", "TongWorld/FoundationalIdentifiability.lean", "Lean counterexample"],
   ]],
-  ["Universal Laws", [
-    [0, "Independent bubbles yield Potts coexistence for Q > 2.", "paper/ConfigurationStatisticalMechanics.pdf#page=26", "Paper II"],
+  ["Potts transitions", [
+    [0, "Independent bubbles yield Potts coexistence for Q > 2.", "paper/ConfigurationStatisticalMechanics.pdf#page=24", "Paper II"],
     [4, "Find the quenched onset on sparse comparison graphs.", "docs/RESEARCH_NOTES.md#sparse-quenched-critical-point", "Open extensions"],
   ]],
   ["Scale & Geometry", [
@@ -839,17 +844,27 @@ function filterTheorems() {
   renderResults();
 }
 
+async function readIndexFile(name) {
+  const response = await fetch(`./data/${name}.json`, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
 query.disabled = true;
-fetch("./data/theorems.json")
-  .then((response) => {
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  })
+query.value = new URLSearchParams(location.search).get("q") ?? "";
+const audit = readIndexFile("summary").catch(() => null);
+readIndexFile("theorems")
   .then((rows) => {
     inventory = rows;
-    const moduleCount = new Set(rows.map((row) => row.module)).size;
-    $("#audit-summary").textContent = rows.length.toLocaleString("en-US") +
-      " public theorems across " + moduleCount + " Lean modules";
+    const total = rows.length.toLocaleString("en-US") + " public theorems";
+    $("#audit-summary").textContent = total;
+    // Some audited modules contain definitions or private results only.
+    audit.then((summary) => {
+      if (summary?.publicTheorems === rows.length && Number.isInteger(summary.modules)) {
+        $("#audit-summary").textContent =
+          `${total} across ${summary.modules.toLocaleString("en-US")} Lean modules`;
+      }
+    });
     query.disabled = false;
     for (const button of family.children) button.disabled = false;
     filterTheorems();

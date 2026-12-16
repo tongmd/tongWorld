@@ -15,8 +15,8 @@
 \definecolor{teal}{HTML}{087F85}
 \definecolor{slate}{HTML}{617788}
 \definecolor{amber}{HTML}{A46B26}
-\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,pdftitle={The Structure of Possible Worlds},pdfauthor={Tong Zhang}}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{The Structure of Possible Worlds}}\fancyhead[R]{\small Theoretical framework}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,pdftitle={Selection and Reconstruction in Random Constraint Systems},pdfauthor={Tong Zhang}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\textsc{Random Constraint Systems}}\fancyhead[R]{\small T.\ Zhang}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
 \setlength{\parindent}{1.2em}\setlength{\parskip}{2pt plus 1pt}\setlength{\textfloatsep}{15pt plus 3pt minus 4pt}
 \makeatletter\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}}\makeatother
 \allowdisplaybreaks[2]
@@ -26,13 +26,13 @@
 \theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
 \newcommand{\E}{\mathbb E}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Prob}{\mathbb P}\newcommand{\tr}{\operatorname{Tr}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\KL}{D_{\mathrm{KL}}}\newcommand{\Ocal}{\mathcal O}\newcommand{\Wcal}{\mathcal W}\newcommand{\Fcal}{\mathcal F}\newcommand{\Hcal}{\mathcal H}\newcommand{\Dcal}{\mathcal D}
 \tikzset{nodebox/.style={draw=ink!65,fill=ink!4,rounded corners=2pt,align=center,inner sep=7pt,font=\small,minimum height=12mm},hypbox/.style={nodebox,draw=amber,fill=amber!7},resbox/.style={nodebox,draw=teal,fill=teal!7},arr/.style={-{Stealth[length=2mm]},thick,draw=slate},hyp/.style={arr,dashed,draw=amber}}
-\title{\bfseries The Structure of Possible Worlds}
+\title{\bfseries Selection and Reconstruction in Random Constraint Systems}
 \author{Tong Zhang\\[2pt]
   {\small Fudan University}\\
   {\small\href{mailto:tongzhang25@m.fudan.edu.cn}{\texttt{tongzhang25@m.fudan.edu.cn}}}\\[4pt]
   {\small\textbf{Project:} \href{https://world.stonezhang.com}{\texttt{world.stonezhang.com}} \quad$\cdot$\quad
   \textbf{Code \& Lean~4:} \href{https://github.com/tongmd/tongWorld}{\texttt{github.com/tongmd/tongWorld}}}\\
-  {\small\textbf{DOI:} \href{https://doi.org/10.5281/zenodo.25026294}{\texttt{10.5281/zenodo.25026294}}}}
+  {\small\textbf{Earlier version} \href{https://doi.org/10.5281/zenodo.25026294}{\texttt{10.5281/zenodo.25026294}}}}
 \date{}
 
 \newcommand{\F}{\mathcal F}
@@ -49,7 +49,11 @@
 \maketitle
 \thispagestyle{plain}
 \begin{abstract}
-Imagine an ensemble containing every finite web of logical and relational constraints---most of them tangled in directed feedback loops, with no built-in clock, no cosmic simulator stepping forward in time, and no preferred physical law. Why would an observer embedded inside such a timeless ensemble ever encounter a single causal arrow, a shared physical law across space, and low-dimensional geometry rather than contradictory noise? We show that bare existence cannot answer this question: exact no-go theorems prove that unconstrained anthropic priors can manufacture any distribution, universal-machine constants can flip individual law rankings, and naive solution counting ($\alpha=1$) leaves cyclic chaos and acyclic order identically tied by Burnside's lemma. Yet replacing bare existence with \emph{operational feasibility}---demanding that local tasks remain solvable under finite intervention budgets---triggers sharp, calculable phase transitions. Across all $2^{\binom n2}$ labelled tournaments, a tiny $O(n^{-3})$ cycle frustration penalty concentrates the posterior inside a sharp Poisson trimer window at $2n^3\log n$, collapses every finite transitive permutation rule group to its derangement fraction $\kappa_\Gamma$, diverges as $(1-\alpha)^{-1}$ near neutrality with coefficient equal to the Burnside relative entropy, and balances autonomous memory against consistency through an exact hard-trimer equation of state. In continuous angular ensembles on $(S^1)^n$, repeated pairwise compatibility breaks rotational symmetry at $\gamma_c=1$ with quartic critical fluctuations, selects pure Fourier laws, and induces a Potts interaction between initially independent local law labels. In the dense comparison this interaction favors a majority label through a continuous transition for two labels and a first-order transition for three or more. We then put every bridge to real physics on trial---variational renormalization, shared clocks, Lorentzian causal diamonds, Osterwalder--Schrader reflection positivity, quantum phase topology, and Einstein--Hilbert stationarity---pinpointing both what follows conditionally and where exact no-go walls demand new structural inputs. The Lean library checks the declarations listed in the verification appendix. The companion manuscripts give their analytic arguments and identify the assumptions used to connect them to the formal results.
+How does conditioning a random constraint system on the solvability of local tasks change its distribution? We compare two ways of weighting finite directed graphs. For single-parent permutation tasks with a transitive action, Burnside's lemma implies that the expected number of solutions is independent of the cycle structure. Weighting by the probability of feasibility instead penalizes directed cycles. For labelled tournaments with Boolean signs, the number of cyclic three-vertex components has a Poisson limit in a window centered at $2n^3\log n$ independent trials. The corresponding scale for general permutation actions depends on the fixed-point distribution. We also study the tradeoff between memory capacity and consistency under a constraint on the number of autonomous bits.
+
+For angular variables on $(S^1)^n$, repeated pairwise tests yield a transition at $\gamma_c=1$ with quartic critical fluctuations. Integrating out angular variables induces an interaction among local labels. In the complete-pair mean-field model the transition in the dominant label fraction is continuous for two labels and discontinuous for three or more.
+
+The reconstruction results specify which properties of the latent system can be inferred from local records. We give examples of nonidentifiability under changes of prior and state the additional assumptions used for metric reconstruction, reflection positivity and variational stationarity. The verification appendix identifies the results formalized in Lean~4.
 
 \medskip
 \hfill{\footnotesize Lean~4 formalization, with theorem statements and source hashes in the companion repository}
@@ -58,7 +62,7 @@ Imagine an ensemble containing every finite web of logical and relational constr
 \noindent\textbf{Keywords:} relational physics, observer selection, algorithmic priors, causal partial orders, statistical mechanics of configuration space, variational renormalization, reflection positivity, formal verification (Lean~4).
 
 \medskip
-\noindent\textbf{Note to the reader:} \emph{Although motivated by the foundational question of how order, laws, and spacetime emerge in timeless ensembles, the discrete, statistical-mechanical, and variational results can be read independently of their physical interpretation. The verification appendix specifies which steps have Lean proofs. Readers who want the conceptual arc immediately may read Section~1 and the brief opening bridges of Parts~II--V; readers heading directly to the sharpest standalone theorems may jump to the Reader's Guide in Section~\ref{sec:outline} or to companion Papers~I \cite{orderselection} and~II \cite{lawselection}.}
+\noindent\textbf{Reading guide.} Section~\ref{sec:outline} lists the main results and their hypotheses. The companion papers develop the tournament model~\cite{orderselection} and the angular model~\cite{lawselection} separately. The later chapters specify the assumptions needed for each reconstruction.
 
 \clearpage
 \setcounter{tocdepth}{2}
@@ -485,7 +489,7 @@ The deterministic driver is
 \path{scripts/run_order_selection_experiments.py}. It records the full
 tournament histograms, graph-sample results, and simulation standard
 errors in \path{experiments/order_selection_results.json}. The standalone
-paper \emph{Order, Memory and Complexity in Constrained Systems} gives the full method and numerical tables.
+paper \emph{Poisson Limits for Cyclic Components in Conditioned Tournaments} gives the full method and numerical tables.
 
 \subsection{Hierarchical phase diagram}
 \input{derivations/hierarchical-selection-experiment}
@@ -1664,7 +1668,7 @@ The finite intervention theorem establishes selection of common dependency order
 \clearpage
 \normalsize
 \section{Observer constraints and the scope of statistical reconstruction}\label{sec:observer-constraints-integration}
-The companion manuscript \emph{Physical Regularities from Observer Constraints} studies an observer's finite representational capacity in an action--context outcome array. It is the current foundational research draft, rather than a derivation of all physical laws. Independent held-out coordinates cannot be constrained by conditioning on a disjoint interface. Under a specified shared latent-kernel model, a finite representation of a large observed rectangle can supply evidence about an uninspected rectangle. Uniform cell noise incurs an area cost. A positive-mass low-error rectangle instead permits a witness at a cost exponential in the side lengths. At the critical noise floor either behavior can occur. The held-out statement bounds the distortion of a freshly fitted codebook on a disjoint block; predicting a new action with a fixed decoder requires additional information.
+The companion manuscript \emph{Posterior Prediction under Empirical Distortion Constraints} studies an observer's finite representational capacity in an action--context outcome array. It is the current foundational research draft, rather than a derivation of all physical laws. Independent held-out coordinates cannot be constrained by conditioning on a disjoint interface. Under a specified shared latent-kernel model, a finite representation of a large observed rectangle can supply evidence about an uninspected rectangle. Uniform cell noise incurs an area cost. A positive-mass low-error rectangle instead permits a witness at a cost exponential in the side lengths. At the critical noise floor either behavior can occur. The held-out statement bounds the distortion of a freshly fitted codebook on a disjoint block; predicting a new action with a fixed decoder requires additional information.
 
 The clock-alphabet comparison, ring spectra, and sparse Ising checks are controlled mathematical examples. At fixed direction the fourth-order coefficients can agree across finite and continuous alphabets without establishing global phase equivalence. A deterministic permutation-invariant affinity matrix has a degenerate contrast spectrum, but a distribution over randomly relabeled rings can itself be exchangeable. A supplied ring or torus is not emergent geometry. The Bethe threshold and Jensen inequality are established mathematical background, not new physical predictions. See \texttt{docs/RESEARCH\_NOTES.md} for the assumptions and counterexamples. The superseded flagship is preserved in the archive and is not a current manuscript.
 

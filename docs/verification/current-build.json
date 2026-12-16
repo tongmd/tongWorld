@@ -7,9 +7,9 @@
         "stem": "TongWorld",
         "code": 0,
         "pages": 134,
-        "pdf_sha256": "05dfac704ed83839e73dfb5a3eb3589b74c7a257053c0cfa8648b200c24e2acb",
+        "pdf_sha256": "9146133552cc26f21c1b0f2ef46deb54a107fd6a1b08dce121b8fd31aaeed770",
         "source_inputs": {
-          "TongWorld.tex": "6c0ab06a0a92f0c15cfdb0aa6338277132f194c544c323a83d1a4f38c6093403",
+          "TongWorld.tex": "10c7935cea7da42c0aee8954347db19e440c54a494d1eb929b367abbb7535598",
           "derivations/analytic-clocks-geometry.tex": "37555cbfe44e92812062f68aa08e80522fefab04ec971edbece0a5aa116be0cd",
           "derivations/chsh-realization.tex": "8d0d49d82743fbae02151b7e523aa58b4151898424b7813562c2a50f0bf27099",
           "derivations/computational-countermodels.tex": "917090b97fb724b5a22b0352e113ded3ebe5ec6e669198c705c4600cee5d5420",
@@ -52,9 +52,9 @@
           "figures/tw_fig_quantum_topological_controls.pdf": "c95c669db16bf7a43c7af91888269ce2fdbf99b73da1d0302ac3a65c10bebac9"
         },
         "warnings": [
-          "Underfull \\hbox (badness 4181) in paragraph at lines 1633--1633",
-          "Underfull \\hbox (badness 10000) in paragraph at lines 1716--1717",
-          "Underfull \\hbox (badness 1742) in paragraph at lines 1717--1718"
+          "Underfull \\hbox (badness 4181) in paragraph at lines 1637--1637",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 1720--1721",
+          "Underfull \\hbox (badness 1742) in paragraph at lines 1721--1722"
         ],
         "blank_pages": [],
         "pages_with_text_outside_crop": [],
@@ -64,9 +64,9 @@
         "stem": "ObserverConstraints",
         "code": 0,
         "pages": 21,
-        "pdf_sha256": "f21e0e13458294decfaafdc5f8c0f4f4e31344d4e1fb770b02e8ce1eb2240c4f",
+        "pdf_sha256": "d056c6a76f8de3aaee67b55ef2f828726d31056d02dac797ba5fa0f4592b9226",
         "source_inputs": {
-          "ObserverConstraints.tex": "34f6e3ac81780a86f7f69b84ffd4e877df26f74525a56ba1bffbfeb458bd95d6",
+          "ObserverConstraints.tex": "2e61c664400dfce48cb179e9ad034f3a10d9708f620d6e89a578b609bedf1fac",
           "derivations/observer-general.tex": "3493969c1491db5b242af44e40eac5b6aab8e1769753f10725027238c64b6d1f",
           "derivations/observer-rates-transfer.tex": "c87e11f2a80bb73c418c16240a1d571c71ca5991ffc1ee97e6bdde046346ff2c",
           "derivations/observer-stochastic-screen.tex": "bedf1daac7a7269dee7a086f2d685977371aa7d78b4bd0ba198db19a95c1e474",
@@ -74,15 +74,15 @@
           "figures/fig_v4_obstruction_and_scaling.pdf": "72f9c70d8632f9a5e1c8a2503a4af1f06a8f562a6775fd4eada53a52e1ac6aaa"
         },
         "warnings": [
-          "Underfull \\hbox (badness 1019) in paragraph at lines 372--372",
-          "Underfull \\hbox (badness 1442) in paragraph at lines 372--372",
-          "Underfull \\hbox (badness 3333) in paragraph at lines 372--372",
-          "Underfull \\hbox (badness 10000) in paragraph at lines 372--372",
-          "Underfull \\hbox (badness 10000) in paragraph at lines 372--372",
-          "Underfull \\hbox (badness 10000) in paragraph at lines 372--372",
-          "Underfull \\hbox (badness 10000) in paragraph at lines 461--461",
-          "Underfull \\hbox (badness 1902) in paragraph at lines 461--461",
-          "Underfull \\hbox (badness 2197) in paragraph at lines 472--473"
+          "Underfull \\hbox (badness 1019) in paragraph at lines 373--373",
+          "Underfull \\hbox (badness 1442) in paragraph at lines 373--373",
+          "Underfull \\hbox (badness 3333) in paragraph at lines 373--373",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 373--373",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 373--373",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 373--373",
+          "Underfull \\hbox (badness 10000) in paragraph at lines 462--462",
+          "Underfull \\hbox (badness 1902) in paragraph at lines 462--462",
+          "Underfull \\hbox (badness 2197) in paragraph at lines 473--474"
         ],
         "all_fonts_embedded": true,
         "blank_pages": [],
@@ -92,9 +92,9 @@
         "stem": "OrderSelection",
         "code": 0,
         "pages": 31,
-        "pdf_sha256": "cd9ba64405e94e95c5ec8c2d0054d18e1687dfceb79239591e5cbaccc5d7c469",
+        "pdf_sha256": "13e448b3775bd6b06d235f098624cb2c8e4c2c00b231fb2d232a7d79e7a8f839",
         "source_inputs": {
-          "OrderSelection.tex": "cea9c1551cfafe7efa86cbf7267ec4717966d2fb5934b4d34a31be07432db3ff",
+          "OrderSelection.tex": "67be39d261f721d5cd3d0e089e528fd5df2abc4b2dd9daeb317948aa6f97f1ba",
           "figures/fig1_crystallization_mechanism.pdf": "8e15587c28689377a857f4713dface8a83e94890ecc550724cf4ea695e309c7a",
           "figures/fig2_statmech_eos_scaling.pdf": "1592d503cc5538bb3dcce9c44bc8127ab5b440ad9e9fa499935f9fff5717514b",
           "figures/fig3_cross_model_universality.pdf": "261c0701aaeb7560918e675ed494323eb18114d209e029f4aac379f89a466750",
@@ -113,10 +113,10 @@
       {
         "stem": "ConfigurationStatisticalMechanics",
         "code": 0,
-        "pages": 39,
-        "pdf_sha256": "8090d53661cb1872a8a261c80f213743099c1e6ad2d4d7b76ad7f10cc415839a",
+        "pages": 38,
+        "pdf_sha256": "de338273b918e8143bfeef3568288d4b54f3d5d58aed024c393c9969c15a9a36",
         "source_inputs": {
-          "ConfigurationStatisticalMechanics.tex": "4cc3a671b7ddd541cbd4838405655c988e859fce272e4d9ab1ae64771c230717",
+          "ConfigurationStatisticalMechanics.tex": "288a2379faf2d4575fe2fd4c85da10e6dfa7908c3e193443ceab707a3e64fb39",
           "figures/csm_fig_heterogeneous_law_unification.pdf": "c5261b7b8be83205052b5f99ccb04c964c14b086c5acbca27a31d56a4298c25b",
           "figures/fig_gap_bridge_locality.pdf": "79302560b8ff8ac2267bf6a164c1eb1032525d450198b9b0bdbffaeddbf02e51",
           "figures/ls_fig1_fourier_law_selection.pdf": "067fc09a58796472157f039b40d54f650f9da0f68f9a30751ee03477fc7d942f",
@@ -237,7 +237,7 @@
       }
     ]
   },
-  "updated_utc": "2026-12-16T04:19:53Z",
+  "updated_utc": "2026-12-16T17:54:34Z",
   "lean": {
     "status": "passed",
     "public_theorems": 4109,
