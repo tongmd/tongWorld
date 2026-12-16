@@ -158,9 +158,13 @@ In the [binomial coordinates](TongWorld/KoszulCoordinates.lean), small determina
 
 ### Fixed rank at prime-power order
 
-Let $N=p^a$, $R\ge2$ and $3R\le N+2$. If $p\mid m,L$ and $p\nmid r$, the [fixed-rank theorem](paper/verified/RankBudgets.pdf#page=5) gives the [exact exponent $N/R$](TongWorld/PencilGrowth.lean). The unrestricted minimum is eventually divisible by $p$ when $p\mid m$. A [finite-field argument](TongWorld/PencilBound.lean) selects a pair of contractions in one kernel. Along with the zeroth coordinate slice they produce a [Koszul matrix of rank at least $2N$](TongWorld/PencilDetect.lean).
+Let $N=p^a$ and $2\le R\le N/2$. If $p\mid m$ and $p\nmid d$, every feasible denominator satisfies the [lower bound](TongWorld/MiddleGrowth.lean)
 
-If $p^2\nmid m$ or $N$ is prime, [every remaining class](TongWorld/PencilClasses.lean) has exponent $\lambda/R$. At $m=p$ the two exponents differ by exactly one. On sixteen labels at rank six with $m=2$, the classes $3,2$ modulo $8$ give exponents $8/3,5/3$ respectively.
+$$1\le d^R(C\epsilon)^\ell,\qquad \ell=\min(N,\lfloor(3(N-R)+5)/2\rfloor).$$
+
+For $3R\le N+5$, classes with $p\mid L$ and $p\nmid r$ have [exact exponent $N/R$](paper/verified/RankBudgets.pdf#page=5). The unrestricted minimum is eventually divisible by $p$ when $p\mid m$. For $3R\le N+2$, a [single multiplier](TongWorld/PencilBound.lean) works for both target kernels. To extend the range, [choose two multipliers](TongWorld/MiddleChoice.lean), [combine the two witnesses](TongWorld/MiddleMatrix.lean) in a one-parameter matrix and [lift its minor](TongWorld/ParamBridge.lean) using at most $2\ell+1$ integer trials.
+
+If $p^2\nmid m$ or $N$ is prime, [every remaining class](TongWorld/MiddleClasses.lean) has exponent $\lambda/R$ in this range. At $m=p$ the two exponents differ by exactly one. On sixteen labels at rank seven with $m=2$, the classes $3,2$ modulo $8$ give exponents $16/7,9/7$ respectively.
 
 A separate [leading-position argument](TongWorld/AxesGrowth.lean) gives the same bounds for $R\ge2$ and $R+\lfloor R^2/2\rfloor\le N$. At [rank four](TongWorld/FourLarge.lean), the exponent in classes forcing $p\nmid d$ when $p\mid m$ is $N/4$ for every $N=p^a\ge8$.
 
@@ -174,12 +178,14 @@ $$s(N,R)=\max(R,\min(N,\lfloor(4N-2R)/3\rfloor)).$$
 
 In any fixed progression [the upper bound](TongWorld/SplitLevel.lean) is $D_{R,L,r}^R\epsilon^{s(N,R)}\le B$ for $0<\epsilon\le1$. [Corollary 2](paper/verified/RankBudgets.pdf#page=6) determines the exact exponent if **any one** of the following holds.
 
-* $N\le9$
-* $R\le4$
-* $3R\le N+2$
+* $N\le11$
+* $R\le6$
+* $3R\le N+5$
 * $4N\le5R+2$
 
-In these ranges the [exact exponent](TongWorld/PencilSplit.lean) is $s(N,R)/R$ if the class excludes multiples of $p$, and $\max(R,N-R)/R$ otherwise. The second formula also holds outside these ranges by [the valuation argument](TongWorld/SeedPrime.lean).
+In these ranges the [exact exponent](TongWorld/ExtendedSplit.lean) is $s(N,R)/R$ if the class excludes multiples of $p$, and $\max(R,N-R)/R$ otherwise. The second formula also holds outside these ranges by [the valuation argument](TongWorld/SeedPrime.lean).
+
+In the same ranges the [ratio to the unrestricted minimum diverges](TongWorld/ExtendedSplit.lean#L82) exactly when $p\mid L$, $p\nmid r$ and $5R+3\le4N$. This includes rank eight at order eleven. At $N=m=11$, the exponents for denominators prime to eleven are $11/R$ through rank five, [then $5/3,10/7,9/8$](TongWorld/TriEleven.lean) at ranks six through eight, then one.
 
 For [seven cyclic labels](TongWorld/TriSeven.lean), classes excluding multiples of seven have exponents $3/2$ at rank four and $6/5$ at rank five. The proof [tests both summands](TongWorld/SevenDetect.lean) using the same [triangular minors](TongWorld/TriPattern.lean) as on eight labels.
 
@@ -344,7 +350,7 @@ For $q_0>0$ the posterior tends to one at fixed $n$. On sparse graphs the select
 
 ## Verification status
 
-**3,501 public theorems in 853 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 9,941 theorem declarations among 11,824 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
+**3,567 public theorems in 882 Lean modules.** The [kernel audit](docs/verification/current-kernel-audit.log) covers 10,293 theorem declarations among 12,236 safe declarations. The project checks found no proof placeholders or custom axioms. These counts describe the formal library. They do not measure the percentage of prose formalized.
 
 Hierarchical pattern selection couples local consistency to autonomous
 Boolean memory. The guaranteed budget bounds the maximum number of

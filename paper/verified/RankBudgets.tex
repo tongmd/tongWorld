@@ -57,13 +57,13 @@ For squarefree $m$, a progression $d\equiv r\pmod L$ preserves this
 exponent whenever $\gcd(N,m,L)\mid r$. To prescribe a single copy
 of a prime $p$ we perturb two monic lifts modulo $p^2$.
 For cyclic groups of order $N=p^a$ with $p\mid m$, suppose the progression excludes
-multiples of $p$. For $R\ge2$ and $N\ge3R-2$ the exponent is $N/R$.
-Two kernel contractions and the zeroth coordinate slice
-give a Koszul matrix of rank at least $2N$.
-At $m=p$ we determine every progression through rank four and
-at all ranks for $N\le9$. On nine labels the exponents for
-denominators prime to three are $8/5$ and $4/3$ at ranks five
-and six. The proofs are formalized in Lean.
+multiples of $p$. For $2\le R\le N/2$ and $3R\le N+5$ the exponent
+is $N/R$. Two independent kernel multipliers yield a Koszul minor
+over a rational function field. Bounded interpolation lifts it to
+an integer determinant. At $m=p$ we determine every progression
+through rank six and at all ranks for $N\le11$. On eleven labels
+the exponents for denominators prime to eleven are $5/3,10/7,9/8$
+at ranks six, seven and eight. The proofs are formalized in Lean.
 \end{abstract}
 
 \section{Main results}
@@ -329,7 +329,7 @@ The lower degree seven is attained by splitting off $X^2+X+1$.
 \begin{fixedrank}\label{thm:fixedrank}
 Let $I=\Z/N\Z$ with $N=p^a$, $p$ prime. Suppose
 \[
- R\ge2,\qquad 3R\le N+2 .
+ 2\le R\le N/2,\qquad 3R\le N+5 .
 \]
 If $p\mid m$, $p\mid L$ and $p\nmid r$, then
 $D_{R,L,r}(\epsilon)=\Theta(\epsilon^{-N/R})$.
@@ -360,6 +360,10 @@ In particular at $m=p$, for arbitrary $L$,
 \claim{PencilClasses.pencil_prime_classes}
 \claim{PencilClasses.pencil_char_classes}
 \claim{PencilClasses.record_pencil_classes}
+\claim{MiddleClasses.middle_simple_classes}
+\claim{MiddleClasses.middle_prime_classes}
+\claim{MiddleClasses.middle_char_classes}
+\claim{MiddleClasses.record_middle_classes}
 
 \begin{signedsplit}\label{thm:signedsplit}
 Let $I=\Z/N\Z$ with $N=p^a$, $m=p$ prime and $1\le R<N$.
@@ -426,8 +430,8 @@ Let $I=\Z/N\Z$, $N=p^a$, $m=p$ prime and $1\le R<N$. Put
 Then $D_{R,L,r}(\epsilon)^R\epsilon^{s(N,R)}$ is bounded above
 as $\epsilon\to0^+$ in every fixed class. If
 \[
- N\le9,\quad\text{or}\quad R\le4,\quad\text{or}\quad
- 3R\le N+2,\quad\text{or}\quad 4N\le5R+2,
+ N\le11,\quad\text{or}\quad R\le6,\quad\text{or}\quad
+ 3R\le N+5,\quad\text{or}\quad 4N\le5R+2,
 \]
 the exact exponent is
 \[
@@ -436,7 +440,14 @@ the exact exponent is
  \max(R,N-R)&\text{otherwise}.
  \end{cases}
 \]
+In these ranges the ratio to the unrestricted minimum tends to
+infinity exactly when $p\mid L$, $p\nmid r$ and $5R+3\le4N$.
+In these ranges $5R+3\le4N$ also implies that the unrestricted
+minimum is eventually divisible by $p$.
 \end{corollary}
+\claim{ExtendedSplit.extended_split}
+\claim{ExtendedSplit.split_gap_iff}
+\claim{ExtendedSplit.split_forced}
 \claim{SplitLevel.split_level_upper}
 \claim{SplitLevel.split_classes}
 \claim{PencilSplit.pencil_split}
@@ -2438,7 +2449,7 @@ $2R\le N$, so $\lambda=N-R$.
 
 \subsection{Two kernel vectors at the linear bound}\label{sec:pencil}
 
-We now prove the full range in Theorem~\ref{thm:fixedrank}.
+We first prove Theorem~\ref{thm:fixedrank} for $3R\le N+2$.
 The bound on the period comes from counting bad choices for a single
 vector in the first kernel. We give the field argument for any
 finite field $K$ of size $q$. Write $U+V=H_{N-1}$ and assume
@@ -2586,6 +2597,166 @@ follow exactly as in the first range.
 \claim{TriThreshold.tri_threshold}
 \claim{TriThreshold.tri_full_lower}
 \claim{PencilGrowth.pencil_lower}
+
+\subsection{Separate multipliers for the two kernels}\label{sec:separate}
+
+We prove a lower bound for every $2\le R\le N/2$. Write
+\[
+ \ell=\min\left(N,\left\lfloor\frac{3(N-R)+5}{2}\right\rfloor\right).
+\]
+For $p\mid m$ every feasible $d$ with $p\nmid d$ satisfies
+\[
+ 1\le d^R(C\epsilon)^\ell
+\]
+with a constant depending only on $N,p,R$. Thus $3R\le N+5$
+suffices for the full numerator in Theorem~\ref{thm:fixedrank}.
+We allow the two target kernels to use different multipliers.
+A parameter in one slice will combine them.
+\claim{MiddleGrowth.middleLevel}
+\claim{MiddleGrowth.middle_lower}
+
+Keep $U,V,X,Y,Z,I_j,J,K,q$ from Section~\ref{sec:pencil}.
+Put $b=N-\ell$, so $3R\le N+2b+5$. Let $t$ be the least leading
+position in the three kernels. Rotate them so that $X$ attains $t$.
+Among kernels attaining it, prefer one missing position $N-1$
+if possible. Here a position is missing if no vector in the
+kernel leads there. Put $k=N-R$, $a=R-t$ and $u=\max(t-b,0)$.
+All three kernels lie in $I_t$ and have dimension at least $k$.
+In particular $t\le R$, $k\ge R$ and $u\le t\le N-t$.
+Take $f\in X$ of order $t$.
+\claim{MiddlePivot.pivots_rank}
+\claim{MiddleSelect.preferred_of_three}
+
+For each $S=Y,Z$ we seek $g_S\in X$ with
+\begin{equation}\label{eq:target}
+ I_{N-u}\subseteq S+g_S D,\qquad D=\{v:fv\in S\}.
+\end{equation}
+This is automatic for $u=0$. Otherwise
+$k\ge 2a+2u-5$. Let $h$ count the positions missing from $S$
+in $[N-u,N)$. There are at most $a$ missing positions in $[t,N)$.
+
+\paragraph{Shifts.}
+If $h=0$, echelon reduction gives $I_{N-u}\subseteq S$.
+For a positive shift $c\le N-t-u$ with $t+c$ leading in $X$,
+take $g_S$ of order $t+c$. If a missing top position $j$ has
+$j-c$ leading in $S$, write an element of $S$ of order $j-c$
+as $fv$. This is possible since $j-c\ge t$ and $f\mathcal A=I_t$.
+Then $g_Sv$ leads at $j$. A shift that works for every such $j$
+gives \eqref{eq:target} by echelon reduction.
+\claim{MiddleStep.reaches_of_shift}
+
+There are at least $k-u$ candidates, since we discard the order
+$t$ and at most $u-1$ high orders of $X$. If $h=1$, at most
+$a-1$ differences to other missing positions are forbidden, and
+$k-u\ge a$. If $h=u=2$, the two positions forbid at most
+$(a-1)+(a-2)$ differences in total. For $k\ge2a$ this leaves a
+candidate. In the remaining case $k=2a-1$, failure requires
+equality throughout. In particular $N-1$ must lead in $X$,
+since the largest shift was discarded. Also $t$ must lead in
+$S$, since otherwise the difference $N-1-t$ counted among the
+forbidden differences would lie beyond the candidate range.
+This contradicts our preference among tied kernels.
+\claim{MiddleShift.shift_reaches}
+
+\paragraph{Counting the remaining choices.}
+Suppose $h\ge2$ and $u\ge3$. If $g\in X$ fails
+\eqref{eq:target}, a linear functional annihilates $S+gD$ and
+is nonzero on $I_{N-u}$. Set its coordinates below $t$ equal to
+zero, which preserves both properties. The highest nonzero
+position must be missing from $S$, by testing an echelon vector.
+Normalize its coefficient to one.
+
+List the $h$ missing top positions as $N-1-s_i$ in decreasing
+order, $0\le i<h$. We have $s_i-i\le u-h$. For highest position
+$N-1-s_i$ there are at most $q^{a-i-1}$ normalized functionals.
+Indeed their coordinates at the missing positions in $[t,N)$
+determine them by back substitution, and $i+1$ of these coordinates
+are prescribed. For such a functional $\varphi$ the map
+$g\mapsto(v\mapsto\varphi(gv))$ has kernel of dimension $s_i$,
+as the pairing on the first $N-s_i$ coordinates becomes triangular
+with diagonal one after reversal. Since $\dim D=\dim S+t\ge N-a$,
+the preimage of its annihilator has dimension at most $a+s_i$.
+These forbidden subspaces share zero. Counting zero just once
+gives strictly fewer than
+\[
+ \sum_{i=0}^{h-1} q^{2a-1+s_i-i}
+ \le h q^{2a-1+u-h}\le q^{2a+u-2}\le q^k
+\]
+bad choices. For strictness, each missing top position admits
+a functional by back substitution, and $h\ge2$. The last two
+bounds use $h\le2^{h-1}\le q^{h-1}$ and $u\ge3$.
+This proves \eqref{eq:target} for both targets separately.
+\claim{PencilCount.count_target}
+\claim{MiddleChoice.choose_target}
+\claim{MiddleChoice.choose_three}
+
+\paragraph{One minor over a function field.}
+Write $g=g_Y$, $g'=g_Z$. In the matrix $M$ of
+Section~\ref{sec:pencil} let $Q$ be the contraction against
+$g(x)=(1-x)g+xg'$ and denote the resulting matrix by $M(x)$.
+The leading $N-t$ positions of slots zero and one give a fixed
+invertible principal minor of size $2(N-t)$, since the
+corresponding corner of $P$ becomes triangular with nonzero
+diagonal after reversing the columns.
+\claim{MiddleMinor.two_minor}
+
+For $0\le i<u$, take $z=Je_i$ and choose $v$ as in
+\eqref{eq:target} with $fv,z-gv\in Y$. Use
+$(v,z-g(x)v,fv)$ as row $i$ of $L(x)$. For column $i$ of
+$D(x)$ use the same construction with $z=-Je_i$ and
+$fv,z-g'v\in Z$. Since $fz=0$, the first two slots of
+$L(x)M(x)$ and $M(x)D(x)$ vanish identically by the previous
+contraction identities. Both products are affine in $x$, since
+only the middle slot of each witness varies and the varying
+blocks of $M(x)$ avoid that slot. At zero the rows of
+$L(0)M(0)$ give $e_i$ in the last slot. At one the columns
+of $M(1)D(1)$ do the same. The last slot of each witness lies
+in $I_t$ and is constant. Thus $L(x)M(x)D(x)$ is affine and
+vanishes at both endpoints, hence identically.
+\claim{MiddleSide.left_ready}
+\claim{MiddleSide.right_ready}
+\claim{MiddleSide.left_end}
+\claim{MiddleSide.right_end}
+\claim{MiddleSide.lift_orthogonal}
+
+Over $K(x)$ take rows given in order by $L(x)$, the pivot rows,
+and the first $u$ coordinate rows of the last slot. Take columns
+given by the first $u$ coordinate columns of the last slot, the
+pivot columns and $D(x)$. These row and column operations yield
+a block lower triangular matrix. The outer diagonal blocks have
+determinants specializing to one at zero and one respectively,
+and the middle block is the fixed pivot. Hence
+\[
+ \operatorname{rank}_{K(x)} M(x)\ge 2(N-t)+2u\ge 2\ell .
+\]
+In particular some ordinary $2\ell$-minor is nonzero as a polynomial.
+\claim{MiddleAffine.affine_rank}
+\claim{MiddleMatrix.two_targets}
+\claim{MiddleDetect.choice_param}
+\claim{MiddleDetect.param_test}
+
+\paragraph{Returning to the integers.}
+Take $K=\Z/p\Z$ and lift the endpoint contractions on $V=d^{-1}F$
+to contractions on $F$, including the scalar $d^{-1}$ in the
+lifted vectors. Choose representatives in $[0,p-1]$ and interpolate
+the two second slices over $\Z[x]$. The chosen determinant reduces
+to a nonzero polynomial and has degree at most $2\ell$. It is
+therefore nonzero over the integers at some
+$x\in\{0,\ldots,2\ell\}$. Its value there need not be nonzero
+modulo $p$. This distinction lets the argument work even over the
+two-element field.
+\claim{ParamSample.param_sample}
+\claim{ParamBridge.param_bridge}
+
+The interpolated contraction coefficients are uniformly bounded.
+The corresponding matrix on the numerator still has rank at most
+$2R$. The integer volume bound on this minor gives the stated
+inequality. For $\ell=N$ the matching upper bound and the
+comparison of minima finish Theorem~\ref{thm:fixedrank}.
+\claim{ParamLower.param_lower}
+\claim{MiddleGrowth.middle_growth}
+\claim{MiddleGrowth.middle_gap}
+\claim{MiddleGrowth.middle_forced}
 
 \section{Two different coefficient lengths}\label{sec:signedsplit}
 
@@ -3001,7 +3172,8 @@ For $N=p^a\ge8$ with $p$ prime and $R=4$ we have
  D_{4,L,r}(\epsilon)=\Theta(\epsilon^{-N/4})
  \qquad(p\mid m,\ p\mid L,\ p\nmid r).
 \]
-Theorem~\ref{thm:fixedrank} gives this for $N\ge12$ and
+We give an alternative proof without a parameter.
+Section~\ref{sec:pencil} covers $N\ge12$ and
 Section~\ref{sec:foureight} handles $N=8$. The two remaining
 prime powers are nine and eleven. For $p\nmid d$ reduce the
 cleared approximation and residual modulo $p$ in inverse binomial
@@ -3184,6 +3356,101 @@ the determinant bound on $K(B)$. This proves the inequality.
 \claim{NineTriples.verified}
 \claim{NineDetect.nine_detect}
 
+\section{The remaining middle ranks at order eleven}\label{sec:elevenmiddle}
+
+For $N=m=11$ the unit classes have exponent $11/R$ through
+rank five. The next three exponents are
+\[
+ \begin{array}{c|ccc}
+ R &6&7&8\\ \hline
+ \alpha_{R,L,r}\quad(11\mid L,\ 11\nmid r)&5/3&10/7&9/8
+ \end{array}
+\]
+and the exponents at ranks nine and ten are one. The first range
+follows from the rank-one case and Theorem~\ref{thm:fixedrank}.
+For the rest, the signed split and spacing give the upper bounds
+and settle ranks nine and ten.
+\claim{LowUnit.small_rank_growth}
+\claim{TriEleven.eleven_middle_classes}
+\claim{ExtendedSplit.eleven_all_classes}
+
+For $11\mid m$ and $11\nmid d$ we prove $1\le d^R(C\epsilon)^s$
+with $(R,s)=(6,10),(7,10),(8,9)$. As in
+Section~\ref{sec:ninemiddle}, failure gives a split $A+B=H_{10}$
+over $\Z/11\Z$. The two mode rank bounds are seven and nine
+for the first two cases, eight and eight for the third.
+Each pair of kernels in the same mode has trivial intersection
+and total dimension at least six. Only five coordinates lie above
+position five. Thus in every mode some kernel has a leading
+position at most five. Opposite summands in distinct modes cannot
+both have such a position, by contracting against the complementary
+basis vector as at order nine. One summand therefore has such
+positions in all three modes.
+\claim{ElevenProfile.eleven_profile}
+
+Mark the kernels of this summand. If its rank bound is $11-k$,
+there are at least $k$ leading positions in each mode. Use the sets
+\[
+ \mathcal M_k=\{\{i\}\mid 0\le i<6-k\}\ \cup\
+ \left\{S\in\binom{\{6-k,\ldots,10\}}k\ \middle|\ \min S\le5\right\}.
+\]
+Use the recurrence of Section~\ref{sec:ninemiddle} with labels
+$0,\ldots,10$, diagonal weight ten and zero threshold eleven.
+Try three strictly increasing or three identical slice indices.
+The table gives the size of the minor in the opposite summand,
+the number of sets, the number of ordered triples covered, and
+the number of stored certificates.
+\[
+\begin{array}{c|rrrr}
+ k&2(k+6)&|\mathcal M_k|&|\mathcal M_k|^3&\text{certificates}\\ \hline
+ 2&16&15&3375&29\\
+ 3&18&49&117649&147\\
+ 4&20&123&1860867&104
+\end{array}
+\]
+At ranks six and seven, $k=2$ forces rank at least sixteen
+on $K(A)$, exceeding $2R$, while $k=4$ forces rank at least
+twenty on $K(B)$, contradicting the determinant estimate.
+At rank eight, $k=3$ gives a minor of size eighteen on either
+side, again sufficient.
+\claim{ElevenProfile.eleven_marks}
+\claim{ElevenPairs.coverage}
+\claim{ElevenPairs.verified}
+\claim{ElevenTriples.coverage}
+\claim{ElevenTriples.verified}
+\claim{ElevenQuads.coverage}
+\claim{ElevenQuads.verified}
+\claim{ElevenMarks.eleven_seven_detect}
+\claim{ElevenMarks.eleven_eight_detect}
+\claim{TriEleven.eleven_seven_lower}
+\claim{TriEleven.eleven_eight_lower}
+
+There is also a direct finite check at rank five, independent
+of the parameter argument. Each kernel of $A$ has at least six
+leading positions. It suffices to mark a subset of those six.
+The list in \path{ElevenFive} consists of one singleton, $35$
+sets of size five and $98$ sets of size six. Checking all
+$\binom{11}5=462$ choices of omitted positions shows that at least
+one set avoids each choice. For these $134$ sets, $83$ certificates
+of size twenty-two cover all $134^3=2406104$ ordered triples.
+This gives $s=11$ directly.
+\claim{MaskExclude.masks_of_avoids}
+\claim{ElevenFive.avoid}
+\claim{ElevenFive.cover}
+\claim{ElevenFive.detect}
+\claim{ElevenFive.five_eleven_lower}
+
+Each certificate specifies three required subsets as bit masks,
+the three slice indices as hexadecimal digits and a list of
+pivots. Each pivot uses four digits for row block, row position,
+column block and column position. For each row, check a nonzero
+diagonal and zeros at all subsequent columns. For each ordered
+triple of sets, some cyclic rotation contains the three required
+subsets of a certificate. The coverage check fixes one set at a
+time and uses a bit for each pair of remaining sets.
+\claim{TriHex.certified}
+\claim{TriRows.row_dispatch}
+
 \section{A common formula and the seven-cycle}\label{sec:unitseven}
 
 For $I=\Z/N\Z$, $N=p^a$ and $m=p$, put
@@ -3282,15 +3549,29 @@ $\ell=6$ matches this bound at ranks four and five.
 
 To conclude, for classes allowing multiples of $p$ use
 Theorem~\ref{thm:seeds}. For the other classes use
-Theorem~\ref{thm:fixedrank} when $R\ge2$ and $3R\le N+2$, where $s(N,R)=N$.
-For $4N\le5R+2$ the spacing bound matches $s(N,R)=R$.
-The first three ranks follow from Theorem~\ref{thm:signedsplit}.
-For rank four and $N\ge8$ use Section~\ref{sec:fournine}.
-The remaining cases with $N\le9$ or $R=4$ are covered by the
-seven-cycle argument above, Theorem~\ref{thm:eight}
-and Section~\ref{sec:ninemiddle}. This proves the corollary.
+Theorem~\ref{thm:fixedrank} when $2\le R\le N/2$ and $3R\le N+5$,
+where $s(N,R)=N$. For $4N\le5R+2$ the spacing bound matches
+$s(N,R)=R$. The first three ranks follow from
+Theorem~\ref{thm:signedsplit}. For $N>11$ a prime power has
+$N\ge13$, so every rank from four to six satisfies the hypotheses
+of Theorem~\ref{thm:fixedrank}. For $N\le11$ the remaining
+cases follow from the seven-cycle argument above,
+Theorem~\ref{thm:eight} and Sections~\ref{sec:ninemiddle}
+and~\ref{sec:elevenmiddle}.
 \claim{SplitLevel.split_classes}
 \claim{PencilSplit.pencil_split}
+\claim{ExtendedSplit.extended_split}
+
+For a class with numerator $s$, the two-sided estimates show that
+the $R$-th power of its ratio to the unrestricted minimum is
+bounded above and below by positive multiples of
+$\epsilon^{\max(R,N-R)-s}$. In the unit classes,
+$s(N,R)>\max(R,N-R)$ is equivalent to $5R+3\le4N$.
+The other classes have numerator $\max(R,N-R)$.
+Applying divergence to the finitely many nonzero residues modulo
+$p$ forces eventual divisibility of the unrestricted minimum.
+This proves Corollary~\ref{cor:rounded}.
+\claim{ExtendedSplit.class_diverges_iff}
 
 \section{Four simultaneous slices}\label{sec:fivecut}
 
@@ -3964,7 +4245,7 @@ general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
 Theorems~\ref{thm:classes} to~\ref{thm:eight} concern
 prescribed denominators. On cyclic groups of order $N=p^a$ with $m=p$ we have a complete
-classification through rank four and at all ranks for $N\le9$.
+classification through rank six and at all ranks for $N\le11$.
 At other orders the intermediate bounds
 can still differ. The conditions for attaining the free exponent
 in Theorem~\ref{thm:seeds} are sufficient. We do not know a
@@ -3986,6 +4267,8 @@ Two products in a unit class & \path{KoszulVolume}, \path{KoszulGrowth}, \path{K
 Prescribing valuations & \path{SeedPerturb}, \path{SeedClass}, \path{SeedPrime}\\
 Fixed rank & \path{AxesField}, \path{AxesVolume}, \path{AxesClasses}\\
 Linear period bound & \path{PencilPair}, \path{PencilDetect}, \path{PencilClasses}\\
+Separate multipliers & \path{MiddleChoice}, \path{MiddleMatrix}, \path{ParamLower}\\
+Eleven labels & \path{TriEleven}, \path{ElevenFive}, \path{ExtendedSplit}\\
 Two reversed inputs & \path{AxisBudget}, \path{AxisMaps}, \path{AxisIff}\\
 Nine labels & \path{FourLarge}, \path{TriNine}, \path{PencilSplit}\\
 Two coefficient lengths & \path{HighSplit}, \path{HighUpper}, \path{HighClasses}\\
