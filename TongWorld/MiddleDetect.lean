@@ -34,12 +34,18 @@ theorem choice_param {A B : Table n K} (hs : Splits A B) (hc : Choice R d A) :
   rw [he]
   exact le_trans (by omega) (two_targets hs hf hg hh ht (Nat.sub_le _ _) hy hz)
 
-theorem param_test (K : Type*) [Field K] [Fintype K] (hr : 2 ≤ R) (hn : 2*R ≤ n)
+/-- Only the last t-d positions of each target have to be reached.
+This allows the period bound to relax by d. -/
+theorem param_test_extended (K : Type*) [Field K] [Fintype K] (hR : R < n) (hn : 2*R ≤ n+d)
     (hd : 3*R ≤ n+2*d+5) : ParamTest n R (n-d) K := by
   intro A B hs h₁ h₂ h₃
-  rcases choose_three hr hn hd h₁ h₂ h₃ with h|h|h
+  rcases choose_three_extended hR hn hd h₁ h₂ h₃ with h|h|h
   · exact .inl (choice_param hs h)
   · exact .inr (.inl (choice_param hs.turn h))
   · exact .inr (.inr (choice_param hs.turn.turn h))
+
+theorem param_test (K : Type*) [Field K] [Fintype K] (hr : 2 ≤ R) (hn : 2*R ≤ n)
+    (hd : 3*R ≤ n+2*d+5) : ParamTest n R (n-d) K :=
+  param_test_extended K (by omega) (by omega) hd
 
 end TongWorld.ArithmeticCuts.Pencil

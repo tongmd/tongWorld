@@ -7,7 +7,7 @@ open TriCut Module Finset
 
 variable {n R t u : ℕ} {K : Type*} [Field K] {S X : Submodule K (V n K)} {f : V n K}
 
-private theorem single_missing (hu : u ≤ t) (hn : 2*R ≤ n) (ht : t ≤ R)
+private theorem single_missing (hn : R+(R-t)+u ≤ n) (ht : t ≤ R)
     (hf : AtOrder f t) (hs : S ≤ tail n K t)
     (ha : (topMissing X (n-t)).card ≤ R-t) (hb : (topMissing S (n-t)).card ≤ R-t)
     (hone : (topMissing S u).card ≤ 1) :
@@ -48,7 +48,7 @@ private theorem single_missing (hu : u ≤ t) (hn : 2*R ≤ n) (ht : t ≤ R)
 
 /-- A missing top pivot in X saves one forbidden position. Otherwise the
 tie rule forces t to be missing in S, saving the largest difference. -/
-private theorem pair_budget (ht : 2 ≤ t) (hn : 2*t ≤ n)
+private theorem pair_budget (hn : t+2 ≤ n)
     (ha : (topMissing X (n-t)).card ≤ R-t) (hb : (topMissing S (n-t)).card ≤ R-t)
     (htie : ∀ i j : Fin n, i.val = t → j.val + 1 = n → Pivot S i → ¬ Pivot S j → ¬ Pivot X j)
     {i j l : Fin n} (hi : i ∈ topMissing S (n-t)) (hj : j ∈ topMissing S (n-t))
@@ -74,7 +74,7 @@ private theorem pair_budget (ht : 2 ≤ t) (hn : 2*t ≤ n)
     have h₂ := card_erase_of_mem hl'
     omega
 
-private theorem double_missing (ht : 2 ≤ t) (hn : 2*t ≤ n)
+private theorem double_missing (hn : t+2 ≤ n)
     (hd : 2*(R-t) ≤ n-R+1) (htR : t ≤ R)
     (hf : AtOrder f t) (hs : S ≤ tail n K t)
     (ha : (topMissing X (n-t)).card ≤ R-t) (hb : (topMissing S (n-t)).card ≤ R-t)
@@ -90,7 +90,7 @@ private theorem double_missing (ht : 2 ≤ t) (hn : 2*t ≤ n)
   let C := ((topMissing S (n-t)).erase j).erase i
   let E := A.image Fin.val ∪ B.image (fun a => j.val+t-a.val) ∪ C.image (fun a => i.val+t-a.val)
   have hc : A.card + B.card + C.card + 4 ≤ 3*(R-t) :=
-    pair_budget ht hn ha hb htie hi hj hi' hj' hl
+    pair_budget hn ha hb htie hi hj hi' hj' hl
   have hcard : E.card < (Ico (t+1) (n-1)).card := by
     rw [Nat.card_Ico]
     refine (card_union_le _ _).trans_lt ((Nat.add_le_add
@@ -117,20 +117,21 @@ private theorem double_missing (ht : 2 ≤ t) (hn : 2*t ≤ n)
 
 /-- One displacement of the first multiplier fills all missing top
 positions when at most one is missing or the top interval has length two. -/
-theorem shift_reaches (hu : u ≤ t) (hn : 2*R ≤ n) (hd : 2*(R-t)+2*u-5 ≤ n-R)
+theorem shift_reaches_extended (htR : t ≤ R) (hn : R+(R-t)+u ≤ n)
+    (hd : 2*(R-t)+2*u-5 ≤ n-R)
     (X S : Submodule K (V n K)) (hf : AtOrder f t)
     (hx : X ≤ tail n K t) (hs : S ≤ tail n K t)
     (hdx : n-R ≤ finrank K X) (hds : n-R ≤ finrank K S)
     (htie : ∀ i j : Fin n, i.val = t → j.val + 1 = n → Pivot S i → ¬ Pivot S j → ¬ Pivot X j)
     (hsmall : (topMissing S u).card ≤ 1 ∨ u ≤ 2) :
     ∃ g ∈ X, Reaches S f g u := by
-  have ht : t ≤ n := by obtain ⟨i,rfl,_⟩ := hf.2; omega
+  have ht : t ≤ n := by omega
   have h₁ := topMissing_rank ht hx
   have h₂ := topMissing_rank ht hs
   have ha : (topMissing X (n-t)).card ≤ R-t := by omega
   have hb : (topMissing S (n-t)).card ≤ R-t := by omega
   by_cases hone : (topMissing S u).card ≤ 1
-  · exact single_missing hu hn (by omega) hf hs ha hb hone
+  · exact single_missing hn htR hf hs ha hb hone
   have hu' := hsmall.resolve_left hone
   obtain ⟨a,ha',b,hb',hne⟩ := one_lt_card.mp (lt_of_not_ge hone)
   have hla := (mem_topMissing.mp ha').1
@@ -139,10 +140,21 @@ theorem shift_reaches (hu : u ≤ t) (hn : 2*R ≤ n) (hd : 2*(R-t)+2*u-5 ≤ n-
   subst u
   have ham : a ∈ topMissing S (n-t) := mem_topMissing.mpr ⟨by omega,(mem_topMissing.mp ha').2⟩
   have hbm : b ∈ topMissing S (n-t) := mem_topMissing.mpr ⟨by omega,(mem_topMissing.mp hb').2⟩
-  have hpair (i j : Fin n) := double_missing (i:=i) (j:=j) hu (by omega : 2*t ≤ n)
-    (by omega : 2*(R-t) ≤ n-R+1) (by omega) hf hs ha hb htie
+  have hpair (i j : Fin n) := double_missing (i:=i) (j:=j) (by omega : t+2 ≤ n)
+    (by omega : 2*(R-t) ≤ n-R+1) htR hf hs ha hb htie
   rcases lt_or_gt_of_ne hne with h|h
   · exact hpair a b ham hbm (by omega) (by omega)
   · exact hpair b a hbm ham (by omega) (by omega)
+
+theorem shift_reaches (hu : u ≤ t) (hn : 2*R ≤ n) (hd : 2*(R-t)+2*u-5 ≤ n-R)
+    (X S : Submodule K (V n K)) (hf : AtOrder f t)
+    (hx : X ≤ tail n K t) (hs : S ≤ tail n K t)
+    (hdx : n-R ≤ finrank K X) (hds : n-R ≤ finrank K S)
+    (htie : ∀ i j : Fin n, i.val = t → j.val + 1 = n → Pivot S i → ¬ Pivot S j → ¬ Pivot X j)
+    (hsmall : (topMissing S u).card ≤ 1 ∨ u ≤ 2) :
+    ∃ g ∈ X, Reaches S f g u := by
+  have ht : t ≤ n := by obtain ⟨i,rfl,_⟩ := hf.2; omega
+  have := topMissing_rank ht hx
+  exact shift_reaches_extended (R:=R) (by omega) (by omega) hd X S hf hx hs hdx hds htie hsmall
 
 end TongWorld.ArithmeticCuts.Pencil

@@ -317,19 +317,15 @@ end
 
 /-- A single target with at least two missing top orders is reached by
 some multiplier in X. Only the top u output coefficients are prescribed. -/
-theorem count_target [Fintype K] (X S : Submodule K (V n K))
+theorem count_target_extended [Fintype K] (X S : Submodule K (V n K))
     (hx : n ≤ finrank K X + R) (hs : n ≤ finrank K S + R)
     (hx' : X ≤ tail n K t) (hs' : S ≤ tail n K t) (hf : AtOrder f t)
-    (hut : u ≤ t) (hu : 3 ≤ u) (hn : 2*R ≤ n)
+    (hu : 3 ≤ u) (ht : t+u ≤ n)
     (hb : 2*(R-t)+u-2 ≤ n-R) (hh : 2 ≤ (topMissing S u).card) :
     ∃ g ∈ X, Reaches S f g u := by
   classical
   letI : Fintype (Dual K (V n K)) := Fintype.ofInjective
     (fun a : Dual K (V n K) => (a : V n K → K)) DFunLike.coe_injective
-  have htn : t ≤ n := by obtain ⟨i,rfl,_⟩ := hf.2; omega
-  have hd := Submodule.finrank_mono hx'
-  rw [tail_rank _ htn] at hd
-  have ht : t+u ≤ n := by omega
   have hlt := (forbidden_count hs hs' hf ht hh hu).trans_le
     (Nat.pow_le_pow_right Fintype.card_pos (show 2*(R-t)+u-2 ≤ finrank K X by omega))
   rw [← vectors_card] at hlt
@@ -342,5 +338,15 @@ theorem count_target [Fintype K] (X S : Submodule K (V n K))
   exact mem_insert.mpr (.inr (mem_biUnion.mpr ⟨j,hj,
     mem_biUnion.mpr ⟨a,mem_filter.mpr ⟨mem_univ _,ha⟩,
       mem_erase.mpr ⟨hne,mem_filter.mpr ⟨mem_univ _,hbad⟩⟩⟩⟩))
+
+theorem count_target [Fintype K] (X S : Submodule K (V n K))
+    (hx : n ≤ finrank K X + R) (hs : n ≤ finrank K S + R)
+    (hx' : X ≤ tail n K t) (hs' : S ≤ tail n K t) (hf : AtOrder f t)
+    (hut : u ≤ t) (hu : 3 ≤ u) (hn : 2*R ≤ n)
+    (hb : 2*(R-t)+u-2 ≤ n-R) (hh : 2 ≤ (topMissing S u).card) :
+    ∃ g ∈ X, Reaches S f g u := by
+  have ht : t ≤ n := by obtain ⟨i,rfl,_⟩ := hf.2; omega
+  have := topMissing_rank ht hx'
+  exact count_target_extended X S hx hs hx' hs' hf hu (by omega) hb hh
 
 end TongWorld.ArithmeticCuts.Pencil

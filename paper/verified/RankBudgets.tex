@@ -61,7 +61,7 @@ multiples of $p$. For $2\le R\le N/2$ and $3R\le N+5$ the exponent
 is $N/R$. Two independent kernel multipliers yield a Koszul minor
 over a rational function field. Bounded interpolation lifts it to
 an integer determinant. At $m=p$ we determine every progression
-through rank six and at all ranks for $N\le11$. On eleven labels
+through rank seven and at all ranks for $N\le13$. On eleven labels
 the exponents for denominators prime to eleven are $5/3,10/7,9/8$
 at ranks six, seven and eight. The proofs are formalized in Lean.
 \end{abstract}
@@ -430,7 +430,7 @@ Let $I=\Z/N\Z$, $N=p^a$, $m=p$ prime and $1\le R<N$. Put
 Then $D_{R,L,r}(\epsilon)^R\epsilon^{s(N,R)}$ is bounded above
 as $\epsilon\to0^+$ in every fixed class. If
 \[
- N\le11,\quad\text{or}\quad R\le6,\quad\text{or}\quad
+ N\le13,\quad\text{or}\quad R\le7,\quad\text{or}\quad
  3R\le N+5,\quad\text{or}\quad 4N\le5R+2,
 \]
 the exact exponent is
@@ -448,6 +448,9 @@ minimum is eventually divisible by $p$.
 \claim{ExtendedSplit.extended_split}
 \claim{ExtendedSplit.split_gap_iff}
 \claim{ExtendedSplit.split_forced}
+\claim{ThirteenSplit.thirteen_split}
+\claim{ThirteenSplit.thirteen_gap_iff}
+\claim{ThirteenSplit.thirteen_forced}
 \claim{SplitLevel.split_level_upper}
 \claim{SplitLevel.split_classes}
 \claim{PencilSplit.pencil_split}
@@ -2600,20 +2603,22 @@ follow exactly as in the first range.
 
 \subsection{Separate multipliers for the two kernels}\label{sec:separate}
 
-We prove a lower bound for every $2\le R\le N/2$. Write
+We prove a lower bound for every $1\le R<N$ with $N\ge3$. Write
 \[
- \ell=\min\left(N,\left\lfloor\frac{3(N-R)+5}{2}\right\rfloor\right).
+ \ell=\min\left(N,2(N-R),\left\lfloor\frac{3(N-R)+5}{2}\right\rfloor\right).
 \]
 For $p\mid m$ every feasible $d$ with $p\nmid d$ satisfies
 \[
  1\le d^R(C\epsilon)^\ell
 \]
-with a constant depending only on $N,p,R$. Thus $3R\le N+5$
-suffices for the full numerator in Theorem~\ref{thm:fixedrank}.
+with a constant depending only on $N,p,R$. Thus $2R\le N$ and $3R\le N+5$
+suffice for the full numerator in Theorem~\ref{thm:fixedrank}.
 We allow the two target kernels to use different multipliers.
 A parameter in one slice will combine them.
 \claim{MiddleGrowth.middleLevel}
 \claim{MiddleGrowth.middle_lower}
+\claim{TargetGrowth.targetLevel}
+\claim{TargetGrowth.target_lower}
 
 Keep $U,V,X,Y,Z,I_j,J,K,q$ from Section~\ref{sec:pencil}.
 Put $b=N-\ell$, so $3R\le N+2b+5$. Let $t$ be the least leading
@@ -2622,7 +2627,7 @@ Among kernels attaining it, prefer one missing position $N-1$
 if possible. Here a position is missing if no vector in the
 kernel leads there. Put $k=N-R$, $a=R-t$ and $u=\max(t-b,0)$.
 All three kernels lie in $I_t$ and have dimension at least $k$.
-In particular $t\le R$, $k\ge R$ and $u\le t\le N-t$.
+We have $t\le R$ and $2R\le N+b$, hence $u\le t$ and $t+u\le N$.
 Take $f\in X$ of order $t$.
 \claim{MiddlePivot.pivots_rank}
 \claim{MiddleSelect.preferred_of_three}
@@ -2632,7 +2637,7 @@ For each $S=Y,Z$ we seek $g_S\in X$ with
  I_{N-u}\subseteq S+g_S D,\qquad D=\{v:fv\in S\}.
 \end{equation}
 This is automatic for $u=0$. Otherwise
-$k\ge 2a+2u-5$. Let $h$ count the positions missing from $S$
+$t=b+u$, so $k\ge a+u$ and $k\ge 2a+2u-5$. Let $h$ count the positions missing from $S$
 in $[N-u,N)$. There are at most $a$ missing positions in $[t,N)$.
 
 \paragraph{Shifts.}
@@ -2657,6 +2662,7 @@ $S$, since otherwise the difference $N-1-t$ counted among the
 forbidden differences would lie beyond the candidate range.
 This contradicts our preference among tied kernels.
 \claim{MiddleShift.shift_reaches}
+\claim{MiddleShift.shift_reaches_extended}
 
 \paragraph{Counting the remaining choices.}
 Suppose $h\ge2$ and $u\ge3$. If $g\in X$ fails
@@ -2689,6 +2695,9 @@ This proves \eqref{eq:target} for both targets separately.
 \claim{PencilCount.count_target}
 \claim{MiddleChoice.choose_target}
 \claim{MiddleChoice.choose_three}
+\claim{PencilCount.count_target_extended}
+\claim{MiddleChoice.choose_target_extended}
+\claim{MiddleChoice.choose_three_extended}
 
 \paragraph{One minor over a function field.}
 Write $g=g_Y$, $g'=g_Z$. In the matrix $M$ of
@@ -2734,6 +2743,7 @@ In particular some ordinary $2\ell$-minor is nonzero as a polynomial.
 \claim{MiddleMatrix.two_targets}
 \claim{MiddleDetect.choice_param}
 \claim{MiddleDetect.param_test}
+\claim{MiddleDetect.param_test_extended}
 
 \paragraph{Returning to the integers.}
 Take $K=\Z/p\Z$ and lift the endpoint contractions on $V=d^{-1}F$
@@ -3451,6 +3461,85 @@ time and uses a bit for each pair of remaining sets.
 \claim{TriHex.certified}
 \claim{TriRows.row_dispatch}
 
+\section{Thirteen labels and the seventh rank}\label{sec:thirteen}
+
+Let $N=m=13$. Theorem~\ref{thm:fixedrank} and the rank-one
+formula give $13/R$ in classes excluding multiples of thirteen
+through rank six. At the next three ranks the exponents are
+\[
+\begin{array}{c|ccc}
+ R&7&8&9\\ \hline
+ \alpha_{R,L,r}\quad(13\mid L,\ 13\nmid r)&12/7&3/2&11/9
+\end{array}
+\]
+and from rank ten through twelve they equal one. The signed
+split gives the upper bounds. For $R\ge10$ spacing suffices
+for the lower bound. We prove the three remaining lower bounds
+even for $13\mid m$ and every feasible $d$ prime to thirteen.
+\claim{TriThirteen.thirteen_middle_classes}
+
+For general odd $N=2c+1$, suppose $A+B=H_{N-1}$ and each mode
+rank is at most $a$ for $A$ and at most $b$ for $B$. If
+$a+b\le N+c$, then the sum of the dimensions of the kernels
+at each mode is at least $c+1$. The kernels intersect trivially
+and only $c$ coordinates lie above $c$. The same crossed
+contraction as at order nine shows that one summand has a leading
+position at most $c$ in each mode. If its mode rank bound is
+$N-k$, take the first $k$ leading positions in each mode.
+\claim{OddProfile.odd_profile}
+\claim{OddProfile.odd_marks}
+
+As before, to force numerator $s$ up to rank $a$ take
+$b=s-1$. A minor of order $2(a+1)$ on the first summand or of
+order $2s$ on the second gives the contradiction. On thirteen
+labels the pairs $(a,s)=(8,12),(9,11)$ both satisfy
+$a+b=19$. For the first pair we take $k=5$ from $A$ or
+$k=2$ from $B$. For the second pair we take $k=4$ from $A$
+or $k=3$ from $B$. We need the following tests in the opposite
+summand.
+\[
+\begin{array}{c|rrrrr}
+ k &\text{minor size}&\text{initial sets}&\text{retained sets}&
+ \text{triples}&\text{certificates}\\ \hline
+ 2&18&63&18&5832&31\\
+ 3&20&266&28&21952&81\\
+ 4&22&700&41&68921&166\\
+ 5&24&1281&62&238328&293
+\end{array}
+\]
+\claim{OddGrowth.odd_lower}
+\claim{TriThirteen.thirteen_eight_lower}
+\claim{TriThirteen.thirteen_nine_lower}
+
+Here are two ways to verify the finite step. Directly enumerate
+the $\binom{13}k-\binom6k$ sets of size $k$ with minimum at most
+six. For each triple use the recurrence from
+Section~\ref{sec:ninemiddle} with diagonal weight twelve, zero
+threshold thirteen and minor size $14+2k$. Allow the three slice
+indices to range independently over $0,\ldots,12$ and use all
+cyclic rotations. Alternatively use the four explicit lists in
+\path{ThirteenTables}. Each initial set contains at least one
+retained set, as checked by bitwise intersection. Every ordered
+triple of retained sets contains the three required masks of some
+certificate up to permutation. Cyclic rotation and transposing
+a minor suffice for all permutations. On transposition reverse
+both lists of indices to preserve lower triangularity.
+This second verification is the one carried out in Lean.
+\claim{TriBoth.certified_both}
+\claim{OddDetect.low_detect_of_bank}
+\claim{ThirteenTables.pairs_verified}
+\claim{ThirteenMarks.pairs_coverage}
+\claim{ThirteenMarks.pairs_low_detect}
+\claim{ThirteenTables.triples_verified}
+\claim{ThirteenMarks.triples_coverage}
+\claim{ThirteenMarks.triples_low_detect}
+\claim{ThirteenTables.quads_verified}
+\claim{ThirteenMarks.quads_coverage}
+\claim{ThirteenMarks.quads_low_detect}
+\claim{ThirteenTables.quints_verified}
+\claim{ThirteenMarks.quints_coverage}
+\claim{ThirteenMarks.quints_low_detect}
+
 \section{A common formula and the seven-cycle}\label{sec:unitseven}
 
 For $I=\Z/N\Z$, $N=p^a$ and $m=p$, put
@@ -3552,12 +3641,12 @@ Theorem~\ref{thm:seeds}. For the other classes use
 Theorem~\ref{thm:fixedrank} when $2\le R\le N/2$ and $3R\le N+5$,
 where $s(N,R)=N$. For $4N\le5R+2$ the spacing bound matches
 $s(N,R)=R$. The first three ranks follow from
-Theorem~\ref{thm:signedsplit}. For $N>11$ a prime power has
-$N\ge13$, so every rank from four to six satisfies the hypotheses
-of Theorem~\ref{thm:fixedrank}. For $N\le11$ the remaining
+Theorem~\ref{thm:signedsplit}. A prime power $N>13$
+satisfies $N\ge16$, so every rank from four to seven satisfies
+the hypotheses of Theorem~\ref{thm:fixedrank}. For $N\le13$ the remaining
 cases follow from the seven-cycle argument above,
-Theorem~\ref{thm:eight} and Sections~\ref{sec:ninemiddle}
-and~\ref{sec:elevenmiddle}.
+Theorem~\ref{thm:eight} and Sections~\ref{sec:ninemiddle},
+\ref{sec:elevenmiddle} and~\ref{sec:thirteen}.
 \claim{SplitLevel.split_classes}
 \claim{PencilSplit.pencil_split}
 \claim{ExtendedSplit.extended_split}
@@ -4245,9 +4334,15 @@ general rank problem on noncyclic groups is still open here.
 The upper and lower constants in \eqref{eq:bounds} need not agree.
 Theorems~\ref{thm:classes} to~\ref{thm:eight} concern
 prescribed denominators. On cyclic groups of order $N=p^a$ with $m=p$ we have a complete
-classification through rank six and at all ranks for $N\le11$.
-At other orders the intermediate bounds
-can still differ. The conditions for attaining the free exponent
+classification through rank seven and at all ranks for $N\le13$.
+For example at $N=16,m=2,R=8$ in a class of odd denominators,
+Section~\ref{sec:separate} and Corollary~\ref{cor:rounded} give
+\[
+ c\epsilon^{-14}\le D_{8,L,r}(\epsilon)^8\le C\epsilon^{-16}
+ \qquad(0<\epsilon\le1)
+\]
+with $c,C>0$. The exact exponent in this case remains open here.
+The conditions for attaining the free exponent
 in Theorem~\ref{thm:seeds} are sufficient. We do not know a
 general test for progressions at higher prime powers.
 The results do not bound the heights of the factors or the correction.
@@ -4272,6 +4367,7 @@ Eleven labels & \path{TriEleven}, \path{ElevenFive}, \path{ExtendedSplit}\\
 Two reversed inputs & \path{AxisBudget}, \path{AxisMaps}, \path{AxisIff}\\
 Nine labels & \path{FourLarge}, \path{TriNine}, \path{PencilSplit}\\
 Two coefficient lengths & \path{HighSplit}, \path{HighUpper}, \path{HighClasses}\\
+Thirteen labels & \path{ThirteenMarks}, \path{TriThirteen}, \path{ThirteenSplit}\\
 Seven labels and rounding & \path{TriSeven}, \path{SevenDetect}, \path{SplitLevel}\\
 Eight labels & \path{TriEight}, \path{FourDetect}, \path{FourEight}\\
 Prime-order arithmetic & \path{WindowReturns}, \path{WindowExamples}\\

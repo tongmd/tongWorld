@@ -961,6 +961,7 @@ import TongWorld.PencilSplit
 import TongWorld.TriRows
 import TongWorld.MaskExclude
 import TongWorld.TriHex
+import TongWorld.OddProfile
 import TongWorld.ElevenProfile
 import TongWorld.ElevenPairs
 import TongWorld.ElevenTriples
@@ -987,3 +988,11 @@ import TongWorld.MiddleDetect
 import TongWorld.MiddleGrowth
 import TongWorld.MiddleClasses
 import TongWorld.ExtendedSplit
+import TongWorld.OddDetect
+import TongWorld.OddGrowth
+import TongWorld.TriBoth
+import TongWorld.ThirteenTables
+import TongWorld.ThirteenMarks
+import TongWorld.TriThirteen
+import TongWorld.ThirteenSplit
+import TongWorld.TargetGrowth
