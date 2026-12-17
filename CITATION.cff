@@ -22,7 +22,7 @@ preferred-citation:
       given-names: Tong
       affiliation: Fudan University
   year: 2026
-  url: https://world.stonezhang.com/papers/SharedLaws.pdf
+  url: https://raw.githubusercontent.com/tongmd/tongWorld/main/paper/SharedLaws.pdf
 references:
   - type: article
     title: Order, Memory and Complexity in Constrained Systems
