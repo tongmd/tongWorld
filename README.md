@@ -4,7 +4,7 @@
 
 Two clocks in one laboratory complete exactly a hundred cycles to one. What warrants predicting the same ratio in a second laboratory?
 
-This project asks which regularities follow from the observations a system must support. The [overview](paper/SharedLaws.pdf) starts with independent signs, follows the argument through collective order, clocks and geometry, and ends with [experiments that could distinguish competing explanations](https://world.stonezhang.com/papers/SharedLaws.pdf#page=12).
+This project asks which regularities follow from the observations a system must support. The [overview](paper/SharedLaws.pdf) starts with independent signs, follows the argument through collective order, clocks and geometry, and ends with [experiments that could distinguish competing explanations](https://raw.githubusercontent.com/tongmd/tongWorld/main/paper/SharedLaws.pdf#page=12).
 
 ## Three results on selection
 
@@ -12,9 +12,9 @@ An observer reads up to $k$ of $N$ independent fair signs and accepts some world
 
 | Overview | Result | Lean 4 |
 | --- | --- | --- |
-| [§3](https://world.stonezhang.com/papers/SharedLaws.pdf#page=3) | At fixed acceptance probability, keep the largest absolute sums and randomize at ties. The optimum is at most $k(k-1)/(N(N-1))$. | [Threshold and attainment](Selection/Transcript.lean#L164) |
-| [§4](https://world.stonezhang.com/papers/SharedLaws.pdf#page=4) | If $k/N$ tends to $α$ and $C_N$ tends to $c>0$, the least exponential cost per site is $α I(√c/α)$, where $I$ is the fair-sign rate function. | [Lower bound](Selection/Rate.lean#L102) · [Construction](Selection/Sharp.lean#L82) |
-| [§5](https://world.stonezhang.com/papers/SharedLaws.pdf#page=5) | Ask whether one bit describes all signs with error fraction at most $δ<1/2$. Every fixed sample converges to a fair shared bit with independent flips of probability $δ$. | [Counting](Selection/Transcript.lean#L68) · [Rate](Selection/Ball.lean#L31) · [Total variation](Selection/OneBit.lean#L124) |
+| [§3](https://raw.githubusercontent.com/tongmd/tongWorld/main/paper/SharedLaws.pdf#page=3) | At fixed acceptance probability, keep the largest absolute sums and randomize at ties. The optimum is at most $k(k-1)/(N(N-1))$. | [Threshold and attainment](Selection/Transcript.lean#L164) |
+| [§4](https://raw.githubusercontent.com/tongmd/tongWorld/main/paper/SharedLaws.pdf#page=4) | If $k/N$ tends to $α$ and $C_N$ tends to $c>0$, the least exponential cost per site is $α I(√c/α)$, where $I$ is the fair-sign rate function. | [Lower bound](Selection/Rate.lean#L102) · [Construction](Selection/Sharp.lean#L82) |
+| [§5](https://raw.githubusercontent.com/tongmd/tongWorld/main/paper/SharedLaws.pdf#page=5) | Ask whether one bit describes all signs with error fraction at most $δ<1/2$. Every fixed sample converges to a fair shared bit with independent flips of probability $δ$. | [Counting](Selection/Transcript.lean#L68) · [Rate](Selection/Ball.lean#L31) · [Total variation](Selection/OneBit.lean#L124) |
 
 The shared bit emerges from the accepted records. The scope of the test is an input. Why would two laboratories have to satisfy the same constraint? That is the next research question.
 
@@ -35,7 +35,7 @@ The first record has the same distribution in both experiments. A pass makes tai
 
 ## Companion work
 
-The monograph [*Selection and Reconstruction in Random Constraint Systems*](https://world.stonezhang.com/papers/SelectionReconstruction.pdf#page=10) maps the main results. [Table 7](https://world.stonezhang.com/papers/SelectionReconstruction.pdf#page=70) lists the extra assumptions needed to reconstruct clocks, geometry and physical laws.
+The monograph [*Selection and Reconstruction in Random Constraint Systems*](https://raw.githubusercontent.com/tongmd/tongWorld/main/paper/TongWorld.pdf#page=10) maps the main results. [Table 7](https://raw.githubusercontent.com/tongmd/tongWorld/main/paper/TongWorld.pdf#page=70) lists the extra assumptions needed to reconstruct clocks, geometry and physical laws.
 
 | Question | Full argument |
 | --- | --- |
