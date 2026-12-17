@@ -1,4 +1,6 @@
-# TongWorld research notes
+# Research notes
+
+[Overview paper](../paper/SharedLaws.pdf) · [Selection proofs](../Selection/)
 
 ## What can an observation select?
 

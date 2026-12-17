@@ -1,6 +1,6 @@
-# Reproducing TongWorld
+# Reproducing the results
 
-[TongWorld](../README.md) · [Research notes](RESEARCH_NOTES.md)
+[Project home](../README.md) · [Research notes](RESEARCH_NOTES.md)
 
 [Verification workflow](https://github.com/tongmd/tongWorld/actions/workflows/build.yml) · [Makefile](../Makefile) · [Proof notes](PROOFS.md)
 
@@ -19,24 +19,25 @@ For a tolerance of 0.15 the pass probability is `837/10000`. For three possible 
 Install Git, Make, Python 3, [elan](https://github.com/leanprover/elan) and a LaTeX distribution including `latexmk`, `newtx`, TikZ and PGFPlots. The Lean toolchain and mathlib release are both pinned to v4.19.0. These commands build and check a fresh checkout.
 
 ```sh
-git clone https://github.com/tongmd/tongWorld.git
-cd tongWorld
+git clone https://github.com/tongmd/tongWorld.git shared-laws
+cd shared-laws
 lake exe cache get
 make check
 ```
 
 | Target | What it does |
 | --- | --- |
-| `make paper` | Build the four manuscripts into [paper/](../paper/). |
+| `make selection` | Check the [overview proofs](../Selection/) and their axiom dependencies. |
+| `make paper` | Build the five manuscripts into [paper/](../paper/). |
 | `make verified` | Regenerate the theorem inventory, check the note references and build the [eight proof notes](../paper/verified/). |
 | `make lean` | Compile the library and audit its axiom dependencies. |
-| `make check` | Run all three targets. |
+| `make check` | Run all four targets. |
 
 ### Reading the results
 
 The reference checker resolves file names and declarations. The proof check itself is `make lean`. An equivalent batch query for the public axiom lists is `lake env lean scripts/PublicAudit.lean` after `lake build TongWorld`. The standard CI path retains `Audit.lean` and the independent whole-environment scan.
 
-The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all four manuscripts in `build/latex-intermediates/`. It copies the four active PDFs to `paper/`. The original releases are indexed in the archive. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies. Keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
+The Lean target builds every module and writes public and kernel reports to `build/axioms.log` and `build/kernel-audit.log`, with the exact inputs in `build/proof-source-hashes.json`. The LaTeX target builds all five manuscripts in `build/latex-intermediates/`. It copies the five active PDFs to `paper/`. The original releases are indexed in the archive. The checked-in `lake-manifest.json` pins mathlib v4.19.0 and its transitive dependencies. Keep it when reproducing the build. Run `lake update` only when intentionally refreshing the dependency lockfile.
 
 CI uploads the PDFs and audit logs. It runs several numerical experiments twice and compares the output hashes.
 
