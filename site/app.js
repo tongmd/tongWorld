@@ -784,7 +784,7 @@ for (const [title, facts] of questions) {
     annotation.dataset.status = status;
     const link = element("a", label);
     link.href = reference.startsWith("paper/") && reference.includes(".pdf")
-      ? reference.replace("paper/", localPath ? "../paper/" : "./papers/")
+      ? (localPath ? reference.replace("paper/", "../paper/") : reference.replace("paper/", "./papers/").replace("TongWorld.pdf", "SelectionReconstruction.pdf"))
       : source + reference;
     claim.append(annotation, element("p", description), link);
     section.append(claim);
@@ -822,7 +822,7 @@ function renderResults() {
   const offset = pageIndex * pageSize;
   const resultList = matches.slice(offset, offset + pageSize).map(({ name, module, line }) => {
     const row = element("li");
-    const citation = element("a", name);
+    const citation = element("a", name.replace(/^TongWorld\./, ""));
     citation.href = `${source}TongWorld/${module.split("/").map(encodeURIComponent).join("/")}.lean#L${line}`;
     row.append(citation, element("span", `${module}, line ${line}`));
     return row;

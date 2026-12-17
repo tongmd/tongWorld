@@ -18,7 +18,7 @@ FAMILIES = {
     "Quantum & Topology": r"Quantum|RelationalCycle|Hilbert|Spectral|Semigroup|CHSH|POVM|KleinGordon|Schrodinger|Dispersion|Spinor|Maxwell|ClassicalFields|TwoField|Tensor|PureState|Gaussian|FreeMode|Hermitian|RandomAccess",
 }
 FALLBACK = "Observers & Dynamics"
-PAPERS = ("ObserverConstraints", "OrderSelection", "ConfigurationStatisticalMechanics", "TongWorld")
+PAPERS = ("SharedLaws", "ObserverConstraints", "OrderSelection", "ConfigurationStatisticalMechanics", "TongWorld")
 PROOF_NOTES = ("RecordDenominators", "RankBudgets")
 ANIMATIONS = ("crystallization_phase_transition", "heterogeneous_law_unification",
               "witten_and_topological_phase")
@@ -45,6 +45,8 @@ def build_bundle():
             destination.mkdir(exist_ok=True)
             for name in names:
                 copy2(ROOT / source / (name + extension), destination)
+        # Keep citations to the original monograph URL working.
+        copy2(bundle / "papers/TongWorld.pdf", bundle / "papers/SelectionReconstruction.pdf")
         if target.exists():
             rmtree(target)
         bundle.rename(target)

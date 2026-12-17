@@ -1,6 +1,6 @@
 # Proof notes and Lean sources
 
-[TongWorld](../README.md) · [Research notes](RESEARCH_NOTES.md)
+[Project home](../README.md) · [Research notes](RESEARCH_NOTES.md)
 
 Eight self-contained notes give mathematical arguments and the Lean declarations behind each step. The [longer manuscripts](EXAMPLES.md#papers-and-formalization) also discuss open problems, numerical evidence and arguments outside the formal library.
 

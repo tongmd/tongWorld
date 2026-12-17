@@ -1,6 +1,6 @@
 # Examples and results
 
-[TongWorld](../README.md) · [Research notes](RESEARCH_NOTES.md)
+[Project home](../README.md) · [Research notes](RESEARCH_NOTES.md)
 
 - [Try the observer test](#try-the-observer-test)
 - [Phase transitions and quantum states](#phase-transitions-and-quantum-states)

@@ -1,0 +1,426 @@
+% Single-file submission. Compile with pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,array,microtype}
+\usepackage{xcolor,tikz,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173449}
+\definecolor{accent}{HTML}{006B6D}
+\definecolor{muted}{HTML}{52687A}
+\definecolor{warm}{HTML}{AC4F26}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=ink,
+ pdftitle={From Local Records to Shared Laws},
+ pdfauthor={Tong Zhang},pdfsubject={Observer selection, statistical mechanics and physical reconstruction}}
+\setlength{\parskip}{3.5pt}
+\setlength{\parindent}{1.1em}
+\linespread{1.09}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}From Local Records to Shared Laws}
+\fancyhead[R]{\sffamily\small\color{muted}Tong Zhang}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathrm D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\enspace}
+\newcommand{\repo}{https://github.com/tongmd/tongWorld}
+\newcommand{\rev}{162151ad1060c0808ab9c3a8b4a6c902c8a8a1d0}
+\newcommand{\file}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\lean}[3]{\href{\repo/blob/\rev/TongWorld/#1.lean\#L#2}{#3}}
+\newcommand{\paper}[2]{\file{paper/#1.pdf}{\emph{#2}}}
+\newcommand{\note}[2]{\file{paper/verified/#1.pdf}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\src}[1]{\par\smallskip\noindent{\small\color{muted}#1\par}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}From Local Records to Shared Laws\par}
+\vspace{5pt}
+{\large\sffamily\color{accent}Observer Selection and Physical Reconstruction\par}
+\vspace{13pt}
+{\large Tong Zhang\par}
+\vspace{2pt}
+{\small Fudan University \quad
+\href{mailto:tongzhang25@m.fudan.edu.cn}{\texttt{tongzhang25@m.fudan.edu.cn}}\par}
+\vspace{3pt}
+{\small\href{https://world.stonezhang.com}{world.stonezhang.com}\quad
+\href{\repo/tree/0f9f897688c49a2c5d21e8ec05659603113f6a5c/Selection}{Lean 4 proofs for Sections 3--5}\par}
+\end{center}
+\begin{abstract}
+Why should a regularity found by a finite observer survive outside the records used to discover it? I study this question by conditioning ensembles of configurations on explicitly specified tasks. I review three mechanisms. Solvability can select a common dependency order, consistency of endpoint records can select local lattice geometry, and comparisons of angular variables can favor agreement among initially independent laws. Each result depends on what the task can inspect. To quantify this dependence I give a sharp bound for a selector that adaptively reads independent binary labels. If it reads a fraction $\alpha$ and induces positive correlation $c$ between uniformly sampled distinct sites under sign symmetry, then $c\leq\alpha^2$ in the limit. The sharp lower bound on $\liminf_N -N^{-1}\log\PP(O)$ for an acceptance event $O$ is $\alpha I(\sqrt c/\alpha)$, where $I$ is the fair-sign rate function. A test for one reusable bit attains the bound. In particular, positive limiting agreement requires exponentially rare selection in this ensemble. I propose tests that distinguish local fit, collective order and prediction on fresh records.
+\end{abstract}
+
+\section{Two clocks in different rooms}
+Two laboratories have copies of the same two instruments. In the first room, one instrument completes a hundred cycles for each cycle of the other. The physicist can put one counter away. Before anyone opens the second room, what reason does she have to write down the number one hundred for the experiment inside?
+
+One answer invokes identical equations of motion. I want to know how much of this answer can be recovered if we start further back. Suppose a world is a configuration of relations. It may contain records of earlier events, devices that read them, and descriptions of experiments. No external clock advances the configuration. What must already be true of this ensemble for an observer inside it to find a clock useful? What further conditions make different observers agree?
+
+The distinction matters even for a static photograph of a laboratory. A row of marks can be ordered, a spacing assigned, and an equation fitted. The first convincing test of the equation may be a mark on a second strip that the physicist has never seen. The question throughout this paper is which part of the construction connects the strips.
+
+The results below form a research program with several distinct ensembles. Sections~\ref{sec:bound}--\ref{sec:coin} give a self-contained benchmark for independent sites. The later sections examine how actual task models introduce dependence, and where their explanations stop. A fresh measurement of a site already used in selection can tell a different story from a measurement of an untouched site.
+
+\newpage
+\section{What selection can tell an observer}\label{sec:selection}
+Let $w$ denote a world drawn from a reference law $\mu$. A proposed observer has a placement, internal state and test, collectively denoted by $u$, with conditional law $\nu(du\mid w)$. Specify a success event $O$ before examining the outcome of interest. Integrating out the observer gives
+\begin{equation}\label{eq:weight}
+ g(w)=\int\ind_O(w,u)\,\nu(du\mid w),\qquad
+ Q(dw)=\frac{g(w)\,\mu(dw)}{\E_\mu g},\qquad \E_\mu g>0 .
+\end{equation}
+An observer here is a finite device that distinguishes records and performs a task. The definition commits us to a sampling rule. A world with ten successful placements has the same existence indicator as one with a single placement. Sampling a placement uniformly among a fixed number of slots gives the first world ten times the weight. Both choices are meaningful. They answer different questions.
+
+For a held-out event $B$, the change is exactly
+\begin{equation}\label{eq:cov}
+ Q(B)-\mu(B)=\frac{\cov_\mu(g,\ind_B)}{\E_\mu g}.
+\end{equation}
+If $g$ uses only a block independent of $B$, the right side vanishes. Multiplying $g$ by a constant, however small, also leaves $Q$ unchanged. An observer can be extraordinarily rare for reasons entirely internal to it. This is the cancellation argument of \cite[Sec.~4]{obs}.
+
+\topic{A calculation with two records.}
+Four independent uniform readings on $[0,1]$ can be summarized by one number to accuracy $0.15$ if their range is at most $0.30$. Integrating the range density $12s^2(1-s)$ gives $p=0.0837$. A fair coin selects either this uniform experiment or its conditional law given a pass. Let $A_i$ denote a pass on record $i$. Draw records independently given their rules. The two protocols below have identical single-record distributions.
+\begin{center}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Rule assignment & $\PP(A_1)$ & $\PP(A_2\mid A_1)$\\
+\midrule
+New toss for each record & $(1+p)/2$ & $(1+p)/2 \simeq 0.542$\\
+One toss for both records & $(1+p)/2$ & $(1+p^2)/(1+p) \simeq 0.929$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second line is ordinary Bayesian prediction. Its force comes from a decision made before either record was drawn. Why is the coin shared?
+
+\topic{Where the project starts.}
+M\"uller's observer-first approach uses universal induction to assign probabilities to continuations \cite{muller}. Computational mechanics groups histories by their predictive distributions \cite{shalizi}. Here the reference ensemble and the sampling of observers are variables of the investigation. Changing one while keeping the other fixed often reverses a result. I use a product law as the independence control. The next two sections ask how far a test must reach to change it. The cost calculation is a finite version of the entropy balance familiar from ensemble conditioning \cite{touchette}.
+\src{The \href{https://world.stonezhang.com/\#tab-observer}{interactive example} and its \file{scripts/check_observer_small_arrays.py}{exact counting script} accompany the observer manuscript.}
+
+\newpage
+\section{How far must a selection rule reach?}\label{sec:bound}
+Put $N\geq2$ independent fair signs $X_1,\ldots,X_N$ on the sites of a world. A randomized procedure may inspect at most $k$ distinct sites, $1\le k\le N$. Each choice can use the previous answers and an independent random seed. It has no other access to $X$. Let $O$ be acceptance, $p=\PP(O)>0$, and $Q=\PP(\,\cdot\mid O)$. After acceptance, draw an ordered pair $(I,J)$ uniformly without replacement, independently of the world and procedure. Define
+\begin{equation}\label{eq:C}
+ C_N=\E_Q[X_I X_J]=\frac{\E_Q[(\sum_{i=1}^N X_i)^2]-N}{N(N-1)} .
+\end{equation}
+This is an average product. It is a correlation when selection preserves global sign symmetry. It measures the result of sampling the whole world, including inspected sites. Restricting both probes to uninspected sites gives zero whenever two such sites remain.
+
+\begin{theorem}[Optimal selection at fixed acceptance probability]\label{th:finite}
+Let $S_k$ be a sum of $k$ independent fair signs under the reference law. Choose a threshold $t$ and $0\leq\theta\leq1$ such that
+\[
+ u(s)=\ind_{\{s^2>t\}}+\theta\ind_{\{s^2=t\}},
+ \qquad \E u(S_k)=p.
+\]
+Among all allowed procedures of acceptance probability $p$, the largest value is
+\begin{equation}\label{eq:opt}
+ C_N^{\max}=\frac{\E[(S_k^2-k)u(S_k)]}{pN(N-1)}
+ \ \leq\ \frac{k(k-1)}{N(N-1)}.
+\end{equation}
+A fixed set of $k$ sites and one randomized boundary decision attain the maximum.
+\end{theorem}
+\begin{proof}
+Pad any early stop with unused queries, keeping its decision. Reveal the entire seed at the start. At each step the selected index is then determined by the past, and its previously unseen sign is fair and independent of that past. Induction gives independent fair answers. Conditional on the complete transcript, all signs outside the queried set still have their product law. If $S$ is the sum of the answers, this gives
+\[
+ \E\big[(\textstyle\sum_i X_i)^2\mid\text{transcript}\big]=S^2+N-k .
+\]
+Consequently $N(N-1)C_N=\E[S^2-k\mid O]$. Write $v(s)=\PP(O\mid S=s)$. The two weights $u,v$ have mean $p$. Pointwise,
+$(s^2-t)(u(s)-v(s))\ge0$. Taking expectations proves optimality, and $S^2\le k^2$ gives the bound. Querying a fixed set and accepting with probability $u(S)$ realizes the claimed law.
+\end{proof}
+The proof uses the same threshold principle as a most powerful randomized test \cite{np}. It also locates the source of the effect. Even a procedure that chooses where to look in response to every previous answer cannot improve this symmetric statistic by changing the query order.
+
+\topic{A finite check.} For $N=8$, $k=4$ and $p=1/4$, the optimum accepts all transcripts with $|S|=4$ and a quarter of those with $|S|=2$. Their accepted masses are each $1/8$. Thus $\E[S^2\mid O]=10$ and $C_8=6/56=3/28$. Exactly the same procedure leaves every pair of the four unread signs independent.
+
+\newpage
+\section{The cost of apparent agreement}\label{sec:rate}
+Write $I(x)=\tfrac12[(1+x)\log(1+x)+(1-x)\log(1-x)]$ on $[0,1]$, with $0\log0=0$. This is the entropy cost in nats of biasing a fair sign to mean $x$. Let $p_N$ denote the acceptance probability at size $N$.
+
+\begin{corollary}[Sharp rate]\label{th:rate}
+If $k/N\to\alpha>0$ and $C_N\to c>0$, then $c\le\alpha^2$ and
+\begin{equation}\label{eq:rate}
+ \liminf_{N\to\infty}\frac{-\log p_N}{N}
+ \ \geq\ \alpha I\!\left(\frac{\sqrt{c}}{\alpha}\right).
+\end{equation}
+For every $0<c\le\alpha^2$ equality is achievable by a sign-symmetric test.
+\end{corollary}
+\begin{proof}
+The finite bound gives the range of $c$. Let $P$ be the reference law of the sum $S$ of the padded answers, and $R$ its conditional law given acceptance. Since $R/P\le1/p_N$, the method of types \cite{types} gives
+\[
+ -\log p_N\ge\D(R\Vert P)\ge k\,\E_R I(|S|/k)-\log(k+1).
+\]
+Indeed $P(S=s)\le\exp[-kI(|s|/k)]$ by the binomial theorem, and $R$ has at most $k+1$ atoms. The series $I(x)=\sum_{j\ge1}x^{2j}/[2j(2j-1)]$ makes $y\mapsto I(\sqrt y)$ convex. Apply Jensen's inequality and use $\E_R S^2=k+N(N-1)C_N$.
+
+For equality inspect a fixed set and accept precisely when $|S|=s_k$, where $s_k$ is a feasible sum nearest $k\sqrt c/\alpha$. The transcript identity gives $C_N\to c$. The binomial mass at $s_k$ lies between $\exp[-kI(s_k/k)]/(k+1)$ and $\exp[-kI(s_k/k)]$, since the count at its own empirical parameter is a mode. This also covers $s_k=k$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=6.0cm,y=14.5cm,font=\footnotesize]
+\draw[muted] (.25,0)--(1.02,0) (.25,0)--(.25,.191);
+\foreach \x in {.25,.50,.75,1}{\draw[muted] (\x,0)--(\x,-.003) node[below,ink]{\x};}
+\foreach \y in {.05,.10,.15}{\draw[muted!25] (.25,\y)--(1,\y);\node[left,muted] at (.25,\y){\y};}
+\draw[accent,very thick] plot coordinates {(0.250000,0.1732868) (0.250326,0.1721553) (0.251302,0.1696616) (0.252930,0.1663110) (0.255208,0.1623661) (0.258138,0.1580041) (0.261719,0.1533552) (0.265951,0.1485194) (0.270833,0.1435751) (0.276367,0.1385846) (0.282552,0.1335976) (0.289388,0.1286536) (0.296875,0.1237839) (0.305013,0.1190130) (0.313802,0.1143597) (0.323242,0.1098383) (0.333333,0.1054590) (0.344076,0.1012289) (0.355469,0.0971525) (0.367513,0.0932318) (0.380208,0.0894674) (0.393555,0.0858582) (0.407552,0.0824020) (0.422201,0.0790958) (0.437500,0.0759357) (0.453451,0.0729175) (0.470052,0.0700364) (0.487305,0.0672876) (0.505208,0.0646658) (0.523763,0.0621658) (0.542969,0.0597826) (0.562826,0.0575107) (0.583333,0.0553453) (0.604492,0.0532812) (0.626302,0.0513135) (0.648763,0.0494377) (0.671875,0.0476492) (0.695638,0.0459435) (0.720052,0.0443166) (0.745117,0.0427643) (0.770833,0.0412830) (0.797201,0.0398689) (0.824219,0.0385186) (0.851888,0.0372288) (0.880208,0.0359964) (0.909180,0.0348184) (0.938802,0.0336921) (0.969076,0.0326148) (1.000000,0.0315839)};
+\foreach \x/\y in {.25/.173287,.5/.065406,.75/.042475,1/.031584}{\fill[accent] (\x,\y) circle (1.7pt);}
+\node[below,ink] at (.625,-.026){Inspected fraction $\alpha$};
+\node[above,ink] at (.625,.19){Cost per site (nats)};
+\end{tikzpicture}\hfill
+\begin{minipage}[b]{.51\linewidth}\small
+\textbf{Figure 1.} Least asymptotic cost of obtaining $c=1/16$. Reading a quarter of the sites requires unanimity on that quarter in the limiting optimum. Reading every site needs only a $62.5$--$37.5$ split, in either direction. The rate falls from $0.1733$ to $0.0316$ nats per site. The curve is Eq.~\eqref{eq:rate}.\par\vspace{6pt}
+\end{minipage}
+\end{center}
+
+\noindent A purely internal coin can make $p_N$ arbitrarily small without changing $Q$. Equation~\eqref{eq:rate} is a necessary cost. It supplies no incentive for an observer to select the extremizing event.
+
+\topic{A matched control.}
+Take $k=N$ even and test the same shell after multiplying each sign by a fixed mask $v_i=\pm1$ with $\sum_i v_i=0$. Acceptance costs exactly the same by symmetry. If the original pair product was $C_N$, the new average is $-C_N/(N-1)$, since $\sum_{i\ne j}v_i v_j=-N$. The masked world still has order in the right coordinates. A probe insensitive to the mask misses it.
+
+\newpage
+\section{A shared coin from a one-bit description}\label{sec:coin}
+Here is one way to produce the coin in Section~\ref{sec:selection}. It makes explicit what the observer has to do. Suppose one bit $B\in\{-1,1\}$ must stand for all $N$ signs, with at most $\lfloor\delta N\rfloor$ errors, $0\le\delta<1/2$. Accept when some such bit exists. This is a one-bit \emph{description}. The test has access to all $N$ sites and may use extra working memory. For instance a streaming verifier can keep a count using $\lceil\log_2(N+1)\rceil$ bits.
+
+\begin{proposition}[One shared description]\label{th:coin}
+Under the independent fair-sign reference law, acceptance has probability
+\[
+ p_N=2^{1-N}\sum_{j=0}^{\lfloor\delta N\rfloor}\binom Nj ,
+ \qquad -N^{-1}\log p_N\longrightarrow I(1-2\delta).
+\]
+Conditional on acceptance, the joint law on any fixed number of distinct sites converges in total variation to the following experiment. Toss one fair sign $B$ and independently flip it at each site with probability $\delta$. In particular $C_N\to(1-2\delta)^2$.
+\end{proposition}
+\begin{proof}
+The two Hamming balls about the constant strings are disjoint and have equal size. Their centers give the unique feasible bit, fair by symmetry. The largest binomial term in the sum is the last one. Bounding the sum by $N+1$ times this term and using the type bounds of Corollary~\ref{th:rate} proves the rate. For any $0<\eta<\delta$, replacing $\delta$ by $\delta-\eta$ increases the rate strictly. Hence the fraction of errors given acceptance converges in probability to $\delta$. For $\delta=0$ there are no errors.
+
+Given the center and the error count $j$, the error set is a uniform $j$-subset. On $l$ fixed sites the indicators therefore have a sampling-without-replacement law. Coupling to sampling with replacement costs at most $l(l-1)/(2N)$ in total variation, the collision bound. The resulting product probabilities are continuous in $j/N$. Averaging proves the stated limit. Taking $l=2$ gives the pair product.
+\end{proof}
+
+\topic{What was supplied?}
+At $\delta=0$ there are only two surviving worlds. The label shared by the sites was never drawn in advance. It appears as the identity of the feasible description. We did, however, require one description to work across the entire sample. Requiring it on the first half alone leaves every site in the second half fair and independent. Allowing each half its own bit gives two independent coins even at zero error. Neither protocol explains why two laboratories should share a single storage constraint.
+
+One can also draw the inspected set uniformly at random, independently of the signs. If $k/N\to\alpha>0$ and the same test is applied only there, the membership indicators of any fixed number of sites become asymptotically independent with parameter $\alpha$. Conditional on the bit, each limiting sign now has mean $B\alpha(1-2\delta)$. The observed correlation is $\alpha^2(1-2\delta)^2$, yet the signs known to be outside the test remain independent. Marginalizing the locations changes what an observer can infer.
+
+The rate is $\alpha I(1-2\delta)$, attaining Eq.~\eqref{eq:rate} for every such $\alpha$. The open problem is to derive the scope of this shared storage constraint from the way observers are physically realized.
+
+\newpage
+\section{From agreement to prediction}\label{sec:potts}
+The bound describes the best possible selector. A physical account needs a reason for a particular weight to occur. Consider a test of two proposed local laws. Give each site an independent uniform label in $\{1,\ldots,q\}$, interpreted as a harmonic. A comparison presents both laws with the same uniform angular difference $\phi$. Conditional on $\phi$, the tests pass independently with probabilities $(1+b\cos(j\phi))/2$ and $(1+b\cos(l\phi))/2$, where $0<b\le1$. Orthogonality gives
+\begin{equation}\label{eq:bubble}
+ \int_0^{2\pi}\frac{(1+b\cos j\phi)(1+b\cos l\phi)}4\,\frac{d\phi}{2\pi}
+ =\frac14\left(1+\frac{b^2}{2}\ind_{\{j=l\}}\right).
+\end{equation}
+The preference for equal labels follows from integration. The use of the same input is an assumption with an immediate control. Give each law its own independent angle and the weight becomes $1/4$ for every pair.
+
+Fresh independent comparisons multiply these factors. For a complete graph, raise the product to the power $\gamma/N$ to define a mean-field family. With label frequencies $f_j$, its limiting profiles maximize
+\[
+ \frac{\mathcal J}{2}\sum_j f_j^2-\sum_j f_j\log(qf_j),
+ \qquad \mathcal J=\gamma\log(1+b^2/2).
+\]
+This is the Curie--Weiss--Potts variational problem \cite{ellis}. For $q=2$ the transition is continuous at $\mathcal J=2$. For $q\ge3$ the threshold is $2(q-1)\log(q-1)/(q-2)$. At coexistence an ordered profile has largest fraction $(q-1)/q$ \cite[Sec.~9.2]{stat}. The graph and the scaling still require an explanation.
+
+\topic{Which observer sees the transition?}
+For two labels write $X_i=\pm1$. After selection let distinct probes give conditionally independent pass bits, with $Q(A_i=1\mid X)=a+b'X_i$, $a>0$ and $0\le a\pm b'\le1$. Under sign symmetry,
+\begin{equation}\label{eq:transfer}
+ Q(A_J=1\mid A_I=1)-Q(A_J=1)=\frac{(b')^2}{a}\,C_N .
+\end{equation}
+Here $Q$ includes the fresh probes. The identity follows by expanding the product of the two pass probabilities. With $a=(1+p)/2$ and $b'=(1-p)/2$ from Section~\ref{sec:selection}, $C_N=0$ and $1$ recover the two answers in the table.
+
+In the symmetric ordered limit the two phases have means $\pm m$ and $C_N\to m^2$. Within either limiting product component the connected covariance vanishes \cite{chaos}. A first pass informs an observer who does not know the phase. An observer already told the phase gains nothing from it for predicting the other probe. A detector with $b'=0$ sees no gain in either case.
+The two routes to a coin now differ in a testable way. The hard description constraint fixes the limiting error fraction in Proposition~\ref{th:coin}. In the angular experiment the fraction follows from an energy--entropy competition. Matching their pair products alone cannot tell these constructions apart. Measuring the change in agreement after separating the two angular inputs tests the second mechanism directly.
+
+\src{Proofs and scope: \lean{HeterogeneousLawUnification}{18}{pair integral}, \lean{HeterogeneousLawUnification}{237}{coexistence calculation}, \note{SparsePressure}{sparse graph pressure}. The sparse graph problem uses a different ensemble.}
+
+\newpage
+\section{What a finite observer can carry forward}\label{sec:observer}
+An observer need not know the labels of Section~\ref{sec:potts}. Suppose it sees only an array of outcomes $Y_{ij}$, with actions indexing rows and contexts indexing columns. With $K$ possible context labels, the least distortion on an $r$ by $s$ block is
+\begin{equation}\label{eq:array}
+ H_{r,s}=\min_{\sigma:[s]\to[K],\,d\in\mathcal D^{r\times K}}
+ \frac1{rs}\sum_{i,j}\ell(Y_{ij},d_{i,\sigma(j)}) .
+\end{equation}
+A restricted alphabet limits how many kinds of context the observer distinguishes. If the readouts are real numbers, their precision still has to be priced separately.
+
+\topic{Selection among shared laws.}
+Draw $z$ from a prior $\Pi$. Conditional on $z$, set $Y_{ij}=F(z,U_i,V_j,E_{ij})$ with independent uniform row, column and cell variables. For a fixed nonempty finite alphabet, compact metric readout space and bounded measurable loss continuous in the readout, let $h(z)$ be the infimum of the expected loss over measurable context labels $\sigma(V)$ and readouts $d(U,\sigma(V))$.
+
+Take $M$ candidate blocks, formed by fixed injections of their input variables into a common independent pool, possibly overlapping. The event $O$ is that some block has $H_{r,s}\le\delta$. When $r,s\to\infty$, $\log M=o(\min(r,s))$, $\Pi(h<\delta)>0$ and $\Pi(h=\delta)=0$, the observer result gives
+\[
+ \big\|\Pi(\cdot\mid O)-\Pi(\cdot\mid h<\delta)\big\|_{\rm TV}\longrightarrow0.
+\]
+A fresh block, independent of training given $z$, passes with probability tending to one as both its dimensions diverge \cite{obs}. The proof first controls the optimal fit for each fixed law. A union bound limits the chance of a false discovery across candidates, without requiring independence among them. The prior assumptions then permit normalization.
+
+\topic{An exact fit can leave the next bit unpredictable.}
+Let $Y_{ij}=\ind_{\{U_i<1/2\}}$. One context label fits every block perfectly because each row is constant. Without side information, the first entry on a new row remains a fair bit after the entire training array has been revealed. Its optimal error probability is $1/2$. Refitting a readout on the new row and predicting its first entry are distinct tasks.
+
+The distinction changes how I would test a candidate physical law. First record the error of a decoder fixed before crossing the boundary. Then allow recalibration on the new side and report the additional observations it consumes. Finally fit a new decoder and report its error. Only the first test directly measures transfer without recalibration. The shared parameter $z$ above is supplied. Deriving a useful counterpart of $z$ is still a separate problem.
+
+There is a quantitative version of the distinction. Write $\mathcal F$ for the training data and $\mathcal G$ for the same data plus a calibration signal. For a real square-integrable target $Y$, orthogonal projection gives the reduction in optimal squared error as
+\[
+ \E\big[(\E[Y\mid\mathcal G]-\E[Y\mid\mathcal F])^2\big].
+\]
+In the row example, revealing the threshold bit buys exactly $1/4$. An equally costly independent bit buys zero.
+
+\src{Detailed proof: \note{ObserverSelection}{Selection by Optimal Prediction on Overlapping Arrays}. See \lean{ObserverPopulationSelection}{87}{the posterior and fresh-test limit} and \file{TongWorld/ObserverNoiseFloor.lean}{the noise-floor control}.}
+
+\newpage
+\section{Why a consistent world can acquire an order}\label{sec:order}
+My original question about time was whether a creature could gain by encoding one relation as \emph{earlier than} another in a world specified all at once. Before interpreting a relation as temporal, one can ask why it should admit any consistent ordering.
+
+Orient every pair of $n$ labelled vertices independently and uniformly, and hold the resulting tournament $G$ fixed. In one task each vertex $v$ draws a parent $p(v)$ uniformly from all vertices, including itself, and an independent fair sign bit $s_v$. If $p(v)\to v$ is an edge, impose $x_v=x_{p(v)}\oplus s_v$. Otherwise impose $x_v=s_v$. All equations must hold simultaneously.
+
+\topic{One triangle.}
+An acyclic graph always admits a solution by substitution. A particular directed triangle becomes an active parent cycle with probability $n^{-3}$. An odd parity of its signs then contradicts the equations, so this witness alone costs $1/(2n^3)$ in success probability. Every cyclic tournament has such a triangle. With no repair and $L$ fresh independent tasks,
+\[
+ \PP(G\text{ acyclic}\mid L\text{ successes})
+ \ \geq\ \frac{n!}{n!+(2^{\binom n2}-n!)(1-1/(2n^3))^L}
+ \quad (n\ge3).
+\]
+The $n!$ counts linear orders. At fixed $n$ the right side tends to one. The repetitions are factors in a static likelihood. A physical time coordinate plays no role in their multiplication.
+
+\topic{What happens as the world grows?}
+A single witness misses the multiplicity of nearly ordered graphs. For $L=\lfloor 2n^3(\log n+t)\rfloor$ and fixed real $t$, the full zero-repair ensemble has the sharper limit \cite{order}
+\[
+ C_3(G)
+ \ \xrightarrow{\rm TV}\ \operatorname{Poisson}(e^{-t}/3),\qquad
+ \PP(G\text{ acyclic}\mid L\text{ successes})\longrightarrow e^{-e^{-t}/3}.
+\]
+Here $C_3(G)$ counts strongly connected components of size three. The proof controls larger components and counts the ordered strings of singleton and triangular components that remain. The limit gives a scale on which the order can still contain a small number of feedback loops.
+
+\topic{A change of measure that erases the effect.}
+Given the parent map, let $h$ be the number of active cycles. Parity is consistent with probability $2^{-h}$, in which case there are $2^h$ solutions. Thus the expected solution count is exactly one for every graph. Counting all satisfying assignments with equal weight erases the preference obtained by testing existence. A cycle also stores a free bit when consistent. Valuing memory can therefore preserve some of the very loops that obstruct strict order.
+
+One can give the intuition of a replicating pattern a precise, limited meaning here. Suppose types $i$ have positive weights $w_i$, compatibility probabilities $p_i>0$ and costs $C_i(L)/L\to c_i$. With weights $w_i p_i^L e^{-\beta C_i(L)}$, the log odds per task of $i$ against $j$ tend to $\log(p_i/p_j)-\beta(c_i-c_j)$. A uniquely best type among finitely many then dominates. This is \lean{UsefulSelection}{11}{relative multiplicity in a static ensemble}. Physical copying would require a mechanism that implements the repeated factors.
+
+\src{Proofs: \note{TournamentWindow}{Poisson window}, \lean{TournamentTV}{245}{total variation limit}, \lean{TemporalSelectionMain}{105}{random repair budgets}, \lean{SharedBudgetControl}{168}{shared-budget control}.}
+
+\newpage
+\section{When two records have to compose}\label{sec:geometry}
+Suppose two explorers leave the same point. Each sends home only the name of the place reached. Can a third explorer determine where the two journeys, performed successively in either order, would end? This question asks a little more of a record than prediction alone. It requires the record to stand in for an operation.
+
+\topic{A finite experiment.}
+Let $d\ge1$ named buttons act by permutations of $n\ge2$ states. Sample uniformly over tuples that can reach every state from an origin $o$. Give each button and inverse unit cost. The shortest word defines a distance. We have supplied reversible moves and their costs, without placing states at spatial coordinates.
+
+For operations $g,h$ in the generated group, use the convention that $gh$ applies $h$ first. An exact decoder must obey
+\[
+ D(go,ho)=gho=hgo .
+\]
+Every state is $ho$ for some $h$, so $D(go,x)=gx$ for all $x$. Two operations with the same record agree everywhere. This makes the action regular, and the equality of the two composition records forces commutation. Conversely, in an abelian transitive action a stabilizer element fixes every state, hence is the identity as a permutation. Endpoints then determine products. The state space acquires a description as $\Z^d/\Lambda$ with $\Lambda$ a subgroup of index $n$.
+
+\topic{A common chart at every center.}
+The \note{RecordGeometry}{endpoint experiment} tests agreement without access to the group table. It draws two target states, randomly hides their order and applies a shared lazy walk to a pair of states, restarting until the first hits its target at the prescribed step. It compares two independent outputs for the same targets. The walk length and rejection rule matter. For $M=\lceil10dn\log n\rceil$ successful rounds of that protocol, the probability that the common chart conclusion fails is at most
+\begin{equation}\label{eq:grid}
+ \frac{1+(12r)^d}{n}.
+\end{equation}
+The $1/n$ term bounds the posterior mass of noncommuting tuples. The second bounds short relations of the quotient. When the group commutes and short relations are absent, every radius-$r$ ball is isometric, in the ambient word distance, to the $\ell^1$ ball in $\Z^d$. The same coordinates respect the named moves. For fixed $d$ one can let the chart grow while $r^d/n\to0$.
+
+A word of at most $r$ forward button presses has length equal to the sum of its coordinates. This gives a unique local clock starting at zero and advancing once per positive step. No clock can increase under a permutation everywhere on a finite set. The example explains how consistent local clocks can coexist with a global obstruction. It leaves the number of buttons, the positive directions and the protocol as inputs. In particular it does not select three dimensions.
+
+\src{Formal sources: \lean{WalkProtocol}{14}{walk protocol}, \lean{ShortRelations}{86}{short relations}, \lean{SelectedGeometry}{60}{finite bound}, \lean{SelectedGeometry}{70}{joint chart}, \lean{ContinuumBall}{173}{volume growth}.}
+
+\newpage
+\section{How much precision does a law cost?}\label{sec:arith}
+The endpoint construction gives a concrete version of an old difficulty with simplicity. Addition is easy to name. The cost of implementing it depends on what the observer is allowed to do. A decoder can store the whole table, use a rule for a particular group, or approximate a table subject to severe restrictions on how its inputs interact. Only the last choice leads to the following arithmetic problem.
+
+\topic{An operational measure of precision.}
+For a finite abelian group $G$ of order $n\ge2$ let $T_{ijk}=\ind_{\{i+j=k\}}$. There are $n^2$ ones, so $\|T\|_F=n$. Allow one real product $Z_{ijk}=a_i b_j c_k$, a free integral correction divisible by a fixed $m\ge2$, and an error:
+\[
+ T=Z+mB+E,\qquad B\in\Z^{n\times n\times n},\qquad
+ \|E\|_F\le n\epsilon.
+\]
+The cost is the least positive denominator $D$ clearing all entries of $Z$, subject to $D\equiv r\pmod L$. This charges the common grid of the output. Numerators, the correction and the cost of finding a feasible representation are separate resources.
+
+Put $\tau_m=|\{x\in G:mx=0\}|$. The \note{RecordDenominators}{denominator theorem} gives, with $G,m,L,r$ fixed and $\epsilon\downarrow0$,
+\begin{equation}\label{eq:den}
+ D_{L,r}(\epsilon)=
+ \begin{cases}
+ \Theta(\epsilon^{-(n-1)}) & \gcd(\tau_m,L)\mid r,\\
+ \Theta(\epsilon^{-n}) & \gcd(\tau_m,L)\nmid r .
+ \end{cases}
+\end{equation}
+The proof uses the commutation relations of the translation slices for the obstruction and a construction with modified cyclic shifts for attainability.
+
+\topic{Two groups with four states.}
+Take $m=2$, $L=4$ and $r=2$. Exactly two elements of $\Z/4\Z$ are killed by doubling. All four elements of $(\Z/2\Z)^2$ are. The first table thus requires a denominator of order $\epsilon^{-3}$ and the second one of order $\epsilon^{-4}$. An observer measuring the growth of a resource can distinguish two operations on the same number of states. With unrestricted denominators this particular distinction disappears.
+
+The \note{RankBudgets}{prescribed-rank analysis} permits a sum of $R$ products. For a cyclic group and $1\le R<n$, the unrestricted exponent is $\lambda/R$, where $\lambda$ is the least integer $\ell\ge R$ such that $X^n-1$ divides a product of monic polynomials of degrees $\ell$ and $R$ modulo $m$. At order thirteen and rank five the exponents for $m=2,3,5$ are $12/5,9/5,8/5$, respectively.
+
+When $n=p^a$ and $m=p^b$ for the same prime, the recent \lean{PowerLevel}{63}{prime-power calculation} replaces the polynomial search with a recursion on degree budgets. For $p=2$, the \lean{PowerSteps}{20}{capacity identity} gives $\lambda=\max(R,n-R)$ for every $b\ge1$. Any principle that favors simple laws by charging for their implementation must specify which of these resources it prices.
+
+\src{Formal sources: \lean{TorsionExponent}{13}{residue classes}, \lean{GridDecision}{67}{finite reconstruction}, \lean{WindowAll}{55}{cyclic ranks}. Related proofs treat \note{ArithmeticMerge}{shared cut budgets} and \note{ExactDenominators}{simultaneous tensor cuts}.}
+
+\newpage
+\section{From an internal clock to physics}\label{sec:physics}
+There are three claims about time that I would like to separate. A pattern can have a direction of dependence. An observer can save resources by representing several changes with one variable. Different observers can agree on how much time has passed. The first two claims can hold even when the third fails.
+
+\topic{Logical time.}
+For a graph, possibly infinite, a map $t:V\to\mathbb N$ with $t(v)\ge t(u)+1$ on every edge $u\to v$ exists exactly when the lengths of paths ending at each fixed vertex are bounded. Necessity follows by following the inequalities. For sufficiency assign each vertex the largest such length, counting the trivial path. This also gives the pointwise least schedule. An infinite chain $\cdots\to 2\to 1\to 0$ is acyclic but admits no such assignment. This distinction matters in passing from finite tasks to limits \cite{lamport,mono}.
+
+\topic{A prediction that can fail.}
+Return to the two rooms. Let $M_{aj}$ be the calibrated response of process $a$ over interval $j$. A common scalar duration with fixed rates implies $M_{aj}=\lambda_a\tau_j$. For a nonzero reference entry, the other entries must satisfy
+\begin{equation}\label{eq:clock}
+ M_{aj}=\frac{M_{aj_0}M_{a_0j}}{M_{a_0j_0}} .
+\end{equation}
+Vanishing two-by-two minors suffice by the same formula. The factorization is unique up to reciprocal rescaling. Positive rates and additive durations require appropriate signs and composition of responses. If the laboratories share neither a reference process nor a calibration path, each can rescale its own clock. Local agreement alone cannot identify their relative scale.
+
+For an experiment, pair the intervals independently of the candidate clock. Calibrate on the reference row and column, freeze all transformations, and predict the hidden interior. Replication sets a noise floor. Systematic residuals beyond that floor would reject the proposed common rate model. The same protocol could test whether one latent progress variable predicts the behavior of an agent across several tasks.
+
+The cognitive conjecture is that an agent with a small memory can afford a single progress variable long before it can store the separate histories of many processes. A rank-one table requires $u+v-1$ scalar parameters for $u$ processes and $v$ intervals, compared with $uv$ unrestricted entries. This saving is a motive to look for a clock. It is no guarantee that a low-error clock exists.
+
+\topic{Further physical commitments.}
+Page and Wootters studied relational dynamics within stationary quantum mechanics \cite{page}. Here even the choice of a transferable clock is at issue. Given a positive definite Hermitian transfer matrix $T$, one can construct $H=-\log(T/\lambda_{\max})$ and a unitary group $\exp(-itH)$. This leaves open the origin of positivity and the choice of observables. Identical basis probabilities can hide opposite phases. Likewise, varying an Einstein--Hilbert action presupposes a metric, a choice of action and boundary conditions. Explaining why a selected ensemble supplies them is a substantially stronger problem \cite[Parts IV--V]{mono}.
+
+\src{Formal sources: \lean{IncomingPaths}{23}{path criterion}, \lean{ClockStructure}{12}{clock factorization}, \lean{EndogenousGeometryAndOS}{354}{spectral construction}, \lean{QuantumPhaseIdentifiability}{87}{phase witness}, \lean{EinsteinHilbertVariation}{126}{metric variation}.}
+
+\newpage
+\section{What would count as progress?}\label{sec:agenda}
+The strongest version of the proposal says that worlds supporting sufficiently capable observers typically exhibit laws that extend beyond the observers' records. Its unrestricted form fails. Attach an independent array of fair bits to any successful observer, and no amount of conditioning on that observer alone can make the array predictable. A defensible claim has to say which part of the world the observer can interact with, why it has that access, and which prediction will be tested.
+
+\topic{1. Derive the comparisons.}
+Build a finite machine that must reuse a limited table of responses across contexts. Sample its placement, wiring and input routes before evaluating it. Define admissibility by internal consistency and a resource limit. Exclude the evaluation outcomes from the test. Count admissible implementations for each assignment of local rules, including redundant ones. Does the logarithm of this count favor agreement, and does the sign survive switching from existence to instance weighting? A factorized count on independent regions cannot produce the required statistical dependence. The triangle example gives a less obvious way the effect can disappear.
+
+\topic{2. Compare thresholds in a single ensemble.}
+For a family indexed by a common density $\rho$, measure the reference probability that at least one admissible machine exists. Separately measure order after conditioning and the risk reduction of a frozen decoder. Determine the three limiting regions before proposing any ordering of transition points. If all are upper intervals, the conjecture that observer existence implies order requires $\rho_{\rm obs}\ge\rho_{\rm law}$. The implication already faces a quantitative obstacle. For an existence event of nonvanishing probability on independent fair labels, Corollary~\ref{th:rate} with $k=N$ forbids a positive limiting $C_N$. A successful account must identify a different reference ensemble, a genuinely rare conditioning, or a different observable.
+
+\topic{3. Distinguish order from knowledge.}
+Compare independent inputs, shared inputs, and the balanced mask of Section~\ref{sec:rate} at matched cost. Measure correlations on random pairs and on genuinely unread pairs separately. Give one decoder the global phase as side information. A gain that vanishes under this intervention measures uncertainty about the phase. A gain that survives calls for a mechanism within a phase. For geometry, repeat the endpoint test while varying the number and costs of primitive moves. Report whether a measured dimension survives those changes.
+
+\topic{4. Ask what survives a change of scale.}
+The endpoint model supplies local charts. A continuum account needs a law for how two such charts overlap and how measurements transform under coarse graining. A useful first test is to hold out one length scale, fit a diffusion operator on the others, and compare its predicted return probabilities with direct counts. The same procedure must discriminate spaces with the same volume growth. A successful fit to one exponent cannot identify the metric.
+
+\topic{The question I would keep.}
+A short description of the marks in the first room is useful. A number written down there that predicts a mark in the second room is more interesting. My aim is to find the smallest set of physical commitments under which the second achievement follows from the first, and to make the cost of every such commitment visible.
+
+\newpage
+\section*{Proofs, provenance and acknowledgments}
+\addcontentsline{toc}{section}{Proofs, provenance and acknowledgments}
+\topic{Scope of verification.}
+In the \href{\repo/tree/0f9f897688c49a2c5d21e8ec05659603113f6a5c/Selection}{Lean 4 supplement}, \href{\repo/blob/0f9f897688c49a2c5d21e8ec05659603113f6a5c/Selection/Transcript.lean}{Theorem~\ref{th:finite}} starts from the ordered stream of fresh answers. The reduction from adaptive site queries to this stream is given in Section~\ref{sec:bound}. For \href{\repo/blob/0f9f897688c49a2c5d21e8ec05659603113f6a5c/Selection/Rate.lean}{Corollary~\ref{th:rate}}, a single count carrying sufficient accepted mass gives the lower bound. A \href{\repo/blob/0f9f897688c49a2c5d21e8ec05659603113f6a5c/Selection/Sharp.lean}{randomized symmetric shell} attains the rate. For \href{\repo/blob/0f9f897688c49a2c5d21e8ec05659603113f6a5c/Selection/OneBit.lean}{Proposition~\ref{th:coin}}, completion counts yield the limit for every fixed word. Exchangeability identifies these words with arbitrary distinct sites. The mask control and Eq.~\eqref{eq:transfer} are proved in the text.
+
+The earlier \file{docs/verification/current-build.json}{build record} covers 4,109 public theorems in 1,180 modules. The \file{docs/PROOFS.md}{eight proof notes}, \file{docs/theorem-inventory.json}{index} and \file{docs/verification/current-kernel-audit.log}{audit} refer to \href{\repo/tree/\rev}{revision \texttt{162151ad1060}}. The new supplement has its own \href{\repo/blob/0f9f897688c49a2c5d21e8ec05659603113f6a5c/scripts/check-selection.sh}{axiom check}.
+
+\topic{Acknowledgments.}
+I began this project as an experiment in how to do physics. I wanted to see how far I could follow a question outside my own training, provided I could turn each step into something another person could check. I used OpenAI's ChatGPT and Codex to explore arguments, write and inspect code, and draft this manuscript. I am grateful to the Lean and mathlib communities and to the authors of the \file{docs/RESEARCH_NOTES.md\#third-party-proof-provenance}{adapted proofs}. I hope others will try this way of working on whatever question they find hard to leave alone. I take responsibility for the claims and any errors.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{2.2pt}
+\bibitem{mono} T. Zhang. \paper{TongWorld}{Selection and Reconstruction in Random Constraint Systems}. Monograph (2026), especially Secs.~5--7, 15--19 and Table~7.
+\bibitem{obs} T. Zhang. \paper{ObserverConstraints}{Posterior Prediction under Empirical Distortion Constraints}. Companion manuscript (2026), Secs.~2, 4--6.
+\bibitem{order} T. Zhang. \paper{OrderSelection}{Poisson Limits for Cyclic Components in Conditioned Tournaments}. Companion manuscript (2026), Sec.~3.4 and Appendix~A.1.
+\bibitem{stat} T. Zhang. \paper{ConfigurationStatisticalMechanics}{Phase Transitions and Fourier Mode Selection on the Torus}. Companion manuscript (2026), Secs.~8--9.
+\bibitem{muller} M. P. M\"uller. \doi{10.22331/q-2020-07-20-301}{Law without law: From observer states to physics via algorithmic information theory}. \emph{Quantum} 4, 301 (2020).
+\bibitem{shalizi} C. R. Shalizi and J. P. Crutchfield. \href{https://arxiv.org/abs/cond-mat/9907176}{Computational mechanics: Pattern and prediction, structure and simplicity}. \emph{J. Stat. Phys.} 104, 817--879 (2001).
+\bibitem{np} J. Neyman and E. S. Pearson. \doi{10.1098/rsta.1933.0009}{On the problem of the most efficient tests of statistical hypotheses}. \emph{Phil. Trans. R. Soc. A} 231, 289--337 (1933).
+\bibitem{types} I. Csisz\'ar. \doi{10.1109/18.720546}{The method of types}. \emph{IEEE Trans. Inf. Theory} 44, 2505--2523 (1998).
+\bibitem{ellis} R. S. Ellis and K. Wang. \doi{10.1016/0304-4149(90)90122-9}{Limit theorems for the empirical vector of the Curie--Weiss--Potts model}. \emph{Stoch. Process. Appl.} 35, 59--79 (1990).
+\bibitem{chaos} J. Jalowy, Z. Kabluchko, M. L\"owe and A. Marynych. \href{https://arxiv.org/abs/2307.05335}{When does the chaos in the Curie--Weiss model stop to propagate?} arXiv:2307.05335 (2023).
+\bibitem{lamport} L. Lamport. \doi{10.1145/359545.359563}{Time, clocks, and the ordering of events in a distributed system}. \emph{Commun. ACM} 21, 558--565 (1978).
+\bibitem{touchette} H. Touchette. \href{https://arxiv.org/abs/1403.6608}{Equivalence and nonequivalence of ensembles: Thermodynamic, macrostate, and measure levels}. \emph{J. Stat. Phys.} 159, 987--1016 (2015).
+\bibitem{page} D. N. Page and W. K. Wootters. \doi{10.1103/PhysRevD.27.2885}{Evolution without evolution: Dynamics described by stationary observables}. \emph{Phys. Rev. D} 27, 2885--2892 (1983).
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,6 +1,6 @@
 # Arithmetic tensor geometry
 
-[TongWorld](../README.md) · [Research notes](RESEARCH_NOTES.md)
+[Project home](../README.md) · [Research notes](RESEARCH_NOTES.md)
 
 How much precision does a low-rank approximation to an addition table require? The answer depends on which denominators are allowed. In some cases the cost distinguishes groups of the same size.
 

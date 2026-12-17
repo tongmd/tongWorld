@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore how observations change predictions, from continuous measurements to finite memory, order and statistical mechanics.">
+  <meta name="description" content="When do local observations predict a shared law? Read the overview by Tong Zhang, explore the models and check the selection proofs in Lean 4.">
   <link rel="canonical" href="https://world.stonezhang.com/">
   <link rel="icon" href="./favicon-96x96.png" type="image/png" sizes="96x96">
   <link rel="shortcut icon" href="./favicon.ico">
   <meta name="theme-color" content="#F3EBDC">
-  <title>TongWorld — Random Constraints and Arithmetic Tensor Geometry</title>
+  <title>From Local Records to Shared Laws · Tong Zhang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
@@ -18,8 +18,9 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead wrap">
-    <a class="brand" href="#main">TongWorld</a>
+    <a class="brand" href="#main">Shared Laws</a>
     <nav class="links" aria-label="Main navigation">
+      <a href="#selection">Overview</a>
       <a href="#gallery">Figures</a>
       <a href="#lab">Studies</a>
       <a href="#papers">Works</a>
@@ -40,9 +41,9 @@
         </g>
         <circle cx="60" cy="60" r="1.5" fill="currentColor"/>
       </svg>
-      <h1 id="title">TongWorld</h1>
-      <p class="subtitle"><em>Random Constraints and Arithmetic Tensor Geometry</em></p>
-      <p class="question">When does a pattern in one observation tell us what to expect in the next?</p>
+      <h1 id="title">From Local Records<br> to Shared Laws</h1>
+      <p class="subtitle"><em>Observer Selection and Physical Reconstruction</em></p>
+      <p class="question">Two clocks agree in one laboratory. What warrants predicting the same ratio in another?</p>
       <div class="hero-equation">
         <math display="block">
           <msub><mi>P</mi><mi>n</mi></msub><mo>(</mo><mi mathvariant="normal">d</mi><mi>X</mi><mo>,</mo><mi mathvariant="normal">d</mi><mi>K</mi><mo>)</mo><mo>=</mo>
@@ -52,14 +53,40 @@
           <msub><mi>ν</mi><mi>n</mi></msub><mo>(</mo><mi mathvariant="normal">d</mi><mi>K</mi><mo>)</mo>
         </math>
       </div>
-      <nav class="links title-links" aria-label="Works">
-        <a href="./papers/ObserverConstraints.pdf" data-local="../paper/ObserverConstraints.pdf">Posterior prediction</a>
-        <a href="./papers/OrderSelection.pdf" data-local="../paper/OrderSelection.pdf">Random tournaments</a>
-        <a href="./papers/ConfigurationStatisticalMechanics.pdf" data-local="../paper/ConfigurationStatisticalMechanics.pdf">Fourier modes</a>
-        <a href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">Monograph</a>
-        <a href="#arithmetic">Arithmetic tensor geometry</a>
+      <nav class="links title-links" aria-label="Overview paper">
+        <a class="primary" href="./papers/SharedLaws.pdf" data-local="../paper/SharedLaws.pdf">Read the paper · 13 pages</a>
+        <a href="#selection">Three results</a>
         <a href="#tab-observer">Try the observer test</a>
+      </nav>
+    </section>
 
+    <section class="wrap block" id="selection" aria-labelledby="selection-title">
+      <header class="section-head"><h2 id="selection-title">How much must an observer see?</h2></header>
+      <p>Start with independent fair signs. An observer reads some of them and keeps only the worlds that pass a test. Now sample two distinct sites from the whole world. How much agreement can the test create?</p>
+      <ol class="volumes">
+        <li>
+          <span class="numeral" aria-hidden="true">I</span>
+          <h3>Which worlds should survive?</h3>
+          <p class="links"><a href="./papers/SharedLaws.pdf#page=3" data-local="../paper/SharedLaws.pdf#page=3">Theorem 1</a><a href="https://github.com/tongmd/tongWorld/blob/main/Selection/Transcript.lean#L164">Lean proof</a></p>
+          <p>At a fixed acceptance rate, keep the most unbalanced readings. Choosing each new site in response to earlier answers cannot improve the optimum.</p>
+        </li>
+        <li>
+          <span class="numeral" aria-hidden="true">II</span>
+          <h3>How rare is agreement?</h3>
+          <p class="links"><a href="./papers/SharedLaws.pdf#page=4" data-local="../paper/SharedLaws.pdf#page=4">Corollary 2</a><a href="https://github.com/tongmd/tongWorld/blob/main/Selection/Rate.lean#L102">Lower bound</a><a href="https://github.com/tongmd/tongWorld/blob/main/Selection/Sharp.lean#L82">Attainment</a></p>
+          <p>Reading a quarter of the sites can yield a limiting mean product of at most 1/16. Reaching that value requires near unanimity among the inspected signs.</p>
+        </li>
+        <li>
+          <span class="numeral" aria-hidden="true">III</span>
+          <h3>Where does the shared bit come from?</h3>
+          <p class="links"><a href="./papers/SharedLaws.pdf#page=5" data-local="../paper/SharedLaws.pdf#page=5">Proposition 3</a><a href="https://github.com/tongmd/tongWorld/blob/main/Selection/Ball.lean#L31">Rate</a><a href="https://github.com/tongmd/tongWorld/blob/main/Selection/OneBit.lean#L124">Distribution</a></p>
+          <p>Require one bit to describe all sites within a fixed error budget. In the limit, every fixed sample looks like independent noisy copies of that bit. Why should one budget cover both laboratories?</p>
+        </li>
+      </ol>
+      <nav class="links companion" aria-label="Overview sources">
+        <a href="./papers/SharedLaws.pdf#page=12" data-local="../paper/SharedLaws.pdf#page=12">Research agenda</a>
+        <a href="https://github.com/tongmd/tongWorld/blob/main/paper/SharedLaws.tex">LaTeX source</a>
+        <a href="https://github.com/tongmd/tongWorld/tree/main/Selection">Proof guide and verification</a>
       </nav>
     </section>
 
@@ -140,7 +167,7 @@
     </section>
 
     <section class="wrap block" id="papers" aria-labelledby="papers-title">
-      <header class="section-head"><h2 id="papers-title">Works</h2></header>
+      <header class="section-head"><h2 id="papers-title">Companion works</h2></header>
       <ol class="volumes">
         <li>
           <span class="numeral" aria-hidden="true">I</span>
@@ -157,7 +184,7 @@
         <li>
           <span class="numeral" aria-hidden="true">III</span>
           <h3>Selection and Reconstruction in Random Constraint Systems</h3>
-          <p class="links"><a href="./papers/TongWorld.pdf" data-local="../paper/TongWorld.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.tex">TeX</a></p>
+          <p class="links"><a href="./papers/SelectionReconstruction.pdf" data-local="../paper/TongWorld.pdf">PDF</a><a href="https://github.com/tongmd/tongWorld/blob/main/paper/TongWorld.tex">TeX</a></p>
           <p>Which properties of a random constraint system can be recovered from local records? The monograph gives identifiability results and counterexamples.</p>
         </li>
         <li>
@@ -185,7 +212,7 @@
     </section>
 
     <section class="wrap block" id="theorems" aria-labelledby="theorems-title">
-      <header class="section-head"><h2 id="theorems-title">Theorems</h2></header>
+      <header class="section-head"><h2 id="theorems-title">Companion proof library</h2></header>
       <p id="audit-summary"></p>
       <input type="search" id="query" aria-label="Search theorems" placeholder="Search theorems…" autocomplete="off">
       <div id="family" class="links filters" role="group" aria-label="Module family"></div>
@@ -204,10 +231,11 @@
       <button id="copy" type="button">Cite</button>
     </nav>
     <span id="copy-note" role="status"></span>
-    <pre id="bibtex" hidden>@misc{zhang_tongworld,
+    <pre id="bibtex" hidden>@misc{zhang2026sharedlaws,
   author = {Zhang, Tong},
-  title  = {{TongWorld}},
-  url    = {https://github.com/tongmd/tongWorld}
+  title  = {From Local Records to Shared Laws},
+  year   = {2026},
+  url    = {https://world.stonezhang.com/papers/SharedLaws.pdf}
 }</pre>
   </footer>
 

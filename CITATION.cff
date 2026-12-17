@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: Cite the relevant independent article for its results and the repository for the software and formalization.
+message: Cite the overview for the research program and the corresponding companion paper for individual results.
 type: software
-title: TongWorld
+title: From Local Records to Shared Laws
 authors:
   - family-names: Zhang
     given-names: Tong
@@ -11,22 +11,26 @@ url: https://world.stonezhang.com
 repository-code: https://github.com/tongmd/tongWorld
 license: Apache-2.0
 abstract: >-
-  TongWorld contains four manuscripts and a Lean 4 formalization of mathematical
-  results on observer constraints, selection and statistical mechanics.
-  The repository records the verified declaration counts, proof source hashes
-  and manuscript builds in docs/verification/current-build.json.
-# The titles of the three Zenodo releases follow their archived records.
+  When can a pattern learned from local records predict fresh observations?
+  The overview connects sharp bounds on selection in a fair-sign model with
+  work on observer constraints, statistical mechanics and reconstruction.
 preferred-citation:
   type: article
-  title: Order, Memory and Complexity in Constrained Systems
+  title: From Local Records to Shared Laws
   authors:
     - family-names: Zhang
       given-names: Tong
       affiliation: Fudan University
-      email: tongzhang25@m.fudan.edu.cn
-  doi: 10.5281/zenodo.25026111
-  url: https://doi.org/10.5281/zenodo.25026111
+  year: 2026
+  url: https://world.stonezhang.com/papers/SharedLaws.pdf
 references:
+  - type: article
+    title: Order, Memory and Complexity in Constrained Systems
+    authors:
+      - family-names: Zhang
+        given-names: Tong
+    doi: 10.5281/zenodo.25026111
+    url: https://doi.org/10.5281/zenodo.25026111
   - type: article
     title: Statistical Mechanics of Configuration Space
     authors:
@@ -58,5 +62,5 @@ references:
     title: Pre-consolidation manuscript releases
     url: https://github.com/tongmd/tongWorld/tree/main/paper/archive
   - type: generic
-    title: TongWorld research notes
+    title: Research notes
     url: https://github.com/tongmd/tongWorld/blob/main/docs/RESEARCH_NOTES.md

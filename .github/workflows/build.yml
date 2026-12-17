@@ -1,4 +1,4 @@
-name: Verify TongWorld
+name: Verify selection and reconstruction
 on:
   push:
   pull_request:
@@ -16,8 +16,8 @@ jobs:
       - uses: actions/cache@v5
         with:
           path: .lake
-          key: tongworld-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
-          restore-keys: tongworld-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+          key: selection-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: selection-lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: true
@@ -25,6 +25,7 @@ jobs:
           build: false
           test: false
           lint: false
+      - run: make selection
       - run: python3 scripts/check-note-references.py
       - run: bash scripts/check-lean.sh
       - uses: actions/upload-artifact@v4
@@ -33,6 +34,7 @@ jobs:
           path: |
             docs/theorem-inventory.json
             build/proof-modules.txt
+            build/selection/axioms.log
             build/axioms.log
             build/kernel-audit.log
             build/proof-source-hashes.json
@@ -49,6 +51,7 @@ jobs:
           working_directory: paper
           args: -pdf -file-line-error -halt-on-error -interaction=nonstopmode -outdir=../build/latex-intermediates
           root_file: |
+            SharedLaws.tex
             ObserverConstraints.tex
             OrderSelection.tex
             ConfigurationStatisticalMechanics.tex
@@ -63,9 +66,10 @@ jobs:
             verified/SparsePressure.tex
       - uses: actions/upload-artifact@v4
         with:
-          name: TongWorld-papers
+          name: research-papers
           if-no-files-found: error
           path: |
+            build/latex-intermediates/SharedLaws.pdf
             build/latex-intermediates/ObserverConstraints.pdf
             build/latex-intermediates/OrderSelection.pdf
             build/latex-intermediates/ConfigurationStatisticalMechanics.pdf
